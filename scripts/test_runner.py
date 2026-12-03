@@ -1217,14 +1217,31 @@ def run_focus(parser, args) -> int:
         return 2
 
 
-def machine_slots(scope: str, *, full: bool):
-    """整机测试名额（ADR-0172）：全量取满，其余取 1 个。
+def machine_slots(scope: str, *, full: bool, estimate: float | None = None):
+    """整机测试名额（ADR-0172、ADR-0185）：全量取满，其余取 1 个；`estimate` 是预计墙钟秒数，供回填判断。
 
     CI、持有名额的运行派出的子进程，以及用例里调用运行器时都不排队，否则会自己等自己。"""
     if test_slots.exempt() or test_history.nested():
         return nullcontext()
     total = test_slots.slot_count()
-    return test_slots.held(total if full else 1, total=total, scope=scope, root=str(ROOT))
+    return test_slots.held(total if full else 1, total=total, scope=scope, root=str(ROOT), estimate=estimate)
+
+
+def estimated_seconds(names: Iterable[str], jobs: int) -> float | None:
+    """按本机实测秒数和本次的分批方式估计一次运行的墙钟秒数；有文件没测过时估不出，返回 None。
+
+    各阶段依次进行：快速门槛与重型文件各占一段，普通分片按派发顺序放进最早空出的进程。"""
+    names = sorted(set(names))
+    seconds = load_file_seconds()
+    if not names or any(name.removesuffix(".py") not in seconds for name in names):
+        return None
+    total = 0.0
+    for _stage, plan, concurrency in local_batches(names, jobs):
+        workers = [0.0] * max(1, min(concurrency, len(plan)))
+        for group in plan:
+            workers[workers.index(min(workers))] += sum(file_weights(group, seconds).values())
+        total += max(workers)
+    return total if total > 0 else None
 
 
 #: 内部并行的前端与浏览器容器，和普通分片按阶段执行。
@@ -1271,7 +1288,8 @@ def verified_run(args, requested, scopes, files) -> int:
         if progress.pending:
             # 锁的顺序固定：全量锁、同状态锁、整机名额；只有真要跑用例时才排名额。
             pending = {path.name for scope in scopes for path in selected_files(scope)} & set(progress.modules)
-            slots.enter_context(machine_slots(" ".join(requested), full=takes_every_slot(pending)))
+            slots.enter_context(machine_slots(" ".join(requested), full=takes_every_slot(pending),
+                                              estimate=estimated_seconds(pending, args.jobs)))
         progress.start()
         FLAKY.clear()
         with test_run_progress.phase(phases, '测试执行'):

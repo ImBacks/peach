@@ -52,6 +52,36 @@ class SlotFixture:
         with self.hold(need, **kwargs) as numbers:
             return numbers
 
+    def occupy(self, pool, need, **kwargs):
+        """在别的线程里取名额并一直占着，直到返回的事件被设置；取到后才返回。"""
+        started, release = threading.Event(), threading.Event()
+
+        def run():
+            with self.hold(need, wait_seconds=kwargs.pop("wait_seconds", 10), **kwargs) as numbers:
+                started.set()
+                release.wait(20)
+                return numbers
+
+        future = pool.submit(run)
+        self.until(lambda: started.is_set() or future.done())
+        self.assertTrue(started.is_set(), future.exception() if future.done() else None)
+        return future, release
+
+    def queue_head(self, pool, need=2, **kwargs):
+        """在别的线程里排一个要多个名额的运行，等它出现在队里。"""
+        future = pool.submit(self.taken, need, scope="full", wait_seconds=20, **kwargs)
+        self.until(lambda: list((self.folder / "slots.lock.queue").glob("*.json")))
+        return future
+
+    def reserved(self):
+        return sorted(note["slot"] for note in slots.holders(self.folder, 2) if note.get("waiting"))
+
+    def refused(self, **kwargs):
+        """后来的 1 个名额运行马上取不到。"""
+        with self.assertRaises(slots.SlotTimeout):
+            with self.hold(1, **kwargs):
+                pass
+
 
 class SlotPoolTests(SlotFixture, unittest.TestCase):
     def test_a_slot_is_taken_recorded_and_released(self):
@@ -185,6 +215,135 @@ class SlotPoolTests(SlotFixture, unittest.TestCase):
             self.assertTrue(self.folder.is_dir())
 
 
+class SlotBackfillTests(SlotFixture, unittest.TestCase):
+    """队首占住空出的名额不放；它暂时用不上的名额只借给估得及的短任务（ADR-0185）。"""
+
+    def test_the_head_takes_slots_in_the_order_they_free_up_and_keeps_them(self):
+        with ThreadPoolExecutor(max_workers=3) as pool, redirect_stderr(io.StringIO()):
+            first, release_first = self.occupy(pool, 1, root="first")
+            second, release_second = self.occupy(pool, 1, root="second")
+            head = self.queue_head(pool)
+            release_second.set()
+            second.result(timeout=10)
+            # 2 号先空出，队首先占 2 号，不等 1 号。
+            self.until(lambda: self.reserved() == [2])
+            self.refused(estimate=None)
+            self.assertFalse(head.done())
+            release_first.set()
+            first.result(timeout=10)
+            self.assertEqual(head.result(timeout=10), [1, 2])
+
+    def test_a_short_run_backfills_a_slot_the_head_cannot_use_yet(self):
+        with ThreadPoolExecutor(max_workers=3) as pool, redirect_stderr(io.StringIO()):
+            running, release_running = self.occupy(pool, 1, root="long", estimate=600)
+            head = self.queue_head(pool)
+            self.until(lambda: self.reserved() == [2])
+            with self.hold(1, root="short", estimate=60, wait_seconds=5) as taken:
+                self.assertEqual(taken, [2])
+                lent = [note for note in slots.holders(self.folder, 2) if note.get("borrowed")]
+                self.assertEqual([(note["slot"], note["root"]) for note in lent], [(2, "short")])
+                self.assertIn("short", slots.describe(self.folder, 2, 1, 1, math.inf))
+                # 队首仍占着 2 号的归属，借出期间也不放。
+                self.assertEqual(self.reserved(), [2])
+                self.assertFalse(head.done())
+            release_running.set()
+            running.result(timeout=10)
+            self.assertEqual(head.result(timeout=10), [1, 2])
+
+    def test_no_backfill_when_it_would_not_finish_in_time_or_cannot_be_estimated(self):
+        with ThreadPoolExecutor(max_workers=3) as pool, redirect_stderr(io.StringIO()):
+            running, release_running = self.occupy(pool, 1, root="long", estimate=600)
+            head = self.queue_head(pool)
+            self.until(lambda: self.reserved() == [2])
+            self.refused(estimate=1200)
+            self.refused(estimate=None)
+            release_running.set()
+            running.result(timeout=10)
+            self.assertEqual(head.result(timeout=10), [1, 2])
+        with ThreadPoolExecutor(max_workers=3) as pool, redirect_stderr(io.StringIO()):
+            # 持有者没写预计耗时，队首何时凑齐估不出，再短的任务也不回填。
+            running, release_running = self.occupy(pool, 1, root="unknown")
+            head = self.queue_head(pool)
+            self.until(lambda: self.reserved() == [2])
+            self.refused(estimate=1)
+            release_running.set()
+            running.result(timeout=10)
+            self.assertEqual(head.result(timeout=10), [1, 2])
+
+    def test_a_holder_past_its_estimate_admits_no_backfill(self):
+        with ThreadPoolExecutor(max_workers=3) as pool, redirect_stderr(io.StringIO()):
+            running, release_running = self.occupy(pool, 1, root="late", estimate=0.05)
+            head = self.queue_head(pool)
+            self.until(lambda: self.reserved() == [2])
+            time.sleep(0.1)
+            self.assertEqual(slots.backfill_window(self.folder, 2, 2), 0)
+            self.refused(estimate=1)
+            release_running.set()
+            running.result(timeout=10)
+            self.assertEqual(head.result(timeout=10), [1, 2])
+
+    def test_an_overrunning_backfill_delays_the_head_only_until_it_ends(self):
+        with ThreadPoolExecutor(max_workers=4) as pool, redirect_stderr(io.StringIO()):
+            running, release_running = self.occupy(pool, 1, root="long", estimate=600)
+            head = self.queue_head(pool)
+            self.until(lambda: self.reserved() == [2])
+            backfill, release_backfill = self.occupy(pool, 1, root="short", estimate=60)
+            self.assertEqual(backfill.done(), False)
+            # 持有者比预计早跑完，回填还没完：队首拿下先空出的 1 号并占住。
+            release_running.set()
+            running.result(timeout=10)
+            self.until(lambda: self.reserved() == [1, 2])
+            # 队首两个名额都已到手，只等回填跑完；这期间新来的票再短也不能插进来。
+            self.assertIsNone(slots.backfill_window(self.folder, 2, 2))
+            self.refused(estimate=0.001)
+            time.sleep(0.3)
+            self.assertFalse(head.done())
+            release_backfill.set()
+            self.assertEqual(backfill.result(timeout=10), [2])
+            self.assertEqual(head.result(timeout=10), [1, 2])
+
+    def test_backfills_queue_among_themselves_in_arrival_order(self):
+        with ThreadPoolExecutor(max_workers=4) as pool, redirect_stderr(io.StringIO()):
+            running, release_running = self.occupy(pool, 1, root="long", estimate=600)
+            head = self.queue_head(pool)
+            self.until(lambda: self.reserved() == [2])
+            evidence.take_ticket(self.folder / "slots.lock", scope="auto", root="earlier", need=1, estimate=30)
+            # 更早到、同样估得及的票排在前面，后到的不能先借。
+            self.refused(estimate=30)
+            for ticket in (self.folder / "slots.lock.queue").glob("*.json"):
+                if json.loads(ticket.read_text(encoding="utf-8")).get("root") == "earlier":
+                    evidence.drop_ticket(ticket)
+            with self.hold(1, estimate=30, wait_seconds=5) as taken:
+                self.assertEqual(taken, [2])
+            release_running.set()
+            running.result(timeout=10)
+            self.assertEqual(head.result(timeout=10), [1, 2])
+
+    def test_a_killed_backfill_gives_the_slot_back_to_the_head(self):
+        script = ("import sys, time; sys.path[:0] = [sys.argv[1], sys.argv[1] + '/src']\n"
+                  "from pathlib import Path\nfrom scripts import test_slots\n"
+                  "with test_slots.held(1, total=2, scope='auto', root='killed', folder=Path(sys.argv[2]),\n"
+                  "                     wait_seconds=10, estimate=60) as taken:\n"
+                  "    print('held', taken[0], flush=True)\n    time.sleep(120)\n")
+        environment = {key: value for key, value in os.environ.items() if key != slots.HELD_VARIABLE}
+        with ThreadPoolExecutor(max_workers=3) as pool, redirect_stderr(io.StringIO()):
+            running, release_running = self.occupy(pool, 1, root="long", estimate=600)
+            head = self.queue_head(pool)
+            self.until(lambda: self.reserved() == [2])
+            process = subprocess.Popen([sys.executable, "-c", script, str(ROOT), str(self.folder)], env=environment,
+                                       stdout=subprocess.PIPE, text=True, encoding="utf-8")
+            try:
+                self.assertEqual(process.stdout.readline().strip(), "held 2")
+            finally:
+                test_shard_results.stop_process_tree(process)
+                process.wait(timeout=10)
+                process.stdout.close()
+            self.assertEqual([note for note in slots.holders(self.folder, 2) if note.get("borrowed")], [])
+            release_running.set()
+            running.result(timeout=10)
+            self.assertEqual(head.result(timeout=10), [1, 2])
+
+
 class SlotSettingTests(SlotFixture, unittest.TestCase):
     def test_slot_count_defaults_to_two_and_follows_the_variable(self):
         self.assertEqual(slots.slot_count({}), 2)
@@ -231,6 +390,16 @@ class LoadEstimateTests(unittest.TestCase):
             self.assertFalse(runner.takes_every_slot(names[:share - 1]))
             # 没测过的文件按已测文件的中位数估计，浏览器冒烟不低于先验秒数。
             self.assertTrue(runner.takes_every_slot(["test_web_e2e.py"]))
+
+    def test_the_wall_clock_estimate_follows_the_batches_and_refuses_unmeasured_files(self):
+        seconds = {"test_a": 40.0, "test_b": 30.0, "test_c": 20.0, "test_d": 10.0}
+        names = [f"{name}.py" for name in seconds]
+        with mock.patch.object(runner, "load_file_seconds", return_value=seconds):
+            # 两个进程：40+10 与 30+20，最晚的那个进程决定墙钟。
+            self.assertEqual(runner.estimated_seconds(names, 2), 50.0)
+            self.assertEqual(runner.estimated_seconds(names, 1), 100.0)
+            self.assertIsNone(runner.estimated_seconds([*names, "test_new.py"], 2))
+            self.assertIsNone(runner.estimated_seconds([], 2))
 
 
 class RunnerSlotTests(SlotFixture, unittest.TestCase):
