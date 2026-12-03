@@ -103,7 +103,7 @@ describe('JAV 推荐与加载结构', () => {
       assert.equal(await page.locator('[data-filter-tag-strip]').getByRole('button', { name: /规范标签/ }).count(), 1);
       await page.locator('[data-table-column-filter="online-tags"]').click();
       const tags = page.getByRole('dialog', { name: '标签' });
-      await tags.getByRole('button', { name: /规范标签.*来源别名/ }).waitFor();
+      await tags.getByRole('checkbox', { name: /规范标签.*来源别名/ }).waitFor();
       assert.deepEqual(await tags.locator('[data-filter-option]').evaluateAll(options =>
         options.map(option => option.getAttribute('data-filter-option'))), ['5016', '5017']);
       await page.keyboard.press('Escape');

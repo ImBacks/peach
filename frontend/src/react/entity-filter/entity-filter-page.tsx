@@ -152,7 +152,7 @@ function OnlineMediaKeys({ head, row, glide, onMedia }: {
 }
 
 function OnlineSourceFilter({ head, onSelect, label }: { head: EntityOnlineHead; label: string; orderKey: string; onSelect(id: string): void }) {
-  return <FilterDropdown id="entity-online-source" label={label}
+  return <FilterDropdown single id="entity-online-source" label={label}
     choices={head.providers.map(([id, label]) => ({ id, label, selected: head.provider === id,
       leading: <span aria-hidden className="size-4 shrink-0 [&>img]:size-full"
         dangerouslySetInnerHTML={{ __html: sourceIcon(id) }} /> }))}

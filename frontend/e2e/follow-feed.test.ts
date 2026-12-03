@@ -161,7 +161,7 @@ describe('关注页岛', () => {
         const animations = await page.locator('[data-follow-filter-glass]').evaluate(async (host) => {
           const glass = host.querySelector<HTMLElement>('[data-view-glide=""]')!;
           const keys = [...host.querySelectorAll<HTMLElement>('[data-follow-filter]')];
-          const at = keys.findIndex((key) => key.getAttribute('aria-pressed') === 'true');
+          const at = keys.findIndex((key) => key.getAttribute('aria-checked') === 'true');
           const neighbour = keys[at + 1] ?? keys[at - 1]!;
           neighbour.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
           const moving = glass.getAnimations().length;
@@ -403,7 +403,7 @@ describe('关注页岛', () => {
       await asc.hover();
       const [first, second] = await Promise.all([asc.boundingBox(), desc.boundingBox()]);
       assert.ok(first && second && second.y > first.y + first.height);
-      assert.equal(await desc.getAttribute('aria-pressed'), 'true');
+      assert.equal(await desc.getAttribute('aria-checked'), 'true');
       assert.ok(await desc.locator('svg').isVisible());
       assert.equal(await asc.locator('svg').count(), 0);
     } finally {

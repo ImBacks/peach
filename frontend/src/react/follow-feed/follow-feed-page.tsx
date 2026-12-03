@@ -494,7 +494,7 @@ function Glass({ facets, view, total, busy, props, route }: {
             </>
           ) : null}
         </>} fields={providers.length || tagChoices.length || busy ? <>
-          {providers.length ? <FilterDropdown id="follow-source" orderKey="source" label={t('follow:searchResults.source')}
+          {providers.length ? <FilterDropdown single id="follow-source" orderKey="source" label={t('follow:searchResults.source')}
             choices={providers.map(([id, label]) => ({ id, label, selected: facets.provider === id,
               leading: <span aria-hidden className="size-4 shrink-0 [&>img]:size-full"
                 dangerouslySetInnerHTML={{ __html: sourceMark(id, label) }} /> }))}

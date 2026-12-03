@@ -32,7 +32,7 @@ describe('所有数据表共用列设置', () => {
     const { page } = opened;
     try {
       const tableView = page.getByRole('radio', { name: '表格视图', exact: true });
-      const cardView = page.getByRole('button', { name: '默认视图', exact: true });
+      const cardView = page.getByRole('radio', { name: '默认视图', exact: true });
       await tableView.click();
       const table = page.getByRole('grid', { name: '关注来源', exact: true });
       await table.getByRole('button', { name: '筛选站点', exact: true }).click();

@@ -74,7 +74,7 @@ describe('首次运行页', { skip: origin && media && dataRoot ? false : '只�
       const paints = await palette.locator('[data-accent-ball]').evaluateAll(elements =>
         elements.map(element => getComputedStyle(element).backgroundImage));
       assert.equal(new Set(paints).size, 12, '来源色板显示十二种独立颜色');
-      await palette.getByRole('button', { name: '无颜色', exact: true }).click();
+      await palette.getByRole('radio', { name: '无颜色', exact: true }).click();
       await palette.waitFor({ state: 'detached' });
       assert.equal(await page.getByRole('textbox', { name: '数据库中的路径前缀' }).count(), 0,
         '普通首次设置不需要填写内部路径');

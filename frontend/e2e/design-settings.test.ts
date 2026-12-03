@@ -283,7 +283,7 @@ describe('设计决定：设置、口味、统计与筛选玻璃', () => {
         nodes.map((node) => ({
           key: (node as HTMLElement).dataset.glowPreset,
           label: node.getAttribute('aria-label'),
-          pressed: node.getAttribute('aria-pressed'),
+          pressed: node.getAttribute('aria-checked'),
           ball: getComputedStyle(node.querySelector('[data-glow-ball]')!).backgroundImage,
         })));
       const inSettings = await chips('#homeGlowControls');
@@ -324,7 +324,7 @@ describe('设计决定：设置、口味、统计与筛选玻璃', () => {
       assert.ok(wide.steps.every((step) => step === 34), `设置里的色块没有挨着排：步长 ${wide.steps.join('/')}`);
       assert.equal(wide.startsAt, 0, '设置里的第一枚色块没有从这一行的内容左缘起');
       assert.equal(wide.overflow, false, '桌面宽度下色块越出了这一行');
-      assert.equal(await grid.getAttribute('role'), 'group');
+      assert.equal(await grid.getAttribute('role'), 'radiogroup');
       assert.ok(await grid.getAttribute('aria-label'), '预设色块那一组没有无障碍名称');
 
       const target = inSettings.find((chip) => chip.pressed === 'false')!;
@@ -333,12 +333,12 @@ describe('设计决定：设置、口味、统计与筛选玻璃', () => {
       await opened.page.keyboard.press('Space');
       await opened.page.waitForFunction((key) => document.querySelector(
         `#homeGlowControls [data-glow-preset="${key}"]`)?.getAttribute('aria-checked') === 'true', target.key);
-      assert.equal(await grid.locator('[aria-pressed="true"]').count(), 1);
+      assert.equal(await grid.locator('[aria-checked="true"]').count(), 1);
       assert.equal(await opened.page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset.glowPreset
         && document.activeElement!.closest('#homeGlowControls [data-glow-grid]') ? (document.activeElement as HTMLElement).dataset.glowPreset : null),
         target.key, '选完之后焦点离开了刚选的那一枚色块');
       assert.equal(await opened.page.locator(`#boardGlowMenu [data-glow-preset="${target.key}"]`)
-        .getAttribute('aria-pressed'), 'true', '侧栏配色卡没有跟着换到同一档');
+        .getAttribute('aria-checked'), 'true', '侧栏配色卡没有跟着换到同一档');
       assert.equal(await opened.page.locator('#homeGlowControls [data-glow-preset-name]').textContent(), target.label);
       assert.equal(await opened.page.evaluate(() => JSON.parse(localStorage.getItem('peach.settings.v1')!).homeGlow.preset),
         target.key, '选中的那一档没有写进设置');

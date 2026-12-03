@@ -349,7 +349,7 @@ describe('馆藏卡片与列表', () => {
       assert.equal(await chips.getByRole('button', { name: /时长/ }).count(), 1);
       await limit('时长', '1', false);
       await duration.click();
-      await page.getByRole('dialog', { name: '时长', exact: true }).getByRole('button', { name: '升序', exact: true }).click();
+      await page.getByRole('dialog', { name: '时长', exact: true }).getByRole('radio', { name: '升序', exact: true }).click();
       await page.waitForURL(url => url.searchParams.get('sort') === 'dur' && url.searchParams.get('dir') === 'asc');
       await chooseView('列表');
       await page.locator('[data-table-column-filter="dur"][data-filter-active]').waitFor();
