@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import re
 import shutil
@@ -391,7 +392,8 @@ def merge_message(branch: str, pull_request: dict[str, object]) -> str:
 
 
 def integrate(repo: Path, worker_branch: str, target_branch: str = "master", *,
-              lock_timeout: float = 1800) -> dict[str, object]:
+              lock_timeout: float = math.inf) -> dict[str, object]:
+    """等全量锁与测试入口一致：默认不设时限，按到达先后排队（ADR-0187）；超时作废排队票，重来就到了队尾。"""
     folder = test_evidence.evidence_dir(repo)
     folder.mkdir(parents=True, exist_ok=True)
     try:
@@ -1087,6 +1089,7 @@ def main() -> int:
     merge = sub.add_parser("integrate")
     merge.add_argument("--branch", required=True)
     merge.add_argument("--target", default="master")
+    merge.add_argument("--lock-timeout", type=float, default=math.inf, help=t("test_runner.helpLockTimeout"))
     sweep = sub.add_parser("prune")
     sweep.add_argument("--target", default="master")
     sweep.add_argument("--branch", help=t("agent_worktree.helpPruneBranch"))
@@ -1094,6 +1097,8 @@ def main() -> int:
                        help=t("agent_worktree.helpApply"))
     sub.add_parser("processes", help=t("agent_worktree.helpProcesses"))
     args = parser.parse_args()
+    if args.command == "integrate" and not args.lock_timeout >= 0:
+        parser.error(t("test_runner.lockTimeoutRange"))
     try:
         if args.command == "create":
             result = create(args.repo, args.agent, args.task, args.root)
@@ -1106,7 +1111,7 @@ def main() -> int:
         elif args.command == "processes":
             result = processes(args.repo)
         else:
-            result = integrate(args.repo, args.branch, args.target)
+            result = integrate(args.repo, args.branch, args.target, lock_timeout=args.lock_timeout)
     except WorkspaceError as exc:
         print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False))
         return 2

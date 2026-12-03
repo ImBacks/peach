@@ -2471,6 +2471,8 @@
     "holder": "slot {{slot}}: {{scope}}, pid {{pid}}, {{root}}, since {{since}}, running {{minutes}} min",
     "reserved": "slot {{slot}}: held by the head of the queue until it has the rest ({{scope}}, pid {{pid}}, {{root}}, waiting {{minutes}} min)",
     "borrowed": "slot {{slot}}: lent to backfill {{scope}}, pid {{pid}}, {{root}}, since {{since}}, running {{minutes}} min",
+    "gated": "slot {{slot}}: all slots held, waiting for the full-suite lock ({{scope}}, pid {{pid}}, {{root}}, waiting {{minutes}} min)",
+    "priority": "slot {{slot}}: in use by the integration re-check that holds the full-suite lock, pid {{pid}}, {{root}}, since {{since}}, running {{minutes}} min",
     "estimateLeft": ", about {{minutes}} min left",
     "holdersUnknown": "holder details not available yet (just exited or not yet recorded)",
     "timedOut": "Waited {{minutes}} minutes and no machine-wide test slot came free; no tests were run.",
