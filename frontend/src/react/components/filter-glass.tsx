@@ -68,12 +68,14 @@ export function FilterSearch({ label, value, onQuery, placeholder = t('shell:sha
       data-open={open ? '' : undefined} title={compact ? label : undefined} {...search.composition}
       onFocus={() => { clearTimeout(closing.current); setOpen(true) }}
       onBlur={() => { clearTimeout(closing.current); closing.current = setTimeout(() => setOpen(false), 200) }}
-      // 收起的那一档只剩放大镜：点在框上任何地方都交给输入框，按下时不让焦点先落空。
-      onMouseDown={(event) => {
+      // 收起的那一档只剩放大镜：点在框上任何地方都交给输入框。框里的图标会取消 pointerdown，
+      // 浏览器就不再补发 mousedown，所以按下时只拦住焦点落空，聚焦放到 click 上。
+      onPointerDown={(event) => {
+        if (event.pointerType === 'mouse' && !(event.target as Element).closest('input,button')) event.preventDefault();
+      }}
+      onClick={(event) => {
         const input = host.current?.querySelector('input');
-        if (!input || event.target === input || (event.target as Element).closest('button')) return;
-        event.preventDefault();
-        input.focus();
+        if (input && !(event.target as Element).closest('input,button')) input.focus();
       }}>
       <SearchField size="small" aria-label={label} placeholder={placeholder} clearLabel={t('shell:shared.clearFind')}
         value={search.text} onChange={search.change} onClear={() => search.commit('')} onKeyDown={search.onKeyDown}
