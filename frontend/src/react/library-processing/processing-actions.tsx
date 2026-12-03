@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { createPortal } from 'react-dom';
 import { RiArrowRightLine } from '@remixicon/react';
 import { MenuChevron } from '../components/menu-chevron';
 import { Dialog, Popover } from 'react-aria-components';
@@ -7,7 +6,7 @@ import { Button } from '@/components/base/buttons/button';
 import { LinkButton } from '@/components/base/buttons/link-button';
 import { MENU_ITEM, MENU_ITEM_INTERACTIVE, MENU_POPOVER_SURFACE } from '@/components/base/dropdown/menu-styles';
 import { cx } from '@/utils/cx';
-import { formModal } from '@peach/legacy/ui';
+import { FormModal } from '../components/form-modal';
 import { useMovingSurface } from '../components/use-moving-surface';
 import { busyProps } from '../settings/use-action';
 import { errorMessage } from '../../api';
@@ -44,9 +43,9 @@ function ProcessingMenuOption({ option, metadataOnly, onRun }: {
     </span></button>;
 }
 
-function ProcessingPrompt({ command, speed, dialog, onSpeed, busy, libraryName }: {
+function ProcessingPrompt({ command, speed, onReady, onSpeed, busy, libraryName }: {
   libraryName?: string;
-  command: LibraryProcessingCommand; speed: ProcessingSpeed; dialog: ReturnType<typeof formModal>;
+  command: LibraryProcessingCommand; speed: ProcessingSpeed; onReady(): void;
   onSpeed(value: ProcessingSpeed): void; busy: boolean;
 }) {
   const [mode, setMode] = useState(speed);
@@ -61,18 +60,18 @@ function ProcessingPrompt({ command, speed, dialog, onSpeed, busy, libraryName }
         if (!result.traffic) throw new Error(t('manage:syncPrompt.noEstimate'));
         if (controller.signal.aborted) return;
         setTraffic(result.traffic);
-        dialog.confirmButton.disabled = false;
+        onReady();
         if (result.traffic.inventory?.token) timer = setTimeout(() => { void load(result.traffic.inventory?.token) }, 250);
       } catch (error) {
         if (!controller.signal.aborted) {
           setFailure(errorMessage(error));
-          dialog.confirmButton.disabled = false;
+          onReady();
         }
       }
     };
     void load();
     return () => { controller.abort(); clearTimeout(timer) };
-  }, [command, dialog]);
+  }, [command, onReady]);
   const scope = command.incremental ? command.stage === 'scan' ? t('manage:syncPrompt.scopeNewFiles') : t('manage:syncPrompt.scopeNewAndPending')
     : command.scope === 'new' ? t('manage:syncPrompt.scopePending')
     : command.stage === 'previews' ? t('manage:syncPrompt.scopePreviews') : t('manage:syncPrompt.scopeAll');
@@ -95,12 +94,12 @@ export function ProcessingActions({ busy, occupied = false, scan = false, metada
   onOccupied?(): void;
 }) {
   const trigger = useRef<HTMLButtonElement>(null);
-  const prompt = useRef<ReturnType<typeof formModal> | null>(null);
-  const [promptView, setPromptView] = useState<{ host: HTMLElement; footer: HTMLElement; dialog: ReturnType<typeof formModal>; command: LibraryProcessingCommand } | null>(null);
+  const [prompt, setPrompt] = useState<{ title: string; description: string; command: LibraryProcessingCommand } | null>(null);
+  const [promptReady, setPromptReady] = useState(false);
+  const ready = useCallback(() => setPromptReady(true), []);
   const selectedSpeed = useRef(speedMode);
   const selectedDirectory = useRef<string>(undefined);
   const selectDirectory = useCallback((path?: string) => { selectedDirectory.current = path }, []);
-  useEffect(() => () => prompt.current?.close(), []);
   const [open, setOpen] = useState(false);
   const primary: ProcessingOption = { label: scan ? t('manage:syncMenu.syncNewFiles') : t('manage:syncMenu.syncTheseVideos'), description: '',
     command: scan ? {incremental:true} : { stage: 'collect' as const } };
@@ -130,7 +129,7 @@ export function ProcessingActions({ busy, occupied = false, scan = false, metada
       void Promise.resolve(onRun(command)).catch(() => { /* 错误由任务入口留在原位 */ });
       return;
     }
-    if (prompt.current) return;
+    if (prompt) return;
     selectedSpeed.current = speedMode;
     selectedDirectory.current = undefined;
     const chooseDirectory = command.directory === '';
@@ -153,39 +152,33 @@ export function ProcessingActions({ busy, occupied = false, scan = false, metada
       : command.stage === 'collect'
         ? metadataOnly ? t('manage:syncMenu.workCollectNoPreviews') : t('manage:syncMenu.workCollect')
         : metadataOnly ? t('manage:syncMenu.workFullNoPreviews') : t('manage:syncMenu.workFull');
-    const dialog = formModal({
-      title,
-      description: chooseDirectory ? t('manage:syncMenu.scanDirectoryHint') : t('manage:syncPrompt.description', {
-        scope: libraryName ? t('manage:syncPrompt.namedLibrary', { name: quoted(libraryName) }) : t('manage:scanFetch.allLibraries'), work,
-      }),
-      body: '<div class="peach-react" data-processing-prompt></div>',
-      confirmLabel: title,
-      confirmDisabled: true,
-      onConfirm: async () => {
-        if (chooseDirectory) {
-          if (selectedDirectory.current) await onRun({ ...command, directory: selectedDirectory.current });
-          return;
-        }
-        await onRun({ ...command, ...(selectedSpeed.current === speedMode ? {} : { speed_mode: selectedSpeed.current }) });
-      },
-    });
-    const footer = document.createElement('span');
-    footer.className = 'peach-react flex items-center';
-    dialog.confirmButton.before(footer);
-    prompt.current = dialog;
-    setPromptView({ host: dialog.dialog.querySelector<HTMLElement>('[data-processing-prompt]')!, footer, dialog, command });
-    void dialog.done.then(() => { if (prompt.current === dialog) { prompt.current = null; setPromptView(null) } });
+    setPromptReady(false);
+    setPrompt({ title, command, description: chooseDirectory ? t('manage:syncMenu.scanDirectoryHint') : t('manage:syncPrompt.description', {
+      scope: libraryName ? t('manage:syncPrompt.namedLibrary', { name: quoted(libraryName) }) : t('manage:scanFetch.allLibraries'), work,
+    }) });
+  };
+  const confirmPrompt = async (command: LibraryProcessingCommand) => {
+    if (command.directory === '') {
+      if (selectedDirectory.current) await onRun({ ...command, directory: selectedDirectory.current });
+      return;
+    }
+    await onRun({ ...command, ...(selectedSpeed.current === speedMode ? {} : { speed_mode: selectedSpeed.current }) });
   };
   return <>
-    {promptView ? createPortal(promptView.command.directory === '' ?
-      <ScanDirectoryPicker libraryId={libraryId} confirmButton={promptView.dialog.confirmButton} onSelect={selectDirectory} /> :
-      <ProcessingPrompt libraryName={libraryName} command={promptView.command} dialog={promptView.dialog}
-        speed={speedMode} busy={blocked} onSpeed={value => { selectedSpeed.current = value }} />, promptView.host) : null}
-    {promptView ? createPortal(<LinkButton href="/settings/library" size="small" variant="primary" trailingIcon={RiArrowRightLine} disabled={blocked}
-      onClick={event => {
-        if (promptView.dialog.confirmButton.getAttribute('aria-busy') === 'true') { event.preventDefault(); return }
-        promptView.dialog.close();
-      }}>{t('manage:syncMenu.manageLibraries')}</LinkButton>, promptView.footer) : null}
+    {prompt ? <FormModal title={prompt.title} description={prompt.description} confirmLabel={prompt.title}
+      confirmDisabled={!promptReady} onConfirm={() => confirmPrompt(prompt.command)} onClose={() => setPrompt(null)}
+      footer={({ busy: confirming, dismiss }) => <span className="flex items-center">
+        <LinkButton href="/settings/library" size="small" variant="primary" trailingIcon={RiArrowRightLine} disabled={blocked}
+          onClick={event => {
+            if (confirming) { event.preventDefault(); return }
+            dismiss();
+          }}>{t('manage:syncMenu.manageLibraries')}</LinkButton>
+      </span>}>
+      {prompt.command.directory === '' ?
+        <ScanDirectoryPicker libraryId={libraryId} onReady={setPromptReady} onSelect={selectDirectory} /> :
+        <ProcessingPrompt libraryName={libraryName} command={prompt.command} onReady={ready}
+          speed={speedMode} busy={blocked} onSpeed={value => { selectedSpeed.current = value }} />}
+    </FormModal> : null}
     <span data-button-group data-split-button data-variant="primary">
       <Button {...blockedProps} onClick={() => run(primary.command)}>{primary.label}</Button>
       <Button ref={trigger} iconOnly leadingIcon={MenuChevron} aria-label={t('manage:syncMenu.moreOptions')}

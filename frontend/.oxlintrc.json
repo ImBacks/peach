@@ -33,7 +33,7 @@
       "shadcn/no-inline-styles": "error",
       "shadcn/no-unknown-classes": ["error", { "allow": ["ui-configpage", "ui-configgroup", "ui-board-local-nav", "swiper", "swiper-wrapper", "swiper-slide", "swiper-zoom-container",
         "mono", "javedition", "censored", "chip", "geist-button",
-        "primary", "popmenu", "geist-input"] }],
+        "primary", "popmenu"] }],
       "shadcn/require-static-classes": "error",
       "design-system/no-rebuilt-primitives": "error",
       "design-system/no-reach-in-selectors": "error",

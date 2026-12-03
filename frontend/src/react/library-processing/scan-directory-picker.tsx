@@ -9,8 +9,8 @@ import { errorMessage } from '../../api';
 import { t } from '../../i18n';
 import { fetchScanDirectories, type ScanDirectoryChoices } from './library-processing';
 
-export function ScanDirectoryPicker({ libraryId, confirmButton, onSelect }: {
-  libraryId?: string; confirmButton: HTMLButtonElement; onSelect(path?: string): void;
+export function ScanDirectoryPicker({ libraryId, onReady, onSelect }: {
+  libraryId?: string; onReady(ready: boolean): void; onSelect(path?: string): void;
 }) {
   const [selected, setSelected] = useState<string>();
   const [expanded, setExpanded] = useState<Set<Key>>(new Set());
@@ -28,15 +28,15 @@ export function ScanDirectoryPicker({ libraryId, confirmButton, onSelect }: {
 
   useEffect(() => {
     onSelect(confirmed);
-    confirmButton.disabled = !confirmed;
-  }, [confirmButton, confirmed, onSelect]);
+    onReady(Boolean(confirmed));
+  }, [onReady, confirmed, onSelect]);
 
   const select = (selection: Selection) => {
     if (selection === 'all') return;
     const key = selection.values().next().value;
     if (typeof key !== 'string') return;
     onSelect();
-    confirmButton.disabled = true;
+    onReady(false);
     setSelected(key);
     setExpanded(previous => new Set([...previous, key]));
   };

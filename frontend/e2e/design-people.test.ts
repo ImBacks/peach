@@ -568,13 +568,13 @@ describe('设计决定：人物与厂牌资料页', () => {
         assert.notEqual(hover.background, 'none');
         assert.equal(hover.color, 'rgb(255, 255, 255)');
         await entry.click();
-        const modal = page.locator('dialog[data-modal-choices]');
+        const modal = page.locator('[data-confirm-modal][data-modal-choices]');
         await modal.waitFor({state:'visible'});
         assert.equal(await modal.locator('[data-modal-confirm][data-hold-confirm]').count(), 3);
         const bounds = await modal.evaluate(element => {
           const modal = element.getBoundingClientRect();
           const cancel = element.querySelector('[data-modal-cancel]')!.getBoundingClientRect();
-          const body = element.querySelector('.ui-geist-modal-body')!;
+          const body = element.querySelector('[data-modal-body]')!;
           return {modal:{left:modal.left,right:modal.right},cancelRight:cancel.right,
             expectedRight:body.getBoundingClientRect().right-parseFloat(getComputedStyle(body).paddingRight),
             overflow:body.scrollWidth-body.clientWidth};

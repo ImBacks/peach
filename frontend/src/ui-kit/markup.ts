@@ -141,6 +141,3 @@ export function emptyStateHtml(iconName:string,title:unknown,description:unknown
  */
 export function badgeHtml(text:unknown):string{return `<span class="ui-geist-badge">${esc(text)}</span>`}
 
-export function checkboxHtml(inputAttrs=''):string{
-  return `<span class="ui-pcheck"><input type="checkbox" ${inputAttrs}><span aria-hidden="true">${icon('check')}</span></span>`;
-}

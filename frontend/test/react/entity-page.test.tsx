@@ -584,8 +584,8 @@ describe('写操作', () => {
     const page = await open();
     await click(page.host.querySelector('[data-profile-edit-open]'));
     await click(document.querySelector('[data-profile-merge]'));
-    const dialog = document.querySelector<HTMLDialogElement>('dialog[data-entity-merge-dialog]')!;
-    expect(dialog.open).toBe(true);
+    const dialog = document.querySelector<HTMLElement>('[data-entity-merge-dialog]')!;
+    expect(dialog.isConnected).toBe(true);
     await type(dialog.querySelector('[data-entity-picker] input') as HTMLInputElement, '有冈');
     await settle();
     expect([...dialog.querySelectorAll('[data-entity-option] > span:last-child')].map(node => node.textContent)).toEqual(['有冈みう']);
@@ -607,10 +607,10 @@ describe('写操作', () => {
     const page = await open();
     await click(page.host.querySelector('[data-profile-edit-open]'));
     await click(document.querySelector('[data-profile-merge]'));
-    const dialog = document.querySelector<HTMLDialogElement>('dialog[data-entity-merge-dialog]')!;
+    const dialog = document.querySelector<HTMLElement>('[data-entity-merge-dialog]')!;
     await click(dialog.querySelector('[data-modal-confirm]'));
     await settle();
-    expect(dialog.open).toBe(true);
+    expect(dialog.isConnected).toBe(true);
     expect(dialog.textContent).toContain('先选要合并的另一份档案');
     expect(page.writes).toEqual([]);
   });

@@ -43,7 +43,7 @@
 | BoardUI `Switch`；遗留 Toggle | Switch | 原样；改样式（遗留层） | 保留 checkbox 与 switch 语义 | [注册表记录](../../reference-snapshots/boardui-registry-measured.md) |
 | `SegmentedRadioGroup`；遗留 Switch（radio 分段） | Segmented Control | 改样式 | 暗色滑块比轨道亮一档：Peach 暗色页面更深，上游取值会与轨道同色；与排序键同行时取紧凑档 | [页面对照](../../reference-snapshots/boardui-pages-measured.md)、[设置与页签](../../reference-snapshots/boardui-settings-tabs.md) |
 | `Select`（`frontend/src/react/components/select.tsx`） | Select | 原样外加前缀 | 收一个文字 `prefix`，工具栏里的下拉不点开也看得出在选什么；面板最小宽度跟随触发框 | `frontend/src/react/boardui/ORIGIN.md` |
-| BoardUI `Checkbox`；遗留 `.ui-pcheck` | Checkbox | 原样；改样式（遗留层） | 暗色未选边线抬一档，否则暗色下看不出框；遗留层用雪碧图模拟描线动画 | [表格与勾选框](../../reference-snapshots/boardui-table-measured.md#checkbox-与-checkbox-card) |
+| BoardUI `Checkbox` | Checkbox | 原样；改样式 | 暗色未选边线抬一档，否则暗色下看不出框 | [表格与勾选框](../../reference-snapshots/boardui-table-measured.md#checkbox-与-checkbox-card) |
 | `CheckboxCard`（关注来源行） | Checkbox Card | 原样 | 勾选框在左，行右侧留给动作键；选中行描焦点环色边 | [表格与勾选框](../../reference-snapshots/boardui-table-measured.md#checkbox-与-checkbox-card) |
 | `RadioCard`、`Radio`（复核候选） | Radio Card、Radio | 原样 | 依据展开用单选卡之外的折叠正文，不会选中来源 | [复核卡片](../../reference-snapshots/boardui-review-cards.md) |
 | `BoardTabs`、`PillTabList`（管理导航、页面分区、复核分类、配置分区、搜索补全类别） | Tabs（PillTab） | 改样式 | 灰色选中面用 Peach 中性色；React Aria 集合通过 Portal 挂装饰层；保留 Peach 的路由、tab 语义与方向键 | [设置与页签](../../reference-snapshots/boardui-settings-tabs.md) |

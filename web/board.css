@@ -276,7 +276,7 @@ body{background:var(--page)}
 /* 强调档不写在这一段：它那一面连同悬停归 `body :is(…).primary` 一处。在这里再写一份
    的话，静止那条会被后面那条压掉、悬停那条却比它重一个类，一颗按钮的静止和悬停就由
    两处规则分别给出。 */
-.geist-input,.search{box-shadow:0 1px 2px #00000004}
+.search{box-shadow:0 1px 2px #00000004}
 .configfieldset,[data-geist-fieldset]{border-radius:var(--surface-radius);overflow:hidden}
 @media(prefers-color-scheme:dark){:root:not([data-theme]){--page:#111;--ground:#1c1c1c;--surface:#232323;--sunk:#171717;--ink:#fafafa;--ink-2:#d4d4d4;--muted:#a3a3a3;--line:#383838;--line-soft:#303030;--inset:#303030;--picked:#303030;--hover:rgba(255,255,255,.07)}}
 
@@ -430,7 +430,6 @@ body>.board-filter-frame{margin-inline:16px}
 .srctools button{border-radius:8px;background:var(--surface)}
 .configfieldset,.cleanupfieldset,.resourcesyncbox{border-color:var(--line);border-radius:var(--surface-radius);background:var(--ground);overflow:clip}
 .geist-fieldset-footer,.configfieldset>.geist-fieldset-footer{background:var(--surface);border-top:1px solid var(--line-soft)}
-.geist-input{background:var(--surface);border-color:var(--line);border-radius:10px}
 .iconswitch{padding:3px;background:var(--surface);border:1px solid var(--line-soft);border-radius:10px}
 .iconswitch label{border-radius:8px}
 .iconswitch label:has(input:checked){background:var(--ground);box-shadow:0 1px 3px light-dark(#0002,#0009)}
@@ -469,7 +468,7 @@ button,input,select,textarea{font-family:inherit}
 @keyframes board-dialog-out{from{opacity:1;transform:scale(1);filter:blur(0)}to{opacity:0;transform:scale(.85);filter:blur(4px)}}
 @media(max-width:760px){
   .index .ihead .geist-search{flex-basis:160px}
-  .index .ihead .geist-search input,.geist-input{font-size:16px}
+  .index .ihead .geist-search input{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){:root{--board-motion:0s;--board-dialog-motion:0s;--spring-pane-ms:0;--spring-press-ms:0;--motion-swap:0s;--motion-content:0s;--motion-count:0s;--motion-reveal:0s;--motion-stagger:0ms;--motion-pop:0s}}
 /* Stat Cards 的内层读数与底栏；统计卡仍是可键盘切换的视图入口。 */
@@ -621,7 +620,7 @@ body,.disp{font-family:var(--board-font)}body{letter-spacing:0}body{font:var(--b
 .geist-button:hover:not(:disabled){background-color:var(--color-background-primary-hover);color:var(--color-text-primary)}
 /* 强调档那一面连同悬停只在下面 `body :is(…).primary` 一处给出。 */
 .geist-button.danger:hover:not(:disabled){background:var(--drop);color:#fff}
-@media(max-width:760px){.listtitle,.index .ihead h2,.indexheading{font:var(--board-figure)}input.geist-input,.geist-search input{font-size:16px}}
+@media(max-width:760px){.listtitle,.index .ihead h2,.indexheading{font:var(--board-figure)}.geist-search input{font-size:16px}}
 
 /* 每类骨架保留实际内容的列宽、轮廓和留白。 */
 .board-page-skeleton{max-width:var(--board-content);width:100%;margin:auto}

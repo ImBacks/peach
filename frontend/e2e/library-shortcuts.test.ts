@@ -143,10 +143,11 @@ describe('我的收藏弹层', () => {
         const closeMetrics = await close.evaluate(button => {
           const box = button.getBoundingClientRect();
           const icon = button.querySelector('svg[aria-hidden="true"]')!.getBoundingClientRect();
-          return { button: [box.width, box.height], icon: [icon.width, icon.height],
+          return { button: [box.width, box.height], icon: [Math.round(icon.width * 10) / 10, Math.round(icon.height * 10) / 10],
             round: parseFloat(getComputedStyle(button).borderRadius) >= box.width / 2 };
         });
-        assert.deepEqual(closeMetrics, { button: [24, 24], icon: [16, 16], round: true });
+        // BoardUI CloseButton sm 档：24px 圆形，X 画成 12.6px。
+        assert.deepEqual(closeMetrics, { button: [24, 24], icon: [12.6, 12.6], round: true });
         await close.click();
         await dialog.waitFor({ state: 'hidden' });
         for (const [label, path] of [['已标记', '/flagged'], ['稍后看', '/watch-later']]) {

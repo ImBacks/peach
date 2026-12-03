@@ -56,13 +56,13 @@ describe('设计决定：控件、状态与首页顶部', () => {
           return route.fulfill({ json: { ok: true, changed: 1, ids: [2] } });
         });
         await page.locator('[data-junk-dispose-all]').click();
-        const confirm = page.locator('dialog[open] [data-hold-confirm]');
+        const confirm = page.locator('[data-confirm-modal] [data-hold-confirm]');
         await confirm.waitFor();
         await confirm.click();
         assert.deepEqual(disposed, []);
         await confirm.focus();
         await page.keyboard.down('Space');
-        await page.waitForFunction(() => !document.querySelector('dialog[open] [data-hold-confirm]'));
+        await page.waitForFunction(() => !document.querySelector('[data-confirm-modal] [data-hold-confirm]'));
         await page.keyboard.up('Space');
         assert.deepEqual(disposed, [{ kind: '', status: 'pending', expected: 1 }]);
       } finally {

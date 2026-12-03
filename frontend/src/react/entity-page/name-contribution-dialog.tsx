@@ -1,8 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { formModal } from '@peach/legacy/ui';
-import { UNSAFE_PortalProvider } from 'react-aria';
 import { Input } from '@/components/base/input/input';
 import { Label } from '@/components/base/input/label';
 import { Select, SelectItem } from '@/components/base/select/select';
@@ -10,7 +7,7 @@ import { Checkbox } from '@/components/base/checkbox/checkbox';
 import { apiGet, apiSend, errorMessage } from '../../api';
 import { t } from '../../i18n';
 import { Disclosure } from '../settings/section';
-import { overlayHost } from '../components/overlay-host';
+import { FormModal } from '../components/form-modal';
 
 interface Plan { canonical_name: string; original_names: string[]; eligible: boolean;
   refs: { provider: string; kind: string; id: string }[] }
@@ -20,41 +17,22 @@ export function NameContributionDialog({ entityId, close, saved }: {
   entityId: number; close(): void; saved(): void;
 }) {
   const submit = useRef<(() => Draft | null) | null>(null);
-  const [modal, setModal] = useState<ReturnType<typeof formModal> | null>(null);
-  const callbacks = useRef({ close, saved });
-  useEffect(() => {
-    let draft: Draft | null = null;
-    const dialog = formModal({ title: t('catalog:seedName.title'), confirmLabel: t('catalog:seedName.save'),
-      backdropCloses: false, confirmDisabled: true, deferShow: true,
-      body: '<div class="peach-react" data-name-contribution-fields></div>',
-      onConfirm: () => apiSend('/api/configuration/seed-sharing/name', { entity_id: entityId, ...draft }),
-    });
-    const validate = (event: Event) => {
-      if (dialog.confirmButton.disabled) return;
-      draft = submit.current?.() ?? null;
-      if (draft === null) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-    };
-    dialog.dialog.setAttribute('data-name-contribution-dialog', '');
-    dialog.dialog.addEventListener('submit', validate, true);
-    setModal(dialog);
-    void dialog.done.then(result => { if (result.confirmed) callbacks.current.saved(); callbacks.current.close() });
-    return () => {
-      dialog.dialog.removeEventListener('submit', validate, true);
-      dialog.close();
-    };
-  }, [entityId]);
-  useEffect(() => { modal?.show() }, [modal]);
-  const host = modal?.dialog.querySelector('[data-name-contribution-fields]');
-  return modal && host ? createPortal(<UNSAFE_PortalProvider getContainer={() => overlayHost(modal.dialog)}>
-    <Fields entityId={entityId} submit={submit} confirmButton={modal.confirmButton} />
-  </UNSAFE_PortalProvider>, host) : null;
+  const draft = useRef<Draft | null>(null);
+  const [eligible, setEligible] = useState(false);
+  return <FormModal title={t('catalog:seedName.title')} confirmLabel={t('catalog:seedName.save')}
+    backdropCloses={false} confirmDisabled={!eligible} surfaceData={{ 'data-name-contribution-dialog': '' }}
+    validate={() => {
+      draft.current = submit.current?.() ?? null;
+      return draft.current !== null;
+    }}
+    onConfirm={() => apiSend('/api/configuration/seed-sharing/name', { entity_id: entityId, ...draft.current })}
+    onClose={result => { if (result.confirmed) saved(); close() }}>
+    <Fields entityId={entityId} submit={submit} onEligible={setEligible} />
+  </FormModal>;
 }
 
-function Fields({ entityId, submit, confirmButton }: {
-  entityId: number; submit: { current: (() => Draft | null) | null }; confirmButton: HTMLButtonElement;
+function Fields({ entityId, submit, onEligible }: {
+  entityId: number; submit: { current: (() => Draft | null) | null }; onEligible(eligible: boolean): void;
 }) {
   const read = useQuery({ queryKey: ['seed-name-plan', entityId],
     queryFn: ({ signal }) => apiGet<Plan>(`/api/configuration/seed-sharing/name?entity_id=${entityId}`, signal) });
@@ -76,7 +54,7 @@ function Fields({ entityId, submit, confirmButton }: {
   const originalMissing = attempted && !originalName;
   const eligible = Boolean(read.data?.eligible);
 
-  useLayoutEffect(() => { confirmButton.disabled = !eligible; }, [confirmButton, eligible]);
+  useLayoutEffect(() => { onEligible(eligible) }, [onEligible, eligible]);
   useLayoutEffect(() => {
     submit.current = () => {
       if (!eligible) return null;

@@ -125,7 +125,6 @@
 @media (max-width:600px){[data-settings-panel] [data-settings-scroll]{padding:0 17px 17px}}
 @media (max-width:600px){[data-settings-panel] [data-settings-head]{padding:17px 17px 14px}}
 @media (max-width:600px){[data-settings-panel] [data-setting-row] [data-choice-field]{width:100%;min-width:0}}
-@media (max-width:600px){[data-settings-panel] [data-setting-row] [class~=ui-pcheck]{justify-self:start}}
 
 
 /* ── Board 外观 ──

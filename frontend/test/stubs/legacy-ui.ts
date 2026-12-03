@@ -12,7 +12,7 @@ export const emptyStateHtml = (
   + `<div class="ui-es-copy"><h3>${title}</h3><p>${description}</p></div>${options.actions || ''}</div>`;
 
 // 索引页进页骨架的页头（Tabs 与过滤框）用正式模板。
-export {boardTabsHtml, formModal, searchInputHtml} from '../../src/ui-kit';
+export {boardTabsHtml, searchInputHtml} from '../../src/ui-kit';
 // 索引骨架复用正式模板，折叠开合、覆盖式滚动条、徽标与读数弹跳、换字、滚动判据与补充信息卡用正式实现。
 export {attachOverlayScrollbar, growCollapse, iconSwapHtml, indexSkeletonHtml, popBadges, popCount, revealTexts, scrollMovesAnchor, setCollapseOpen, setIconSwap, swapText, wireContextCard} from '../../src/ui-kit';
 // 设置面板沿用的互斥视图、拉条、锚定菜单与横向滚动层用正式实现。
@@ -27,7 +27,6 @@ export {activityMotionHtml, activityStatusHtml} from '../../src/ui-kit';
 export const fitSkeleton = (_root: Element | null): void => {};
 export {LOAD_MORE_STATUS} from '../../src/ui-kit';
 export const spinnerHtml = (label: string): string => `<span role="status" aria-label="${label}"></span>`;
-export const checkboxHtml = (attrs = ''): string => `<span class="ui-pcheck"><input type="checkbox" ${attrs}></span>`;
 export const confirmModal = async (_options: unknown) => ({confirmed:false});
 /* 菜单开合：测试环境不放动画，退场当场藏起。 */
 export const presentMenu = (menu: HTMLElement): void => { menu.hidden = false };
