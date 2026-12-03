@@ -34,7 +34,13 @@ export const FOOT_SKELETON = 'data-sidebar-foot-skeleton';
 
 /** 底栏：明暗两档一组，配色钮与壳的设置钮一组。展开时从左到右、收起成图标列时从上到下，键盘焦点同一顺序。 */
 export function SidebarFoot({ chrome }: { chrome: SidebarChrome }) {
-  const dark = useSyncExternalStore(subscribeTheme, themeIsDark);
+  /* 主题一换就同步画完，不等 React 排期：`applyTheme` 挂的「关过渡」样式只留到下一帧，明暗键滑块的位移
+     要在这一帧里起步（关过渡那条规则唯独放过它），晚一拍就成了瞬移。 */
+  const [dark, setDark] = useState(themeIsDark);
+  useLayoutEffect(() => {
+    setDark(themeIsDark());
+    return subscribeTheme(() => flushSync(() => setDark(themeIsDark())));
+  }, []);
   const actions = useRef<HTMLDivElement | null>(null);
   const glow = useRef<HTMLButtonElement | null>(null);
 
@@ -59,8 +65,8 @@ export function SidebarFoot({ chrome }: { chrome: SidebarChrome }) {
 
   const choose = (mode: 'light' | 'dark', button: HTMLElement) => {
     if (dark === (mode === 'dark')) return;
-    // 换主题走整页的视图过渡：新状态那一帧里明暗键也得已经换好，所以同步画完。
-    void transitionTheme(button, () => flushSync(() => chrome.setTheme(mode)));
+    // 换主题走整页的视图过渡：新状态那一帧里明暗键也得已经换好，订阅那一头同步画完。
+    void transitionTheme(button, () => chrome.setTheme(mode));
   };
   return createPortal(<>
     <div data-theme-toggle={dark ? 'dark' : 'light'} role="group" aria-label={t('shell:themeToggle.group')}>
