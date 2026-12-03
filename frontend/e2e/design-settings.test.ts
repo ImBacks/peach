@@ -531,6 +531,16 @@ describe('设计决定：设置、口味、统计与筛选玻璃', () => {
             toggleOnRow: knob.top < title.bottom && knob.left > title.right,
             theme: [...panel.querySelectorAll('#themeSetting button')].map((node) => box(node).join('×')),
             themeIcon: box(panel.querySelector('#themeSetting svg')!).join('×'),
+            themeRound: [...panel.querySelectorAll('#themeSetting button, #themeSetting > div > span[aria-hidden]')]
+              .map((node) => getComputedStyle(node).borderTopLeftRadius),
+            themeTrack: [getComputedStyle(panel.querySelector('#themeSetting > div')!).backgroundColor,
+              getComputedStyle(panel.querySelector('#themeSetting > div')!).boxShadow.includes('1px')],
+            innerScrolls: [...panel.querySelectorAll('[data-sidebar-order]')].filter((node) =>
+              node.querySelector('[data-ordered-preference-scroll]')).map((node) => node.id),
+            themeGlyph: [...panel.querySelectorAll('#themeSetting svg')].map((node) => {
+              const style = getComputedStyle(node);
+              return `${style.fill}/${style.stroke === 'none' ? 'none' : 'stroke'}`;
+            }),
             close: [box(close).join('×'), rounded, closeStyle.paddingLeft],
             navDivider: nav.boxShadow.match(/-?\d+px/g),
           };
@@ -542,8 +552,12 @@ describe('设计决定：设置、口味、统计与筛选玻璃', () => {
         assert.deepEqual(shown.toggles, ['42×24'], `${viewport.name}：开关不是同一副 42×24`);
         // 开关只有 42px，跟标题同一行绰绰有余；跟着换行只是白占一行高度。
         assert.equal(shown.toggleOnRow, true, `${viewport.name}：开关没有留在标题那一行`);
-        assert.deepEqual(shown.theme, ['36×24', '36×24', '36×24'], `${viewport.name}：主题三档应采用 BoardUI 图标分段的相同尺寸`);
+        assert.deepEqual(shown.theme, ['28×28', '28×28', '28×28'], `${viewport.name}：主题三档应是侧栏明暗键同尺寸的 28px 圆键`);
         assert.equal(shown.themeIcon, '16×16');
+        assert.deepEqual(shown.themeRound, ['50%', '50%', '50%', '50%'], `${viewport.name}：主题键与选中滑块应是正圆`);
+        assert.deepEqual(shown.themeTrack, ['rgba(0, 0, 0, 0)', true], `${viewport.name}：主题键外框应是透明底加 1px 环`);
+        assert.deepEqual(shown.themeGlyph, ['none/stroke', 'none/stroke', 'none/stroke'], `${viewport.name}：主题键的线条图标被填成了实心`);
+        assert.deepEqual(shown.innerScrolls, [], `${viewport.name}：导航与侧栏筛选的排序列表应展开全高，由面板自己滚动`);
         assert.deepEqual(shown.close, ['24×24', true, '0px'], `${viewport.name}：设置关闭键采用 BoardUI 的 24px 圆钮`);
         assert.deepEqual(opened.problems, []);
       } finally {
@@ -794,6 +808,18 @@ describe('设计决定：设置、口味、统计与筛选玻璃', () => {
         assert.equal(scrolling.tracks, 2);
         assert.ok(Math.abs(scrolling.popupWidth - scrolling.rowWidth) <= 1, JSON.stringify(scrolling));
         await colorRow.click();
+
+        // 数值写在滑杆右侧，不挂常驻气泡：气泡压在把手上方会把每行撑高。
+        const dials = await block.locator('[data-glow-field]').evaluateAll((nodes) => nodes.map((node) => ({
+          height: Math.round(node.getBoundingClientRect().height),
+          readout: node.querySelector('[data-glow-field-value]')?.textContent ?? '',
+          bubble: node.querySelector('[data-glow-dial]')?.textContent ?? '',
+        })));
+        for (const dial of dials) {
+          assert.equal(dial.height, 52, `${viewport.name}：光晕参数行应回到 --glowrow-min 那一档 ${JSON.stringify(dials)}`);
+          assert.match(dial.readout, /^\d+%$/);
+          assert.equal(dial.bubble, '', `${viewport.name}：光晕滑杆还挂着常驻数值气泡`);
+        }
 
         await block.locator('[data-glow-preset="native"]').click();
         await block.locator('[data-glow-native-note]').waitFor({ state: 'visible', timeout: 5_000 });

@@ -589,4 +589,32 @@ describe('AI 助手和模型设置', () => {
       await opened.close();
     }
   });
+
+  it('模型列表在弹窗里内层滚动，只在那一侧还有内容时渐隐', { timeout: 45_000 }, async () => {
+    const models = Array.from({ length: 24 }, (_, index) => ({
+      id: `fixture-${index}`, label: `Fixture ${index}`, efforts: ['default'], default_efforts: {} }));
+    const opened = await visit(browser, '/settings/ai', DESKTOP, async page => {
+      await page.route('**/api/ai-library/connections', route => route.fulfill({ json: { settings_editable: true, providers: [
+        { id: 'openai', label: 'OpenAI', model: 'fixture-0', configured: true }] } }));
+      await page.route('**/api/ai-library/search-models?provider=*', route => route.fulfill({ json: { models } }));
+    });
+    try {
+      const { page } = opened;
+      await page.getByRole('region', { name: 'OpenAI', exact: true })
+        .getByRole('button', { name: '管理可见模型', exact: true }).click();
+      const list = page.getByRole('dialog', { name: '管理可见模型', exact: true }).locator('[data-ordered-preference-scroll]');
+      await list.waitFor();
+      const fades = (scrollTop: number) => list.evaluate(async (node, top) => {
+        node.scrollTop = top === Infinity ? node.scrollHeight : top;
+        for (let frame = 0; frame < 4; frame++) await new Promise(requestAnimationFrame);
+        const style = getComputedStyle(node);
+        return [style.getPropertyValue('--ordered-fade-top') || '0', style.getPropertyValue('--ordered-fade-bottom') || '0'];
+      }, scrollTop);
+      assert.deepEqual(await fades(0), ['0', '24px'], '列表在顶端时只该在底边渐隐');
+      assert.deepEqual(await fades(120), ['24px', '24px'], '列表滚到中间时上下都该渐隐');
+      assert.deepEqual(await fades(Infinity), ['24px', '0'], '列表到底时只该在顶边渐隐');
+    } finally {
+      await opened.close();
+    }
+  });
 });

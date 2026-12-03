@@ -15,7 +15,7 @@ export function SidebarFilterSettings({ host, context }: { host: SettingsEditorH
     key, label: t(SIDEBAR_FILTER_LABELS[key]), copyKey: SIDEBAR_FILTER_LABELS[key].replace(':', '.'),
   }));
   return <OrderedPreferenceList id={`sidebar-filter-order-${context}`} items={items} order={order}
-    onChange={save} allowEmpty scrollable={context === 'catalog'}
+    onChange={save} allowEmpty
     chooseLabel={t('settings:sidebarFilters.choose')} allShown={t('settings:sidebarFilters.allShown')}
     empty={<p className="text-caption-1-regular text-text-secondary" data-copy-key="settings.sidebarFilters.empty">
       {t('settings:sidebarFilters.empty')}
