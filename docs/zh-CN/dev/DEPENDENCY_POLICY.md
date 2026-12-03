@@ -23,7 +23,7 @@
 | amane 桥隔离 | 桥只有一个按 sha 固定的直接依赖，依赖树与主应用分开锁定 | `AmaneBridgeManifestTests`、`test_bridge_dependencies_are_isolated_from_application_dependencies` |
 | 登记第三方清单 | 在 [THIRD_PARTY_NOTICES.zh-CN.md](../../../THIRD_PARTY_NOTICES.zh-CN.md) 与英文版各加一行：名称、许可、用途、来源，不写版本 | `test_every_direct_dependency_is_listed_in_the_third_party_notices`（核对两版的名称；许可是否写对仅评审） |
 | 逐字复制源码 | 放在独立目录，配 `ORIGIN.md` 写来源、固定提交或文件哈希与差异；副本不改，差异在 Peach 自己的目录里组合 | BoardUI、EvilCharts 副本由 `tests/test_frontend_build.py` 按 `UPSTREAM.sha256` 逐文件比对；其余仅评审 |
-| 参考实现 | 外部项目不适合作运行依赖、但数据模型或算法更成熟时，固定 revision 作参考；许可不允许派生或来源不稳定时只作行为证据，不复制代码。原文锁在 `docs/reference-sources.json` | 仅评审 |
+| 参考实现 | 外部项目不适合作运行依赖、但数据模型或算法更成熟时，固定 revision 作参考；许可不允许派生或来源不稳定时只作行为证据，不复制代码。`docs/reference-sources.json` 登记哈希、revision 与参考时的许可，原文只缓存在本机数据目录（ADR-0186） | 仅评审 |
 | 保留自研 | 写明被拒绝的候选和不可替代的约束，不能只写「特殊需求」；登记进本文对应的表 | 仅评审 |
 
 ## 许可证兼容
