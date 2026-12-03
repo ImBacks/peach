@@ -80,10 +80,11 @@ function StopRow({ host, spot, index, glow }: { host: SettingsEditorHost; spot: 
           <SegmentedControl aria-label={t('settings:sidebarGlow.colorFamilies')} className="flex-none" selectedKeys={[family]}
             onSelectionChange={keys => { const next = [...keys][0]; if (typeof next === 'string') setFamily(next) }}>
             {GLOW_SWATCH_FAMILIES.map(([key, name]) => (
-              <SegmentedControlItem key={key} id={key} data-glow-pill={key} className="gap-1.5">
-                <span aria-hidden="true" data-glow-pill-dot="" className="size-2.5 flex-none rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)]"
-                  style={{ background: FAMILY_DOTS[key] }} />
-                {name}
+              <SegmentedControlItem key={key} id={key} data-glow-pill={key}>
+                <span className="inline-flex items-center gap-1.5">
+                  <span aria-hidden="true" data-glow-pill-dot="" style={{ '--glow-swatch': FAMILY_DOTS[key] } as CSSProperties} />
+                  {name}
+                </span>
               </SegmentedControlItem>
             ))}
           </SegmentedControl>
