@@ -7,13 +7,13 @@
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useFocusVisible } from 'react-aria';
 import { Button } from '@/components/base/buttons/button';
+import { Slider } from '@/components/base/slider/slider';
 import { createRoot, type Root } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 
 import { icon } from '@peach/legacy/core';
 import { setActionBusy, spinnerHtml, wireContextCard } from '@peach/legacy/ui';
 
-import { syncBoardRange } from '../../board-controls';
 import {
   loadSwiper, photoMeta, photoTitle, photoZoom, PHOTO_ZOOM_MAX, PHOTO_ZOOM_MIN, PHOTO_ZOOM_STEP,
   type LightboxHost, type LightboxSlide, type PhotoZoom, type SwiperConstructor, type SwiperInstance,
@@ -90,7 +90,6 @@ export function PhotoLightbox({ slides, index, Swiper, host: actions, onClose, d
   const fwd = useRef<HTMLButtonElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
-  const range = useRef<HTMLInputElement>(null);
   const zoom = useRef<PhotoZoom | null>(null);
   const detail = useRef<Detail | null>(null);
   const [active, setActive] = useState(index);
@@ -191,8 +190,6 @@ export function PhotoLightbox({ slides, index, Swiper, host: actions, onClose, d
     // 每次打开换一份新的（`key`），这一段只在挂上与卸下时各跑一次。
   }, []);
 
-  useLayoutEffect(() => { if (range.current) syncBoardRange(range.current) }, [percent]);
-
   const slide = slides[active];
   const asset = slide.asset ?? null;
   const reveal = async (button: HTMLButtonElement) => {
@@ -271,8 +268,10 @@ export function PhotoLightbox({ slides, index, Swiper, host: actions, onClose, d
         <div data-photo-zoom="">
           <Button data-zoom-step="-1" size="xs" variant="ghost" iconOnly leadingIcon={ZoomOutIcon}
             aria-label={t('catalog:photoLightbox.zoomOut')} onClick={() => apply(percent - PHOTO_ZOOM_STEP)} />
-          <input ref={range} type="range" min={PHOTO_ZOOM_MIN} max={PHOTO_ZOOM_MAX} step="1" value={percent}
-            aria-label={t('catalog:photoLightbox.zoom')} onChange={(event) => apply(Number(event.currentTarget.value))} />
+          <div data-photo-zoom-range="">
+            <Slider thumbLabel={t('catalog:photoLightbox.zoom')} minValue={PHOTO_ZOOM_MIN} maxValue={PHOTO_ZOOM_MAX} step={1}
+              value={percent} onChange={apply} showTooltip={false} />
+          </div>
           <Button data-zoom-step="1" size="xs" variant="ghost" iconOnly leadingIcon={ZoomInIcon}
             aria-label={t('catalog:photoLightbox.zoomIn')} onClick={() => apply(percent + PHOTO_ZOOM_STEP)} />
           <b data-photo-zoom-readout="">{`${percent}%`}</b>
