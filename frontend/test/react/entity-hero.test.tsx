@@ -276,6 +276,7 @@ describe('画出什么', () => {
     const inline = host.querySelectorAll('[data-company-names] [data-alias-names] > span');
     expect([...inline].map((one) => one.textContent)).toEqual(['旧レーベル1', '旧レーベル2', '旧レーベル3']);
     expect(host.querySelector('[data-hero-more="alias"]')?.textContent).toBe('+27');
+    await click(host.querySelector('[data-hero-more="alias"]'));
     const pop = document.getElementById('entityAliasPop')!;
     expect(pop.querySelectorAll('[data-pop-name]')).toHaveLength(30);
   });
@@ -411,7 +412,7 @@ describe('关注里的来源', () => {
 });
 
 describe('订阅新作', () => {
-  const toggle = (host: HTMLElement) => host.querySelector<HTMLInputElement>('input[data-entity-feed]')!;
+  const toggle = (host: HTMLElement) => host.querySelector<HTMLInputElement>('[data-entry-feed] input[role="switch"]')!;
 
   it('写回成功才拨过去，发带撤销的回执并等这一轮拉取；撤销是另一次写回', async () => {
     const acts = actions();
@@ -438,6 +439,20 @@ describe('订阅新作', () => {
     expect(toggle(host).checked).toBe(false);
     expect(help.receipt).not.toHaveBeenCalled();
     expect(acts.refreshFeedAfterCheck).not.toHaveBeenCalled();
+  });
+
+  it('写回中开关标成忙，再点不发第二次写回', async () => {
+    let finish = () => {};
+    const acts = actions({ follow: vi.fn(() => new Promise<void>((resolve) => { finish = resolve })) });
+    const host = await open(props({ actions: acts }));
+    await click(toggle(host));
+    expect(toggle(host).getAttribute('aria-busy')).toBe('true');
+    expect(toggle(host).getAttribute('aria-disabled')).toBe('true');
+    await click(toggle(host));
+    expect(acts.follow).toHaveBeenCalledTimes(1);
+    await act(async () => { finish() });
+    await settle();
+    expect(toggle(host).getAttribute('aria-busy')).toBeNull();
   });
 });
 
@@ -501,22 +516,6 @@ describe('新作那一行', () => {
 });
 
 describe('「+N」浮层', () => {
-  /* happy-dom 没有原生 popover：顶层开合记在一个属性上，`:popover-open` 读它。 */
-  beforeEach(() => {
-    const proto = HTMLElement.prototype as HTMLElement & Record<string, unknown>;
-    const matches = Element.prototype.matches;
-    vi.spyOn(Element.prototype, 'matches').mockImplementation(function (this: Element, selector: string) {
-      return selector === ':popover-open' ? this.hasAttribute('data-test-popover-open') : matches.call(this, selector);
-    });
-    proto.showPopover = function (this: HTMLElement) { this.setAttribute('data-test-popover-open', '') };
-    proto.hidePopover = function (this: HTMLElement) { this.removeAttribute('data-test-popover-open') };
-  });
-  afterEach(() => {
-    const proto = HTMLElement.prototype as unknown as Record<string, unknown>;
-    delete proto.showPopover;
-    delete proto.hidePopover;
-  });
-
   it('点一下钉住，再点收起；Escape 也收起', async () => {
     const host = await open(props({ entity: performer({
       name_groups: { shown: ['葵司'], total: 4, groups: [{ label: '旧名', names: [{ name: 'A' }, { name: 'B' }, { name: 'C' }] }] },
@@ -524,12 +523,14 @@ describe('「+N」浮层', () => {
     const more = host.querySelector<HTMLButtonElement>('[data-hero-more="alias"]')!;
     expect(more.textContent).toBe('+3');
     expect(more.getAttribute('aria-label')).toBe('另外 3 个别名');
-    const pop = document.getElementById('entityAliasPop')!;
-    expect(pop.querySelector('[data-hero-pop-head]')?.textContent).toBe('4 个别名');
+    expect(document.getElementById('entityAliasPop')).toBeNull();
     await click(more);
     expect(more.getAttribute('aria-expanded')).toBe('true');
+    expect(more.getAttribute('aria-controls')).toBe('entityAliasPop');
+    expect(document.getElementById('entityAliasPop')?.querySelector('[data-hero-pop-head]')?.textContent).toBe('4 个别名');
     await click(more);
     expect(more.getAttribute('aria-expanded')).toBe('false');
+    expect(document.getElementById('entityAliasPop')).toBeNull();
     await click(more);
     await act(async () => { more.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) });
     expect(more.getAttribute('aria-expanded')).toBe('false');

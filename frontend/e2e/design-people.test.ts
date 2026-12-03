@@ -287,13 +287,13 @@ describe('设计决定：人物与厂牌资料页', () => {
       const shown = await pop.evaluate((element) => {
         const box = element.getBoundingClientRect();
         return {
-          topLayer: element.matches(':popover-open'),
+          outsideCard: !element.closest('[data-entity-card]'),
           inView: box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight,
           title: element.querySelector('[data-hero-pop-head]')?.textContent?.trim(),
           tags: [...element.querySelectorAll('[data-fact-tag]')].map((tag) => tag.textContent!.trim()),
         };
       });
-      assert.equal(shown.topLayer, true, '标签浮层没进顶层，会被资料卡的 overflow:hidden 裁掉');
+      assert.equal(shown.outsideCard, true, '标签浮层挂在资料卡里，会被它的 overflow:hidden 裁掉');
       assert.ok(shown.inView, '标签浮层越出了视口');
       assert.equal(shown.title, '9 个标签');
       assert.deepEqual(shown.tags, PROFILED.profile.tags);

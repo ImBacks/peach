@@ -676,7 +676,7 @@ describe('写操作', () => {
   });
   it('订阅开关写回成功后记进这一页的资料，失败交壳出失败回执', async () => {
     const page = await open();
-    const toggle = () => page.host.querySelector<HTMLInputElement>('input[data-entity-feed]')!;
+    const toggle = () => page.host.querySelector<HTMLInputElement>('[data-entry-feed] input[role="switch"]')!;
     await click(toggle());
     await settle();
     expect(page.writes[0]).toEqual({ url: '/api/feeds/source', body: { action: 'follow', entity_id: 7001, enabled: true } });
@@ -692,7 +692,7 @@ describe('写操作', () => {
   it('刚订上：等服务端这一轮拉取跑完，再把新作那一行重取一遍；跑着的时候不重取', async () => {
     const page = await open({ checks: ['running', 'idle'] });
     vi.useFakeTimers({ toFake: ['setTimeout'] });
-    await click(page.host.querySelector<HTMLInputElement>('input[data-entity-feed]'));
+    await click(page.host.querySelector<HTMLInputElement>('[data-entry-feed] input[role="switch"]'));
     await settle();
     const step = async () => { await act(async () => { vi.advanceTimersByTime(3000) }); await settle() };
     await step();
