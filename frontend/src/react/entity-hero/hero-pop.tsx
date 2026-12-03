@@ -4,7 +4,7 @@
  * `overflow:hidden` 裁掉，也不被卡底同台艺人那条压住；贴锚点下方 8px，下面放不下翻到上方，左右
  * 夹在视口内 8px。页面滚动时 Popover 自己收起。 */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Popover, Switch } from 'react-aria-components';
+import { Popover, Switch, TooltipTriggerStateContext } from 'react-aria-components';
 
 import { Tooltip } from '@/components/base/tooltip/tooltip';
 import { Glyph } from './glyph';
@@ -124,9 +124,12 @@ export function FeedSwitch({ following, busy, onToggle, tip }: {
         onBlur={restore}>
         <Glyph name="rss" />
       </Switch>
-      <Tooltip triggerRef={label} isOpen={open} placement="bottom" offset={8} containerPadding={8} data-entry-feed-tip="">
-        <span id="entityFeedTip">{tip}</span>
-      </Tooltip>
+      {/* 没有 TooltipTrigger 包着时，React Aria 的 Tooltip 内层只从这份上下文读开合状态。 */}
+      <TooltipTriggerStateContext.Provider value={{ isOpen: open, shouldSkipAnimation: false, open: showTip, close: () => setOpen(false) }}>
+        <Tooltip triggerRef={label} placement="bottom" offset={8} containerPadding={8} data-entry-feed-tip="">
+          <span id="entityFeedTip">{tip}</span>
+        </Tooltip>
+      </TooltipTriggerStateContext.Provider>
     </>
   );
 }

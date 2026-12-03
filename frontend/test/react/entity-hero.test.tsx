@@ -441,6 +441,17 @@ describe('订阅新作', () => {
     expect(acts.refreshFeedAfterCheck).not.toHaveBeenCalled();
   });
 
+  it('悬停出说明，读屏描述只在说明开着时挂；Escape 收起', async () => {
+    const host = await open(props());
+    const label = host.querySelector<HTMLElement>('[data-entry-feed]')!;
+    expect(document.getElementById('entityFeedTip')).toBeNull();
+    await act(async () => { label.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' })) });
+    expect(document.getElementById('entityFeedTip')?.textContent).toBe('订阅新作');
+    expect(toggle(host).getAttribute('aria-describedby')).toBe('entityFeedTip');
+    await act(async () => { toggle(host).dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) });
+    expect(toggle(host).getAttribute('aria-describedby')).toBeNull();
+  });
+
   it('写回中开关标成忙，再点不发第二次写回', async () => {
     let finish = () => {};
     const acts = actions({ follow: vi.fn(() => new Promise<void>((resolve) => { finish = resolve })) });
