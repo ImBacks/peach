@@ -226,6 +226,34 @@ class AgentWorktreeTests(_WorktreeCase):
         self.assertEqual((self.repo / "worker.txt").read_text(encoding="utf-8"), "base\n")
         self.assertFalse((self.repo / "README.md").exists())
 
+    def test_code_integration_queues_for_the_full_suite_lock_without_a_limit(self):
+        """和测试入口一样按先后一直等；以前写死 1800 秒，排在一轮全量后面注定超时、票作废重排到队尾。"""
+        result = create(self.repo, "Codex", "queued", self.root / "worktrees")
+        worker = Path(result["path"])
+        (worker / "worker.txt").write_text("worker\n", encoding="utf-8")
+        commit(worker, "worker change")
+        folder = agent_worktree.test_evidence.evidence_dir(self.repo)
+        held = agent_worktree.test_evidence.held
+        waits = []
+
+        @contextmanager
+        def observed(lock, **kwargs):
+            if lock.name == "full-suite.lock":
+                waits.append(kwargs.get("wait_seconds"))
+            with held(lock, **kwargs):
+                yield
+
+        with ThreadPoolExecutor() as executor, mock.patch.object(agent_worktree.test_evidence, "held", observed):
+            with held(folder / "full-suite.lock", scope="full"):
+                future = executor.submit(integrate, self.repo, str(result["branch"]))
+                deadline = time.monotonic() + 5
+                while not waits and time.monotonic() < deadline:
+                    time.sleep(0.05)
+                time.sleep(0.5)
+                self.assertFalse(future.done())
+            self.assertEqual(future.result(timeout=60)["files"], ["worker.txt"])
+        self.assertEqual(waits, [float("inf")])
+
     def test_create_ready_and_integrate_non_overlapping_branch(self):
         result = create(self.repo, "Claude", "metadata batch", self.root / "worktrees")
         worker = Path(result["path"])

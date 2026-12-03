@@ -2471,6 +2471,8 @@
     "holder": "名额 {{slot}}：{{scope}}，pid {{pid}}，{{root}}，{{since}} 起，已运行 {{minutes}} 分钟",
     "reserved": "名额 {{slot}}：队首占住，等其余名额凑齐（{{scope}}，pid {{pid}}，{{root}}，已等 {{minutes}} 分钟）",
     "borrowed": "名额 {{slot}}：借给回填的 {{scope}}，pid {{pid}}，{{root}}，{{since}} 起，已运行 {{minutes}} 分钟",
+    "gated": "名额 {{slot}}：已凑齐，等全量锁（{{scope}}，pid {{pid}}，{{root}}，已等 {{minutes}} 分钟）",
+    "priority": "名额 {{slot}}：持全量锁的集成补验在用，pid {{pid}}，{{root}}，{{since}} 起，已运行 {{minutes}} 分钟",
     "estimateLeft": "，预计还要 {{minutes}} 分钟",
     "holdersUnknown": "占用者信息暂未取得（刚退出或还没写记录）",
     "timedOut": "等了 {{minutes}} 分钟仍没有空闲的整机测试名额，本次没有运行测试。",
