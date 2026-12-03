@@ -24,6 +24,17 @@ import { Icon } from './icon';
 import { GlowSlider } from './preference-controls';
 import { t } from '../../i18n';
 
+/** 色系键前的色点：各色系取色板里最能代表它的一档（石灰、夕阳红、阳光黄、草绿、浅水青、靛蓝、薰衣草、赭石），
+ * 「全部」把这些色点拼成一圈。 */
+const FAMILY_DOT_HEX: Record<string, string> = {
+  gray: '#8f98a4', red: '#f0574d', yellow: '#ffc24b', green: '#5da34f',
+  cyan: '#5ce3e6', blue: '#4478c0', purple: '#a67fd2', brown: '#a86a52',
+};
+const FAMILY_DOTS: Record<string, string> = {
+  ...FAMILY_DOT_HEX,
+  all: `conic-gradient(${[...Object.values(FAMILY_DOT_HEX).slice(1), FAMILY_DOT_HEX.red].join(', ')})`,
+};
+
 type Field = 'strength' | 'noise' | 'speed' | 'soften' | 'size';
 type Spot = 'spot1' | 'spot2' | 'spot3';
 
@@ -69,7 +80,11 @@ function StopRow({ host, spot, index, glow }: { host: SettingsEditorHost; spot: 
           <SegmentedControl aria-label={t('settings:sidebarGlow.colorFamilies')} className="flex-none" selectedKeys={[family]}
             onSelectionChange={keys => { const next = [...keys][0]; if (typeof next === 'string') setFamily(next) }}>
             {GLOW_SWATCH_FAMILIES.map(([key, name]) => (
-              <SegmentedControlItem key={key} id={key} data-glow-pill={key}>{name}</SegmentedControlItem>
+              <SegmentedControlItem key={key} id={key} data-glow-pill={key} className="gap-1.5">
+                <span aria-hidden="true" data-glow-pill-dot="" className="size-2.5 flex-none rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)]"
+                  style={{ background: FAMILY_DOTS[key] }} />
+                {name}
+              </SegmentedControlItem>
             ))}
           </SegmentedControl>
         </div>
