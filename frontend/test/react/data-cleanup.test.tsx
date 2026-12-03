@@ -178,19 +178,19 @@ describe('读数卡', () => {
 
   it('复核列前三类、其余合成一项；垃圾分项只列有东西的类别', () => {
     expect(reviewSummary({ counts: { metadata_fields: 12, performer_avatars: 3, studio_logos: 2, creator_tags: 1 } }))
-      .toEqual({ figure: '18 条待复核', meta: '元数据字段 12 · 女优头像 3 · 厂牌 Logo 2 · 其余 1' });
+      .toEqual({ figure: '18 条', meta: '元数据字段 12 · 女优头像 3 · 厂牌 Logo 2 · 其余 1' });
     expect(junkBreakdown({ pending_total: 5, dismissed_total: 2, counts: { video: 4, image: 0, url: 1 } }))
       .toBe('视频 4 · 网址 1 · 已忽略 2');
   });
 
   it('五张卡各读各的；点一张就换到那一页', async () => {
     const { host, open, server } = await openPage();
-    expect(entry(host, 'review')?.textContent).toContain('18 条待复核');
-    expect(entry(host, 'quality')?.textContent).toContain('7 个待升级');
-    expect(entry(host, 'duplicates')?.textContent).toContain('3 组 · 8 个文件');
-    expect(entry(host, 'duplicates')?.textContent).toContain('可回收 2.0 GB');
-    expect(entry(host, 'ads')?.textContent).toContain('5 个待判断');
-    expect(entry(host, 'trash')?.textContent).toContain('9 项在回收站');
+    expect(entry(host, 'review')?.textContent).toContain('18 条');
+    expect(entry(host, 'quality')?.textContent).toContain('7 个');
+    expect(entry(host, 'duplicates')?.textContent).toContain('3 组');
+    expect(entry(host, 'duplicates')?.textContent).toContain('8 个文件 · 可回收 2.0 GB');
+    expect(entry(host, 'ads')?.textContent).toContain('5 个');
+    expect(entry(host, 'trash')?.textContent).toContain('9 项');
     expect(entry(host, 'trash')?.textContent).toContain('占用 3.0 GB');
     for (const section of ['review', 'quality', 'duplicates', 'ads', 'trash'] as const) await click(entry(host, section));
     expect(open.mock.calls.map(([section]) => section)).toEqual(['review', 'quality', 'duplicates', 'ads', 'trash']);
@@ -200,7 +200,7 @@ describe('读数卡', () => {
   it('一张卡取不到只把那一张写成「读取失败」', async () => {
     const { host } = await openPage(withRoots, { '/api/review?counts=1': failWith(500) });
     expect(entry(host, 'review')?.textContent).toContain('读取失败');
-    expect(entry(host, 'trash')?.textContent).toContain('9 项在回收站');
+    expect(entry(host, 'trash')?.textContent).toContain('9 项');
   });
 
   it('回收站计数跟着侧栏选中的媒体库走', async () => {

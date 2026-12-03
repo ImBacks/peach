@@ -439,8 +439,9 @@ def q_entity(contract: WebContract, args):
                 "ORDER BY n DESC,person.canonical_name LIMIT 18",
                 (d["id"], d["id"]))
         d["related_performers"] = [dict(person) for person in roster]
-        d["member_count"] = c.execute(
-            "SELECT count(*) FROM entity_membership WHERE agency_id=?", (d["id"],)).fetchone()[0]
+        # 事务所页资料卡上的「N 位艺人」就是下面那份名册的人数。连接默认不开外键，成员实体被删后
+        # `entity_membership` 可能留下孤儿行；名册 JOIN 时已把它们滤掉，计数跟着名册走。
+        d["member_count"] = len(d["related_performers"]) if kind == "agency" else 0
         # 这条实体现在归哪家事务所。`metadata.agency` 记的是采到的原文和采集时间，
         # 这里给的是账本里那条实体——前者是证据，后者才是能点进去的身份。
         d["agency"] = None

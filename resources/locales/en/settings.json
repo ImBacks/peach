@@ -1674,6 +1674,7 @@
     "otherFiles": "Other files",
     "peachData": "Peach data",
     "rest": "Other",
+    "showCategory": "{{category}} {{size}}, show details",
     "systemDrive": " (system drive)",
     "underTenthPercent": "Under 0.1%"
   },

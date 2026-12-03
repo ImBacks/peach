@@ -98,7 +98,9 @@ export interface TasteSource {
 export interface TasteAnalysis {
   headline?: string;
   confidence?: { level?: string; label?: string };
-  points?: { label: string; text: string }[];
+  /** `items` 只有「Peach 偏好」那条带：标签名与 Peach 里看过或评过的作品数，页面画成可点的标签；
+   *  旧快照没有它时照读拼好的 `text`。 */
+  points?: { label: string; text: string; items?: { name: string; count: number }[] }[];
   explore?: { tag: string; title: string; detail: string }[];
   next_steps?: { route: string; title: string; detail: string }[];
 }

@@ -43,18 +43,10 @@ export function configurationSkeletonHtml():string{
    `cardRatio` 是卡片封面的宽高比，交给调用方按真卡的版式给：大图版式的正封是竖的，
    骨架照 16:9 铺的话，内容一到整屏卡片都要被拉高一截。 */
 export function skeletonHtml(label=t('shell:loadingSkeleton.content'),{className='',variant='panel',count=6,fill=true,gridClass='',gridSize='',cardRatio=0}={}):string{
-  const kind=new Set(['panel','cards','dashboard']).has(variant)?variant:'panel';
+  const kind=variant==='cards'?'cards':'panel';
   const body=kind==='cards'
     ?Array.from({length:Math.max(1,count)},
       ()=>`<span class="skeletoncard"><i></i><s></s><b></b><em></em><u></u></span>`).join('')
-    :kind==='dashboard'
-      /* 指标带是统计与口味两页真正的第一屏内容，四格的位置和高度都是定死的。
-         骨架从大区开始画，等数据到货再从上面挤进一条 96px 的带子，整页往下跳一次。 */
-      ?`<span class="ui-skeletondashstrip">${Array.from({length:4},
-          ()=>`<span><i></i><b></b><em></em></span>`).join('')}</span>
-        <span class="ui-skeletondashhero"><i></i><b></b></span>
-        <span class="ui-skeletondashpanel"><i></i><b></b><em></em></span>
-        <span class="ui-skeletondashpanel"><i></i><b></b><em></em></span>`
     :`<span class="skeleton" style="width:38%"></span>
       <span class="skeleton" style="width:100%"></span>
       <span class="skeleton" style="width:100%"></span>

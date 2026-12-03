@@ -633,7 +633,7 @@ it('没有实体图时头像先用官方的，取不下来退到镜像的，再�
   const { host } = await open({ data: follow({ sources: [
     source({ ...official, ...kou }), source({ ...mirror, ...kou }),
   ] }) });
-  const avatar = () => cards(host)[0]!.querySelector('[data-follow-author-header]')!.firstElementChild!;
+  const avatar = () => cards(host)[0]!.querySelector('[data-follow-author-header] > :nth-child(2)')!;
   expect(avatar().getAttribute('src')).toBe('/official.png');
   await act(async () => { avatar().dispatchEvent(new Event('error')) });
   expect(avatar().getAttribute('src')).toBe('/mirror.png');
@@ -690,6 +690,19 @@ it('卡片标题行只摆站标，站名留给读屏', async () => {
   expect(head.querySelector('[title="Kemono、Pawchive"]')).not.toBeNull();
 });
 
+it('创作者卡上的「N 个失败」点了展开这一组，已经展开时不收起', async () => {
+  const { host } = await open();
+  await click(buttonLabelled(host, '收起 乙 的来源'));
+  const toggle = buttonLabelled(host, '展开 乙 的来源')!;
+  expect(toggle.getAttribute('aria-expanded')).toBe('false');
+  const failed = buttonLabelled(host, '1 个失败，展开 乙 的来源')!;
+  expect(failed.textContent).toBe('1 个失败');
+  await click(failed);
+  expect(toggle.getAttribute('aria-expanded')).toBe('true');
+  await click(failed);
+  expect(toggle.getAttribute('aria-expanded')).toBe('true');
+});
+
 it('还有未看时卡底给出计数和三颗动作键，没有未看就整条不出现', async () => {
   const counts = { new: 3, seen: 1, saved: 0, ignored: 2 };
   const busy = await open({ data: follow({ counts }) });
@@ -707,14 +720,16 @@ it('还有未看时卡底给出计数和三颗动作键，没有未看就整条�
   expect(buttonNamed('全部忽略', quiet.host)).toBeNull();
 });
 
-it('读数、列表头与卡底的计数都带千分位，六位数起读数小一号字、七位数起再小一号', async () => {
+it('读数、列表头与卡底的计数都带千分位；读数卡按这串字的宽度收字号', async () => {
   const counts = { new: 1284000, seen: 22000, saved: 0, ignored: 0 };
   const { host } = await open({ data: follow({ counts }) });
-  const readings = [...host.querySelectorAll('[data-follow-reading]')];
-  const big = readings.find((node) => node.textContent === '1,284,000 条')!;
-  expect(big.className).toContain('text-headline-medium');
-  expect(big.querySelector('small')?.className).toContain('whitespace-nowrap');
-  expect(readings.find((node) => node.textContent?.startsWith('0'))?.className).toContain('text-title-1-medium');
+  const updates = host.querySelector<HTMLElement>('[data-measured-reading="updates"] [data-snapshot-stat]')!;
+  expect(updates.textContent).toContain('1,284,000 条');
+  // 七个数字、两个千分位逗号、一个空格、一个全角单位：比四位数那张宽得多，样式据此收字号。
+  const width = (node: HTMLElement) => Number(node.style.getPropertyValue('--figure-em'));
+  const creators = host.querySelector<HTMLElement>('[data-measured-reading="creators"] [data-snapshot-stat]')!;
+  expect(width(updates)).toBeCloseTo(7 * 0.66 + 2 * 0.3 + 0.3 + 1.05, 5);
+  expect(width(updates)).toBeGreaterThan(width(creators));
   expect(host.textContent).toContain('4 个来源 · 1,284,000 条未看');
   expect(host.textContent).toContain('未看 1,284,000 · 已看 22,000');
 });
@@ -1795,6 +1810,19 @@ it('缺什么、为什么要、去哪儿取都写在那一行上，非配不可�
   const blocked = credentialRow(host, 'OnlyFans');
   expect(blocked.querySelector('button[aria-expanded], form, input')).toBeNull();
   expect(blocked.textContent).toContain('站点要求设备指纹，接不进来。');
+});
+
+it('点「N 个待配置」展开第一条待配置的来源，滚过去并把焦点放上去', async () => {
+  const { host } = await open({ creds: CREDENTIAL_CAST }, { tab: 'source' });
+  const fanbox = host.querySelector<HTMLElement>('[data-credential-provider="fanbox"]')!;
+  await click(buttonNamed('填写凭据', fanbox));
+  expect(buttonNamed('填写凭据', fanbox)?.getAttribute('aria-expanded')).toBe('false');
+  const scrolled = fanbox.scrollIntoView = vi.fn();
+  await click(buttonLabelled(host, '1 个待配置，前往第一个待配置的来源'));
+  await act(() => new Promise<void>((done) => requestAnimationFrame(() => done())));
+  expect(buttonNamed('填写凭据', fanbox)?.getAttribute('aria-expanded')).toBe('true');
+  expect(scrolled).toHaveBeenCalledTimes(1);
+  expect(document.activeElement).toBe(fanbox);
 });
 
 it('凭据填在页面上，保存后输入框清空，空着点保存会被拦下', async () => {

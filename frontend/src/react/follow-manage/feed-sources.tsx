@@ -448,12 +448,12 @@ export function FeedSources({ readOnly, toast, selection }: {
       </div>
 
       {failing.length || action.error ? (
-        <div className="flex flex-col gap-3">
+        <div data-table-notes="" className="flex flex-col gap-3">
           {/* 拉不动的源并成一条：每条源一行「源名：报错首行」，几条源同时坏也不把表格推出首屏；
               表格里那一行的状态徽章同时标着「拉取失败」。 */}
           {failing.length ? (
             <Note tone="error" title={t('follow:feedSources.failedTitle', { count: failing.length })}
-              extra={<ul className="flex flex-col gap-0.5 text-body-2-regular">
+              detail={<ul className="flex flex-col gap-0.5 text-body-2-regular">
                 {failing.map((source) => (
                   <li key={source.id} className="min-w-0 truncate" title={codedText(source, 'last_error')}>
                     {t('follow:shared.labeled', { label: feedName(source), value: errorHeadline(codedText(source, 'last_error')) || t('follow:shared.noReason') })}

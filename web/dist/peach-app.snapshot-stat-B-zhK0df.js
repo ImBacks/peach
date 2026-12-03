@@ -1,12 +1,12 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "8ad9b5ea-7f36-4b73-877e-4574c6e5f7e3", e._sentryDebugIdIdentifier = "sentry-dbid-8ad9b5ea-7f36-4b73-877e-4574c6e5f7e3");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "27332d45-66b8-4448-84ae-0897d5833f45", e._sentryDebugIdIdentifier = "sentry-dbid-27332d45-66b8-4448-84ae-0897d5833f45");
 	} catch {}
 })();
-import { $390e54f620492c70$export$f680877a34711e37 as e, $4fcfe18fac72dabd$export$2de4954e8ae13b9f as t, $4fcfe18fac72dabd$export$746d02f47f4d381 as n, $7230ffa83bc0c2cf$export$2881499e37b75b9a as r, $7230ffa83bc0c2cf$export$29f1550f4b0d4415 as i, $7230ffa83bc0c2cf$export$4d86445c2cf5e3 as a, $7230ffa83bc0c2cf$export$df3a06d6289f983e as o, $72abaeab4d80592f$export$9fc1347d4195ccb3 as s, $8e9d2fae0ecb9001$export$457c3d6518dd4c6f as c, $8f5a2122b0992be3$export$630ff653c5ada6a9 as l, $8f5a2122b0992be3$export$b9b3dfddab17db27 as u, $b3526bc71400be8d$export$d39e1813b3bdd0e1 as d, $bbaa08b3cd72f041$export$9d1611c77c2fe928 as f, $c7eafbbe1ea5834e$export$535bd6ca7f90a273 as p, $d1116acdf220c2da$export$13f3202a3e5ddd5 as m, $d1116acdf220c2da$export$35a3bebf7ef2d934 as h, $d1116acdf220c2da$export$4c014de7c8940b4c as g, $e969f22b6713ca4a$export$ae780daf29e6d456 as _, $f11fb0bcf1b2687a$export$61c6a8c84e605fb6 as v, $fcc7165e876206c6$export$45fda7c47f93fd48 as y, $fcc7165e876206c6$export$6d3443f2c48bfc20 as b, Bc as x, Chip as S, Gd as C, Od as w, Pa as ee, SF as te, TemplateCopyProvider as ne, __toESM as T, a2 as E, c3 as re, cx as D, p1 as ie, pZ as ae, q9 as oe, require_jsx_runtime as se, require_react as ce, require_react_dom as le, sortCx as O, t as ue, uc as de, useDirection as fe, useTemplateCopy as k, ya as A } from "./peach-app.js";
+import { $390e54f620492c70$export$f680877a34711e37 as e, $4fcfe18fac72dabd$export$2de4954e8ae13b9f as t, $4fcfe18fac72dabd$export$746d02f47f4d381 as n, $7230ffa83bc0c2cf$export$2881499e37b75b9a as r, $7230ffa83bc0c2cf$export$29f1550f4b0d4415 as i, $7230ffa83bc0c2cf$export$4d86445c2cf5e3 as a, $7230ffa83bc0c2cf$export$df3a06d6289f983e as o, $72abaeab4d80592f$export$9fc1347d4195ccb3 as s, $8e9d2fae0ecb9001$export$457c3d6518dd4c6f as c, $8f5a2122b0992be3$export$630ff653c5ada6a9 as l, $8f5a2122b0992be3$export$b9b3dfddab17db27 as u, $b3526bc71400be8d$export$d39e1813b3bdd0e1 as d, $bbaa08b3cd72f041$export$9d1611c77c2fe928 as f, $c7eafbbe1ea5834e$export$535bd6ca7f90a273 as p, $d1116acdf220c2da$export$13f3202a3e5ddd5 as m, $d1116acdf220c2da$export$35a3bebf7ef2d934 as h, $d1116acdf220c2da$export$4c014de7c8940b4c as g, $e969f22b6713ca4a$export$ae780daf29e6d456 as _, $f11fb0bcf1b2687a$export$61c6a8c84e605fb6 as v, $fcc7165e876206c6$export$45fda7c47f93fd48 as y, $fcc7165e876206c6$export$6d3443f2c48bfc20 as b, Bc as x, Chip as S, Gd as C, Od as ee, Pa as te, SF as ne, __toESM as w, a2 as re, c3 as ie, cx as T, p1 as ae, pZ as E, q9 as D, require_jsx_runtime as O, require_react as oe, require_react_dom as se, sortCx as k, uc as ce, useDirection as le, useTemplateCopy as A, ya as ue } from "./peach-app.js";
 // node_modules/react-aria/dist/private/overlays/useModal.mjs
-var j = /* @__PURE__ */ T(ce(), 1), M = /* @__PURE__ */ T(le(), 1), N = /*#__PURE__*/ j.createContext(null);
+var j = /* @__PURE__ */ w(oe(), 1), M = /* @__PURE__ */ w(se(), 1), N = /*#__PURE__*/ j.createContext(null);
 function P(e) {
 	let { children: t } = e, n = (0, j.useContext)(N), [r, i] = (0, j.useState)(0), a = (0, j.useMemo)(() => ({
 		parent: n,
@@ -98,9 +98,9 @@ function B(t, n, r) {
 	};
 }
 // node_modules/react-stately/dist/private/tooltip/useTooltipTriggerState.mjs
-var V = 1500, H = 500, U = {}, pe = 0, W = !1, G = null, K = null;
+var V = 1500, H = 500, U = {}, de = 0, W = !1, G = null, K = null;
 function q(e = {}) {
-	let { delay: t = V, closeDelay: n = H } = e, { isOpen: r, open: i, close: a } = v(e), [o, s] = (0, j.useState)(!1), c = (0, j.useMemo)(() => `${++pe}`, []), l = (0, j.useRef)(null), u = (0, j.useRef)(a), d = () => {
+	let { delay: t = V, closeDelay: n = H } = e, { isOpen: r, open: i, close: a } = v(e), [o, s] = (0, j.useState)(!1), c = (0, j.useMemo)(() => `${++de}`, []), l = (0, j.useRef)(null), u = (0, j.useRef)(a), d = () => {
 		U[c] = m;
 	}, f = () => {
 		for (let e in U) e !== c && (U[e](!0, !0), delete U[e]);
@@ -132,7 +132,7 @@ function q(e = {}) {
 }
 // node_modules/react-aria-components/dist/private/Tooltip.mjs
 var J = /*#__PURE__*/ (0, j.createContext)(null), Y = /*#__PURE__*/ (0, j.createContext)(null);
-function me(e) {
+function fe(e) {
 	let t = q(e), n = (0, j.useRef)(null), { triggerProps: i, tooltipProps: a } = B(e, t, n);
 	return /*#__PURE__*/ j.createElement(r, { values: [[J, t], [Y, {
 		...a,
@@ -142,16 +142,16 @@ function me(e) {
 		ref: n
 	}, e.children));
 }
-var he = /*#__PURE__*/ (0, j.forwardRef)(function({ UNSTABLE_portalContainer: e, ...t }, n) {
+var pe = /*#__PURE__*/ (0, j.forwardRef)(function({ UNSTABLE_portalContainer: e, ...t }, n) {
 	[t, n] = i(t, n, Y);
 	let r = (0, j.useContext)(J), a = q(t), o = t.isOpen != null || t.defaultOpen != null || !r ? a : r, s = y(n, o.isOpen), c = t.isExiting || !o.shouldSkipAnimation && s || !1;
-	return !o.isOpen && !c ? null : /*#__PURE__*/ j.createElement(R, { portalContainer: e }, /*#__PURE__*/ j.createElement(ge, {
+	return !o.isOpen && !c ? null : /*#__PURE__*/ j.createElement(R, { portalContainer: e }, /*#__PURE__*/ j.createElement(me, {
 		...t,
 		tooltipRef: n,
 		isExiting: c
 	}));
 });
-function ge(e) {
+function me(e) {
 	let n = (0, j.useContext)(J), r = (0, j.useRef)(null), { overlayProps: i, arrowProps: s, placement: l, triggerAnchorPoint: u } = d({
 		placement: e.placement || "top",
 		targetRef: e.triggerRef,
@@ -194,10 +194,10 @@ function ge(e) {
 	} }, h.children));
 }
 // src/react/boardui/components/base/tooltip/tooltip.tsx
-var X = se(), _e = O({
+var X = O(), he = k({
 	sm: "px-2.5 py-1.5 text-caption-1-medium",
 	md: "px-3 py-2 text-body-medium rounded-2lg"
-}), Z = O({
+}), Z = k({
 	top: {
 		width: 12,
 		height: 7,
@@ -223,13 +223,13 @@ var X = se(), _e = O({
 		shadow: "0 1.5px 1px"
 	}
 });
-function ve({ children: e, className: t, size: r = "sm", showArrow: i = !0, offset: a = 10, ...o }) {
-	let s = fe();
-	return /* @__PURE__ */ (0, X.jsxs)(he, {
+function ge({ children: e, className: t, size: r = "sm", showArrow: i = !0, offset: a = 10, ...o }) {
+	let s = le();
+	return /* @__PURE__ */ (0, X.jsxs)(pe, {
 		dir: s,
 		offset: a,
 		...o,
-		className: (e) => D("pointer-events-none z-120 max-w-[240px] select-none rounded-lg border border-border-button-default bg-background-primary-default text-text-primary shadow-dropdown", _e[r], "transition duration-200 ease-out", "data-[entering]:scale-90 data-[entering]:opacity-0 data-[entering]:blur-[4px]", "data-[exiting]:scale-90 data-[exiting]:opacity-0 data-[exiting]:blur-[4px]", typeof t == "function" ? t(e) : t),
+		className: (e) => T("pointer-events-none z-120 max-w-[240px] select-none rounded-lg border border-border-button-default bg-background-primary-default text-text-primary shadow-dropdown", he[r], "transition duration-200 ease-out", "data-[entering]:scale-90 data-[entering]:opacity-0 data-[entering]:blur-[4px]", "data-[exiting]:scale-90 data-[exiting]:opacity-0 data-[exiting]:blur-[4px]", typeof t == "function" ? t(e) : t),
 		children: [i && /* @__PURE__ */ (0, X.jsx)(n, { children: ({ placement: e }) => {
 			let t = Z[e] ?? Z.top;
 			return /* @__PURE__ */ (0, X.jsx)("svg", {
@@ -243,15 +243,15 @@ function ve({ children: e, className: t, size: r = "sm", showArrow: i = !0, offs
 		} }), e]
 	});
 }
-function ye({ delay: e = 0, closeDelay: t = 0, ...n }) {
-	return /* @__PURE__ */ (0, X.jsx)(me, {
+function _e({ delay: e = 0, closeDelay: t = 0, ...n }) {
+	return /* @__PURE__ */ (0, X.jsx)(fe, {
 		delay: e,
 		closeDelay: t,
 		...n
 	});
 }
 // src/react/boardui/components/application/dashboard/stat-cards.tsx
-var be = [
+var ve = [
 	{
 		icon: x,
 		label: "Customers",
@@ -260,29 +260,29 @@ var be = [
 		deltaColor: "lime"
 	},
 	{
-		icon: te,
+		icon: ne,
 		label: "Unit sold",
 		value: "385",
 		delta: "-2.1%",
 		deltaColor: "rose"
 	},
 	{
-		icon: w,
+		icon: ee,
 		label: "Orders",
 		value: "1,394",
 		delta: "0.00%",
 		deltaColor: "neutral"
 	},
 	{
-		icon: oe,
+		icon: D,
 		label: "Support tickets",
 		value: "708",
 		delta: "+12.8%",
 		deltaColor: "lime"
 	}
-], xe = [
+], ye = [
 	{
-		icon: re,
+		icon: ie,
 		label: "Total revenue",
 		value: "$152,313.92",
 		delta: "16%",
@@ -300,7 +300,7 @@ var be = [
 		hint: "Checkouts completed this month, repeat purchases included. The change is against the same days last month."
 	},
 	{
-		icon: de,
+		icon: ce,
 		label: "New customers",
 		value: "3,847",
 		delta: "8.1%",
@@ -309,7 +309,7 @@ var be = [
 		hint: "People who bought for the first time this month. The change is against the same days last month."
 	},
 	{
-		icon: ae,
+		icon: E,
 		label: "Refunds",
 		value: "$4,209.44",
 		delta: "2.4%",
@@ -317,46 +317,46 @@ var be = [
 		tone: "pink",
 		hint: "Value of orders refunded this month. Down is good here, so the change reads in red when refunds rise."
 	}
-], Q = {
+], be = {
 	blue: "from-blue-500 to-blue-600",
 	orange: "from-orange-400 to-orange-500",
 	purple: "from-purple-500 to-purple-600",
 	pink: "from-pink-500 to-pink-600",
 	sky: "from-sky-400 to-sky-500",
 	emerald: "from-emerald-500 to-emerald-600"
-}, Se = {
+}, xe = {
 	lime: {
-		icon: E,
+		icon: re,
 		className: "text-status-lime-text",
 		pill: "bg-status-lime-background"
 	},
 	rose: {
-		icon: ie,
+		icon: ae,
 		className: "text-status-rose-text",
 		pill: "bg-status-rose-background"
 	},
 	neutral: {
-		icon: ee,
+		icon: te,
 		className: "text-text-secondary",
 		pill: "bg-background-secondary-default"
 	}
 };
-function Ce({ delta: e, deltaColor: t }) {
-	let n = k(), { icon: r, className: i, pill: a } = Se[t];
+function Q({ delta: e, deltaColor: t }) {
+	let n = A(), { icon: r, className: i, pill: a } = xe[t];
 	return n(/* @__PURE__ */ (0, X.jsxs)("span", {
-		className: D("flex shrink-0 items-center gap-1 rounded-full py-0.5 pe-2 ps-1", a),
+		className: T("flex shrink-0 items-center gap-1 rounded-full py-0.5 pe-2 ps-1", a),
 		children: [/* @__PURE__ */ (0, X.jsx)(r, {
-			className: D("size-4 shrink-0", i),
+			className: T("size-4 shrink-0", i),
 			"aria-hidden": !0
 		}), /* @__PURE__ */ (0, X.jsx)("span", {
-			className: D("text-body-medium whitespace-nowrap tabular-nums", i),
+			className: T("text-body-medium whitespace-nowrap tabular-nums", i),
 			children: e
 		})]
 	}));
 }
-function we({ label: e, hint: t }) {
-	let n = k(), [r, i] = (0, j.useState)(!1);
-	return n(/* @__PURE__ */ (0, X.jsxs)(ye, {
+function Se({ label: e, hint: t }) {
+	let n = A(), [r, i] = (0, j.useState)(!1);
+	return n(/* @__PURE__ */ (0, X.jsxs)(_e, {
 		delay: 200,
 		isOpen: r,
 		onOpenChange: i,
@@ -365,18 +365,18 @@ function we({ label: e, hint: t }) {
 			"aria-label": `About ${e}`,
 			onClick: () => i((e) => !e),
 			className: "flex shrink-0 cursor-pointer items-center justify-center rounded-full text-foreground-icon-secondary outline-none transition-colors duration-150 ease hover:text-foreground-icon-primary focus-visible:ring-2 focus-visible:ring-border-focus-ring",
-			children: /* @__PURE__ */ (0, X.jsx)(A, {
+			children: /* @__PURE__ */ (0, X.jsx)(ue, {
 				className: "size-5",
 				"aria-hidden": !0
 			})
-		}) }), /* @__PURE__ */ (0, X.jsx)(ve, {
+		}) }), /* @__PURE__ */ (0, X.jsx)(ge, {
 			size: "md",
 			children: t
 		})]
 	}));
 }
-function Te({ stat: e }) {
-	return k()(/* @__PURE__ */ (0, X.jsxs)("section", {
+function Ce({ stat: e }) {
+	return A()(/* @__PURE__ */ (0, X.jsxs)("section", {
 		className: "flex h-[132px] min-w-0 flex-col items-start justify-between rounded-2xl bg-background-secondary-default p-4",
 		children: [/* @__PURE__ */ (0, X.jsx)("span", {
 			className: "flex items-center rounded-md bg-stat-card-icon-background p-1.5",
@@ -403,19 +403,19 @@ function Te({ stat: e }) {
 		})]
 	}));
 }
-function Ee({ stat: e }) {
-	return k()(/* @__PURE__ */ (0, X.jsxs)("section", {
+function we({ stat: e }) {
+	return A()(/* @__PURE__ */ (0, X.jsxs)("section", {
 		className: "flex min-w-0 flex-col rounded-2xl bg-background-secondary-default p-2",
 		children: [
 			/* @__PURE__ */ (0, X.jsxs)("div", {
 				className: "flex w-full items-start justify-between gap-2.5 p-2",
 				children: [/* @__PURE__ */ (0, X.jsx)("span", {
-					className: D("flex size-10 shrink-0 items-center justify-center rounded-2lg bg-linear-to-b", Q[e.tone ?? "blue"]),
+					className: T("flex size-10 shrink-0 items-center justify-center rounded-2lg bg-linear-to-b", be[e.tone ?? "blue"]),
 					children: /* @__PURE__ */ (0, X.jsx)(e.icon, {
 						className: "size-5 shrink-0 text-white",
 						"aria-hidden": !0
 					})
-				}), e.hint && /* @__PURE__ */ (0, X.jsx)(we, {
+				}), e.hint && /* @__PURE__ */ (0, X.jsx)(Se, {
 					label: e.label,
 					hint: e.hint
 				})]
@@ -435,7 +435,7 @@ function Ee({ stat: e }) {
 				children: [/* @__PURE__ */ (0, X.jsx)("p", {
 					className: "truncate text-body-regular text-text-secondary",
 					children: e.caption ?? "From last month"
-				}), /* @__PURE__ */ (0, X.jsx)(Ce, {
+				}), /* @__PURE__ */ (0, X.jsx)(Q, {
 					delta: e.delta,
 					deltaColor: e.deltaColor
 				})]
@@ -443,11 +443,11 @@ function Ee({ stat: e }) {
 		]
 	}));
 }
-function De({ variant: e = "plain", stats: t, count: n, columns: r = 4, className: i } = {}) {
-	let a = k(), o = t ?? (e === "footer" ? xe : be);
+function Te({ variant: e = "plain", stats: t, count: n, columns: r = 4, className: i } = {}) {
+	let a = A(), o = t ?? (e === "footer" ? ye : ve);
 	return a(/* @__PURE__ */ (0, X.jsx)("div", {
-		className: D("grid w-full gap-4", r === 1 ? "grid-cols-1" : e === "footer" ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2", r === 4 && (e === "footer" ? "xl:grid-cols-4" : "lg:grid-cols-4"), i),
-		children: o.slice(0, n ?? o.length).map((t) => e === "footer" ? /* @__PURE__ */ (0, X.jsx)(Ee, { stat: t }, t.label) : /* @__PURE__ */ (0, X.jsx)(Te, { stat: t }, t.label))
+		className: T("grid w-full gap-4", r === 1 ? "grid-cols-1" : e === "footer" ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2", r === 4 && (e === "footer" ? "xl:grid-cols-4" : "lg:grid-cols-4"), i),
+		children: o.slice(0, n ?? o.length).map((t) => e === "footer" ? /* @__PURE__ */ (0, X.jsx)(we, { stat: t }, t.label) : /* @__PURE__ */ (0, X.jsx)(Ce, { stat: t }, t.label))
 	}));
 }
 // src/react/components/snapshot-stat.tsx
@@ -455,32 +455,35 @@ var $ = [
 	"blue",
 	"purple",
 	"emerald",
-	"orange"
+	"orange",
+	"sky"
 ];
-function Oe({ label: e, icon: t, figure: n, meta: r = "", hint: i, accent: a = 0, children: o }) {
+function Ee(e) {
+	let t = 0;
+	for (let n of e) t += /[　-鿿가-힯＀-￯]/.test(n) ? 1.05 : n === " " || n === "," ? .3 : .66;
+	return Math.max(t, 1);
+}
+function De({ label: e, icon: t, figure: n, meta: r = "", accent: i = 0, children: a }) {
 	return /* @__PURE__ */ (0, X.jsxs)("div", {
 		"data-snapshot-stat": "",
 		"data-has-caption": !!r || void 0,
-		children: [/* @__PURE__ */ (0, X.jsx)(ne, {
-			translate: (t) => t === `About ${e}` ? ue("shell:snapshotStat.about", { label: e }) : t,
-			children: /* @__PURE__ */ (0, X.jsx)(De, {
-				variant: "footer",
-				columns: 1,
-				className: "inline-grid h-full min-w-0",
-				stats: [{
-					icon: t,
-					label: e,
-					value: n,
-					caption: r,
-					hint: i,
-					tone: $[a % $.length],
-					delta: "",
-					deltaColor: "neutral"
-				}]
-			})
-		}), o]
+		style: { "--figure-em": Ee(n) },
+		children: [/* @__PURE__ */ (0, X.jsx)(Te, {
+			variant: "footer",
+			columns: 1,
+			className: "inline-grid h-full min-w-0",
+			stats: [{
+				icon: t,
+				label: e,
+				value: n,
+				caption: r,
+				tone: $[i % $.length],
+				delta: "",
+				deltaColor: "neutral"
+			}]
+		}), a]
 	});
 }
-export { Oe as SnapshotStat };
+export { De as SnapshotStat };
 
-//# debugId=8ad9b5ea-7f36-4b73-877e-4574c6e5f7e3
+//# debugId=27332d45-66b8-4448-84ae-0897d5833f45

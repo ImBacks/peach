@@ -403,6 +403,19 @@ describe('换筛选与视图', () => {
     expect(page.host.querySelector('[data-related-performer="河北彩花"]')).not.toBeNull();
   });
 
+  it('片商资料卡上的厂牌计数可点，从作品视图切回名册', async () => {
+    const page = await open({
+      entity: entity({ kind: 'studio', canonical_name: 'S1', labels: [{ k: 'S1 NO.1 STYLE', n: 40 }, { k: 'S1 GIRLS', n: 8 }] }),
+    }, { kind: 'studio', name: 'S1' });
+    await click(page.props.hosts.filter.querySelector('[data-media-view="videos"]'));
+    expect(pressedView(page.props)).toBe('videos');
+    const count = page.host.querySelector('[data-hero-roster]')!;
+    expect(count.getAttribute('aria-label')).toBe('查看旗下 2 个厂牌');
+    await click(count);
+    expect(pressedView(page.props)).toBe('people');
+    expect(readout(page.props)).toBe('厂牌 · 2');
+  });
+
   it('只有一类东西时不出视图键', async () => {
     const page = await open();
     expect(page.props.hosts.filter.querySelector('[data-media-view]')).toBeNull();

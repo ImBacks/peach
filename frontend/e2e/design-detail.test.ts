@@ -418,24 +418,24 @@ describe('设计决定：关注详情、作品详情、播放器与侧栏', () =
     }
   });
 
-  it('作品详情队列与说明块：版次徽章和标题同一行、不斜体；脱盘说明块铺满播放器格', { timeout: 60_000 }, async () => {
+  it('作品详情队列与说明块：标题独占第一行，版次徽章排在下一行、不斜体不压缩；脱盘说明块铺满播放器格', { timeout: 60_000 }, async () => {
     const editions = await openItemPage(browser, `/assets/${ITEM.edition}?editions=${ITEM.edition}`, DESKTOP,
       { ready: '#stage [data-queue-edition]' });
     try {
       const shown = await editions.page.evaluate(() => {
         const badge = document.querySelector('#stage [data-queue-edition]')!;
-        const head = badge.parentElement!;
-        const name = head.querySelector('b')!.getBoundingClientRect();
+        const meta = badge.parentElement!;
+        const title = meta.parentElement!.querySelector('[data-queue-head] b')!.getBoundingClientRect();
         const box = badge.getBoundingClientRect();
         return {
-          head: [getComputedStyle(head).display, getComputedStyle(head).flexDirection],
-          badge: [getComputedStyle(badge).fontStyle, getComputedStyle(badge).flexShrink, getComputedStyle(badge).maxWidth],
-          sameRow: box.top < name.bottom && box.bottom > name.top,
+          meta: [meta.matches('[data-queue-meta]'), getComputedStyle(meta).display, getComputedStyle(meta).flexDirection],
+          badge: [getComputedStyle(badge).fontStyle, getComputedStyle(badge).flexShrink],
+          below: box.top >= title.bottom - 1,
           heading: getComputedStyle(document.querySelector('#stage [data-mix-queue-head] h2')!).fontWeight,
         };
       });
-      assert.deepEqual(shown, { head: ['flex', 'row'], badge: ['normal', '1', '50%'], sameRow: true, heading: '600' },
-        '`<i>` 默认斜体，徽章不是强调语气；长版次字样最多占一半宽，番号不被挤没');
+      assert.deepEqual(shown, { meta: [true, 'flex', 'row'], badge: ['normal', '0'], below: true, heading: '600' },
+        '`<i>` 默认斜体，徽章不是强调语气；徽章放在标题下一行，番号与标题独占一行不被挤没');
       /* 队列头的按钮是关闭一类的操作，走控件圆角，不是圆形标签。 */
       const head = await editions.page.evaluate(() => {
         const button = document.querySelector('#stage [data-mix-queue-head] button')!;

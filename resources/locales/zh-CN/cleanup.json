@@ -271,12 +271,13 @@
   },
   "overview": {
     "deletionSection": "清理与删除",
-    "duplicateGroups": "{{count, number}} 组 · {{files}} 个文件",
+    "duplicateFiles": "{{files}} 个文件",
+    "duplicateGroups": "{{count, number}} 组",
     "duplicates": "重复文件",
     "hdUpgrades": "高清版",
     "junkExcluded": "已忽略 {{count, number}}",
     "junkFiles": "垃圾文件",
-    "junkUndecided": "{{count, number}} 个待判断",
+    "junkUndecided": "{{count, number}} 个",
     "loadFailed": "读取失败",
     "loading": "正在读取…",
     "maintenanceSection": "整理与维护",
@@ -285,12 +286,12 @@
     "reclaimable": "可回收 {{size}}",
     "review": "人工复核",
     "reviewOther": "其余 {{count, number}}",
-    "reviewPending": "{{count, number}} 条待复核",
+    "reviewPending": "{{count, number}} 条",
     "trash": "回收站",
-    "trashCount": "{{count, number}} 项在回收站",
+    "trashCount": "{{count, number}} 项",
     "trashEmptyHint": "查看和还原已移入回收站的内容",
     "trashSize": "占用 {{size}}",
-    "upgradesPending": "{{count, number}} 个待升级"
+    "upgradesPending": "{{count, number}} 个"
   },
   "performerDelete": {
     "bodyExamples": "涉及：{{examples}}。",

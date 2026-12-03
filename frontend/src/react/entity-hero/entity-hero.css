@@ -186,6 +186,16 @@
   cursor: pointer;
 }
 .peach-react [data-entity-alias] a:hover { color: var(--ink); }
+/* 名册计数切的是本页视图，用按钮；字色与悬停同站内去处，数字仍是墨色加粗。 */
+.peach-react [data-hero-roster] {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tungsten);
+  font: inherit;
+  cursor: pointer;
+}
+.peach-react [data-hero-roster][data-hovered] { color: var(--ink); }
 
 /* ── 「+N」与它的浮层 ── */
 .peach-react [data-hero-more] {

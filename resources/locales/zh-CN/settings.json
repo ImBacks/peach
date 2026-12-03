@@ -1651,6 +1651,7 @@
     "otherFiles": "其他文件",
     "peachData": "Peach 数据",
     "rest": "其余",
+    "showCategory": "{{category}} {{size}}，查看这一类明细",
     "systemDrive": "（系统盘）",
     "underTenthPercent": "不到 0.1%"
   },

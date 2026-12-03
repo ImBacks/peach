@@ -12,7 +12,7 @@ import { ActivityMotion } from '../components/activity-motion';
  * 分析范围作为查询键。切换时保留范围选择与操作控件，读数按选中的范围显示。
  * 「读取浏览器历史」是后台任务，关掉页面照样在跑。首屏读到的旧终态不冒充新结果：只有本次
  * 点过读取、或者本次亲眼见过它在跑，终态才发回执并让 dashboard 重取（ADR-0031）。 */
-import { tasteSkeleton } from '../../management-skeletons';
+import { tasteMetricsSkeleton, tasteSkeleton } from '../../management-skeletons';
 import { createContext, useContext, useRef, useState, type ReactNode } from 'react';
 import { ImageWithFallback } from '../components/image-with-fallback';
 import type { ChangeEvent } from 'react';
@@ -23,7 +23,7 @@ import {
 } from '@remixicon/react';
 import { DeleteIcon } from '../components/action-icons';
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
-import { Popover, Tab, TabPanel, Tabs } from 'react-aria-components';
+import { Button as AriaButton, Popover, Tab, TabPanel, Tabs } from 'react-aria-components';
 import { MenuDialog as Dialog } from '../components/menu-dialog';
 
 import { avatarInner } from '@peach/card-art';
@@ -50,7 +50,7 @@ import { Note } from '../components/note';
 import { Page } from '../components/page';
 import { Progress } from '../components/progress';
 import { SEGMENT, SEGMENTED_TRACK, SegmentedTabList as TabList } from '../components/segmented';
-import { STAT_STRIP } from '../components/stat-card';
+import { STAT_STRIP, StatButton } from '../components/stat-card';
 import { queryClient } from '../query';
 import { Disclosure } from '../settings/section';
 import { busyProps } from '../settings/use-action';
@@ -109,11 +109,34 @@ function TasteRecordActions() {
   return useContext(TasteEmptyAction);
 }
 
-/** 一格读数：一个名字、一个大数、一句它的来历。和统计页的读数卡是同一张卡。 */
-function SummaryCard({ icon: Icon, term, figure, detail, detailTitle, accent }:
-{ icon: Glyph; term: string; figure: string; detail?: string; detailTitle?: string; accent: number }) {
-  return <SnapshotStat icon={Icon} label={term} figure={figure} accent={accent} meta={detail}
-    hint={detailTitle && detailTitle !== detail ? detailTitle : undefined} />;
+/** 一格读数：一个名字、一个大数、一句它的来历。和统计页的读数卡是同一张卡。来历就写在卡底，
+ *  不另挂 (i)：一排里只有一张带图标、说的又是卡底那句的完整版，读起来像少挂了三个。
+ *  本页下面有对应明细的卡带 `onOpen`：整张卡是按键，点了滚到那块明细。 */
+function SummaryCard({ icon: Icon, term, figure, detail, accent, onOpen }:
+{ icon: Glyph; term: string; figure: string; detail?: string; accent: number; onOpen?: () => void }) {
+  const stat = <SnapshotStat icon={Icon} label={term} figure={figure} accent={accent} meta={detail} />;
+  return onOpen
+    ? <StatButton onPress={onOpen}>{stat}</StatButton>
+    : stat;
+}
+
+/** 读数卡对应的明细块。`scroll-mt` 让出顶栏；可聚焦是为了键盘用户点了卡之后焦点跟过去。 */
+const DETAIL_TARGET = 'scroll-mt-20 outline-none';
+
+/** 滚到本页某块明细并把焦点交给它。偏好减少动效时直接跳。 */
+function openDetail(id: string) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+}
+
+/** 读数卡说明条里的「甲、乙、丙」。大数是总个数，只写第一名会被读成「只有这一个」，
+ *  所以列前三名；放不下由说明条按单行截断。 */
+function topNames(rows: { name: string }[]): string {
+  return rows.slice(0, 3).map(row => row.name).filter(Boolean).join(t('shell:format.listSeparator'));
 }
 
 /** 站点圆标：先垫首字母，服务端那枚圆标叠上去；取不到就把 `<img>` 摘掉，露出首字母。
@@ -212,15 +235,19 @@ function RankList({ rows, kind, visual, empty, onSignal }: RankListProps) {
 
 /** 一侧证据的维度面板。页签走 React Aria，切的是同一块地方的几层名次。 */
 function DimensionPanels(
-  { label, panels, onSignal }:
+  { label, panels, onSignal, id, selected, onSelect }:
   {
     label: string;
     panels: { id: string; name: string; props: Omit<RankListProps, 'onSignal'> }[];
+    /** 读数卡跳过来时用：块的 id，以及受控的当前页签。 */
+    id?: string; selected?: string; onSelect?: (key: string) => void;
   } & Pick<TasteProps, 'onSignal'>,
 ) {
   return (
     /* 旧 `.insightpanel`：一张 16px 的填充卡，页签是卡内顶上那条分段控件。 */
-    <Tabs className={`${cardClass({ padding: 'none' })} flex flex-col`}>
+    <Tabs id={id} selectedKey={selected}
+      onSelectionChange={onSelect ? (key) => onSelect(String(key)) : undefined}
+      className={cx(cardClass({ padding: 'none' }), 'flex flex-col', id && DETAIL_TARGET)}>
       <div className="px-4 pt-3">
         <TabList aria-label={label} className={SEGMENTED_TRACK}>
           {panels.map((panel) => <Tab key={panel.id} id={panel.id} className={SEGMENT}>{panel.name}</Tab>)}
@@ -266,7 +293,21 @@ function AnalysisCard({ data, onSignal, navigate }:
           {analysis.points.map((point) => (
             <div key={point.label} className={`flex min-w-0 flex-col gap-1 ${TILE}`}>
               <span className="text-caption-1-regular text-text-secondary">{codedText(point, 'label')}</span>
-              <b className="text-body-2-medium break-words text-text-primary">{codedText(point, 'text')}</b>
+              {/* 带结构化标签的那条逐个画成可点的标签，点了按这个标签去馆藏。外观是作品卡与 JAV 表格
+                  共用的那枚标签（`data-media-tag`），次数跟在名字后面，字色同标签云的计数。 */}
+              {point.items?.length
+                ? <ul className="flex flex-wrap gap-1.5" aria-label={codedText(point, 'label')}>
+                    {point.items.map((item) => (
+                      <li key={item.name} className="min-w-0">
+                        <AriaButton data-media-tag="" data-tag={item.name}
+                          aria-label={t('manage:taste.openPreferredTag', { tag: item.name, count: item.count })}
+                          onPress={() => onSignal('tag', item.name)}>
+                          {item.name}<span className="ms-1 tabular-nums opacity-60">{item.count.toLocaleString()}</span>
+                        </AriaButton>
+                      </li>
+                    ))}
+                  </ul>
+                : <span className="text-body-2-regular break-words text-text-primary">{codedText(point, 'text')}</span>}
             </div>
           ))}
         </div>
@@ -413,6 +454,7 @@ export function TastePage(props: TasteProps) {
   const { onSignal, navigate, toast, onboarding } = props;
   const [range, setRange] = useState(DEFAULT_WINDOW);
   const [evidence, setEvidence] = useState('browser');
+  const [browserPanel, setBrowserPanel] = useState('tags');
   const file = useRef<HTMLInputElement>(null);
   const bookmarkFile = useRef<HTMLInputElement>(null);
 
@@ -554,25 +596,28 @@ export function TastePage(props: TasteProps) {
           {outcome?.warnings?.length ? <Note tone="warning">{serverLabelList(outcome.warnings, outcome.warning_codes, outcome.warning_params).join(t('shell:format.semicolonSeparator'))}</Note> : null}
         </div>
         {taste.isPlaceholderData ? <TabPanel id={evidence}>
-          <div role="status" aria-label={t('shell:spinner.loading')} aria-busy="true" className={STAT_STRIP}>
-            {[0, 1, 2, 3].map(key => <div key={key} aria-hidden="true" className="skeleton-sheen h-28 rounded-2xl" />)}
-          </div>
+          {/* 换范围时的占位和真卡同一副盒子（首屏骨架也是这一份），数据到了不跳高度。 */}
+          <div role="status" aria-label={t('shell:spinner.loading')} aria-busy="true" className={STAT_STRIP}
+            dangerouslySetInnerHTML={{ __html: tasteMetricsSkeleton(evidence === 'peach' ? 'peach' : 'browser') }} />
         </TabPanel> : <>
         <TabPanel id="browser" className="flex flex-col gap-5">
           <div className={STAT_STRIP}>
             <SummaryCard accent={0} icon={RiHistoryLine} term={t('manage:tasteSkeleton.browsingHistory')}
               figure={Number(summary.history_visits || 0).toLocaleString()}
-              detail={historySpan(summary)} detailTitle={summary.range_start && summary.range_end ? `${tasteDate(summary.range_start)}—${tasteDate(summary.range_end)}` : undefined} />
+              detail={historySpan(summary)} onOpen={() => openDetail('taste-browser-activity')} />
             <SummaryCard accent={1} icon={RiPriceTag3Line} term={t('manage:tasteSkeleton.tasteDimensions')}
-              figure={categories.length.toLocaleString()} detail={categories[0]?.name || t('manage:taste.noTopDimension')} />
+              figure={categories.length.toLocaleString()} detail={topNames(categories) || t('manage:taste.noTopDimension')}
+              onOpen={() => openDetail('taste-browser-profile')} />
             <SummaryCard accent={2} icon={RiSearchLine} term={t('manage:tasteSkeleton.browsingLeads')}
-              figure={gaps.length.toLocaleString()} detail={gaps[0]?.name || t('manage:taste.noBrowsingLeads')} />
+              figure={gaps.length.toLocaleString()} detail={topNames(gaps) || t('manage:taste.noBrowsingLeads')}
+              onOpen={() => { setBrowserPanel('gaps'); openDetail('taste-browser-dimensions') }} />
             <SummaryCard accent={3} icon={RiBookmarkLine} term={t('manage:taste.bookmarks')}
               figure={Number(summary.bookmarks || 0).toLocaleString()}
-              detail={t('manage:taste.privateExports', { count: Number(storage.exports || 0), size: fmtSize(storage.bytes || 0) })} />
+              detail={t('manage:taste.privateExports', { count: Number(storage.exports || 0), size: fmtSize(storage.bytes || 0) })}
+              onOpen={() => openDetail('taste-sources')} />
           </div>
           {/* 维度不足三个画不成雷达：左栏只留标题与更新时间，排行条占满整张卡。 */}
-          <section className={radar ? `${CARD} md:flex-row md:gap-6` : CARD} aria-label={t('manage:taste.browsingProfile')}>
+          <section id="taste-browser-profile" className={cx(radar ? `${CARD} md:flex-row md:gap-6` : CARD, DETAIL_TARGET)} aria-label={t('manage:taste.browsingProfile')}>
             <div className={radar
               ? 'flex shrink-0 flex-col gap-2 pb-5 md:w-80 md:pr-6 md:pb-0'
               : 'flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1'}>
@@ -590,11 +635,14 @@ export function TastePage(props: TasteProps) {
                   actions={<TasteRecordActions />}>{NO_CATEGORY_HINT}</EmptyState>}
             </div>
           </section>
-          <ActivityHeat activity={data.activity} title={t('manage:taste.browsingActivity')} dailyTitle={t('manage:taste.dailyActivity')}
-            words={{ unit: (count) => t('manage:taste.siteVisitsUnit', { count }), series: t('manage:taste.visitsSeries'), cell: (count) => t('manage:taste.visitsCell', { count }) }} tone={4}
-            empty={t('manage:taste.noVisitsHint')} />
+          <div id="taste-browser-activity" className={DETAIL_TARGET}>
+            <ActivityHeat activity={data.activity} title={t('manage:taste.browsingActivity')} dailyTitle={t('manage:taste.dailyActivity')}
+              words={{ unit: (count) => t('manage:taste.siteVisitsUnit', { count }), series: t('manage:taste.visitsSeries'), cell: (count) => t('manage:taste.visitsCell', { count }) }} tone={4}
+              empty={t('manage:taste.noVisitsHint')} />
+          </div>
           <CreatorSankey flows={data.creator_flows} />
           <DimensionPanels label={t('manage:taste.browserDimensions')} onSignal={onSignal}
+            id="taste-browser-dimensions" selected={browserPanel} onSelect={setBrowserPanel}
             panels={[
               { id: 'tags', name: t('manage:shared.tags'), props: { rows: rank.browser_tags || [], kind: 'tag', visual: 'none', empty: NO_BROWSER_TAG_HINT } },
               { id: 'creators', name: t('manage:shared.creators'), props: { rows: rank.browser_creators || [], kind: 'creator', visual: 'creator', empty: NO_BROWSER_CREATOR_HINT } },
@@ -607,12 +655,13 @@ export function TastePage(props: TasteProps) {
           <div className={STAT_STRIP}>
             <SummaryCard accent={0} icon={RiEyeLine} term={t('manage:taste.watchedInPeach')}
               figure={Number(summary.peach_items || 0).toLocaleString()}
-              detail={tasteHours(summary.peach_seconds || 0)} />
+              detail={tasteHours(summary.peach_seconds || 0)} onOpen={() => openDetail('taste-peach-viewing')} />
             <SummaryCard accent={1} icon={RiThumbUpLine} term={t('manage:shared.like')} figure={Number(summary.liked || 0).toLocaleString()} />
             <SummaryCard accent={2} icon={RiThumbDownLine} term={t('manage:taste.disliked')} figure={Number(summary.disliked || 0).toLocaleString()} />
-            <SummaryCard accent={3} icon={RiPriceTag3Line} term={t('manage:taste.tagged')} figure={tagged.toLocaleString()} />
+            <SummaryCard accent={3} icon={RiPriceTag3Line} term={t('manage:taste.tagged')} figure={tagged.toLocaleString()}
+              onOpen={() => openDetail('taste-peach-viewing')} />
           </div>
-          <section className={`${CARD} md:flex-row md:gap-6`} aria-label={t('manage:taste.peachViewing')}>
+          <section id="taste-peach-viewing" className={cx(`${CARD} md:flex-row md:gap-6`, DETAIL_TARGET)} aria-label={t('manage:taste.peachViewing')}>
             <div className="flex shrink-0 flex-col gap-0.5 pb-5 md:w-72 md:pr-6 md:pb-0">
               <span className="text-caption-1-regular text-text-secondary">{t('manage:taste.peachViewing')}</span>
               <b className="text-display-4-medium tabular-nums text-text-primary">
@@ -635,7 +684,9 @@ export function TastePage(props: TasteProps) {
         </>}
       </Tabs>
       <AnalysisCard data={data} onSignal={onSignal} navigate={navigate} />
-      <SourceList sources={data.sources || []} browsers={data.browsers || []} window={range} toast={toast} emptyActions={browserActions} />
+      <div id="taste-sources" className={DETAIL_TARGET}>
+        <SourceList sources={data.sources || []} browsers={data.browsers || []} window={range} toast={toast} emptyActions={browserActions} />
+      </div>
       </TasteEmptyAction>
     </Page>
   );

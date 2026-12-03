@@ -1,7 +1,4 @@
 {
-  "snapshotStat": {
-    "about": "About {{label}}"
-  },
   "fileTransfer": {
     "dropHere": "Drop a file here",
     "oneFile": "Choose one file",

@@ -37,12 +37,13 @@ import { StatusLabel } from '../components/status-label';
 import { Page } from '../components/page';
 import { Progress } from '../components/progress';
 import { SEGMENT, SEGMENTED_TRACK, SegmentedTabList } from '../components/segmented';
-import { StatCard, statCardClass, STAT_STRIP } from '../components/stat-card';
+import { statHostClass, STAT_STRIP } from '../components/stat-card';
+import { SnapshotStat } from '../components/snapshot-stat';
 import { RadialCard } from './radial-card';
 import { CoverageItems } from './coverage-items';
 import {
   bandRows, fetchStats, fmtCount, known, lengthRows, mediumRows, percentText, playedFor,
-  reachedShare, replayRows, STATS_KEY, watchedShare, watchNote, COVERAGE_LABELS, coverageRoute, statsPath,
+  reachedShare, replayRows, STATS_KEY, watchedShare, watchNote, COVERAGE_LABELS, catalogHref, coverageRoute, statsPath,
   type Attribution, type Count, type CoverageField, type RecentPlay, type StatsData, type StorageVolume, type TagSource, type TopTag,
 } from './stats';
 import { codedText } from '../../core/server-text';
@@ -78,15 +79,18 @@ const NO_REPLAY_HINT = t('manage:stats.noReplayHint');
 /** 进度条的读数：超出总数时按满格画，读屏值也不越过上限。 */
 const within = (value: number, max: number) => Math.min(Math.max(value, 0), max);
 
+const FACT = 'flex min-h-16 min-w-0 flex-col gap-1.5 rounded-2lg bg-background-primary-default p-3';
+const FACT_LINK = 'cursor-pointer outline-none hover:bg-card-hover focus-visible:ring-2 focus-visible:ring-border-focus-ring focus-visible:ring-offset-3';
+
 /** 一格事实：一个名字配一个数。面取浮层那一档（旧 `.insightfacts .kv` 的 `--surface`），
  *  比卡面亮一级。 */
-function Fact({ term, value }: { term: string; value: Count }) {
-  return (
-    <div className="flex min-h-16 min-w-0 flex-col gap-1.5 rounded-2lg bg-background-primary-default p-3">
-      <span className="text-caption-1-regular text-text-secondary">{term}</span>
-      <b className="text-title-3-medium tabular-nums text-text-primary">{fmtCount(value)}</b>
-    </div>
-  );
+function Fact({ term, value, href }: { term: string; value: Count; href?: string }) {
+  const body = <>
+    <span className="text-caption-1-regular text-text-secondary">{term}</span>
+    <b className="text-title-3-medium tabular-nums text-text-primary">{fmtCount(value)}</b>
+  </>;
+  /* 有去处的那几格（首页对应筛选、回收站）整格是链接，悬停与焦点环同可点的卡。 */
+  return href ? <a href={href} data-stat-fact="" className={`${FACT} ${FACT_LINK}`}>{body}</a> : <div className={FACT}>{body}</div>;
 }
 
 /** 一条带进度的覆盖率：读数、占比与那条条共用同一对分子分母。 */
@@ -157,13 +161,16 @@ function InventoryDetail({ data }: { data: StatsData } & StatsProps) {
     <div className="flex flex-col gap-5">
       <div className="inline-grid w-full gap-5 md:grid-cols-2">
         <RadialCard title={t('manage:stats.cloudAndLocal')} empty={NO_VIDEO_HINT} rows={data.by_loc.map((row) => (
-          { name: LOC[row.k] ?? row.k, value: row.videos, bytes: row.bytes, mark: MEDIA_SOURCE_ICONS[row.k] || 'database' }))} />
+          { name: LOC[row.k] ?? row.k, value: row.videos, bytes: row.bytes, mark: MEDIA_SOURCE_ICONS[row.k] || 'database',
+            href: catalogHref({ loc: row.k }) }))} />
         <RadialCard title={t('manage:shared.library')} empty={NO_LIBRARY_HINT} rows={data.by_library.map((row) => (
-          { name: row.name, value: row.videos, bytes: row.bytes, mark: MEDIA_SOURCE_ICONS[row.icon] || row.icon || 'database' }))} />
+          { name: row.name, value: row.videos, bytes: row.bytes, mark: MEDIA_SOURCE_ICONS[row.icon] || row.icon || 'database',
+            href: catalogHref({ column_filters: JSON.stringify({ library: [row.k] }) }) }))} />
       </div>
       <div className="inline-grid w-full gap-5 md:grid-cols-2 xl:grid-cols-3">
         <BarCard title={t('manage:shared.duration')} unit={VIDEO_UNIT} series={t('manage:processingTraffic.sourceVideos')} color={INVENTORY_COLOR}
-          rows={lengthRows(data.by_length)} empty={NO_LENGTH_HINT} />
+          rows={lengthRows(data.by_length).map((row, index) => ({ ...row, href: catalogHref({ len: data.by_length[index]!.k }) }))}
+          empty={NO_LENGTH_HINT} onOpen={shellNavigate} />
         <BarCard title={t('manage:shared.quality')} unit={VIDEO_UNIT} series={t('manage:processingTraffic.sourceVideos')} color={INVENTORY_COLOR}
           rows={bandRows(data.by_quality)} empty={NO_QUALITY_HINT} />
         <BarCard title={t('manage:stats.fileTypes')} unit={(count) => t('manage:stats.itemsUnit', { count })} series={t('manage:stats.itemsSeries')} color={INVENTORY_COLOR} layout="horizontal"
@@ -314,14 +321,14 @@ function TagSources({ sources, videos }: { sources: TagSource[]; videos: number 
   );
 }
 
-/** 一张既是读数也是页签的卡。选中态是换一档卡面再压一圈 2px 内描边，不靠加粗或换字色。 */
+/** 一张既是读数也是页签的卡。卡面与口味页同一张，选中态由页签宿主换一档面再压一圈 2px 描边。 */
 function MetricTab(
-  { id, label, figure, detail, icon: Icon, accent }:
+  { id, label, figure, detail, icon, accent }:
   { id: string; label: string; figure: string; detail: string; icon: typeof RiEyeLine; accent: number },
 ) {
   return (
-    <Tab id={id} className={statCardClass({ interactive: true, selectable: true })}>
-      <StatCard label={label} icon={Icon} accent={accent} figure={figure} footer={detail} />
+    <Tab id={id} data-stat-host="" className={statHostClass({ selectable: true })}>
+      <SnapshotStat label={label} icon={icon} accent={accent} figure={figure} meta={detail} />
     </Tab>
   );
 }
@@ -378,14 +385,14 @@ function StatsDashboard({ search, ...props }: StatsProps & { search: string }) {
         <TabPanel id="viewing" className="flex flex-col gap-5">
           <Detail headline={<Headline term={t('manage:stats.watchedTerm')} figure={fmtCount(consumption.played)} unit={t('manage:stats.videosWithPlays', { count: consumption.played ?? 0 })} />}>
             <div className="inline-grid w-full gap-3 sm:grid-cols-2">
-              <Fact term={t('manage:stats.watchedInCollection')} value={consumption.library_played} />
+              <Fact term={t('manage:stats.watchedInCollection')} value={consumption.library_played} href={catalogHref({ state: 'played' })} />
               <Fact term={t('manage:stats.watchedOnline')} value={consumption.online_played} />
               <Fact term={t('manage:stats.climaxCount')} value={consumption.o_total} />
               <Fact term={t('manage:stats.skimmed')} value={consumption.skimmed} />
-              <Fact term={t('manage:shared.like')} value={consumption.liked} />
-              <Fact term={t('manage:stats.disliked')} value={consumption.dislike} />
-              <Fact term={t('manage:stats.seenIt')} value={consumption.seen} />
-              <Fact term={t('manage:managePages.trash')} value={consumption.trash} />
+              <Fact term={t('manage:shared.like')} value={consumption.liked} href={catalogHref({ state: 'liked' })} />
+              <Fact term={t('manage:stats.disliked')} value={consumption.dislike} href={catalogHref({ state: 'dislike' })} />
+              <Fact term={t('manage:stats.seenIt')} value={consumption.seen} href={catalogHref({ state: 'seen' })} />
+              <Fact term={t('manage:managePages.trash')} value={consumption.trash} href="/trash" />
             </div>
           </Detail>
           <ViewingCharts data={data} />

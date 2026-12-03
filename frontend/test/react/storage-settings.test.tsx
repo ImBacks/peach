@@ -114,6 +114,27 @@ it('只对可清理类别显示勾选框，关注快照链接到专项清理，�
   expect(sentBody(all)).toEqual({ categories: ['backups', 'playback'] });
 });
 
+it('点图例的一项滚到同一类那一行并把焦点移过去，「其余」跳到其中第一类', async () => {
+  vi.stubGlobal('fetch', fetchMock(200, measured));
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: query.includes('reduce'), media: query, addEventListener() {}, removeEventListener() {},
+  }));
+  const host = await mount(<StorageSettings initial={measured} receipt={vi.fn()} />);
+  const legend = [...host.querySelectorAll<HTMLButtonElement>('ul[aria-label="图例"] button')];
+  const row = (key: string) => host.querySelector<HTMLElement>(`[data-category="${key}"]`)!;
+  const scrolled = { playback: vi.fn(), logs: vi.fn() };
+  row('playback').scrollIntoView = scrolled.playback;
+  row('logs').scrollIntoView = scrolled.logs;
+
+  await click(legend.find((button) => button.getAttribute('aria-label')!.startsWith('播放缓存 ')));
+  expect(scrolled.playback).toHaveBeenCalledWith({ behavior: 'auto', block: 'start' });
+  expect(document.activeElement).toBe(row('playback'));
+
+  await click(legend.find((button) => button.getAttribute('aria-label')!.startsWith('其余 ')));
+  expect(scrolled.logs).toHaveBeenCalledTimes(1);
+  expect(document.activeElement).toBe(row('logs'));
+});
+
 it('统计中按上次的文件数画进度，读数是已走过的文件与大小', async () => {
   vi.stubGlobal('fetch', fetchMock(200, measured));
   const measuring: StorageState = {

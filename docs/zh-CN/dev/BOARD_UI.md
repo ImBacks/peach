@@ -63,7 +63,7 @@
 | `Chip`；筛选条上的标签 | Chip、Badge | 原样（Chip）；自写（标签） | 已生效的筛选以详情面板标签为基底，带移除键：每一颗都要能就地撤掉，跨页面认得出是同一个词 | [页面对照](../../reference-snapshots/boardui-pages-measured.md) |
 | BoardUI `Avatar`；身份头像 | Avatar | 原样加暗色例外 | 无图头像底色不用上游暗色默认值，它与卡面同色 | [页面对照](../../reference-snapshots/boardui-pages-measured.md) |
 | 侧栏与切换器 | Sidebar | 改样式 | 数据库标识放进圆盘，悬停与展开态同一圈线；移动端使用遮罩 | [页面对照](../../reference-snapshots/boardui-pages-measured.md#排名列表批量条与侧栏切换器2026-09-08) |
-| `StatCard`、`PlainStat`、`SnapshotStat` | Stat Cards | 原样（静态读数）加 Peach 组合 | 口味汇总和资源同步使用页脚说明来源或范围。带操作的指标卡保留入口，没有历史对比时隐藏涨跌 | [页面对照](../../reference-snapshots/boardui-pages-measured.md#首页两排复核分页与数据管理页2026-09-09) |
+| `SnapshotStat`、`statHostClass` | Stat Cards | 原样（footer 档）加 Peach 宿主 | 口味、统计、数据管理、关注管理与资源同步共用同一张卡，卡底写来源或范围。有去处的卡整张可点（页签、入口、跳到本页明细或去对应页），点击、焦点和选中描边由宿主负责；大数按卡宽收字号；不挂 (i) 提示，没有历史对比时隐藏涨跌 | [页面对照](../../reference-snapshots/boardui-pages-measured.md#首页两排复核分页与数据管理页2026-09-09) |
 | `ExpandableRanking` 与排行条 | Bar List（Pro 未取得） | 自写 | 保留底部渐隐与展开高度过渡；直接显示终值，没有入场动画 | [页面对照](../../reference-snapshots/boardui-pages-measured.md) |
 | 统计与口味图表（径向、雷达、热力、流向） | Radial、Radar、Heatmap、Sankey（Pro 未取得） | 自写 | 依据公开文档实现，至少三个有效维度才绘制雷达；实现与依赖见 ORIGIN | [注册表记录](../../reference-snapshots/boardui-registry-measured.md#charts-公开行为) |
 | 目录树与面包屑 | Tree View、Breadcrumb、Direction | 原样 | 面包屑按钮走 Peach 导航；不引入 Next.js | [页面对照](../../reference-snapshots/boardui-pages-measured.md#目录浏览2026-10-17) |
