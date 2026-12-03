@@ -2469,6 +2469,9 @@
   "test_slots": {
     "waiting": "Waiting for machine-wide test slots (this run needs {{need}} of {{total}}{{place}}), queued in arrival order; holders are reported every minute",
     "holder": "slot {{slot}}: {{scope}}, pid {{pid}}, {{root}}, since {{since}}, running {{minutes}} min",
+    "reserved": "slot {{slot}}: held by the head of the queue until it has the rest ({{scope}}, pid {{pid}}, {{root}}, waiting {{minutes}} min)",
+    "borrowed": "slot {{slot}}: lent to backfill {{scope}}, pid {{pid}}, {{root}}, since {{since}}, running {{minutes}} min",
+    "estimateLeft": ", about {{minutes}} min left",
     "holdersUnknown": "holder details not available yet (just exited or not yet recorded)",
     "timedOut": "Waited {{minutes}} minutes and no machine-wide test slot came free; no tests were run.",
     "badCount": "{{variable}} must be a whole number of at least 1; got {{value}}",
