@@ -120,19 +120,19 @@ describe('Board 页面骨架', () => {
     expect(follow({ followTab: 'wants' }).querySelector('[data-section-items] [aria-selected=true]')?.textContent).toBe('关注列表');
     expect(follow({ followTab: 'nope' }).querySelector('[data-section-items] [aria-selected=true]')?.textContent).toBe('关注列表');
   });
-  it('关注骨架的工具行按 Board UI 最终变体画：检查全部是主按钮，视图切换是按版式选中的按钮组', () => {
+  it('关注骨架的工具行按 Board UI 最终变体画：检查全部是主按钮，视图切换是按版式选中的单选按钮组', () => {
     const toolbar = follow().querySelector('.ui-follow-skeleton-toolbar')!;
     const check = toolbar.querySelector('[data-follow-toolbar-actions] > button')!;
     expect(check.textContent).toBe('检查全部');
     expect(check.classList.contains('bg-button-primary')).toBe(true);
-    const group = [...toolbar.querySelectorAll('[data-button-group][role="group"] > button')];
+    const group = [...toolbar.querySelectorAll('[data-button-group][role="radiogroup"] > button')];
     expect(group.map((button) => button.querySelector('use')?.getAttribute('href'))).toEqual(['#i-layout-grid', '#i-table']);
-    expect(group.map((button) => button.getAttribute('aria-pressed'))).toEqual(['true', 'false']);
+    expect(group.map((button) => button.getAttribute('aria-checked'))).toEqual(['true', 'false']);
     expect(group.every((button) => button.classList.contains('bg-button-ghost-background'))).toBe(true);
     expect(toolbar.querySelector('button[aria-haspopup="listbox"]')?.textContent).toBe('排序检查时间');
     expect([...toolbar.querySelectorAll('button')].at(-1)?.textContent).toBe('全部收起');
     const tableGroup = follow({ followLayout: 'table' }).querySelectorAll('[data-button-group] > button');
-    expect([...tableGroup].map((button) => button.getAttribute('aria-pressed'))).toEqual(['false', 'true']);
+    expect([...tableGroup].map((button) => button.getAttribute('aria-checked'))).toEqual(['false', 'true']);
   });
   it('排序框与方向键跟着地址栏上的排序', () => {
     const toolbar = (options: Parameters<typeof boardPageSkeleton>[1]) =>

@@ -1,59 +1,59 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "89862f8a-9d4b-4cd4-8a4e-02cd0a3a3cf1", e._sentryDebugIdIdentifier = "sentry-dbid-89862f8a-9d4b-4cd4-8a4e-02cd0a3a3cf1");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "6c5096a2-9b42-4019-94a6-ffcdec1e1288", e._sentryDebugIdIdentifier = "sentry-dbid-6c5096a2-9b42-4019-94a6-ffcdec1e1288");
 	} catch {}
 })();
-import { $ea3928288112382f$export$439d29a4e110a164 as e, $fe21c36db05242bb$export$d7b12c4107be0d61 as t, Button as n, ButtonLink as r, Checkbox as i, CheckboxGlyph as a, Chip as o, CollapseChevron as s, CollapseRegion as c, DEFAULT_CATEGORY as l, DataTable as u, DataTableFooter as d, ENTITY_REVIEW_KINDS as ee, Ea as te, EmptyState as f, ExternalLink as ne, FIELDSET_FOOT as re, FilterGlassRows as p, FilterSearch as m, InputBase as h, LEGACY_AVATAR_IMG as g, LinkButton as _, Note as ie, OpenDetailsIcon as v, REVIEW_CATEGORIES as y, REVIEW_DECISION_LABELS as ae, REVIEW_KEY as b, REVIEW_LABELS as x, REVIEW_QUEUES as S, REVIEW_QUEUE_LABELS as C, RadioDot as w, RadioGroup as T, Select as E, SelectItem as D, SelectItemsIcon as O, SelectionActions as k, SelectionDock as A, SortableBoardTabs as oe, TextField as j, Wt as se, Xf as ce, Yt as M, __toESM as le, apiGet as N, apiSend as P, avatarInner as F, b1 as ue, busyProps as I, canApprove as de, cardClass as fe, codedText as pe, commonReviewSources as me, composingKey as he, currentReviewRow as ge, cx as L, decisionPayload as _e, decisionReceipt as ve, defaultChoice as ye, enterPageSelection as be, errorMessage as R, exitPageSelection as xe, fetchReview as Se, filterReviewRows as Ce, gB as we, groupReviewRows as Te, isReviewCategory as Ee, joinList as De, localTime as z, m7 as Oe, mirrorText as ke, pendingGenres as B, queryClient as Ae, quoted as V, recordGenre as je, reloadReview as Me, require_jsx_runtime as Ne, require_react as Pe, reviewGroupingOptions as Fe, reviewQueueData as Ie, reviewQueueOf as Le, reviewWindow as Re, rowEvidence as ze, rowFieldName as H, rowSelectionOperation as Be, rowSubject as U, rowTags as Ve, rowTitle as He, s7 as W, selectReviewRange as Ue, serverLabel as We, serverLabelList as Ge, settleReviewRows as Ke, submitDecision as qe, t as G, useMutation as Je, useNavigationOrder as Ye, useOverlayScrollbar as Xe, usePageSelection as Ze, useQuery as Qe, useRectangleSelection as $e, useViewGlide as et, useWorkContextMenu as tt } from "./peach-app.js";
-import { Page as nt } from "./peach-app.page-QAncjzM1.js";
-import { ComparisonText as K } from "./peach-app.comparison-text-CyF--PA8.js";
+import { $ea3928288112382f$export$439d29a4e110a164 as e, $fe21c36db05242bb$export$d7b12c4107be0d61 as t, Button as n, ButtonLink as r, Checkbox as i, CheckboxGlyph as a, Chip as o, CollapseChevron as s, CollapseRegion as c, DEFAULT_CATEGORY as l, DataTable as u, DataTableFooter as d, ENTITY_REVIEW_KINDS as ee, Ea as te, EmptyState as f, ExternalLink as ne, FIELDSET_FOOT as re, FilterGlassRows as p, FilterSearch as m, InputBase as h, LEGACY_AVATAR_IMG as g, LinkButton as _, Note as ie, OpenDetailsIcon as v, REVIEW_CATEGORIES as y, REVIEW_DECISION_LABELS as ae, REVIEW_KEY as b, REVIEW_LABELS as x, REVIEW_QUEUES as S, REVIEW_QUEUE_LABELS as C, RadioDot as w, RadioGroup as T, Select as E, SelectItem as D, SelectItemsIcon as O, SelectionActions as k, SelectionDock as A, SortableBoardTabs as oe, TextField as j, Wt as se, Xf as ce, Yt as M, __toESM as le, apiGet as N, apiSend as P, avatarInner as F, b1 as ue, busyProps as I, canApprove as de, cardClass as fe, codedText as pe, commonReviewSources as me, composingKey as he, currentReviewRow as ge, cx as L, decisionPayload as _e, decisionReceipt as ve, defaultChoice as ye, enterPageSelection as be, errorMessage as R, exitPageSelection as xe, fetchReview as Se, filterReviewRows as Ce, gB as we, groupReviewRows as Te, isReviewCategory as Ee, joinList as De, localTime as z, m7 as Oe, mirrorText as ke, pendingGenres as B, queryClient as Ae, quoted as V, radioGroupKeys as je, radioKey as Me, recordGenre as Ne, reloadReview as Pe, require_jsx_runtime as Fe, require_react as H, reviewGroupingOptions as Ie, reviewQueueData as Le, reviewQueueOf as Re, reviewWindow as ze, rowEvidence as Be, rowFieldName as U, rowSelectionOperation as Ve, rowSubject as He, rowTags as Ue, rowTitle as We, s7 as Ge, selectReviewRange as Ke, serverLabel as qe, serverLabelList as Je, settleReviewRows as Ye, submitDecision as Xe, t as W, useMutation as Ze, useNavigationOrder as Qe, useOverlayScrollbar as $e, usePageSelection as et, useQuery as tt, useRectangleSelection as nt, useViewGlide as rt, useWorkContextMenu as it } from "./peach-app.js";
+import { Page as at } from "./peach-app.page-QAncjzM1.js";
+import { ComparisonText as G } from "./peach-app.comparison-text-CyF--PA8.js";
 // src/react/review/auto-landings.ts
-var q = /* @__PURE__ */ le(Pe(), 1), rt = "/api/review/auto-landings", J = "/api/review/auto-landings/revert", it = ["review", "auto-landings"], Y = (e) => We(e.field_code ?? "", e.field), X = (e) => We(e.label_code ?? "", e.label), at = (e) => N(rt, e), ot = (e) => N(`${rt}?items=${encodeURIComponent(e.join("\n"))}`), st = (e, t) => P(J, {
+var K = /* @__PURE__ */ le(H(), 1), ot = "/api/review/auto-landings", st = "/api/review/auto-landings/revert", ct = ["review", "auto-landings"], q = (e) => qe(e.field_code ?? "", e.field), J = (e) => qe(e.label_code ?? "", e.label), lt = (e) => N(ot, e), Y = (e) => N(`${ot}?items=${encodeURIComponent(e.join("\n"))}`), X = (e, t) => P(st, {
 	items: e,
 	token: t
-}), Z = (e) => e.at === null ? "" : z((/* @__PURE__ */ new Date(e.at * 1e3)).toISOString()), Q = (e) => e.code || e.name || (e.asset_id ? `#${e.asset_id}` : G("manage:autoLandings.unknownVideo")), ct = (e) => e ? V(e) : G("manage:autoLandings.emptyValue"), lt = (e) => e.tags.length ? De(e.tags) : e.value, ut = (e) => e.tags.length ? G("manage:autoLandings.existingTagsKept") : G("manage:autoLandings.previousValue", { value: e.previous.length ? De(e.previous.map(ct)) : G("manage:autoLandings.emptyValue") });
-function dt(e) {
+}), ut = (e) => e.at === null ? "" : z((/* @__PURE__ */ new Date(e.at * 1e3)).toISOString()), Z = (e) => e.code || e.name || (e.asset_id ? `#${e.asset_id}` : W("manage:autoLandings.unknownVideo")), Q = (e) => e ? V(e) : W("manage:autoLandings.emptyValue"), dt = (e) => e.tags.length ? De(e.tags) : e.value, ft = (e) => e.tags.length ? W("manage:autoLandings.existingTagsKept") : W("manage:autoLandings.previousValue", { value: e.previous.length ? De(e.previous.map(Q)) : W("manage:autoLandings.emptyValue") });
+function pt(e) {
 	return [
-		...e.restores.map((e) => G("manage:autoLandings.previewRestore", {
-			video: Q(e),
-			field: Y(e),
-			current: ct(e.current),
-			previous: ct(e.previous)
+		...e.restores.map((e) => W("manage:autoLandings.previewRestore", {
+			video: Z(e),
+			field: q(e),
+			current: Q(e.current),
+			previous: Q(e.previous)
 		})),
-		...e.tags.map((e) => G("manage:autoLandings.previewRemoveTag", {
-			video: Q(e),
+		...e.tags.map((e) => W("manage:autoLandings.previewRemoveTag", {
+			video: Z(e),
 			tag: e.tag
 		})),
-		...e.changed.map((e) => e.gone ? G("manage:autoLandings.previewGone", {
-			video: Q(e),
-			field: Y(e)
-		}) : G("manage:autoLandings.previewEdited", {
-			video: Q(e),
-			field: Y(e)
+		...e.changed.map((e) => e.gone ? W("manage:autoLandings.previewGone", {
+			video: Z(e),
+			field: q(e)
+		}) : W("manage:autoLandings.previewEdited", {
+			video: Z(e),
+			field: q(e)
 		}))
 	];
 }
-function ft(e) {
-	let t = [e.restores.length ? G("manage:autoLandings.previewRestoreCount", { count: e.restores.length }) : "", e.tags.length ? G("manage:autoLandings.previewRemoveTags", { count: e.tags.length }) : ""].filter(Boolean);
+function mt(e) {
+	let t = [e.restores.length ? W("manage:autoLandings.previewRestoreCount", { count: e.restores.length }) : "", e.tags.length ? W("manage:autoLandings.previewRemoveTags", { count: e.tags.length }) : ""].filter(Boolean);
 	return [
-		t.length ? G("manage:autoLandings.previewRevert", {
+		t.length ? W("manage:autoLandings.previewRevert", {
 			count: e.decisions,
-			details: t.join(G("shell:format.clauseSeparator"))
-		}) : G("manage:autoLandings.previewRevertNothing", { count: e.decisions }),
-		e.changed.length ? G("manage:autoLandings.previewUnchanged", { count: e.changed.length }) : "",
-		G("manage:autoLandings.revertBackupNote")
-	].filter(Boolean).join(G("shell:format.sentenceGap"));
+			details: t.join(W("shell:format.clauseSeparator"))
+		}) : W("manage:autoLandings.previewRevertNothing", { count: e.decisions }),
+		e.changed.length ? W("manage:autoLandings.previewUnchanged", { count: e.changed.length }) : "",
+		W("manage:autoLandings.revertBackupNote")
+	].filter(Boolean).join(W("shell:format.sentenceGap"));
 }
-function pt(e) {
-	let t = [e.restored ? G("manage:autoLandings.resultRestoreCount", { count: e.restored }) : "", e.removed_tags ? G("manage:autoLandings.resultRemovedTags", { count: e.removed_tags }) : ""].filter(Boolean);
-	return t.length ? G("manage:autoLandings.resultSummaryDetails", {
+function ht(e) {
+	let t = [e.restored ? W("manage:autoLandings.resultRestoreCount", { count: e.restored }) : "", e.removed_tags ? W("manage:autoLandings.resultRemovedTags", { count: e.removed_tags }) : ""].filter(Boolean);
+	return t.length ? W("manage:autoLandings.resultSummaryDetails", {
 		count: e.decisions,
-		details: t.join(G("shell:format.clauseSeparator"))
-	}) : G("manage:autoLandings.resultSummary", { count: e.decisions });
+		details: t.join(W("shell:format.clauseSeparator"))
+	}) : W("manage:autoLandings.resultSummary", { count: e.decisions });
 }
 // src/react/review/auto-landings-card.tsx
-var $ = Ne(), mt = G("manage:autoLandings.description");
-function ht({ item: t, openItem: n }) {
+var $ = Fe(), gt = W("manage:autoLandings.description");
+function _t({ item: t, openItem: n }) {
 	let r = t.asset_id && !t.gone ? () => n(t.asset_id) : void 0;
 	return /* @__PURE__ */ (0, $.jsxs)("span", {
 		className: "flex min-w-0 items-center gap-3",
@@ -69,61 +69,61 @@ function ht({ item: t, openItem: n }) {
 				className: "size-full object-cover"
 			}) : /* @__PURE__ */ (0, $.jsx)("span", {
 				className: "text-caption-1-regular text-text-secondary",
-				children: G("manage:shared.noCover")
-			}), /* @__PURE__ */ (0, $.jsx)(e, { children: G("manage:autoLandings.openVideo", { name: Q(t) }) })]
+				children: W("manage:shared.noCover")
+			}), /* @__PURE__ */ (0, $.jsx)(e, { children: W("manage:autoLandings.openVideo", { name: Z(t) }) })]
 		}), /* @__PURE__ */ (0, $.jsxs)("span", {
 			className: "flex min-w-0 flex-1 flex-col gap-0.5",
 			children: [/* @__PURE__ */ (0, $.jsxs)("span", {
 				className: "truncate text-body-medium text-text-primary",
-				children: [Q(t), t.assets > 1 ? /* @__PURE__ */ (0, $.jsx)("small", {
+				children: [Z(t), t.assets > 1 ? /* @__PURE__ */ (0, $.jsx)("small", {
 					className: "ml-1 text-caption-1-regular text-text-secondary",
-					children: G("manage:autoLandings.fileCount", { count: t.assets })
+					children: W("manage:autoLandings.fileCount", { count: t.assets })
 				}) : null]
 			}), /* @__PURE__ */ (0, $.jsx)("small", {
 				title: t.name,
 				className: "truncate text-caption-1-regular text-text-secondary",
-				children: t.gone ? G("manage:autoLandings.videoGone") : t.name
+				children: t.gone ? W("manage:autoLandings.videoGone") : t.name
 			})]
 		})]
 	});
 }
-function gt({ item: e }) {
+function vt({ item: e }) {
 	return /* @__PURE__ */ (0, $.jsxs)("span", {
 		className: "flex min-w-0 flex-col gap-0.5",
 		children: [/* @__PURE__ */ (0, $.jsxs)("span", {
-			title: lt(e),
+			title: dt(e),
 			className: "truncate text-body-regular text-text-primary",
 			children: [/* @__PURE__ */ (0, $.jsx)("span", {
 				className: "text-text-secondary",
-				children: G("shell:format.labelPrefix", { label: Y(e) })
-			}), lt(e)]
+				children: W("shell:format.labelPrefix", { label: q(e) })
+			}), dt(e)]
 		}), /* @__PURE__ */ (0, $.jsx)("small", {
-			title: ut(e),
+			title: ft(e),
 			className: "truncate text-caption-1-regular text-text-secondary",
-			children: ut(e)
+			children: ft(e)
 		})]
 	});
 }
-function _t({ locked: e, openItem: t, toast: n }) {
-	let [r, i] = (0, q.useState)([]), [a, o] = (0, q.useState)(null), s = Qe({
-		queryKey: it,
-		queryFn: ({ signal: e }) => at(e)
+function yt({ locked: e, openItem: t, toast: n }) {
+	let [r, i] = (0, K.useState)([]), [a, o] = (0, K.useState)(null), s = tt({
+		queryKey: ct,
+		queryFn: ({ signal: e }) => lt(e)
 	}), c = s.data?.items ?? [], l = (e) => {
 		let t = null, n = null;
 		return {
 			key: "revert",
-			label: G("manage:autoLandings.revertSelected", { count: e }),
+			label: W("manage:autoLandings.revertSelected", { count: e }),
 			reversal: "irreversible",
-			confirm: async (e) => (t = await ot(e.map((e) => e.item_key)), {
-				title: G("manage:autoLandings.revertTitle"),
-				body: ft(t),
-				items: dt(t),
-				confirmLabel: G("manage:shared.revert")
+			confirm: async (e) => (t = await Y(e.map((e) => e.item_key)), {
+				title: W("manage:autoLandings.revertTitle"),
+				body: mt(t),
+				items: pt(t),
+				confirmLabel: W("manage:shared.revert")
 			}),
 			run: async () => {
-				n = await st(t.items, t.token), o(n), Ae.invalidateQueries({ queryKey: b });
+				n = await X(t.items, t.token), o(n), Ae.invalidateQueries({ queryKey: b });
 			},
-			receipt: () => n ? pt(n) : ""
+			receipt: () => n ? ht(n) : ""
 		};
 	}, d = {
 		receipt: n,
@@ -133,40 +133,40 @@ function _t({ locked: e, openItem: t, toast: n }) {
 	let ee = [
 		{
 			id: "work",
-			label: G("manage:shared.video"),
+			label: W("manage:shared.video"),
 			width: 300,
 			min: 240,
-			value: (e) => Q(e),
-			render: (e) => /* @__PURE__ */ (0, $.jsx)(ht, {
+			value: (e) => Z(e),
+			render: (e) => /* @__PURE__ */ (0, $.jsx)(_t, {
 				item: e,
 				openItem: t
 			})
 		},
 		{
 			id: "written",
-			label: G("manage:autoLandings.columnWritten"),
+			label: W("manage:autoLandings.columnWritten"),
 			width: 320,
 			min: 220,
-			value: (e) => `${Y(e)}${lt(e)}`,
-			filter: { values: Y },
-			render: (e) => /* @__PURE__ */ (0, $.jsx)(gt, { item: e })
+			value: (e) => `${q(e)}${dt(e)}`,
+			filter: { values: q },
+			render: (e) => /* @__PURE__ */ (0, $.jsx)(vt, { item: e })
 		},
 		{
 			id: "rule",
-			label: G("manage:autoLandings.columnRule"),
+			label: W("manage:autoLandings.columnRule"),
 			width: 142,
 			min: 100,
-			value: X,
-			filter: { values: X },
+			value: J,
+			filter: { values: J },
 			render: (e) => /* @__PURE__ */ (0, $.jsx)("span", {
-				title: X(e),
+				title: J(e),
 				className: "block truncate text-body-2-regular text-text-secondary",
-				children: X(e)
+				children: J(e)
 			})
 		},
 		{
 			id: "at",
-			label: G("manage:autoLandings.columnTime"),
+			label: W("manage:autoLandings.columnTime"),
 			width: 152,
 			min: 132,
 			value: (e) => e.at ?? 0,
@@ -177,7 +177,7 @@ function _t({ locked: e, openItem: t, toast: n }) {
 			render: (e) => /* @__PURE__ */ (0, $.jsx)("span", {
 				title: e.batch,
 				className: "whitespace-nowrap tabular-nums text-caption-1-regular text-text-secondary",
-				children: Z(e) || G("manage:autoLandings.timeUnknown")
+				children: ut(e) || W("manage:autoLandings.timeUnknown")
 			})
 		}
 	];
@@ -186,47 +186,47 @@ function _t({ locked: e, openItem: t, toast: n }) {
 		className: "flex flex-col gap-4",
 		children: [a ? /* @__PURE__ */ (0, $.jsxs)(ie, {
 			tone: "success",
-			title: pt(a),
+			title: ht(a),
 			children: [/* @__PURE__ */ (0, $.jsx)("p", {
 				className: "text-body-2-regular",
-				children: G("manage:autoLandings.backupDone", { path: a.backup })
+				children: W("manage:autoLandings.backupDone", { path: a.backup })
 			}), a.changed.length ? /* @__PURE__ */ (0, $.jsxs)("p", {
 				className: "flex flex-wrap items-center gap-x-2 gap-y-1 text-body-2-regular",
-				children: [G("manage:autoLandings.leftUnchanged", { count: a.changed.length }), a.changed.map((e) => e.gone ? /* @__PURE__ */ (0, $.jsx)("span", {
+				children: [W("manage:autoLandings.leftUnchanged", { count: a.changed.length }), a.changed.map((e) => e.gone ? /* @__PURE__ */ (0, $.jsx)("span", {
 					className: "text-text-secondary",
-					children: G("manage:autoLandings.deletedAsset", { id: e.asset_id })
+					children: W("manage:autoLandings.deletedAsset", { id: e.asset_id })
 				}, `${e.asset_id}:${e.field}`) : /* @__PURE__ */ (0, $.jsx)(_, {
 					size: "small",
 					onClick: () => t(e.asset_id),
-					children: Q(e)
+					children: Z(e)
 				}, `${e.asset_id}:${e.field}`))]
 			}) : null]
 		}) : null, s.isError ? /* @__PURE__ */ (0, $.jsx)(ie, {
 			tone: "error",
-			title: G("manage:autoLandings.loadFailed"),
+			title: W("manage:autoLandings.loadFailed"),
 			children: R(s.error)
 		}) : c.length ? /* @__PURE__ */ (0, $.jsx)(u, {
 			preferenceId: "auto-landings",
-			label: G("manage:autoLandings.title"),
+			label: W("manage:autoLandings.title"),
 			items: c,
 			columns: ee,
-			title: G("manage:autoLandings.title"),
+			title: W("manage:autoLandings.title"),
 			titleId: "auto-landings-title",
-			unit: G("manage:autoLandings.unit"),
-			description: mt,
+			unit: W("manage:autoLandings.unit"),
+			description: gt,
 			searchText: (e) => [
-				Q(e),
-				Y(e),
-				lt(e),
-				X(e)
+				Z(e),
+				q(e),
+				dt(e),
+				J(e)
 			].join(" "),
 			rowId: (e) => e.item_key,
-			rowLabel: (e) => `${Q(e)} ${Y(e)}`,
+			rowLabel: (e) => `${Z(e)} ${q(e)}`,
 			selected: r,
 			onSelected: i,
 			contextOperations: ({ asset_id: e, gone: n }) => e && !n ? [{
 				id: "open",
-				label: G("catalog:mediaActions.open"),
+				label: W("catalog:mediaActions.open"),
 				icon: v,
 				run: () => t(e)
 			}] : [],
@@ -237,7 +237,7 @@ function _t({ locked: e, openItem: t, toast: n }) {
 				disabled: e,
 				done: n,
 				rowAction: {
-					label: G("manage:shared.revert"),
+					label: W("manage:shared.revert"),
 					icon: ue
 				}
 			}]
@@ -245,9 +245,9 @@ function _t({ locked: e, openItem: t, toast: n }) {
 	});
 }
 // src/react/review/bulk-toolbar.tsx
-function vt(e) {
-	let { groupOptions: t, groupBy: r, onGroupBy: i, groups: a, filter: o, onFilter: s, pageKeys: c, allKeys: l = c, selected: u, onSelected: d, selectedRows: ee, metadata: te, busy: f, feedback: ne, onUnifySource: re, actions: h, queueView: g = "pending", queueCounts: _, onQueueChange: ie, locked: v, fields: y, fieldFilter: ae, onFieldFilter: b, search: x = "", onSearch: w } = e, T = c.length > 0 || !!w && !!x, k = c.filter((e) => u.has(e)), oe = k.length > 0 && k.length === c.length, j = l.length > c.length && l.every((e) => u.has(e)), se = me(ee), ce = te && ee.some((e) => (e.candidates?.length || 0) > 1), M = se.length ? G("manage:reviewToolbar.sourceForAll") : G("manage:reviewToolbar.noCommonSource"), le = (0, q.useRef)(null), N = (0, q.useRef)(null), P = (0, q.useRef)(null), [F, ue] = (0, q.useState)(!1), I = et(le, N, "[data-entity-state][aria-pressed=\"true\"]", g);
-	return (0, q.useLayoutEffect)(() => {
+function bt(e) {
+	let { groupOptions: t, groupBy: r, onGroupBy: i, groups: a, filter: o, onFilter: s, pageKeys: c, allKeys: l = c, selected: u, onSelected: d, selectedRows: ee, metadata: te, busy: f, feedback: ne, onUnifySource: re, actions: h, queueView: g = "pending", queueCounts: _, onQueueChange: ie, locked: v, fields: y, fieldFilter: ae, onFieldFilter: b, search: x = "", onSearch: w } = e, T = c.length > 0 || !!w && !!x, k = c.filter((e) => u.has(e)), oe = k.length > 0 && k.length === c.length, j = l.length > c.length && l.every((e) => u.has(e)), se = me(ee), ce = te && ee.some((e) => (e.candidates?.length || 0) > 1), M = se.length ? W("manage:reviewToolbar.sourceForAll") : W("manage:reviewToolbar.noCommonSource"), le = (0, K.useRef)(null), N = (0, K.useRef)(null), P = (0, K.useRef)(null), [F, ue] = (0, K.useState)(!1), I = rt(le, N, "[data-entity-state][aria-checked=\"true\"]", g);
+	return (0, K.useLayoutEffect)(() => {
 		let e = N.current, t = P.current, n = e?.parentElement, r = e?.closest("[data-review-filter]");
 		if (!e || !t || !n || !r) return;
 		let i = () => ue(t.offsetHeight > 0 && Math.abs(n.getBoundingClientRect().top - t.getBoundingClientRect().top) < 1), a = new ResizeObserver(i);
@@ -258,8 +258,8 @@ function vt(e) {
 		]) a.observe(n);
 		return i(), () => a.disconnect();
 	}, []), /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(p, {
-		label: G("manage:reviewToolbar.filters"),
-		topLabel: G("manage:reviewToolbar.processingStatus"),
+		label: W("manage:reviewToolbar.filters"),
+		topLabel: W("manage:reviewToolbar.processingStatus"),
 		attrs: { "data-review-filter": "" },
 		className: "mb-0 flex-row flex-wrap",
 		topClassName: "max-w-full flex-none",
@@ -272,16 +272,17 @@ function vt(e) {
 		}),
 		top: /* @__PURE__ */ (0, $.jsxs)("div", {
 			ref: N,
-			role: "group",
-			"aria-label": G("manage:reviewToolbar.reviewStatus"),
+			role: "radiogroup",
+			"aria-label": W("manage:reviewToolbar.reviewStatus"),
 			"data-entity-states": "",
 			onPointerLeave: I.leave,
+			onKeyDown: je,
 			children: [S.map((e) => /* @__PURE__ */ (0, $.jsxs)("button", {
 				type: "button",
 				"data-entity-state": e,
 				"data-entity-press": "",
 				disabled: f,
-				"aria-pressed": g === e,
+				...Me(g === e),
 				onPointerEnter: I.hover,
 				onClick: () => {
 					e !== g && ie(e);
@@ -308,17 +309,17 @@ function vt(e) {
 		}),
 		bottom: T ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [w ? /* @__PURE__ */ (0, $.jsx)(m, {
 			compact: !0,
-			label: G("manage:reviewPage.search"),
+			label: W("manage:reviewPage.search"),
 			value: x,
 			onQuery: w
 		}) : null, c.length ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
 			te && y.length ? /* @__PURE__ */ (0, $.jsxs)(E, {
-				"aria-label": G("manage:reviewToolbar.filterField"),
+				"aria-label": W("manage:reviewToolbar.filterField"),
 				size: "sm",
 				prefix: /* @__PURE__ */ (0, $.jsx)("span", {
 					"data-copy-key": "review.filter.field",
 					className: "pointer-events-auto",
-					children: G("manage:reviewToolbar.field")
+					children: W("manage:reviewToolbar.field")
 				}),
 				selectedKey: ae || "*",
 				isDisabled: f,
@@ -327,14 +328,14 @@ function vt(e) {
 				},
 				children: [/* @__PURE__ */ (0, $.jsx)(D, {
 					id: "*",
-					children: G("manage:shared.all")
+					children: W("manage:shared.all")
 				}), y.map((e) => /* @__PURE__ */ (0, $.jsx)(D, {
 					id: e.key,
 					children: `${e.title} · ${e.rows.length}`
 				}, e.key))]
 			}) : null,
 			/* @__PURE__ */ (0, $.jsx)(E, {
-				"aria-label": G("manage:reviewToolbar.groupBy"),
+				"aria-label": W("manage:reviewToolbar.groupBy"),
 				size: "sm",
 				selectedKey: r,
 				onSelectionChange: (e) => {
@@ -346,16 +347,16 @@ function vt(e) {
 				}, e))
 			}),
 			a.length > 1 ? /* @__PURE__ */ (0, $.jsxs)(E, {
-				"aria-label": G(r === "field" ? "manage:reviewToolbar.filterFieldGroup" : "manage:reviewToolbar.filterGroup"),
+				"aria-label": W(r === "field" ? "manage:reviewToolbar.filterFieldGroup" : "manage:reviewToolbar.filterGroup"),
 				size: "sm",
-				prefix: G("manage:reviewToolbar.group"),
+				prefix: W("manage:reviewToolbar.group"),
 				selectedKey: o || "*",
 				onSelectionChange: (e) => {
 					e !== null && s(String(e) === "*" ? "" : String(e));
 				},
 				children: [/* @__PURE__ */ (0, $.jsx)(D, {
 					id: "*",
-					children: G("manage:shared.all")
+					children: W("manage:shared.all")
 				}), a.map((e) => /* @__PURE__ */ (0, $.jsx)(D, {
 					id: e.key,
 					children: `${e.title} · ${e.rows.length}`
@@ -365,30 +366,29 @@ function vt(e) {
 				variant: "secondary",
 				size: "small",
 				leadingIcon: O,
-				"aria-pressed": oe,
 				disabled: f,
 				onClick: () => {
 					let e = new Set(u);
 					for (let t of c) oe ? e.delete(t) : e.add(t);
 					d(e);
 				},
-				children: G(oe ? "manage:reviewToolbar.clearSelection" : o ? "manage:reviewToolbar.selectGroup" : "manage:reviewToolbar.selectPage")
+				children: W(oe ? "manage:reviewToolbar.clearSelection" : o ? "manage:reviewToolbar.selectGroup" : "manage:reviewToolbar.selectPage")
 			}),
 			v || l.length <= c.length || j ? null : /* @__PURE__ */ (0, $.jsx)(n, {
 				variant: "secondary",
 				size: "small",
 				disabled: f,
 				onClick: () => d(/* @__PURE__ */ new Set([...u, ...l])),
-				children: G("manage:reviewToolbar.selectAll", { count: l.length })
+				children: W("manage:reviewToolbar.selectAll", { count: l.length })
 			})
 		] }) : null] }) : null
 	}), /* @__PURE__ */ (0, $.jsxs)(A, {
-		label: G("manage:reviewToolbar.selectedDock"),
+		label: W("manage:reviewToolbar.selectedDock"),
 		visible: !v && u.size > 0,
-		count: G("manage:reviewToolbar.selectedCount", { count: u.size }),
+		count: W("manage:reviewToolbar.selectedCount", { count: u.size }),
 		actions: h,
 		leading: ce && g !== "ignored" ? /* @__PURE__ */ (0, $.jsxs)(E, {
-			"aria-label": G("manage:reviewToolbar.sourceForAll"),
+			"aria-label": W("manage:reviewToolbar.sourceForAll"),
 			size: "sm",
 			selectedKey: "",
 			isDisabled: f || !se.length,
@@ -408,7 +408,7 @@ function vt(e) {
 			size: "small",
 			disabled: f,
 			onClick: xe,
-			children: G("manage:reviewToolbar.deselect")
+			children: W("manage:reviewToolbar.deselect")
 		}), ne ? /* @__PURE__ */ (0, $.jsx)("p", {
 			role: "status",
 			className: "w-full text-body-2-regular text-text-secondary",
@@ -417,7 +417,7 @@ function vt(e) {
 	})] });
 }
 // src/react/boardui/components/base/radio/radio-card.tsx
-function yt({ className: e, title: n, description: r, ref: i, ...a }) {
+function xt({ className: e, title: n, description: r, ref: i, ...a }) {
 	return /* @__PURE__ */ (0, $.jsx)(t, {
 		ref: i,
 		...a,
@@ -442,25 +442,25 @@ function yt({ className: e, title: n, description: r, ref: i, ...a }) {
 	});
 }
 // src/react/review/candidate-form.tsx
-var bt = {
-	title: G("manage:shared.title"),
-	original_title: G("manage:reviewCandidate.originalTitle"),
-	runtime: G("manage:reviewCandidate.sourceRuntime"),
-	director: G("manage:reviewCandidate.director"),
+var St = {
+	title: W("manage:shared.title"),
+	original_title: W("manage:reviewCandidate.originalTitle"),
+	runtime: W("manage:reviewCandidate.sourceRuntime"),
+	director: W("manage:reviewCandidate.director"),
 	label: "Label",
-	poster_url: G("manage:reviewCandidate.poster"),
-	cover_url: G("manage:shared.cover"),
-	screenshot_urls: G("manage:reviewCandidate.screenshots"),
-	trailer_url: G("manage:reviewCandidate.trailer")
-}, xt = "reviewgenretags";
-function St({ tags: e }) {
+	poster_url: W("manage:reviewCandidate.poster"),
+	cover_url: W("manage:shared.cover"),
+	screenshot_urls: W("manage:reviewCandidate.screenshots"),
+	trailer_url: W("manage:reviewCandidate.trailer")
+}, Ct = "reviewgenretags";
+function wt({ tags: e }) {
 	return e.length ? /* @__PURE__ */ (0, $.jsx)("datalist", {
-		id: xt,
+		id: Ct,
 		children: e.map((e) => /* @__PURE__ */ (0, $.jsx)("option", { value: e }, e))
 	}) : null;
 }
-function Ct({ candidate: e, row: t }) {
-	let [r, i] = (0, q.useState)(!1), a = (0, q.useId)(), o = Object.entries(e.catalog_evidence || {}).filter(([, e]) => e && e.display_value);
+function Tt({ candidate: e, row: t }) {
+	let [r, i] = (0, K.useState)(!1), a = (0, K.useId)(), o = Object.entries(e.catalog_evidence || {}).filter(([, e]) => e && e.display_value);
 	return o.length ? /* @__PURE__ */ (0, $.jsxs)("div", {
 		className: "min-w-0",
 		children: [/* @__PURE__ */ (0, $.jsxs)(n, {
@@ -469,11 +469,11 @@ function Ct({ candidate: e, row: t }) {
 			leadingIcon: s,
 			"aria-expanded": r,
 			"aria-controls": a,
-			"aria-label": G(r ? "manage:reviewCandidate.collapseEvidence" : "manage:reviewCandidate.expandEvidence", { source: e.source || G("manage:reviewCandidate.thisSource") }),
+			"aria-label": W(r ? "manage:reviewCandidate.collapseEvidence" : "manage:reviewCandidate.expandEvidence", { source: e.source || W("manage:reviewCandidate.thisSource") }),
 			onClick: () => i(!r),
 			children: [/* @__PURE__ */ (0, $.jsx)("span", {
 				"data-copy-key": "review.card.source_evidence",
-				children: G("manage:reviewCandidate.sourceEvidence")
+				children: W("manage:reviewCandidate.sourceEvidence")
 			}), ` · ${o.length}`]
 		}), /* @__PURE__ */ (0, $.jsx)(c, {
 			id: a,
@@ -485,16 +485,16 @@ function Ct({ candidate: e, row: t }) {
 					children: [
 						/* @__PURE__ */ (0, $.jsx)("dt", {
 							className: "text-caption-1-regular text-text-tertiary",
-							children: bt[n] || n
+							children: St[n] || n
 						}),
 						/* @__PURE__ */ (0, $.jsx)("dd", {
 							className: "min-w-0 text-body-2-regular break-words text-text-primary",
-							children: /* @__PURE__ */ (0, $.jsx)(K, {
+							children: /* @__PURE__ */ (0, $.jsx)(G, {
 								value: pe(r, "display_value"),
 								reference: n === t.field && t.current_value ? t.current_value : pe(t.candidates?.find((t) => t.candidate_key !== e.candidate_key && t.catalog_evidence?.[n]?.display_value)?.catalog_evidence?.[n], "display_value")
 							})
 						}),
-						Ge(r.warnings, r.warning_codes, r.warning_params).map((e) => /* @__PURE__ */ (0, $.jsx)("small", {
+						Je(r.warnings, r.warning_codes, r.warning_params).map((e) => /* @__PURE__ */ (0, $.jsx)("small", {
 							className: "w-full text-caption-1-regular text-status-yellow-text",
 							children: e
 						}, e))
@@ -504,26 +504,26 @@ function Ct({ candidate: e, row: t }) {
 		})]
 	}) : null;
 }
-function wt(e) {
+function Et(e) {
 	let t = e.content_id || e.provider_id;
-	return `${e.source || G("manage:reviewQueue.unspecifiedSource")}${e.official ? ` · ${G("manage:reviewCandidate.officialFirst")}` : ""}${t ? ` · ID ${t}` : ""}`;
+	return `${e.source || W("manage:reviewQueue.unspecifiedSource")}${e.official ? ` · ${W("manage:reviewCandidate.officialFirst")}` : ""}${t ? ` · ID ${t}` : ""}`;
 }
-function Tt({ candidate: e, reference: t }) {
+function Dt({ candidate: e, reference: t }) {
 	return /* @__PURE__ */ (0, $.jsxs)("span", {
 		className: "flex min-w-0 flex-col gap-2 whitespace-normal wrap-anywhere",
 		children: [/* @__PURE__ */ (0, $.jsx)("span", {
 			className: "text-body-regular text-text-primary",
-			children: /* @__PURE__ */ (0, $.jsx)(K, {
+			children: /* @__PURE__ */ (0, $.jsx)(G, {
 				value: e.display_value || "",
 				reference: t
 			})
-		}), Ge(e.warnings, e.warning_codes, e.warning_params).map((e) => /* @__PURE__ */ (0, $.jsx)("span", {
+		}), Je(e.warnings, e.warning_codes, e.warning_params).map((e) => /* @__PURE__ */ (0, $.jsx)("span", {
 			className: "text-body-2-regular text-status-yellow-text",
 			children: e
 		}, e))]
 	});
 }
-function Et({ row: e, fieldName: t, value: n, onChange: r, locked: i }) {
+function Ot({ row: e, fieldName: t, value: n, onChange: r, locked: i }) {
 	let a = e.candidates || [];
 	return a.length ? a.length === 1 ? /* @__PURE__ */ (0, $.jsxs)("div", {
 		className: "flex min-w-0 flex-col gap-2",
@@ -531,17 +531,17 @@ function Et({ row: e, fieldName: t, value: n, onChange: r, locked: i }) {
 			className: "flex min-w-0 flex-col gap-2 rounded-2lg bg-background-primary-default px-4 py-3",
 			children: [/* @__PURE__ */ (0, $.jsx)("p", {
 				className: "text-body-medium text-text-primary",
-				children: wt(a[0])
-			}), /* @__PURE__ */ (0, $.jsx)(Tt, {
+				children: Et(a[0])
+			}), /* @__PURE__ */ (0, $.jsx)(Dt, {
 				candidate: a[0],
 				reference: e.current_value || void 0
 			})]
-		}), /* @__PURE__ */ (0, $.jsx)(Ct, {
+		}), /* @__PURE__ */ (0, $.jsx)(Tt, {
 			candidate: a[0],
 			row: e
 		})]
 	}) : /* @__PURE__ */ (0, $.jsx)(T, {
-		"aria-label": G("manage:reviewCandidate.sourceFor", { field: t || G("manage:scanFetch.slowWhatMetadata") }),
+		"aria-label": W("manage:reviewCandidate.sourceFor", { field: t || W("manage:scanFetch.slowWhatMetadata") }),
 		value: n,
 		isDisabled: i,
 		onChange: r,
@@ -549,18 +549,18 @@ function Et({ row: e, fieldName: t, value: n, onChange: r, locked: i }) {
 			className: "flex min-w-0 flex-col gap-3",
 			children: a.map((t) => /* @__PURE__ */ (0, $.jsxs)("div", {
 				className: "flex min-w-0 flex-col gap-1",
-				children: [/* @__PURE__ */ (0, $.jsx)(yt, {
+				children: [/* @__PURE__ */ (0, $.jsx)(xt, {
 					value: t.candidate_key,
 					className: "relative items-start",
 					title: /* @__PURE__ */ (0, $.jsx)("span", {
-						title: wt(t),
-						children: wt(t)
+						title: Et(t),
+						children: Et(t)
 					}),
-					description: /* @__PURE__ */ (0, $.jsx)(Tt, {
+					description: /* @__PURE__ */ (0, $.jsx)(Dt, {
 						candidate: t,
 						reference: e.current_value || a.find((e) => e.candidate_key !== t.candidate_key)?.display_value
 					})
-				}), /* @__PURE__ */ (0, $.jsx)(Ct, {
+				}), /* @__PURE__ */ (0, $.jsx)(Tt, {
 					candidate: t,
 					row: e
 				})]
@@ -568,19 +568,19 @@ function Et({ row: e, fieldName: t, value: n, onChange: r, locked: i }) {
 		})
 	}) : null;
 }
-function Dt({ genre: e, tags: t, locked: r, toast: i }) {
-	let [a, o] = (0, q.useState)(""), [s, c] = (0, q.useState)(""), l = Je({
-		mutationFn: (t) => je(e, t),
+function kt({ genre: e, tags: t, locked: r, toast: i }) {
+	let [a, o] = (0, K.useState)(""), [s, c] = (0, K.useState)(""), l = Ze({
+		mutationFn: (t) => Ne(e, t),
 		onSuccess: async (t, n) => {
-			t.ok ? (i(n ? G("manage:reviewCandidate.mapped", {
+			t.ok ? (i(n ? W("manage:reviewCandidate.mapped", {
 				genre: e,
 				tag: n
-			}) : G("manage:reviewCandidate.markedNonContent", { genre: e })), await Me()) : c(t.error || G("manage:reviewCandidate.mapRejected"));
+			}) : W("manage:reviewCandidate.markedNonContent", { genre: e })), await Pe()) : c(t.error || W("manage:reviewCandidate.mapRejected"));
 		},
 		onError: (e) => c(R(e))
 	}), u = () => {
 		let e = a.trim();
-		e ? (c(""), l.mutate(e)) : c(G("manage:reviewCandidate.tagRequired"));
+		e ? (c(""), l.mutate(e)) : c(W("manage:reviewCandidate.tagRequired"));
 	};
 	return /* @__PURE__ */ (0, $.jsxs)("div", {
 		className: "flex flex-wrap items-center gap-2",
@@ -591,7 +591,7 @@ function Dt({ genre: e, tags: t, locked: r, toast: i }) {
 				children: e
 			}),
 			/* @__PURE__ */ (0, $.jsx)(j, {
-				"aria-label": G("manage:reviewCandidate.tagFor", { genre: e }),
+				"aria-label": W("manage:reviewCandidate.tagFor", { genre: e }),
 				value: a,
 				onChange: o,
 				maxLength: 40,
@@ -599,9 +599,9 @@ function Dt({ genre: e, tags: t, locked: r, toast: i }) {
 				className: "min-w-40 flex-1",
 				children: /* @__PURE__ */ (0, $.jsx)(h, {
 					size: "small",
-					list: t.length ? xt : void 0,
+					list: t.length ? Ct : void 0,
 					autoComplete: "off",
-					placeholder: G("manage:reviewCandidate.tagPlaceholder"),
+					placeholder: W("manage:reviewCandidate.tagPlaceholder"),
 					onKeyDown: (e) => {
 						e.key !== "Enter" || he(e.nativeEvent) || (e.preventDefault(), u());
 					}
@@ -612,7 +612,7 @@ function Dt({ genre: e, tags: t, locked: r, toast: i }) {
 				size: "small",
 				disabled: r || l.isPending,
 				onClick: u,
-				children: G("manage:reviewCandidate.map")
+				children: W("manage:reviewCandidate.map")
 			}),
 			/* @__PURE__ */ (0, $.jsx)(n, {
 				variant: "secondary",
@@ -621,7 +621,7 @@ function Dt({ genre: e, tags: t, locked: r, toast: i }) {
 				onClick: () => {
 					c(""), l.mutate("");
 				},
-				children: G("manage:reviewCandidate.notContent")
+				children: W("manage:reviewCandidate.notContent")
 			}),
 			s ? /* @__PURE__ */ (0, $.jsx)("p", {
 				role: "status",
@@ -631,22 +631,22 @@ function Dt({ genre: e, tags: t, locked: r, toast: i }) {
 		]
 	});
 }
-function Ot({ row: e, tags: t, locked: n, toast: r }) {
+function At({ row: e, tags: t, locked: n, toast: r }) {
 	let i = B(e);
 	return i.length ? /* @__PURE__ */ (0, $.jsxs)("div", {
 		role: "group",
-		"aria-label": G("manage:reviewCandidate.unmappedGenres"),
+		"aria-label": W("manage:reviewCandidate.unmappedGenres"),
 		className: "flex flex-col gap-2 border-t border-separator-border pt-4",
 		children: [/* @__PURE__ */ (0, $.jsx)("h5", {
 			className: "text-body-2-medium text-text-secondary",
-			children: G("manage:reviewCandidate.unmappedGenresCount", { count: i.length })
+			children: W("manage:reviewCandidate.unmappedGenresCount", { count: i.length })
 		}), /* @__PURE__ */ (0, $.jsx)("div", {
 			role: "list",
 			className: "flex flex-col",
 			children: i.map((e, i) => /* @__PURE__ */ (0, $.jsx)("div", {
 				role: "listitem",
 				className: `py-3 first:pt-0 last:pb-0 ${i ? "border-t border-separator-border" : ""}`,
-				children: /* @__PURE__ */ (0, $.jsx)(Dt, {
+				children: /* @__PURE__ */ (0, $.jsx)(kt, {
 					genre: e,
 					tags: t,
 					locked: n,
@@ -657,14 +657,14 @@ function Ot({ row: e, tags: t, locked: n, toast: r }) {
 	}) : null;
 }
 // src/react/review/review-evidence.tsx
-var kt = (e = "") => /^https?:\/\//i.test(e) ? e : "", At = (e = "") => kt(e) || (e.startsWith("/") && !e.startsWith("//") ? e : "");
-function jt({ url: e }) {
-	let t = At(e || "");
-	return /* @__PURE__ */ (0, $.jsx)(Mt, { source: t }, t);
+var jt = (e = "") => /^https?:\/\//i.test(e) ? e : "", Mt = (e = "") => jt(e) || (e.startsWith("/") && !e.startsWith("//") ? e : "");
+function Nt({ url: e }) {
+	let t = Mt(e || "");
+	return /* @__PURE__ */ (0, $.jsx)(Pt, { source: t }, t);
 }
-function Mt({ source: e }) {
-	let [t, r] = (0, q.useState)("idle");
-	return (0, q.useEffect)(() => {
+function Pt({ source: e }) {
+	let [t, r] = (0, K.useState)("idle");
+	return (0, K.useEffect)(() => {
 		if (t !== "loading") return;
 		let e = setTimeout(() => r("failed"), 3e4);
 		return () => clearTimeout(e);
@@ -673,12 +673,12 @@ function Mt({ source: e }) {
 		children: [t === "loading" ? /* @__PURE__ */ (0, $.jsx)("span", {
 			role: "status",
 			"aria-busy": "true",
-			"aria-label": G("manage:reviewEvidence.loadingImage"),
+			"aria-label": W("manage:reviewEvidence.loadingImage"),
 			"data-skeleton": "",
 			className: "absolute inset-0 skeleton-sheen"
 		}) : null, e && (t === "loading" || t === "ready") ? /* @__PURE__ */ (0, $.jsx)("img", {
 			src: e,
-			alt: G("manage:reviewEvidence.candidateImageAlt"),
+			alt: W("manage:reviewEvidence.candidateImageAlt"),
 			referrerPolicy: "no-referrer",
 			decoding: "async",
 			className: `size-full object-contain ${t === "loading" ? "invisible" : ""}`,
@@ -688,21 +688,21 @@ function Mt({ source: e }) {
 			className: "flex flex-col items-center gap-2",
 			children: [t === "failed" ? /* @__PURE__ */ (0, $.jsx)("span", {
 				className: "text-body-2-regular text-text-secondary",
-				children: G("manage:reviewEvidence.imageNotFound")
+				children: W("manage:reviewEvidence.imageNotFound")
 			}) : null, /* @__PURE__ */ (0, $.jsx)(n, {
 				variant: "secondary",
 				size: "small",
-				"aria-label": t === "failed" ? G("manage:reviewEvidence.retryImage") : void 0,
+				"aria-label": t === "failed" ? W("manage:reviewEvidence.retryImage") : void 0,
 				onClick: () => r("loading"),
-				children: G(t === "failed" ? "manage:shared.retryNow" : "manage:reviewEvidence.viewImage")
+				children: W(t === "failed" ? "manage:shared.retryNow" : "manage:reviewEvidence.viewImage")
 			})]
 		}) : /* @__PURE__ */ (0, $.jsx)("span", {
 			className: "text-body-2-regular text-text-secondary",
-			children: G("manage:reviewEvidence.imageNotFound")
+			children: W("manage:reviewEvidence.imageNotFound")
 		})]
 	});
 }
-function Nt({ asset: t, openItem: r }) {
+function Ft({ asset: t, openItem: r }) {
 	let i = t.name || "";
 	return /* @__PURE__ */ (0, $.jsxs)("div", {
 		className: "flex min-w-0 items-center gap-3",
@@ -717,30 +717,30 @@ function Nt({ asset: t, openItem: r }) {
 				className: "size-full object-cover"
 			}) : /* @__PURE__ */ (0, $.jsx)("span", {
 				className: "text-caption-1-regular text-text-secondary",
-				children: G("manage:shared.noCover")
-			}), /* @__PURE__ */ (0, $.jsx)(e, { children: G("manage:reviewEvidence.openOriginalNamed", { name: i }) })]
+				children: W("manage:shared.noCover")
+			}), /* @__PURE__ */ (0, $.jsx)(e, { children: W("manage:reviewEvidence.openOriginalNamed", { name: i }) })]
 		}), /* @__PURE__ */ (0, $.jsxs)("div", {
 			className: "flex min-w-0 flex-col items-start gap-1",
 			children: [/* @__PURE__ */ (0, $.jsx)("b", {
 				title: i,
 				className: "w-full truncate text-body-medium text-text-primary",
-				children: t.code || i || G("manage:reviewEvidence.originalVideo")
+				children: t.code || i || W("manage:reviewEvidence.originalVideo")
 			}), /* @__PURE__ */ (0, $.jsx)(n, {
 				variant: "secondary",
 				size: "small",
 				leadingIcon: v,
 				onClick: () => r(t.id),
-				children: G("manage:reviewEvidence.openOriginal")
+				children: W("manage:reviewEvidence.openOriginal")
 			})]
 		})]
 	});
 }
-function Pt({ kind: e, name: t, works: n, avatar: r, openEntity: i }) {
+function It({ kind: e, name: t, works: n, avatar: r, openEntity: i }) {
 	return /* @__PURE__ */ (0, $.jsxs)("div", {
 		className: "flex min-w-0 items-center gap-3",
 		children: [/* @__PURE__ */ (0, $.jsx)("button", {
 			type: "button",
-			"aria-label": G("manage:reviewEvidence.openCreator", { name: t }),
+			"aria-label": W("manage:reviewEvidence.openCreator", { name: t }),
 			onClick: () => i(e, t),
 			className: `relative inline-grid size-11 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-full bg-media-placeholder text-caption-1-medium text-text-secondary outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring ${g}`,
 			dangerouslySetInnerHTML: { __html: r }
@@ -754,19 +754,19 @@ function Pt({ kind: e, name: t, works: n, avatar: r, openEntity: i }) {
 				children: t
 			}), n ? /* @__PURE__ */ (0, $.jsx)("small", {
 				className: "tabular-nums text-body-2-regular text-text-secondary",
-				children: G("manage:reviewEvidence.videoCount", { count: n })
+				children: W("manage:reviewEvidence.videoCount", { count: n })
 			}) : null]
 		})]
 	});
 }
-function Ft({ row: e, openItem: t, openEntity: i, onReveal: a, revealing: o, note: s }) {
-	let c = kt(e.profile_url || ""), l = (e.preview_assets || []).slice(0, 6), u = Math.max(0, Number(e.video_count || e.videos || 0));
+function Lt({ row: e, openItem: t, openEntity: i, onReveal: a, revealing: o, note: s }) {
+	let c = jt(e.profile_url || ""), l = (e.preview_assets || []).slice(0, 6), u = Math.max(0, Number(e.video_count || e.videos || 0));
 	return /* @__PURE__ */ (0, $.jsxs)("section", {
 		className: "flex flex-col gap-3",
 		children: [
 			/* @__PURE__ */ (0, $.jsx)("h5", {
 				className: "text-body-medium text-text-primary",
-				children: G("manage:reviewEvidence.pendingPerson", { name: e.babepedia_name || G("manage:reviewEvidence.unlabeled") })
+				children: W("manage:reviewEvidence.pendingPerson", { name: e.babepedia_name || W("manage:reviewEvidence.unlabeled") })
 			}),
 			/* @__PURE__ */ (0, $.jsxs)("div", {
 				className: "flex flex-wrap items-center gap-2",
@@ -780,19 +780,19 @@ function Ft({ row: e, openItem: t, openEntity: i, onReveal: a, revealing: o, not
 					rel: "noopener noreferrer",
 					children: /* @__PURE__ */ (0, $.jsx)("span", {
 						"data-external-link-label": "",
-						children: G("manage:reviewEvidence.sourceProfile")
+						children: W("manage:reviewEvidence.sourceProfile")
 					})
 				}) : null, /* @__PURE__ */ (0, $.jsx)(n, {
 					variant: "secondary",
 					size: "small",
 					onClick: () => i("creator", e.creator || ""),
-					children: G("manage:reviewEvidence.viewAllVideos", { count: u })
+					children: W("manage:reviewEvidence.viewAllVideos", { count: u })
 				})]
 			}),
-			/* @__PURE__ */ (0, $.jsx)(jt, { url: e.preview_url }),
+			/* @__PURE__ */ (0, $.jsx)(Nt, { url: e.preview_url }),
 			l.length ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)("h5", {
 				className: "text-body-medium text-text-primary",
-				children: G("manage:reviewEvidence.localSamples")
+				children: W("manage:reviewEvidence.localSamples")
 			}), /* @__PURE__ */ (0, $.jsx)("ul", {
 				className: "flex flex-col gap-1",
 				children: l.map((e) => /* @__PURE__ */ (0, $.jsxs)("li", {
@@ -810,15 +810,15 @@ function Ft({ row: e, openItem: t, openEntity: i, onReveal: a, revealing: o, not
 					}), /* @__PURE__ */ (0, $.jsx)(n, {
 						variant: "ghost",
 						size: "small",
-						"aria-label": G("manage:reviewEvidence.revealNamed", { name: e.name }),
+						"aria-label": W("manage:reviewEvidence.revealNamed", { name: e.name }),
 						...I(o === e.id),
 						onClick: () => a(e.id),
-						children: G("manage:reviewEvidence.fileLocation")
+						children: W("manage:reviewEvidence.fileLocation")
 					})]
 				}, e.id))
 			})] }) : /* @__PURE__ */ (0, $.jsx)("p", {
 				className: "text-body-2-regular text-text-secondary",
-				children: G("manage:reviewEvidence.noLocalSamples")
+				children: W("manage:reviewEvidence.noLocalSamples")
 			}),
 			s ? /* @__PURE__ */ (0, $.jsx)("p", {
 				role: "status",
@@ -828,8 +828,8 @@ function Ft({ row: e, openItem: t, openEntity: i, onReveal: a, revealing: o, not
 		]
 	});
 }
-function It({ assets: t, picked: n, onPicked: r, locked: i }) {
-	let [o, s] = (0, q.useState)(null), c = new Set(n), l = (e, n) => {
+function Rt({ assets: t, picked: n, onPicked: r, locked: i }) {
+	let [o, s] = (0, K.useState)(null), c = new Set(n), l = (e, n) => {
 		if (i) return;
 		let a = new Set(c);
 		if (n && o !== null) {
@@ -846,17 +846,17 @@ function It({ assets: t, picked: n, onPicked: r, locked: i }) {
 		children: [/* @__PURE__ */ (0, $.jsx)(k, {
 			prefix: /* @__PURE__ */ (0, $.jsx)("span", {
 				className: "tabular-nums text-body-2-regular text-text-secondary",
-				children: G("manage:reviewEvidence.selectedOfTotal", {
+				children: W("manage:reviewEvidence.selectedOfTotal", {
 					count: c.size,
 					total: t.length
 				})
 			}),
 			actions: [{
-				label: G("manage:shared.selectAll"),
+				label: W("manage:shared.selectAll"),
 				disabled: i,
 				onPress: () => r(t.map((e) => e.id))
 			}, {
-				label: G("manage:reviewEvidence.clearSelection"),
+				label: W("manage:reviewEvidence.clearSelection"),
 				disabled: i,
 				onPress: () => r([])
 			}]
@@ -890,7 +890,7 @@ function It({ assets: t, picked: n, onPicked: r, locked: i }) {
 								}
 							})
 						}),
-						/* @__PURE__ */ (0, $.jsx)(e, { children: G(r ? "manage:reviewEvidence.assetSelected" : "manage:reviewEvidence.assetUnselected", { name: t.name || t.id }) })
+						/* @__PURE__ */ (0, $.jsx)(e, { children: W(r ? "manage:reviewEvidence.assetSelected" : "manage:reviewEvidence.assetUnselected", { name: t.name || t.id }) })
 					]
 				}, t.id);
 			})
@@ -898,22 +898,22 @@ function It({ assets: t, picked: n, onPicked: r, locked: i }) {
 	});
 }
 // src/react/review/review-card.tsx
-var Lt = fe({
+var zt = fe({
 	variant: "filled",
 	padding: "none",
 	className: "flex flex-col overflow-hidden"
-}), Rt = "flex min-h-6 min-w-0 items-center", zt = 2, Bt = (e) => e === "western_identity" ? "sm:h-review-card-tall" : "sm:h-review-card";
-function Vt(e) {
-	let { category: t, row: r, choice: a, onChoice: s, selected: c, onSelect: l, locked: u, busy: d, problem: ne, genreTags: p, onDecide: m, handlers: h, queueView: g = "pending" } = e, _ = (0, q.useRef)(!1), ie = Xe(), y = t === "metadata_fields", b = ee[t] || "", x = String(r.creator || "").trim(), S = !!b && !!x, C = He(t, r), w = H(t, r), T = U(t, r), E = ze(r), D = Ve(r), O = de(t, r), k = r.comparison_assets || [], A = r.preview_assets || [], oe = ae[r.decision || ""], j = k.length > 1 ? /* @__PURE__ */ (0, $.jsxs)("div", {
+}), Bt = "flex min-h-6 min-w-0 items-center", Vt = 2, Ht = (e) => e === "western_identity" ? "sm:h-review-card-tall" : "sm:h-review-card";
+function Ut(e) {
+	let { category: t, row: r, choice: a, onChoice: s, selected: c, onSelect: l, locked: u, busy: d, problem: ne, genreTags: p, onDecide: m, handlers: h, queueView: g = "pending" } = e, _ = (0, K.useRef)(!1), ie = $e(), y = t === "metadata_fields", b = ee[t] || "", x = String(r.creator || "").trim(), S = !!b && !!x, C = We(t, r), w = U(t, r), T = He(t, r), E = Be(r), D = Ue(r), O = de(t, r), k = r.comparison_assets || [], A = r.preview_assets || [], oe = ae[r.decision || ""], j = k.length > 1 ? /* @__PURE__ */ (0, $.jsxs)("div", {
 		className: "flex flex-col gap-3",
-		children: [k.slice(0, zt).map((e) => /* @__PURE__ */ (0, $.jsx)(Nt, {
+		children: [k.slice(0, Vt).map((e) => /* @__PURE__ */ (0, $.jsx)(Ft, {
 			asset: e,
 			openItem: h.openItem
-		}, e.id)), k.length > zt ? /* @__PURE__ */ (0, $.jsx)("p", {
+		}, e.id)), k.length > Vt ? /* @__PURE__ */ (0, $.jsx)("p", {
 			className: "text-body-2-regular text-text-secondary",
-			children: G("manage:reviewCard.moreComparison", { count: k.length - zt })
+			children: W("manage:reviewCard.moreComparison", { count: k.length - Vt })
 		}) : null]
-	}) : S ? /* @__PURE__ */ (0, $.jsx)(Pt, {
+	}) : S ? /* @__PURE__ */ (0, $.jsx)(It, {
 		kind: b,
 		name: x,
 		works: Number(r.video_count || r.videos || 0),
@@ -924,7 +924,7 @@ function Vt(e) {
 			image_version: r.image_version,
 			avatar_focus: r.avatar_focus
 		} : null, null, b)
-	}) : r.asset_id ? /* @__PURE__ */ (0, $.jsx)(Nt, {
+	}) : r.asset_id ? /* @__PURE__ */ (0, $.jsx)(Ft, {
 		openItem: h.openItem,
 		asset: {
 			id: r.asset_id,
@@ -932,7 +932,7 @@ function Vt(e) {
 			code: r.code,
 			preview_url: r.asset_preview_url
 		}
-	}) : null, se = y ? /* @__PURE__ */ (0, $.jsx)(Et, {
+	}) : null, se = y ? /* @__PURE__ */ (0, $.jsx)(Ot, {
 		row: r,
 		fieldName: w,
 		value: a.candidateKey,
@@ -941,7 +941,7 @@ function Vt(e) {
 			candidateKey: e
 		}),
 		locked: u
-	}) : t === "creator_tags" ? A.length ? /* @__PURE__ */ (0, $.jsx)(It, {
+	}) : t === "creator_tags" ? A.length ? /* @__PURE__ */ (0, $.jsx)(Rt, {
 		assets: A,
 		picked: a.assets,
 		locked: u,
@@ -952,17 +952,17 @@ function Vt(e) {
 	}) : /* @__PURE__ */ (0, $.jsx)(f, {
 		size: "compact",
 		icon: te,
-		title: G("manage:reviewCard.noFramesTitle"),
-		children: r.video_count ? G("manage:reviewCard.noFramesBody", { count: r.video_count }) : G("manage:reviewCard.noFramesBodyUncounted")
-	}) : t === "fc2_similarity" ? null : t === "western_identity" ? /* @__PURE__ */ (0, $.jsx)(Ft, {
+		title: W("manage:reviewCard.noFramesTitle"),
+		children: r.video_count ? W("manage:reviewCard.noFramesBody", { count: r.video_count }) : W("manage:reviewCard.noFramesBodyUncounted")
+	}) : t === "fc2_similarity" ? null : t === "western_identity" ? /* @__PURE__ */ (0, $.jsx)(Lt, {
 		row: r,
 		openItem: h.openItem,
 		openEntity: h.openEntity,
 		onReveal: h.onReveal,
 		revealing: h.revealing,
 		note: h.revealNote
-	}) : /* @__PURE__ */ (0, $.jsx)(jt, { url: r.preview_url }), le = S ? j : w ? /* @__PURE__ */ (0, $.jsxs)("h4", {
-		className: L(Rt, "flex-wrap gap-2"),
+	}) : /* @__PURE__ */ (0, $.jsx)(Nt, { url: r.preview_url }), le = S ? j : w ? /* @__PURE__ */ (0, $.jsxs)("h4", {
+		className: L(Bt, "flex-wrap gap-2"),
 		children: [/* @__PURE__ */ (0, $.jsx)("span", {
 			title: w,
 			className: "flex max-w-full min-w-0 overflow-hidden rounded-md",
@@ -977,13 +977,13 @@ function Vt(e) {
 			children: T
 		})]
 	}) : /* @__PURE__ */ (0, $.jsx)("h4", {
-		className: Rt,
+		className: Bt,
 		children: /* @__PURE__ */ (0, $.jsx)("span", {
 			title: C,
 			className: "min-w-0 wrap-anywhere text-body-medium text-text-primary sm:truncate",
 			children: C
 		})
-	}), N = tt(), P = [];
+	}), N = it(), P = [];
 	if (k.length <= 1) {
 		if (S) P.push({
 			id: "entity",
@@ -995,33 +995,33 @@ function Vt(e) {
 			let e = r.asset_id;
 			P.push({
 				id: "open",
-				label: G("catalog:mediaActions.open"),
+				label: W("catalog:mediaActions.open"),
 				icon: v,
 				run: () => h.openItem(e)
 			});
 		}
 	}
-	u || (P.push(Be(c, () => l(!1, !c))), g !== "ignored" && P.push({
+	u || (P.push(Ve(c, () => l(!1, !c))), g !== "ignored" && P.push({
 		id: "approve",
-		label: G("manage:reviewDecision.approve"),
-		icon: W,
+		label: W("manage:reviewDecision.approve"),
+		icon: Ge,
 		disabled: d || !O,
 		run: () => m("approved")
 	}), P.push(g === "pending" ? {
 		id: "later",
-		label: G("manage:reviewDecision.later"),
+		label: W("manage:reviewDecision.later"),
 		icon: we,
 		disabled: d,
 		run: () => m("skipped")
 	} : {
 		id: "restore",
-		label: G("manage:reviewDecision.moveToPending"),
+		label: W("manage:reviewDecision.moveToPending"),
 		icon: ue,
 		disabled: d,
 		run: () => m("restore")
 	}), g !== "ignored" && P.push({
 		id: "ignore",
-		label: G("manage:shared.ignore"),
+		label: W("manage:shared.ignore"),
 		icon: M,
 		disabled: d,
 		run: () => m("rejected")
@@ -1035,7 +1035,7 @@ function Vt(e) {
 		"data-review-key": r.item_key,
 		"data-rectangle-key": r.item_key,
 		tabIndex: -1,
-		className: L(Lt, Bt(t)),
+		className: L(zt, Ht(t)),
 		onContextMenu: (e) => {
 			e.target.closest("input, textarea, select, [contenteditable]") || N.onContextMenu(e, fe);
 		},
@@ -1048,7 +1048,7 @@ function Vt(e) {
 				className: "flex min-w-0 shrink-0 items-center gap-2 border-b border-separator-border px-5 py-4",
 				children: [
 					u ? null : /* @__PURE__ */ (0, $.jsx)("span", {
-						className: L(Rt, "shrink-0"),
+						className: L(Bt, "shrink-0"),
 						onPointerDownCapture: (e) => {
 							_.current = e.shiftKey;
 						},
@@ -1057,7 +1057,7 @@ function Vt(e) {
 						},
 						children: /* @__PURE__ */ (0, $.jsx)(i, {
 							isSelected: c,
-							"aria-label": G("manage:reviewCard.selectItem", { title: C }),
+							"aria-label": W("manage:reviewCard.selectItem", { title: C }),
 							onChange: (e) => l(_.current, e)
 						})
 					}),
@@ -1080,16 +1080,16 @@ function Vt(e) {
 					children: [
 						r.source_name ? /* @__PURE__ */ (0, $.jsx)("p", {
 							className: "text-body-2-regular text-text-secondary",
-							children: G("manage:reviewCard.sourceSpelling", { name: r.source_name })
+							children: W("manage:reviewCard.sourceSpelling", { name: r.source_name })
 						}) : null,
 						!S && (r.board || r.assets) ? /* @__PURE__ */ (0, $.jsx)("p", {
 							className: "text-body-2-regular text-text-secondary",
-							children: G("manage:reviewCard.comparisonFiles", { count: Number(r.video_count || r.assets || 0) })
+							children: W("manage:reviewCard.comparisonFiles", { count: Number(r.video_count || r.assets || 0) })
 						}) : null,
 						!S && j ? j : null,
 						y && (E || r.current_value !== void 0) ? /* @__PURE__ */ (0, $.jsxs)("div", {
 							role: "region",
-							"aria-label": G("manage:reviewCard.currentInfo"),
+							"aria-label": W("manage:reviewCard.currentInfo"),
 							className: "flex min-w-0 flex-col gap-1 border-b border-separator-border pb-4",
 							children: [
 								/* @__PURE__ */ (0, $.jsxs)("div", {
@@ -1097,23 +1097,23 @@ function Vt(e) {
 									children: [/* @__PURE__ */ (0, $.jsx)("h5", {
 										"data-copy-key": "review.card.current_value",
 										className: "text-caption-1-medium text-text-secondary",
-										children: G("manage:reviewCard.currentValue")
+										children: W("manage:reviewCard.currentValue")
 									}), r.current_owner?.startsWith("user:") || r.current_owner?.startsWith("review:") ? /* @__PURE__ */ (0, $.jsx)(o, {
 										variant: "caption",
 										color: "neutral",
-										children: G("manage:reviewCard.manuallyConfirmed")
+										children: W("manage:reviewCard.manuallyConfirmed")
 									}) : null]
 								}),
 								/* @__PURE__ */ (0, $.jsx)("p", {
 									className: "text-body-2-regular text-text-primary wrap-anywhere",
-									children: r.current_value === void 0 ? E : r.current_value ? /* @__PURE__ */ (0, $.jsx)(K, {
+									children: r.current_value === void 0 ? E : r.current_value ? /* @__PURE__ */ (0, $.jsx)(G, {
 										value: r.current_value,
 										reference: (r.candidates?.find((e) => e.candidate_key === a.candidateKey) || r.candidates?.[0])?.display_value
-									}) : G("manage:reviewCard.noMetadata")
+									}) : W("manage:reviewCard.noMetadata")
 								}),
 								r.videos === void 0 ? null : /* @__PURE__ */ (0, $.jsx)("p", {
 									className: "text-caption-1-regular text-text-secondary",
-									children: G(r.asset_path ? "manage:reviewCard.matchingFiles" : "manage:reviewCard.sameCodeFiles", { count: Number(r.videos) })
+									children: W(r.asset_path ? "manage:reviewCard.matchingFiles" : "manage:reviewCard.sameCodeFiles", { count: Number(r.videos) })
 								})
 							]
 						}) : null,
@@ -1125,7 +1125,7 @@ function Vt(e) {
 								children: e
 							}, e)) : /* @__PURE__ */ (0, $.jsx)("small", {
 								className: "text-body-2-regular text-text-secondary",
-								children: G("manage:reviewCard.noPendingTags")
+								children: W("manage:reviewCard.noPendingTags")
 							})
 						}) : null,
 						y ? /* @__PURE__ */ (0, $.jsxs)("div", {
@@ -1134,16 +1134,16 @@ function Vt(e) {
 								className: "text-caption-1-medium text-text-secondary",
 								children: [/* @__PURE__ */ (0, $.jsx)("span", {
 									"data-copy-key": "review.card.candidate_sources",
-									children: G("manage:reviewCard.candidateSources")
+									children: W("manage:reviewCard.candidateSources")
 								}), ` · ${r.candidates?.length || 0}`]
 							}), r.current_value || (r.candidates?.length || 0) > 1 ? /* @__PURE__ */ (0, $.jsx)("span", {
 								"data-copy-key": r.current_value ? "review.card.compare_current" : "review.card.compare_sources",
 								className: "text-caption-1-regular text-text-tertiary",
-								children: r.current_value ? G("manage:reviewCard.comparedToCurrent") : G("manage:reviewCard.sourceDifferences")
+								children: r.current_value ? W("manage:reviewCard.comparedToCurrent") : W("manage:reviewCard.sourceDifferences")
 							}) : null]
 						}) : null,
 						se,
-						/* @__PURE__ */ (0, $.jsx)(Ot, {
+						/* @__PURE__ */ (0, $.jsx)(At, {
 							row: r,
 							tags: p,
 							locked: u,
@@ -1166,7 +1166,7 @@ function Vt(e) {
 						disabled: u,
 						...I(d),
 						onClick: () => m("rejected"),
-						children: G("manage:shared.ignore")
+						children: W("manage:shared.ignore")
 					}),
 					g === "pending" ? /* @__PURE__ */ (0, $.jsx)(n, {
 						variant: "secondary",
@@ -1174,23 +1174,23 @@ function Vt(e) {
 						disabled: u,
 						...I(d),
 						onClick: () => m("skipped"),
-						children: G("manage:reviewDecision.later")
+						children: W("manage:reviewDecision.later")
 					}) : /* @__PURE__ */ (0, $.jsx)(n, {
 						variant: g === "ignored" ? "primary" : "secondary",
 						size: "small",
 						disabled: u,
 						...I(d),
 						onClick: () => m("restore"),
-						children: G("manage:reviewDecision.moveToPending")
+						children: W("manage:reviewDecision.moveToPending")
 					}),
 					g === "ignored" ? null : /* @__PURE__ */ (0, $.jsx)(n, {
 						variant: "primary",
 						size: "small",
 						disabled: u || !O,
 						...I(d),
-						title: O ? void 0 : G("manage:reviewCard.cannotApproveHint"),
+						title: O ? void 0 : W("manage:reviewCard.cannotApproveHint"),
 						onClick: () => m("approved"),
-						children: G(O ? "manage:reviewDecision.approve" : "manage:reviewCard.cannotApprove")
+						children: W(O ? "manage:reviewDecision.approve" : "manage:reviewCard.cannotApprove")
 					}),
 					ne ? /* @__PURE__ */ (0, $.jsx)("p", {
 						role: "status",
@@ -1203,22 +1203,22 @@ function Vt(e) {
 	});
 }
 // src/react/review/review-page.tsx
-var Ht = "flex cursor-pointer items-center justify-between gap-2";
-function Ut(e) {
-	let t = Ye("review").keys.filter(Ee), [r, i] = (0, q.useState)(() => matchMedia("(max-width:900px)").matches);
-	(0, q.useEffect)(() => {
+var Wt = "flex cursor-pointer items-center justify-between gap-2";
+function Gt(e) {
+	let t = Qe("review").keys.filter(Ee), [r, i] = (0, K.useState)(() => matchMedia("(max-width:900px)").matches);
+	(0, K.useEffect)(() => {
 		let e = matchMedia("(max-width:900px)"), t = () => i(e.matches);
 		return e.addEventListener("change", t), () => e.removeEventListener("change", t);
 	}, []);
-	let { route: a, openItem: o, openEntity: s, revealSource: c, toast: u, readOnly: ee, readOnlyMessage: te, writerUrl: re } = e, [p, m] = (0, q.useState)(Ee(e.category) ? e.category : l), [h, g] = (0, q.useState)(() => Le(e.queue)), [_, v] = (0, q.useState)("candidates"), [ae, C] = (0, q.useState)(""), [w, T] = (0, q.useState)(""), [E, D] = (0, q.useState)(1), [O, k] = (0, q.useState)(20), [A, j] = (0, q.useState)(/* @__PURE__ */ new Set()), se = Ze(() => j(/* @__PURE__ */ new Set()));
-	(0, q.useEffect)(() => {
+	let { route: a, openItem: o, openEntity: s, revealSource: c, toast: u, readOnly: ee, readOnlyMessage: te, writerUrl: re } = e, [p, m] = (0, K.useState)(Ee(e.category) ? e.category : l), [h, g] = (0, K.useState)(() => Re(e.queue)), [_, v] = (0, K.useState)("candidates"), [ae, C] = (0, K.useState)(""), [w, T] = (0, K.useState)(""), [E, D] = (0, K.useState)(1), [O, k] = (0, K.useState)(20), [A, j] = (0, K.useState)(/* @__PURE__ */ new Set()), se = et(() => j(/* @__PURE__ */ new Set()));
+	(0, K.useEffect)(() => {
 		A.size && be();
 	}, [A]);
-	let [ce, M] = (0, q.useState)(/* @__PURE__ */ new Map()), [le, N] = (0, q.useState)(/* @__PURE__ */ new Map()), [P, F] = (0, q.useState)(""), ue = (0, q.useRef)(null), [I, fe] = (0, q.useState)(0), [pe, me] = (0, q.useState)(""), he = (0, q.useRef)(!0);
-	(0, q.useEffect)(() => () => {
+	let [ce, M] = (0, K.useState)(/* @__PURE__ */ new Map()), [le, N] = (0, K.useState)(/* @__PURE__ */ new Map()), [P, F] = (0, K.useState)(""), ue = (0, K.useRef)(null), [I, fe] = (0, K.useState)(0), [pe, me] = (0, K.useState)(""), he = (0, K.useRef)(!0);
+	(0, K.useEffect)(() => () => {
 		he.current = !1;
 	}, []);
-	let L = Qe({
+	let L = tt({
 		queryKey: b,
 		queryFn: ({ signal: e }) => Se(e)
 	}), xe = L.data || {
@@ -1234,8 +1234,8 @@ function Ut(e) {
 				counts: {}
 			}
 		}
-	}, we = Ie(xe, h), De = L.data ? Object.fromEntries(S.map((e) => [e, y.reduce((t, n) => t + Number(Ie(xe, e).counts[n] || 0), 0)])) : void 0, z = we.sections[p] || [], B = p === "metadata_fields", V = ee;
-	(0, q.useEffect)(() => {
+	}, we = Le(xe, h), De = L.data ? Object.fromEntries(S.map((e) => [e, y.reduce((t, n) => t + Number(Le(xe, e).counts[n] || 0), 0)])) : void 0, z = we.sections[p] || [], B = p === "metadata_fields", V = ee;
+	(0, K.useEffect)(() => {
 		let e = new Set(z.map((e) => e.item_key));
 		j((t) => {
 			let n = [...t].filter((t) => e.has(t));
@@ -1248,80 +1248,80 @@ function Ut(e) {
 			return n.length === t.size ? t : new Map(n);
 		});
 	}, [z]);
-	let [je, Me] = (0, q.useState)(""), Ne = (0, q.useMemo)(() => {
+	let [je, Me] = (0, K.useState)(""), Ne = (0, K.useMemo)(() => {
 		let e = je.toLocaleLowerCase();
 		return e ? z.filter((t) => Object.values(t).some((t) => typeof t == "string" && t.toLocaleLowerCase().includes(e))) : z;
-	}, [z, je]), Pe = (0, q.useMemo)(() => B ? Te(Ne, "field") : [], [Ne, B]), ze = Pe.some((e) => e.key === w) ? w : "", H = (0, q.useMemo)(() => B ? Ce(Ne, "field", ze) : Ne, [
+	}, [z, je]), Pe = (0, K.useMemo)(() => B ? Te(Ne, "field") : [], [Ne, B]), Fe = Pe.some((e) => e.key === w) ? w : "", H = (0, K.useMemo)(() => B ? Ce(Ne, "field", Fe) : Ne, [
 		Ne,
 		B,
-		ze
-	]), Be = (0, q.useMemo)(() => Fe(H, B), [H, B]), U = Be.some(([e]) => e === _) ? _ : "candidates", Ve = (0, q.useMemo)(() => Te(H, U), [H, U]), He = Ve.some((e) => e.key === ae) ? ae : "", W = (0, q.useMemo)(() => Ce(H, U, He), [
+		Fe
+	]), Be = (0, K.useMemo)(() => Ie(H, B), [H, B]), U = Be.some(([e]) => e === _) ? _ : "candidates", Ve = (0, K.useMemo)(() => Te(H, U), [H, U]), He = Ve.some((e) => e.key === ae) ? ae : "", Ue = (0, K.useMemo)(() => Ce(H, U, He), [
 		H,
 		U,
 		He
-	]), We = (0, q.useMemo)(() => Re(W, E, O), [
-		W,
+	]), We = (0, K.useMemo)(() => ze(Ue, E, O), [
+		Ue,
 		E,
 		O
-	]), Ge = We.rows.map((e) => e.item_key), Xe = new Set(Ge), et = Ve.map((e) => ({
+	]), Ge = We.rows.map((e) => e.item_key), qe = new Set(Ge), Je = Ve.map((e) => ({
 		...e,
-		rows: e.rows.filter((e) => Xe.has(e.item_key))
-	})).filter((e) => e.rows.length), tt = (0, q.useRef)(null), K = (0, q.useRef)(null), rt = $e(V ? void 0 : (e, t) => j((n) => /* @__PURE__ */ new Set([...t ? n : [], ...e])), {
+		rows: e.rows.filter((e) => qe.has(e.item_key))
+	})).filter((e) => e.rows.length), $e = (0, K.useRef)(null), rt = (0, K.useRef)(null), it = nt(V ? void 0 : (e, t) => j((n) => /* @__PURE__ */ new Set([...t ? n : [], ...e])), {
 		selecting: se,
 		items: "[data-review-key]",
 		start: ".review-grid"
 	});
-	(0, q.useLayoutEffect)(() => {
-		let e = K.current;
-		if (!e || e.card.isConnected || (K.current = null, document.activeElement !== document.body)) return;
-		let t = [...tt.current?.querySelectorAll("[data-review-key]") ?? []];
-		(e.following.map((e) => t.find((t) => t.dataset.reviewKey === e)).find(Boolean) ?? t[0] ?? tt.current)?.focus();
+	(0, K.useLayoutEffect)(() => {
+		let e = rt.current;
+		if (!e || e.card.isConnected || (rt.current = null, document.activeElement !== document.body)) return;
+		let t = [...$e.current?.querySelectorAll("[data-review-key]") ?? []];
+		(e.following.map((e) => t.find((t) => t.dataset.reviewKey === e)).find(Boolean) ?? t[0] ?? $e.current)?.focus();
 	});
-	let J = (e) => ce.get(e.item_key) || ye(e), it = (0, q.useMemo)(() => z.filter((e) => A.has(e.item_key)), [z, A]), Y = (e) => {
+	let G = (e) => ce.get(e.item_key) || ye(e), ot = (0, K.useMemo)(() => z.filter((e) => A.has(e.item_key)), [z, A]), st = (e) => {
 		let t = new Set(e);
 		j((e) => new Set([...e].filter((e) => !t.has(e)))), M((e) => new Map([...e].filter(([e]) => !t.has(e)))), N((e) => new Map([...e].filter(([e]) => !t.has(e))));
-	}, X = (e, t) => N((n) => new Map(n).set(e, t)), at = () => {
-		K.current = null, v("candidates"), C(""), T(""), D(1), j(/* @__PURE__ */ new Set()), M(/* @__PURE__ */ new Map()), N(/* @__PURE__ */ new Map()), F(""), ue.current = null;
-	}, ot = (e) => {
-		m(e), at(), a({
+	}, ct = (e, t) => N((n) => new Map(n).set(e, t)), q = () => {
+		rt.current = null, v("candidates"), C(""), T(""), D(1), j(/* @__PURE__ */ new Set()), M(/* @__PURE__ */ new Map()), N(/* @__PURE__ */ new Map()), F(""), ue.current = null;
+	}, J = (e) => {
+		m(e), q(), a({
 			category: e === "metadata_fields" ? "" : e,
 			queue: h === "pending" ? "" : h
 		});
-	}, st = (e) => {
-		g(e), at(), a({
+	}, lt = (e) => {
+		g(e), q(), a({
 			category: p === "metadata_fields" ? "" : p,
 			queue: e === "pending" ? "" : e
 		});
-	}, Z = Je({
-		mutationFn: ({ row: e, status: t, category: n }) => qe(_e(n, ge(n, e), t, J(e))),
+	}, Y = Ze({
+		mutationFn: ({ row: e, status: t, category: n }) => Xe(_e(n, ge(n, e), t, G(e))),
 		onSuccess: (e, { row: t, status: n, category: r }) => {
 			if (!e.ok) {
-				X(t.item_key, e.error || G("manage:reviewPage.decisionRejected"));
+				ct(t.item_key, e.error || W("manage:reviewPage.decisionRejected"));
 				return;
 			}
 			let i = document.activeElement?.closest("[data-review-key]");
-			if (i?.dataset.reviewKey === t.item_key && tt.current?.contains(i)) {
-				let e = [...tt.current.querySelectorAll("[data-review-key]")], t = e.indexOf(i), n = [...e.slice(t + 1), ...e.slice(0, t).reverse()].map((e) => e.dataset.reviewKey);
-				K.current = {
+			if (i?.dataset.reviewKey === t.item_key && $e.current?.contains(i)) {
+				let e = [...$e.current.querySelectorAll("[data-review-key]")], t = e.indexOf(i), n = [...e.slice(t + 1), ...e.slice(0, t).reverse()].map((e) => e.dataset.reviewKey);
+				rt.current = {
 					card: i,
 					following: n
 				};
 			}
-			Ke(r, [t.item_key], n), Y([t.item_key]), u(ve(n));
+			Ye(r, [t.item_key], n), st([t.item_key]), u(ve(n));
 		},
-		onError: (e, { row: t }) => X(t.item_key, R(e))
-	}), Q = Je({
+		onError: (e, { row: t }) => ct(t.item_key, R(e))
+	}), X = Ze({
 		mutationFn: async ({ status: e, category: t, rows: n }) => {
 			let r = [], i = [];
 			for (let [a, o] of n.entries()) {
 				if (!he.current) break;
-				F(G("manage:reviewPage.processingProgress", {
+				F(W("manage:reviewPage.processingProgress", {
 					current: a,
 					total: n.length
 				}));
 				try {
-					let n = await qe(_e(t, ge(t, o), e, J(o)));
-					if (!n.ok) throw Error(n.error || G("manage:reviewPage.itemNotAccepted"));
+					let n = await Xe(_e(t, ge(t, o), e, G(o)));
+					if (!n.ok) throw Error(n.error || W("manage:reviewPage.itemNotAccepted"));
 					r.push(o.item_key);
 				} catch (e) {
 					i.push([o.item_key, R(e)]);
@@ -1335,18 +1335,18 @@ function Ut(e) {
 			};
 		},
 		onSuccess: ({ status: e, category: t, done: n, failures: r }) => {
-			Ke(t, n, e), Y(n), r.forEach(([e, t]) => X(e, t)), F("");
+			Ye(t, n, e), st(n), r.forEach(([e, t]) => ct(e, t)), F("");
 		},
 		onError: (e) => {
 			F(R(e));
 		}
-	}), ct = {
+	}), ut = {
 		receipt: u,
 		failure: (e) => F(R(e))
-	}, lt = {
+	}, Z = {
 		ignored: "rejected",
 		later: "skipped"
-	}, ut = (e, t) => {
+	}, Q = (e, t) => {
 		let n = {
 			done: [],
 			failures: []
@@ -1357,61 +1357,61 @@ function Ut(e) {
 			reversal: e === "approved" ? "irreversible" : "undo",
 			danger: !1,
 			confirm: (n) => {
-				if (e === "approved" && B && n.some((e) => !J(e).candidateKey)) throw Error(G("manage:reviewPage.chooseSourceFirst"));
+				if (e === "approved" && B && n.some((e) => !G(e).candidateKey)) throw Error(W("manage:reviewPage.chooseSourceFirst"));
 				return F(""), {
 					title: t,
-					body: G(`manage:reviewPage.confirm.${e}`, { count: n.length })
+					body: W(`manage:reviewPage.confirm.${e}`, { count: n.length })
 				};
 			},
 			run: async (t) => {
-				n = await Q.mutateAsync({
+				n = await X.mutateAsync({
 					status: e,
 					category: p,
 					rows: [...t]
 				});
 				let { done: r } = n;
 				if (e === "approved") return;
-				let i = p, a = t.filter((e) => r.includes(e.item_key)), o = e === "restore" ? lt[h] : "restore";
+				let i = p, a = t.filter((e) => r.includes(e.item_key)), o = e === "restore" ? Z[h] : "restore";
 				return async () => {
-					for (let e of a) await qe(_e(i, ge(i, e), o, J(e)));
+					for (let e of a) await Xe(_e(i, ge(i, e), o, G(e)));
 					await Ae.invalidateQueries({ queryKey: b });
 				};
 			},
-			receipt: () => G({
+			receipt: () => W({
 				approved: "manage:reviewPage.approvedCount",
 				rejected: "manage:reviewPage.ignoredCount",
 				skipped: "manage:reviewPage.laterCount",
 				restore: "manage:reviewPage.pendingCount"
-			}[e], { count: n.done.length }) + (n.failures.length ? G("manage:reviewPage.notCompletedSuffix", { count: n.failures.length }) : "")
+			}[e], { count: n.done.length }) + (n.failures.length ? W("manage:reviewPage.notCompletedSuffix", { count: n.failures.length }) : "")
 		};
-	}, dt = it.every((e) => de(p, e)), ft = [
-		...h === "ignored" ? [] : [ut("rejected", G("manage:reviewToolbar.ignoreSelected"))],
-		h === "pending" ? ut("skipped", G("manage:reviewToolbar.laterSelected")) : ut("restore", G("manage:reviewToolbar.restoreSelected")),
-		...h === "ignored" ? [] : [ut("approved", G("manage:reviewToolbar.approveSelected"))]
+	}, dt = ot.every((e) => de(p, e)), ft = [
+		...h === "ignored" ? [] : [Q("rejected", W("manage:reviewToolbar.ignoreSelected"))],
+		h === "pending" ? Q("skipped", W("manage:reviewToolbar.laterSelected")) : Q("restore", W("manage:reviewToolbar.restoreSelected")),
+		...h === "ignored" ? [] : [Q("approved", W("manage:reviewToolbar.approveSelected"))]
 	].map((e) => ({
 		action: e,
-		items: it,
-		host: ct,
+		items: ot,
+		host: ut,
 		variant: e.key === "approved" || h === "ignored" && e.key === "restore" ? "primary" : void 0,
-		disabled: Q.isPending || Z.isPending || e.key === "approved" && !dt
+		disabled: X.isPending || Y.isPending || e.key === "approved" && !dt
 	})), pt = (e) => {
 		M((t) => {
 			let n = new Map(t);
-			for (let t of it) {
+			for (let t of ot) {
 				let r = t.candidates?.find((t) => t.source === e);
 				r && n.set(t.item_key, {
-					...J(t),
+					...G(t),
 					candidateKey: r.candidate_key
 				});
 			}
 			return n;
-		}), F(G("manage:reviewPage.sourceChosen", { source: e }));
+		}), F(W("manage:reviewPage.sourceChosen", { source: e }));
 	}, mt = async (e) => {
 		if (I) return;
 		fe(e), me("");
 		let t = await c(e);
 		he.current && (fe(0), me(t));
-	}, ht = ke(xe.mirror, te), gt = xe.genre_tags || [], yt = {
+	}, ht = ke(xe.mirror, te), gt = xe.genre_tags || [], _t = {
 		openItem: o,
 		openEntity: s,
 		onReveal: mt,
@@ -1419,22 +1419,22 @@ function Ut(e) {
 		revealNote: pe,
 		toast: u
 	};
-	return /* @__PURE__ */ (0, $.jsx)(nt, { children: /* @__PURE__ */ (0, $.jsxs)("div", {
+	return /* @__PURE__ */ (0, $.jsx)(at, { children: /* @__PURE__ */ (0, $.jsxs)("div", {
 		className: "flex flex-col gap-5 pb-10",
 		children: [
 			V ? /* @__PURE__ */ (0, $.jsx)(ie, {
 				tone: "warning",
-				title: G("manage:reviewPage.readOnly"),
+				title: W("manage:reviewPage.readOnly"),
 				extra: re ? /* @__PURE__ */ (0, $.jsx)("p", {
 					className: "text-body-2-regular",
 					children: /* @__PURE__ */ (0, $.jsx)(ne, {
 						href: re,
-						children: G("manage:reviewPage.goToPrimary")
+						children: W("manage:reviewPage.goToPrimary")
 					})
 				}) : void 0,
 				children: ht
 			}) : null,
-			/* @__PURE__ */ (0, $.jsx)(St, { tags: gt }),
+			/* @__PURE__ */ (0, $.jsx)(wt, { tags: gt }),
 			/* @__PURE__ */ (0, $.jsxs)("div", {
 				className: "flex flex-col gap-5 review-split:flex-row review-split:items-start review-split:gap-6",
 				children: [/* @__PURE__ */ (0, $.jsxs)("div", {
@@ -1443,18 +1443,18 @@ function Ut(e) {
 					children: [/* @__PURE__ */ (0, $.jsx)("h2", {
 						id: "reviewcategories",
 						"data-copy-key": "manage.reviewPage.categories",
-						children: G("manage:reviewPage.categories")
+						children: W("manage:reviewPage.categories")
 					}), /* @__PURE__ */ (0, $.jsx)(oe, {
 						group: "review",
-						label: G("manage:reviewPage.categories"),
+						label: W("manage:reviewPage.categories"),
 						value: p,
-						onChange: ot,
+						onChange: J,
 						orientation: r ? "horizontal" : "vertical",
 						panelPrefix: "review",
 						sectionItems: !0,
 						className: "",
-						itemClassName: Ht,
-						disabled: Z.isPending || Q.isPending,
+						itemClassName: Wt,
+						disabled: Y.isPending || X.isPending,
 						tabs: y.map((e) => {
 							let t = Number(we.counts[e] || 0);
 							return {
@@ -1468,24 +1468,24 @@ function Ut(e) {
 						})
 					})]
 				}), /* @__PURE__ */ (0, $.jsxs)("div", {
-					ref: tt,
+					ref: $e,
 					role: "tabpanel",
 					id: `review-panel-${p}`,
 					"aria-labelledby": `review-tab-${p}`,
 					tabIndex: -1,
 					className: "flex min-w-0 flex-1 flex-col gap-5",
 					children: [
-						/* @__PURE__ */ (0, $.jsx)(vt, {
+						/* @__PURE__ */ (0, $.jsx)(bt, {
 							search: je,
 							onSearch: (e) => {
 								Me(e), C(""), D(1);
 							},
 							queueView: h,
 							queueCounts: De,
-							onQueueChange: st,
+							onQueueChange: lt,
 							locked: V,
 							fields: Pe,
-							fieldFilter: ze,
+							fieldFilter: Fe,
 							onFieldFilter: (e) => {
 								T(e), C(""), D(1);
 							},
@@ -1500,24 +1500,24 @@ function Ut(e) {
 								C(e), D(1);
 							},
 							pageKeys: Ge,
-							allKeys: W.map((e) => e.item_key),
+							allKeys: Ue.map((e) => e.item_key),
 							selected: A,
 							onSelected: j,
-							selectedRows: it,
+							selectedRows: ot,
 							metadata: B,
-							busy: Q.isPending || Z.isPending,
+							busy: X.isPending || Y.isPending,
 							feedback: P,
 							onUnifySource: pt,
 							actions: ft
 						}),
 						We.rows.length ? /* @__PURE__ */ (0, $.jsx)("div", {
 							"data-rectangle-gutter": "",
-							...rt,
+							...it,
 							className: "flex flex-col gap-5",
-							children: et.map((e) => /* @__PURE__ */ (0, $.jsxs)("section", {
+							children: Je.map((e) => /* @__PURE__ */ (0, $.jsxs)("section", {
 								"data-rectangle-gap": "",
 								className: "flex flex-col gap-3",
-								children: [et.length > 1 || U !== "candidates" ? /* @__PURE__ */ (0, $.jsxs)("div", {
+								children: [Je.length > 1 || U !== "candidates" ? /* @__PURE__ */ (0, $.jsxs)("div", {
 									className: "flex flex-wrap items-center gap-2",
 									children: [/* @__PURE__ */ (0, $.jsx)("h3", {
 										className: "text-body-medium text-text-primary",
@@ -1530,50 +1530,50 @@ function Ut(e) {
 											for (let e of t) n ? r.delete(e) : r.add(e);
 											j(r);
 										},
-										children: e.rows.every((e) => A.has(e.item_key)) ? G("manage:reviewPage.clearGroup") : G("manage:reviewPage.selectGroup")
+										children: e.rows.every((e) => A.has(e.item_key)) ? W("manage:reviewPage.clearGroup") : W("manage:reviewPage.selectGroup")
 									})]
 								}) : null, /* @__PURE__ */ (0, $.jsx)("div", {
 									className: "review-grid gap-5",
-									children: e.rows.map((e) => /* @__PURE__ */ (0, $.jsx)(Vt, {
+									children: e.rows.map((e) => /* @__PURE__ */ (0, $.jsx)(Ut, {
 										category: p,
 										row: e,
 										queueView: h,
-										choice: J(e),
+										choice: G(e),
 										onChoice: (t) => M((n) => new Map(n).set(e.item_key, t)),
 										selected: A.has(e.item_key),
 										onSelect: (t, n) => j((r) => {
 											let i = new Set(r);
-											return ue.current = Ue(i, Ge, ue.current, e.item_key, t, n), i;
+											return ue.current = Ke(i, Ge, ue.current, e.item_key, t, n), i;
 										}),
 										locked: V,
-										busy: Q.isPending || Z.isPending && Z.variables?.row.item_key === e.item_key,
+										busy: X.isPending || Y.isPending && Y.variables?.row.item_key === e.item_key,
 										problem: le.get(e.item_key) || "",
 										genreTags: gt,
 										onDecide: (t) => {
-											Z.isPending || Q.isPending || (N((t) => new Map([...t].filter(([t]) => t !== e.item_key))), Z.mutate({
+											Y.isPending || X.isPending || (N((t) => new Map([...t].filter(([t]) => t !== e.item_key))), Y.mutate({
 												row: e,
 												status: t,
 												category: p
 											}));
 										},
-										handlers: yt
+										handlers: _t
 									}, e.item_key))
 								})]
 							}, e.key))
 						}) : L.isError && !L.data ? /* @__PURE__ */ (0, $.jsx)(ie, {
 							tone: "error",
-							title: G("manage:reviewPage.queueLoadFailed"),
+							title: W("manage:reviewPage.queueLoadFailed"),
 							action: /* @__PURE__ */ (0, $.jsx)(n, {
 								variant: "secondary",
 								size: "small",
 								disabled: L.isFetching,
 								onClick: () => void L.refetch(),
-								children: G("manage:shared.retryNow")
+								children: W("manage:shared.retryNow")
 							}),
 							children: R(L.error)
 						}) : /* @__PURE__ */ (0, $.jsx)(f, {
 							icon: Oe,
-							title: G({
+							title: W({
 								pending: "manage:reviewPage.emptyPending",
 								later: "manage:reviewPage.emptyLater",
 								ignored: "manage:reviewPage.emptyIgnored"
@@ -1582,15 +1582,15 @@ function Ut(e) {
 								size: "small",
 								onClick: () => {
 									let e = t.find((e) => e !== p && Number(we.counts[e] || 0) > 0);
-									e && ot(e);
+									e && J(e);
 								},
-								children: G("manage:reviewPage.viewOtherCategories")
+								children: W("manage:reviewPage.viewOtherCategories")
 							}) : void 0,
-							children: G(h === "pending" ? "manage:reviewPage.switchCategoryHint" : h === "later" ? "manage:reviewPage.laterKeptHint" : "manage:reviewPage.ignoredKeptHint")
+							children: W(h === "pending" ? "manage:reviewPage.switchCategoryHint" : h === "later" ? "manage:reviewPage.laterKeptHint" : "manage:reviewPage.ignoredKeptHint")
 						}),
-						W.length ? /* @__PURE__ */ (0, $.jsx)(d, {
-							label: G("manage:reviewPage.footerLabel"),
-							total: W.length,
+						Ue.length ? /* @__PURE__ */ (0, $.jsx)(d, {
+							label: W("manage:reviewPage.footerLabel"),
+							total: Ue.length,
 							pagination: {
 								pageIndex: We.page - 1,
 								pageSize: O
@@ -1599,7 +1599,7 @@ function Ut(e) {
 								D(e.pageIndex + 1), k(e.pageSize);
 							}
 						}) : null,
-						B && h === "pending" ? /* @__PURE__ */ (0, $.jsx)(_t, {
+						B && h === "pending" ? /* @__PURE__ */ (0, $.jsx)(yt, {
 							locked: V,
 							openItem: o,
 							toast: u
@@ -1610,6 +1610,6 @@ function Ut(e) {
 		]
 	}) });
 }
-export { Ut as ReviewPage };
+export { Gt as ReviewPage };
 
-//# debugId=89862f8a-9d4b-4cd4-8a4e-02cd0a3a3cf1
+//# debugId=6c5096a2-9b42-4019-94a6-ffcdec1e1288

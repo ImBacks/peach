@@ -137,8 +137,8 @@ describe('关注页岛', () => {
         });
         await page.waitForTimeout(100);
         const pairs = await page.evaluate(() => [
-          ['[data-view-glide=""]', '[data-follow-filter][aria-pressed="true"]'],
-          ['[data-view-glide="round"]', '[data-media-view][aria-pressed="true"]'],
+          ['[data-view-glide=""]', '[data-follow-filter][aria-checked="true"]'],
+          ['[data-view-glide="round"]', '[data-media-view][aria-checked="true"]'],
         ].map(([glass, key]) => {
           const host = document.querySelector('[data-follow-filter-glass]')!;
           const rect = (selector: string) => {
@@ -293,8 +293,8 @@ describe('关注页岛', () => {
     const opened = await openFollowFeed(browser, '/follow', DESKTOP);
     try {
       const page = opened.page;
-      assert.equal(await page.locator('[data-follow-filter=""]').getAttribute('aria-pressed'), 'true');
-      assert.equal(await page.locator('[data-follow-filter="new"]').getAttribute('aria-pressed'), 'false');
+      assert.equal(await page.locator('[data-follow-filter=""]').getAttribute('aria-checked'), 'true');
+      assert.equal(await page.locator('[data-follow-filter="new"]').getAttribute('aria-checked'), 'false');
       const tops = await page.evaluate(() => ['[data-follow-head]', '[data-follow-authors]', '[data-follow-works]',
         '[data-follow-filter-glass]', '[data-follow-list]']
         .map((selector) => document.querySelector(selector)?.getBoundingClientRect().top ?? null));
@@ -341,7 +341,7 @@ describe('关注页岛', () => {
       assert.equal(first.length, 6);
       await page.locator('[data-follow-filter="new"]').click();
       await searchIs(page, '?status=new');
-      await page.locator('[data-follow-filter="new"][aria-pressed="true"]').waitFor();
+      await page.locator('[data-follow-filter="new"][aria-checked="true"]').waitFor();
       assert.deepEqual(await authorOrder(page), first, '换状态之后创作者那一排重新洗了');
       const shuffled = page.waitForResponse(response => {
         const url = new URL(response.url());

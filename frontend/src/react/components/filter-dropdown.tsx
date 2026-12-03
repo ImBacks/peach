@@ -35,7 +35,7 @@ export function FilterChoiceList({ choices, onSelect, pending, withAvatar }: {
       setVisible(current => current + CHOICE_BATCH);
   }}>
     {pending ? <FilterOptionSkeleton leading={withAvatar ? 'avatar' : undefined} />
-      : choices.slice(0, visible).map(choice => <button type="button" key={choice.id} aria-pressed={!!choice.selected}
+      : choices.slice(0, visible).map(choice => <button type="button" key={choice.id} role="checkbox" aria-checked={!!choice.selected}
       data-filter-option={choice.id}
       className={cx(MENU_ITEM, MENU_ITEM_INTERACTIVE, 'shrink-0 text-body-regular')}
       onClick={() => onSelect(choice.id)}>

@@ -9,6 +9,7 @@
  * 主题给。漂移速度不收——自带那两团也在漂。「恢复默认」同样不收，任何一档下都要能一步回到出厂那一套。 */
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { Button } from '@/components/base/buttons/button';
+import { SegmentedControl, SegmentedControlItem } from '@/components/base/segmented-control/segmented-control';
 
 import { closeAnchoredMenu, wireAnchoredMenu } from '@peach/legacy/ui';
 import {
@@ -64,11 +65,13 @@ function StopRow({ host, spot, index, glow }: { host: SettingsEditorHost; spot: 
         <Icon name="chevron-down" />
       </button>
       <div className="popmenu" data-glow-stop-pop="" popover="manual" hidden ref={pop}>
-        <div data-glow-pills="" role="group" aria-label={t('settings:sidebarGlow.colorFamilies')}>
-          {GLOW_SWATCH_FAMILIES.map(([key, name]) => (
-            <button type="button" key={key} data-glow-pill={key} aria-pressed={key === family}
-              onClick={() => setFamily(key)}>{name}</button>
-          ))}
+        <div data-glow-pills="" className="peach-react">
+          <SegmentedControl aria-label={t('settings:sidebarGlow.colorFamilies')} className="flex-none" selectedKeys={[family]}
+            onSelectionChange={keys => { const next = [...keys][0]; if (typeof next === 'string') setFamily(next) }}>
+            {GLOW_SWATCH_FAMILIES.map(([key, name]) => (
+              <SegmentedControlItem key={key} id={key} data-glow-pill={key}>{name}</SegmentedControlItem>
+            ))}
+          </SegmentedControl>
         </div>
         <div data-glow-palette-frame="">
         <div ref={palette} data-glow-palette="" role="radiogroup" aria-label={t('settings:sidebarGlow.spotColor', { label })}>

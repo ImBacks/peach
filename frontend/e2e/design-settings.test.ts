@@ -332,7 +332,7 @@ describe('设计决定：设置、口味、统计与筛选玻璃', () => {
       await chip.focus();
       await opened.page.keyboard.press('Space');
       await opened.page.waitForFunction((key) => document.querySelector(
-        `#homeGlowControls [data-glow-preset="${key}"]`)?.getAttribute('aria-pressed') === 'true', target.key);
+        `#homeGlowControls [data-glow-preset="${key}"]`)?.getAttribute('aria-checked') === 'true', target.key);
       assert.equal(await grid.locator('[aria-pressed="true"]').count(), 1);
       assert.equal(await opened.page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset.glowPreset
         && document.activeElement!.closest('#homeGlowControls [data-glow-grid]') ? (document.activeElement as HTMLElement).dataset.glowPreset : null),
@@ -933,7 +933,7 @@ describe('设计决定：设置、口味、统计与筛选玻璃', () => {
       const measure = (cell: string) => page.evaluate((cellSelector) => {
         const row = document.querySelector('#index [aria-label="身份分类"]');
         const box = row?.getBoundingClientRect();
-        const first = row?.querySelector('[aria-pressed="true"]')?.getBoundingClientRect();
+        const first = row?.querySelector('[aria-checked="true"]')?.getBoundingClientRect();
         return { row: box ? { top: box.top, left: box.left, height: box.height } : null,
           pressed: first ? { width: first.width, height: first.height } : null,
           cell: document.querySelector(cellSelector)?.getBoundingClientRect().top ?? null };

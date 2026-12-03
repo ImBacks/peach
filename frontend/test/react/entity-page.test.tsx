@@ -213,7 +213,7 @@ it('照片未返回时先显示人物身份并保留照片视图，响应后原�
   expect(props.hosts.body.querySelectorAll('[data-photo-cell]')).toHaveLength(2);
 });
 const pressedView = (props: EntityPageProps) =>
-  props.hosts.filter.querySelector('[data-media-view][aria-pressed="true"]')?.getAttribute('data-media-view');
+  props.hosts.filter.querySelector('[data-media-view][aria-checked="true"]')?.getAttribute('data-media-view');
 const readout = (props: EntityPageProps) => props.hosts.filter.querySelector('[data-entity-readout]')?.textContent;
 
 describe('首屏', () => {
@@ -512,7 +512,7 @@ describe('创作者的在线视图', () => {
     await settle();
     expect(page.calls('/api/follow')[0]?.searchParams.get('author')).toBe('name:jul3d');
     expect(page.props.hosts.filter.querySelector('[data-entity-media]:not([data-online-media])')).toBeNull();
-    expect(page.props.hosts.filter.querySelector('[data-online-media] [aria-pressed="true"]')
+    expect(page.props.hosts.filter.querySelector('[data-online-media] [aria-checked="true"]')
       ?.getAttribute('data-media-view')).toBe('images');
     expect(page.props.hosts.body.querySelector('[data-follow-wall]')).not.toBeNull();
     expect(followCards(page.props)).toEqual(['1', '2']);

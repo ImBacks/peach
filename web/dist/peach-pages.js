@@ -2,7 +2,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "39a466d7-e587-45c6-af51-3de9aaa2eca5", e._sentryDebugIdIdentifier = "sentry-dbid-39a466d7-e587-45c6-af51-3de9aaa2eca5");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "5e674122-a37b-476b-9121-640fd389c103", e._sentryDebugIdIdentifier = "sentry-dbid-5e674122-a37b-476b-9121-640fd389c103");
 	} catch {}
 })();
 var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t, n) => () => {
@@ -44477,11 +44477,13 @@ function V3({ id: e, name: t, value: n, onChange: r }) {
 				}), /* @__PURE__ */ (0, G.jsxs)("div", {
 					"data-accent-grid": "",
 					"data-library-colors": "",
-					role: "group",
+					role: "radiogroup",
+					"aria-label": B("settings:libraryColor.choose"),
 					children: [/* @__PURE__ */ (0, G.jsx)("button", {
 						type: "button",
 						"data-glow-chip": "",
-						"aria-pressed": !n,
+						role: "radio",
+						"aria-checked": !n,
 						title: B("settings:libraryColor.none"),
 						"aria-label": B("settings:libraryColor.none"),
 						onClick: () => c(""),
@@ -44493,7 +44495,8 @@ function V3({ id: e, name: t, value: n, onChange: r }) {
 					}), m3.map(([e, t]) => /* @__PURE__ */ (0, G.jsx)("button", {
 						type: "button",
 						"data-glow-chip": "",
-						"aria-pressed": e === n,
+						role: "radio",
+						"aria-checked": e === n,
 						title: t,
 						"aria-label": t,
 						onClick: () => c(e),
@@ -61778,4 +61781,4 @@ Rt(), gI();
 var vI = document.getElementById("peach-page"), yI = vI ? _I[vI.dataset.page ?? ""] : void 0;
 vI && yI && (0, qt.createRoot)(vI).render(/* @__PURE__ */ (0, G.jsx)(u6, { children: /* @__PURE__ */ (0, G.jsx)(yI, { data: { ...vI.dataset } }) }));
 
-//# debugId=39a466d7-e587-45c6-af51-3de9aaa2eca5
+//# debugId=5e674122-a37b-476b-9121-640fd389c103

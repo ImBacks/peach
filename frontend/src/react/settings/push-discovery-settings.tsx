@@ -13,7 +13,7 @@
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import { DeleteIcon } from '../components/action-icons';
 
-import { SettingsRow } from '@/components/application/settings/settings-rows';
+import { SettingsRow } from '../components/settings-row';
 import { Button } from '@/components/base/buttons/button';
 import { Input } from '@/components/base/input/input';
 import { Select, SelectItem } from '../components/select';
@@ -37,13 +37,9 @@ function DiscoveryStatusRow({ label, help, status, children }: {
   label: string; help: string; status?: string; children: ReactNode;
 }) {
   return (
-    <div className="flex min-h-13 w-full items-center justify-between gap-4 border-b border-separator-border py-2.5 pr-2.5 last:border-b-0">
-      <div className="flex min-w-0 flex-col">
-        <p className="text-body-regular text-text-primary">{label}</p>
-        <Help><span>{help}</span>{status ? <span className="block">{status}</span> : null}</Help>
-      </div>
+    <SettingsRow label={label} description={<><span>{help}</span>{status ? <span className="block">{status}</span> : null}</>}>
       {children}
-    </div>
+    </SettingsRow>
   );
 }
 

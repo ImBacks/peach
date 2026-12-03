@@ -27,6 +27,7 @@ import { RetryNote } from '../components/grid-reveal';
 import { SkeletonContent } from '../components/skeleton-content';
 import { spriteGlyph } from '../components/sprite-glyph';
 import { useViewGlide } from '../components/use-view-glide';
+import { radioGroupKeys, radioKey } from '../components/radio-keys';
 import { useMasonryGrid } from '../components/use-masonry-grid';
 import { Segments, Shuffle, SortKeys } from '../entity-filter/entity-filter-page';
 import type { SegmentOption } from '../entity-filter/entity-filter';
@@ -416,8 +417,8 @@ function Glass({ facets, view, total, busy, props, route }: {
   const scroll = useRef<HTMLDivElement>(null);
   const tagRow = useRef<HTMLDivElement>(null);
   const showMedia = !!facets.mediaCounts.images || view.media === 'images';
-  const stateGlide = useViewGlide(statePane, stateRow, '[data-follow-filter][aria-pressed="true"]', view.status);
-  const mediaGlide = useViewGlide(mediaPane, mediaRow, '[data-media-view][aria-pressed="true"]', `${view.media}:${showMedia}`);
+  const stateGlide = useViewGlide(statePane, stateRow, '[data-follow-filter][aria-checked="true"]', view.status);
+  const mediaGlide = useViewGlide(mediaPane, mediaRow, '[data-media-view][aria-checked="true"]', `${view.media}:${showMedia}`);
   useEffect(() => {
     helpers.wireDrag(scroll.current);
     helpers.wireDrag(tagRow.current);
@@ -438,13 +439,14 @@ function Glass({ facets, view, total, busy, props, route }: {
       top={<>
         {showMedia ? (
           <>
-            <div ref={mediaRow} role="group" aria-label={t('follow:followFeed.mediaType')} data-entity-media="" onPointerLeave={mediaGlide.leave}>
+            <div ref={mediaRow} role="radiogroup" aria-label={t('follow:followFeed.mediaType')} data-entity-media="" onPointerLeave={mediaGlide.leave}
+              onKeyDown={radioGroupKeys}>
               {([['videos', t('follow:shared.video'), facets.mediaCounts.videos, 'play', 'video'],
                 ['images', t('follow:shared.image'), facets.mediaCounts.images, 'pics', 'image']] as const).map(([value, text, count, symbol, kind]) => {
                 const title = t('follow:followFeed.mediaCountTitle', { kind: text, count: Math.max(0, count || 0) });
                 return (
                   <button key={value} type="button" data-media-view={value} data-media-icon={kind}
-                    aria-pressed={view.media === value} aria-label={title} title={title}
+                    {...radioKey(view.media === value)} aria-label={title} title={title}
                     onPointerEnter={mediaGlide.hover} onClick={() => { if (view.media !== value) route({ media: value }) }}
                     dangerouslySetInnerHTML={{ __html: icon(symbol) }} />
                 );
@@ -454,10 +456,12 @@ function Glass({ facets, view, total, busy, props, route }: {
           </>
         ) : null}
         <div ref={scroll} data-entity-scroll="">
-          <div ref={stateRow} role="group" aria-label={t('follow:shared.status')} data-entity-states="" onPointerLeave={stateGlide.leave}>
-            {FOLLOW_FILTERS.map(([key, label]) => (
+          <div ref={stateRow} role="radiogroup" aria-label={t('follow:shared.status')} data-entity-states="" onPointerLeave={stateGlide.leave}
+            onKeyDown={radioGroupKeys}>
+            {FOLLOW_FILTERS.map(([key, label], index) => (
               <button key={key} type="button" data-entity-state={key} data-follow-filter={key} data-entity-press=""
-                aria-pressed={view.status === key} onPointerEnter={stateGlide.hover}
+                {...radioKey(view.status === key, index === 0 && !FOLLOW_FILTERS.some(([other]) => other === view.status))}
+                onPointerEnter={stateGlide.hover}
                 onClick={() => { if (view.status !== key) route({ status: key }) }}>
                 {label}
               </button>

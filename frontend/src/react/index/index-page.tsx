@@ -38,6 +38,7 @@ import { SkeletonContent } from '../components/skeleton-content';
 import { pageNavigationReady } from '../../history/page-navigation';
 import { SEGMENTED_TRACK, SEGMENT_ICON, SegmentedRadioGroup as RadioGroup } from '../components/segmented';
 import { spriteGlyph } from '../components/sprite-glyph';
+import { radioGroupKeys, radioKey } from '../components/radio-keys';
 import type { OnlineAuthor, OnlineTag } from '../follow/online-vocab';
 import {
   INDEX_TITLES, IDENTITY_CATEGORIES, ONLINE_TAG_CATEGORIES, TAG_CATEGORIES, countText, flatItems, indexOrder, indexQuery, indexRoute, indexSource, isCompany,
@@ -188,8 +189,8 @@ export function IndexPage(props: IndexProps) {
   const hiddenCount = result.data?.pages[0]?.hidden ?? 0;
   const hiddenView = category === 'hidden';
   const hiddenButton = rosterKind && (hiddenCount > 0 || hiddenView) ? (
-    <Button variant={hiddenView ? 'primary' : 'secondary'} size="small" aria-pressed={hiddenView} data-roster-hidden=""
-      onClick={() => go({ category: hiddenView ? 'all' : 'hidden' })}>{t('catalog:rosterActions.hiddenView', { count: hiddenCount })}</Button>
+    <Button variant={hiddenView ? 'primary' : 'secondary'} size="small" {...radioKey(hiddenView)} data-roster-hidden=""
+      onClick={() => { if (!hiddenView) go({ category: 'hidden' }) }}>{t('catalog:rosterActions.hiddenView', { count: hiddenCount })}</Button>
   ) : null;
   /* 「已隐藏」里的都恢复了就回到全部，不停在一页空结果上。 */
   useEffect(() => {
@@ -315,16 +316,17 @@ export function IndexPage(props: IndexProps) {
         onCategory={next => go({ category: next })} onView={next => go({ view: next })}
         onJump={at => root.current?.querySelector(`[data-alpha-group="${at}"]`)?.scrollIntoView({ block: 'start', behavior: 'smooth' })} /> : <>
       {kind === 'performers' && scope === 'local' ? (
-        <div aria-label={t('catalog:peopleIndex.identityCategory')} className={IDENTITY_ROW_CLASS}>
+        <div role="radiogroup" aria-label={t('catalog:peopleIndex.identityCategory')} className={IDENTITY_ROW_CLASS} onKeyDown={radioGroupKeys}>
           {IDENTITY_CATEGORIES.filter((entry) => entry[0] === category || hasEntries(entry)).map(([key, label]) => (
             <Button key={key} variant={category === key ? 'primary' : 'secondary'} size="small"
-              aria-pressed={category === key} onClick={() => go({ category: key })}>{label}</Button>
+              {...radioKey(category === key)} onClick={() => go({ category: key })}>{label}</Button>
           ))}
           {hiddenButton}
         </div>
       ) : hiddenButton ? (
-        <div className={IDENTITY_ROW_CLASS}>
-          <Button variant={hiddenView ? 'secondary' : 'primary'} size="small" aria-pressed={!hiddenView}
+        <div role="radiogroup" aria-label={t('catalog:peopleIndex.filterTitle', { title: INDEX_NOUNS[kind] })} className={IDENTITY_ROW_CLASS}
+          onKeyDown={radioGroupKeys}>
+          <Button variant={hiddenView ? 'secondary' : 'primary'} size="small" {...radioKey(!hiddenView)}
             onClick={() => go({ category: 'all' })}>{t('catalog:shared.all')}</Button>
           {hiddenButton}
         </div>

@@ -9,6 +9,7 @@ import { TimeField } from '@/components/base/time-field/time-field';
 import { apiGet, apiSend } from '../../api';
 import { t } from '../../i18n';
 import { QueryErrorNote } from '../components/query-error-note';
+import { SettingsRow } from '../components/settings-row';
 import { queryClient } from '../query';
 import { ErrorText, Footer, Rows, Section, Stack } from './section';
 import { useAction } from './use-action';
@@ -103,15 +104,11 @@ export function BackgroundWorkSettings({ receipt }: { receipt(message: string): 
       <WindowSettings saved={query.data?.window ?? null} ready={Boolean(query.data)} disabled={Boolean(action.busy)}
         save={window => save({ window })} />
       <Rows>
-        {(Object.keys(TASKS) as Task[]).map(task => <div key={task}
-          className="flex min-h-13 w-full items-center justify-between gap-4 border-b border-separator-border py-2.5 pr-2.5 last:border-b-0">
-          <div className="flex min-w-0 flex-col">
-            <p className="text-body-regular text-text-primary"><Copy name={TASKS[task]} control /></p>
-            <p className="text-body-2-regular text-text-secondary"><Copy name={TASKS[task] + 'Help'} /></p>
-          </div>
+        {(Object.keys(TASKS) as Task[]).map(task => <SettingsRow key={task}
+          label={<Copy name={TASKS[task]} control />} description={<Copy name={TASKS[task] + 'Help'} />}>
           <Switch aria-label={message(TASKS[task])} isSelected={query.data?.[task] ?? false}
             isDisabled={!query.data || Boolean(action.busy)} onChange={value => save({ [task]: value })} />
-        </div>)}
+        </SettingsRow>)}
       </Rows>
       {query.error ? <Stack divided><QueryErrorNote titleKey="settings:backgroundWork.loadFailed" query={query} /></Stack> : null}
       {action.error ? <Stack divided><ErrorText>{action.error}</ErrorText></Stack> : null}

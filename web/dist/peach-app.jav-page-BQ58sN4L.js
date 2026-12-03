@@ -1,15 +1,15 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "c68af59e-9968-4351-9f80-75057deea9eb", e._sentryDebugIdIdentifier = "sentry-dbid-c68af59e-9968-4351-9f80-75057deea9eb");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "31d6793c-e2e6-484b-87bd-f31b5275ecb2", e._sentryDebugIdIdentifier = "sentry-dbid-31d6793c-e2e6-484b-87bd-f31b5275ecb2");
 	} catch {}
 })();
-import { $76d00c5a4edb230a$export$76ccd210b9029917 as e, $76d00c5a4edb230a$export$816b5d811295e6bc as t, $76d00c5a4edb230a$export$b59bdbef9ce70de2 as n, $76d00c5a4edb230a$export$f6f0c3fe4ec306ea as r, $76d00c5a4edb230a$export$f850895b287ef28e as i, $ea3928288112382f$export$439d29a4e110a164 as a, $fe21c36db05242bb$export$d7b12c4107be0d61 as o, ActivityMotion as s, ArtSlot as c, Button as l, ButtonLink as u, Bx as d, COVER_STATE_TITLE as f, CastPopover as p, CatalogColumnFilterChips as m, CatalogDisplayControls as h, CatalogPerformerTile as g, CatalogStudioTile as _, Checkbox as v, ChevronSortDown as y, Chip as b, CloudDownloadDialog as x, ColumnFilterAvatar as S, ColumnFilterPopover as C, ColumnFilterStudioAvatar as w, Combo as ee, CoverQueue as T, DISCOVERY_METADATA_KEY as E, DISCOVERY_SORTS as te, DISCOVERY_TABLE_ID as ne, DISCOVERY_TABLE_KEYS as D, DOWNLOADS_KEY as O, DOWNLOADS_URL as k, DataTableFooter as A, DataTableFrame as j, DeleteIcon as M, E3 as N, EmptyFocusButton as P, EmptyState as re, FilterActionButton as ie, FilterChoiceList as F, FilterDropdown as ae, FilterGlassRows as oe, FilterIconButton as se, FilterTagStrip as ce, FilterToolbarControls as le, ImageWithFallback as ue, Input as de, JAV_CATALOG_TIERS as fe, JAV_LAYOUTS as pe, JAV_PAGE_BODY as me, JAV_RECOMMENDATION_GRID as he, JAV_SELECTION_EVENT as ge, JAV_TAG_STRIP_SKELETON as _e, JZ as ve, JavSectionSearch as ye, JavTableToolbar as be, LibraryShortcuts as xe, LinkButton as I, ListCredits as Se, MediaAvatarStack as Ce, MenuDialog as we, Note as Te, ONLINE_SORTS as L, ONLINE_STATUS as Ee, ONLINE_TABLE_ID as R, ONLINE_TABLE_KEYS as z, OpenDetailsIcon as B, PHASES as V, Pagination as De, PerformerCredit as H, QueryErrorNote as Oe, RELEASE_COLUMN_VISIBILITY_KEY as U, RELEASE_COLUMN_WIDTHS_KEY as ke, RELEASE_PAGE_SIZES as Ae, RELEASE_SORTS as je, RELEASE_SORT_COLUMNS as W, SEGMENT as Me, SEGMENTED_TRACK as Ne, ScrapeSourceLabel as Pe, SearchField as Fe, SegmentedRadioGroup as Ie, Segments as Le, Select as G, SelectItem as Re, SelectItemsIcon as ze, SelectionDock as K, Shuffle as Be, SiteLabel as Ve, SortKeys as He, SourceAvatar as Ue, Table as We, TableColumnControls as Ge, TableColumnFilter as Ke, TableColumnRange as qe, TableColumnResizer as Je, TableRangeFields as Ye, TaskProgress as Xe, WANTS_KEY as Ze, WantMagnets as Qe, Wt as q, __toESM as $e, activityKind as et, addWant as tt, apiGet as nt, appSettingsStore as rt, avatarInner as it, busyProps as at, cachedMagnetStates as ot, cardClass as J, cardRatio as st, castPersonName as Y, catalogListSkeletonCellHtml as ct, columnOrderingFeature as lt, columnRangeKinds as ut, columnRangeSummary as dt, columnValueSelected as ft, columnVisibilityFeature as pt, composingKey as mt, controlDiscoveryMetadata as ht, controlReleaseMetadata as gt, coverArrived as _t, coverFetching as vt, coverFetchingHtml as yt, coverReason as bt, coverStateAction as xt, coverUrl as St, createColumnHelper as Ct, discoveryArtwork as wt, discoveryCast as Tt, discoveryColumns as Et, discoveryKey as Dt, discoveryOrder as Ot, discoveryScore as kt, dmmPerformerName as At, entityDisplayName as jt, entityPath as Mt, entityWriting as Nt, errorMessage as Pt, fetchCoverNow as Ft, fetchDiscoveries as It, fetchDiscoveryMetadata as Lt, fetchReleaseColumn as Rt, fetchReleases as zt, fetchWants as Bt, flexRender as Vt, fmtDur as Ht, gridLayout as Ut, hasSelectionModifier as Wt, invalidateWants as Gt, javContentSkeleton as Kt, javFacetTiersHtml as qt, javLayout as Jt, javSubscriptionPath as Yt, javTab as Xt, javTagPlaceholdersHtml as Zt, jobText as Qt, joinList as $t, keepPreviousData as en, lastSearchNote as tn, leadingGraphemes as nn, librarySuggest as rn, logoUrl as an, metadataInterval as on, onlineCatalogCardsHtml as sn, onlineColumns as cn, onlineSorting as ln, onlineStatus as un, openWithCardCover as dn, outsideTableDateBound as fn, pageWindow as pn, performerProfileHref as mn, pv as hn, qE as gn, queryClient as _n, readColumnFilters as vn, recommendationScore as yn, relayoutCovers as bn, releaseColumnSelection as xn, releaseColumnValues as Sn, releaseColumns as Cn, releaseDateQuery as wn, releaseFilters as Tn, releaseKey as En, rememberPageSize as Dn, rememberedPageSize as On, remoteCoverUrl as kn, removeWants as An, require_jsx_runtime as jn, require_react as Mn, resetWants as Nn, resourceSourceKey as Pn, restoreWants as Fn, rowSelectionFeature as In, rowSortingFeature as Ln, searchNote as Rn, selectRange as zn, selectionSummary as Bn, serverLabelList as Vn, setReleaseColumn as Hn, spriteGlyph as Un, storeJavLayout as Wn, suppressShiftTextSelection as Gn, t as X, tableFeatures as Kn, takeJavSelection as qn, textLang as Jn, tierPlaceholdersHtml as Yn, toggleColumnValue as Xn, useAction as Zn, useCatalogView as Qn, useDatalistSuggest as $n, useDense as er, useEntityNames as tr, useFilterScope as nr, useHorizontalScroller as rr, useJavAddress as ir, useQuery as ar, useQueryClient as or, useRectangleSelection as sr, useRememberedPagination as cr, useTable as lr, useTablePreferences as ur, useViewGlide as dr, useWorkContextMenu as fr, wantName as pr, wantsInterval as mr, wireHorizontalScroller as hr, withinColumnRange as gr, writeColumnFilters as _r, writeJavQuery as Z, xs as vr } from "./peach-app.js";
-import { JavBatchResources as yr } from "./peach-app.jav-batch-resources-2d6V89l9.js";
-import { ErrorLine as br } from "./peach-app.source-view-CqeSCcU2.js";
+import { $76d00c5a4edb230a$export$76ccd210b9029917 as e, $76d00c5a4edb230a$export$816b5d811295e6bc as t, $76d00c5a4edb230a$export$b59bdbef9ce70de2 as n, $76d00c5a4edb230a$export$f6f0c3fe4ec306ea as r, $76d00c5a4edb230a$export$f850895b287ef28e as i, $ea3928288112382f$export$439d29a4e110a164 as a, $fe21c36db05242bb$export$d7b12c4107be0d61 as o, ActivityMotion as s, ArtSlot as c, Button as l, ButtonLink as u, Bx as d, COVER_STATE_TITLE as f, CastPopover as p, CatalogColumnFilterChips as m, CatalogDisplayControls as h, CatalogPerformerTile as g, CatalogStudioTile as _, Checkbox as v, ChevronSortDown as y, Chip as b, CloudDownloadDialog as x, ColumnFilterAvatar as S, ColumnFilterPopover as C, ColumnFilterStudioAvatar as w, Combo as T, CoverQueue as E, DISCOVERY_METADATA_KEY as D, DISCOVERY_SORTS as ee, DISCOVERY_TABLE_ID as te, DISCOVERY_TABLE_KEYS as O, DOWNLOADS_KEY as k, DOWNLOADS_URL as A, DataTableFooter as j, DataTableFrame as M, DeleteIcon as N, E3 as P, EmptyFocusButton as F, EmptyState as ne, FilterActionButton as re, FilterChoiceList as I, FilterDropdown as ie, FilterGlassRows as ae, FilterIconButton as oe, FilterTagStrip as se, FilterToolbarControls as ce, ImageWithFallback as le, Input as ue, JAV_CATALOG_TIERS as de, JAV_LAYOUTS as fe, JAV_PAGE_BODY as pe, JAV_RECOMMENDATION_GRID as me, JAV_SELECTION_EVENT as he, JAV_TAG_STRIP_SKELETON as ge, JZ as _e, JavSectionSearch as ve, JavTableToolbar as ye, LibraryShortcuts as be, LinkButton as xe, ListCredits as Se, MediaAvatarStack as Ce, MenuDialog as we, Note as Te, ONLINE_SORTS as L, ONLINE_STATUS as Ee, ONLINE_TABLE_ID as R, ONLINE_TABLE_KEYS as z, OpenDetailsIcon as B, PHASES as V, Pagination as De, PerformerCredit as H, QueryErrorNote as Oe, RELEASE_COLUMN_VISIBILITY_KEY as U, RELEASE_COLUMN_WIDTHS_KEY as ke, RELEASE_PAGE_SIZES as Ae, RELEASE_SORTS as je, RELEASE_SORT_COLUMNS as W, SEGMENT as Me, SEGMENTED_TRACK as Ne, ScrapeSourceLabel as Pe, SearchField as Fe, SegmentedRadioGroup as Ie, Segments as Le, Select as G, SelectItem as Re, SelectItemsIcon as ze, SelectionDock as K, Shuffle as Be, SiteLabel as Ve, SortKeys as He, SourceAvatar as Ue, Table as We, TableColumnControls as Ge, TableColumnFilter as Ke, TableColumnRange as qe, TableColumnResizer as Je, TableRangeFields as Ye, TaskProgress as Xe, WANTS_KEY as Ze, WantMagnets as Qe, Wt as q, __toESM as $e, activityKind as et, addWant as tt, apiGet as nt, appSettingsStore as rt, avatarInner as it, busyProps as at, cachedMagnetStates as ot, cardClass as J, cardRatio as st, castPersonName as Y, catalogListSkeletonCellHtml as ct, columnOrderingFeature as lt, columnRangeKinds as ut, columnRangeSummary as dt, columnValueSelected as ft, columnVisibilityFeature as pt, composingKey as mt, controlDiscoveryMetadata as ht, controlReleaseMetadata as gt, coverArrived as _t, coverFetching as vt, coverFetchingHtml as yt, coverReason as bt, coverStateAction as xt, coverUrl as St, createColumnHelper as Ct, discoveryArtwork as wt, discoveryCast as Tt, discoveryColumns as Et, discoveryKey as Dt, discoveryOrder as Ot, discoveryScore as kt, dmmPerformerName as At, entityDisplayName as jt, entityPath as Mt, entityWriting as Nt, errorMessage as Pt, fetchCoverNow as Ft, fetchDiscoveries as It, fetchDiscoveryMetadata as Lt, fetchReleaseColumn as Rt, fetchReleases as zt, fetchWants as Bt, flexRender as Vt, fmtDur as Ht, gridLayout as Ut, hasSelectionModifier as Wt, invalidateWants as Gt, javContentSkeleton as Kt, javFacetTiersHtml as qt, javLayout as Jt, javSubscriptionPath as Yt, javTab as Xt, javTagPlaceholdersHtml as Zt, jobText as Qt, joinList as $t, keepPreviousData as en, lastSearchNote as tn, leadingGraphemes as nn, librarySuggest as rn, logoUrl as an, metadataInterval as on, onlineCatalogCardsHtml as sn, onlineColumns as cn, onlineSorting as ln, onlineStatus as un, openWithCardCover as dn, outsideTableDateBound as fn, pageWindow as pn, performerProfileHref as mn, pv as hn, qE as gn, queryClient as _n, radioGroupKeys as vn, radioKey as yn, readColumnFilters as bn, recommendationScore as xn, relayoutCovers as Sn, releaseColumnSelection as Cn, releaseColumnValues as wn, releaseColumns as Tn, releaseDateQuery as En, releaseFilters as Dn, releaseKey as On, rememberPageSize as kn, rememberedPageSize as An, remoteCoverUrl as jn, removeWants as Mn, require_jsx_runtime as Nn, require_react as Pn, resetWants as Fn, resourceSourceKey as In, restoreWants as Ln, rowSelectionFeature as Rn, rowSortingFeature as zn, searchNote as Bn, selectRange as Vn, selectionSummary as Hn, serverLabelList as Un, setReleaseColumn as Wn, spriteGlyph as Gn, storeJavLayout as Kn, suppressShiftTextSelection as qn, t as X, tableFeatures as Jn, takeJavSelection as Yn, textLang as Xn, tierPlaceholdersHtml as Zn, toggleColumnValue as Qn, useAction as $n, useCatalogView as er, useDatalistSuggest as tr, useDense as nr, useEntityNames as rr, useFilterScope as ir, useHorizontalScroller as ar, useJavAddress as or, useQuery as sr, useQueryClient as cr, useRectangleSelection as lr, useRememberedPagination as ur, useTable as dr, useTablePreferences as fr, useViewGlide as pr, useWorkContextMenu as mr, wantName as hr, wantsInterval as gr, wireHorizontalScroller as _r, withinColumnRange as vr, writeColumnFilters as yr, writeJavQuery as Z, xs as br } from "./peach-app.js";
+import { JavBatchResources as xr } from "./peach-app.jav-batch-resources-2d6V89l9.js";
+import { ErrorLine as Sr } from "./peach-app.source-view-CqeSCcU2.js";
 // src/react/jav/jav-selection.tsx
-var Q = /* @__PURE__ */ $e(Mn(), 1), $ = jn();
-function xr(e) {
+var Q = /* @__PURE__ */ $e(Pn(), 1), $ = Nn();
+function Cr(e) {
 	return {
 		id: e.id,
 		code: e.code,
@@ -18,22 +18,22 @@ function xr(e) {
 		performerRefs: e.performer_refs,
 		studio: e.studio,
 		release_date: e.release_date,
-		cover: e.has_cover ? St(e, 2) : e.online_cover_url || (e.cover_url ? kn(e) : void 0)
+		cover: e.has_cover ? St(e, 2) : e.online_cover_url || (e.cover_url ? jn(e) : void 0)
 	};
 }
-var Sr = (0, Q.createContext)(null), Cr = () => (0, Q.useContext)(Sr);
-function wr(e) {
-	let t = Cr();
-	return sr(e ? t?.selectRectangle : void 0, { selecting: !!t?.mode });
+var wr = (0, Q.createContext)(null), Tr = () => (0, Q.useContext)(wr);
+function Er(e) {
+	let t = Tr();
+	return lr(e ? t?.selectRectangle : void 0, { selecting: !!t?.mode });
 }
-function Tr(e) {
-	let t = Cr()?.visible;
+function Dr(e) {
+	let t = Tr()?.visible;
 	(0, Q.useEffect)(() => {
 		t?.(e);
 	}, [e, t]);
 }
-function Er({ children: e, readOnly: t, receipt: n, dock: r = !0 }) {
-	let i = er(), [a, o] = (0, Q.useState)(!1), [s, c] = (0, Q.useState)(/* @__PURE__ */ new Map()), [u, d] = (0, Q.useState)([]), [f, p] = (0, Q.useState)(null), m = (0, Q.useRef)(null), h = (0, Q.useRef)(new URLSearchParams(location.search).get("tab") || ""), g = new Set(s.keys()), _ = Bn(g, u.map((e) => e.code)), v = (0, Q.useCallback)((e) => {
+function Or({ children: e, readOnly: t, receipt: n, dock: r = !0 }) {
+	let i = nr(), [a, o] = (0, Q.useState)(!1), [s, c] = (0, Q.useState)(/* @__PURE__ */ new Map()), [u, d] = (0, Q.useState)([]), [f, p] = (0, Q.useState)(null), m = (0, Q.useRef)(null), h = (0, Q.useRef)(new URLSearchParams(location.search).get("tab") || ""), g = new Set(s.keys()), _ = Hn(g, u.map((e) => e.code)), v = (0, Q.useCallback)((e) => {
 		d((t) => t.length === e.length && t.every((t, n) => t === e[n]) ? t : e), c((t) => {
 			let n = e.filter((e) => t.has(e.code) && t.get(e.code) !== e);
 			return n.length ? new Map([...t, ...n.map((e) => [e.code, e])]) : t;
@@ -54,9 +54,9 @@ function Er({ children: e, readOnly: t, receipt: n, dock: r = !0 }) {
 			let t = e instanceof CustomEvent ? e.detail : void 0;
 			t && t.tab !== h.current || (e.preventDefault(), a && !t?.enter ? y() : o(!0));
 		};
-		return window.addEventListener(ge, e), () => window.removeEventListener(ge, e);
+		return window.addEventListener(he, e), () => window.removeEventListener(he, e);
 	}, [a, y]), (0, Q.useEffect)(() => {
-		qn(location.search) && o(!0);
+		Yn(location.search) && o(!0);
 	}, []), (0, Q.useEffect)(() => (a || (c(/* @__PURE__ */ new Map()), m.current = null), document.getElementById("selectMode")?.setAttribute("aria-pressed", String(a)), () => document.getElementById("selectMode")?.setAttribute("aria-pressed", "false")), [a]), (0, Q.useEffect)(() => {
 		if (!a) return;
 		let e = (e) => {
@@ -73,7 +73,7 @@ function Er({ children: e, readOnly: t, receipt: n, dock: r = !0 }) {
 		let n = m.current;
 		m.current = e.code, c((r) => {
 			let i = new Set(r.keys());
-			zn(i, u.map((e) => e.code), n, e.code, t);
+			Vn(i, u.map((e) => e.code), n, e.code, t);
 			let a = new Map([
 				...r,
 				...u.map((e) => [e.code, e]),
@@ -113,13 +113,13 @@ function Er({ children: e, readOnly: t, receipt: n, dock: r = !0 }) {
 					Gt();
 				}
 				return async () => {
-					t.length && await An(t), await Gt();
+					t.length && await Mn(t), await Gt();
 				};
 			},
 			receipt: () => X("catalog:javSelection.wantAdded", { count: e.size })
 		};
-	})(), ee = { receipt: n };
-	return /* @__PURE__ */ (0, $.jsxs)(Sr.Provider, {
+	})(), T = { receipt: n };
+	return /* @__PURE__ */ (0, $.jsxs)(wr.Provider, {
 		value: {
 			dense: i,
 			mode: a,
@@ -146,7 +146,7 @@ function Er({ children: e, readOnly: t, receipt: n, dock: r = !0 }) {
 				actions: [{
 					action: w,
 					items: C,
-					host: ee,
+					host: T,
 					disabled: t
 				}],
 				leading: /* @__PURE__ */ (0, $.jsx)(l, {
@@ -163,7 +163,7 @@ function Er({ children: e, readOnly: t, receipt: n, dock: r = !0 }) {
 					size: "small",
 					variant: "secondary",
 					disabled: !s.size,
-					onClick: () => p([...s.values()].map(xr)),
+					onClick: () => p([...s.values()].map(Cr)),
 					children: X("catalog:shared.searchTorrents")
 				}), /* @__PURE__ */ (0, $.jsx)(l, {
 					size: "small",
@@ -172,7 +172,7 @@ function Er({ children: e, readOnly: t, receipt: n, dock: r = !0 }) {
 					children: X("catalog:javSelection.exit")
 				})]
 			}),
-			/* @__PURE__ */ (0, $.jsx)(yr, {
+			/* @__PURE__ */ (0, $.jsx)(xr, {
 				items: f,
 				close: () => p(null),
 				readOnly: t,
@@ -182,27 +182,27 @@ function Er({ children: e, readOnly: t, receipt: n, dock: r = !0 }) {
 	});
 }
 // src/react/wants/want-list.tsx
-var Dr = {
+var kr = {
 	code: X("catalog:wants.originManual"),
 	feed: X("catalog:entityHero.subscribeNewReleases"),
 	follow: X("catalog:entityHero.following")
-}, Or = [
+}, Ar = [
 	["all", X("catalog:shared.all")],
 	["available", X("catalog:wants.hasMagnet")],
 	["missing", X("catalog:wants.noMagnet")]
-], kr = (e) => [
+], jr = (e) => [
 	e.release_date,
 	e.studio,
 	e.performers,
-	Dr[e.origin]
+	kr[e.origin]
 ].filter(Boolean).join(" · ");
-function Ar({ want: e }) {
+function Mr({ want: e }) {
 	return /* @__PURE__ */ (0, $.jsxs)("span", {
 		className: "relative inline-grid w-card-cover shrink-0 aspect-card-cover place-items-center overflow-hidden rounded-2lg bg-media-placeholder max-sm:w-24",
 		children: [/* @__PURE__ */ (0, $.jsx)("span", {
 			className: "text-caption-1-regular text-text-secondary",
 			children: X("catalog:shared.noCover")
-		}), e.cover ? /* @__PURE__ */ (0, $.jsx)(ue, {
+		}), e.cover ? /* @__PURE__ */ (0, $.jsx)(le, {
 			src: e.cover,
 			alt: "",
 			loading: "lazy",
@@ -211,12 +211,12 @@ function Ar({ want: e }) {
 		}) : null]
 	});
 }
-function jr({ want: e, readOnly: t, busy: n, onReset: r, onRemove: i, onCloudDownload: a, downloads: o, provider: s, toast: c, picked: d }) {
-	let f = fr(), [p, m] = (0, Q.useState)([]), h = e.link || (!p.length && e.code ? `https://javdb.com/search?q=${encodeURIComponent(e.code)}&f=all` : ""), g = h && URL.canParse(h) ? new URL(h).hostname.replace(/^www\./, "") : "", _ = Pn(e.follow_provider || g.split(".")[0] || ""), y = _ === "javdb" ? "JavDB" : _ === "javbus" ? "JavBus" : g, b = h && g && !p.some((e) => e.source === _) ? [{
+function Nr({ want: e, readOnly: t, busy: n, onReset: r, onRemove: i, onCloudDownload: a, downloads: o, provider: s, toast: c, picked: d }) {
+	let f = mr(), [p, m] = (0, Q.useState)([]), h = e.link || (!p.length && e.code ? `https://javdb.com/search?q=${encodeURIComponent(e.code)}&f=all` : ""), g = h && URL.canParse(h) ? new URL(h).hostname.replace(/^www\./, "") : "", _ = In(e.follow_provider || g.split(".")[0] || ""), y = _ === "javdb" ? "JavDB" : _ === "javbus" ? "JavBus" : g, b = h && g && !p.some((e) => e.source === _) ? [{
 		source: _,
 		label: y,
 		url: h
-	}, ...p] : p, x = e.code && e.phase === "searching" ? tn(e) : Rn(e), S = b.map((e) => ({
+	}, ...p] : p, x = e.code && e.phase === "searching" ? tn(e) : Bn(e), S = b.map((e) => ({
 		id: `source:${e.source}`,
 		label: e.label,
 		icon: q,
@@ -232,7 +232,7 @@ function jr({ want: e, readOnly: t, busy: n, onReset: r, onRemove: i, onCloudDow
 	}), e.phase === "given_up" && S.push({
 		id: "reset",
 		label: X("catalog:wants.searchAgain"),
-		icon: ve,
+		icon: _e,
 		disabled: t || !!n,
 		run: r
 	}), d && S.push({
@@ -243,7 +243,7 @@ function jr({ want: e, readOnly: t, busy: n, onReset: r, onRemove: i, onCloudDow
 	}), S.push({
 		id: "remove",
 		label: X("catalog:shared.remove"),
-		icon: M,
+		icon: N,
 		danger: !0,
 		disabled: t || !!n,
 		run: i
@@ -266,11 +266,11 @@ function jr({ want: e, readOnly: t, busy: n, onReset: r, onRemove: i, onCloudDow
 					d ? /* @__PURE__ */ (0, $.jsx)(v, {
 						slot: null,
 						className: "mt-1 shrink-0 self-start",
-						"aria-label": X("catalog:wants.selectRow", { name: pr(e) }),
+						"aria-label": X("catalog:wants.selectRow", { name: hr(e) }),
 						isSelected: d.on,
 						onChange: d.toggle
 					}) : null,
-					/* @__PURE__ */ (0, $.jsx)(Ar, { want: e }),
+					/* @__PURE__ */ (0, $.jsx)(Mr, { want: e }),
 					/* @__PURE__ */ (0, $.jsxs)("div", {
 						className: "flex min-w-0 flex-1 flex-col gap-1",
 						children: [
@@ -278,22 +278,22 @@ function jr({ want: e, readOnly: t, busy: n, onReset: r, onRemove: i, onCloudDow
 								className: "flex min-w-0 flex-wrap items-baseline gap-x-2",
 								children: [/* @__PURE__ */ (0, $.jsx)("b", {
 									className: "min-w-0 text-headline-medium wrap-anywhere text-text-primary",
-									children: pr(e)
+									children: hr(e)
 								}), e.code && e.title ? /* @__PURE__ */ (0, $.jsx)("span", {
 									className: "min-w-0 truncate text-body-2-regular text-text-secondary",
 									children: e.title
 								}) : null]
 							}),
-							kr(e) ? /* @__PURE__ */ (0, $.jsx)("p", {
+							jr(e) ? /* @__PURE__ */ (0, $.jsx)("p", {
 								className: "text-body-2-regular text-text-secondary",
-								children: kr(e)
+								children: jr(e)
 							}) : null,
 							x ? /* @__PURE__ */ (0, $.jsx)("p", {
 								"data-want-note": "",
 								className: "text-caption-1-regular text-text-secondary",
 								children: x
 							}) : null,
-							e.scrape_error ? /* @__PURE__ */ (0, $.jsx)(br, {
+							e.scrape_error ? /* @__PURE__ */ (0, $.jsx)(Sr, {
 								text: e.scrape_error,
 								prefix: X("catalog:wants.metadataNotFound"),
 								tone: "muted"
@@ -333,7 +333,7 @@ function jr({ want: e, readOnly: t, busy: n, onReset: r, onRemove: i, onCloudDow
 									/* @__PURE__ */ (0, $.jsx)(l, {
 										variant: "secondary",
 										size: "small",
-										leadingIcon: M,
+										leadingIcon: N,
 										disabled: t,
 										...at(n === `remove:${e.id}`),
 										onClick: i,
@@ -356,8 +356,8 @@ function jr({ want: e, readOnly: t, busy: n, onReset: r, onRemove: i, onCloudDow
 		]
 	});
 }
-function Mr({ phase: e, label: t, rows: n, row: r, onRectangle: i, selecting: a }) {
-	let [s, c] = (0, Q.useState)(1), [u, d] = (0, Q.useState)(20), [f, p] = (0, Q.useState)("all"), m = ot(n), h = (e) => e.has_magnets ?? m.get(e.code || "") ?? !1, g = n.filter(h), _ = e !== "searching" || f === "all" ? n : n.filter((e) => h(e) === (f === "available")), v = sr(_.length ? i : void 0, {
+function Pr({ phase: e, label: t, rows: n, row: r, onRectangle: i, selecting: a }) {
+	let [s, c] = (0, Q.useState)(1), [u, d] = (0, Q.useState)(20), [f, p] = (0, Q.useState)("all"), m = ot(n), h = (e) => e.has_magnets ?? m.get(e.code || "") ?? !1, g = n.filter(h), _ = e !== "searching" || f === "all" ? n : n.filter((e) => h(e) === (f === "available")), v = lr(_.length ? i : void 0, {
 		selecting: a,
 		start: "[data-want-items]"
 	}), y = pn(_.length, u, s);
@@ -383,7 +383,7 @@ function Mr({ phase: e, label: t, rows: n, row: r, onRectangle: i, selecting: a 
 					onChange: (e) => {
 						p(e), c(1);
 					},
-					children: Or.map(([e, t]) => /* @__PURE__ */ (0, $.jsxs)(o, {
+					children: Ar.map(([e, t]) => /* @__PURE__ */ (0, $.jsxs)(o, {
 						value: e,
 						"aria-label": t,
 						className: Me,
@@ -394,7 +394,7 @@ function Mr({ phase: e, label: t, rows: n, row: r, onRectangle: i, selecting: a 
 					}, e))
 				}) : null]
 			}),
-			_.length ? null : /* @__PURE__ */ (0, $.jsx)(re, {
+			_.length ? null : /* @__PURE__ */ (0, $.jsx)(ne, {
 				size: "compact",
 				icon: gn,
 				title: X("catalog:wants.noFilterMatches"),
@@ -418,7 +418,7 @@ function Mr({ phase: e, label: t, rows: n, row: r, onRectangle: i, selecting: a 
 			}),
 			/* @__PURE__ */ (0, $.jsx)("div", {
 				"data-want-pager": "",
-				children: /* @__PURE__ */ (0, $.jsx)(A, {
+				children: /* @__PURE__ */ (0, $.jsx)(j, {
 					label: t,
 					total: y.total,
 					pagination: {
@@ -434,36 +434,36 @@ function Mr({ phase: e, label: t, rows: n, row: r, onRectangle: i, selecting: a 
 		]
 	});
 }
-function Nr({ readOnly: e, toast: t, query: n = "", clearQuery: r }) {
-	let [i, a] = (0, Q.useState)(""), [o, s] = (0, Q.useState)(null), c = Zn(), u = ar({
+function Fr({ readOnly: e, toast: t, query: n = "", clearQuery: r }) {
+	let [i, a] = (0, Q.useState)(""), [o, s] = (0, Q.useState)(null), c = $n(), u = sr({
 		queryKey: Ze,
 		queryFn: ({ signal: e }) => Bt(e),
 		staleTime: 3e4,
-		refetchInterval: mr
+		refetchInterval: gr
 	}), d = () => {
 		let n = i.trim();
 		n && !e && c.run("add", (e) => tt({ code: n }, e), (e) => {
-			t(e.created ? X("catalog:wants.added", { name: pr(e.want) }) : X("catalog:wants.alreadyAdded", { name: pr(e.want) })), a(""), Gt();
+			t(e.created ? X("catalog:wants.added", { name: hr(e.want) }) : X("catalog:wants.alreadyAdded", { name: hr(e.want) })), a(""), Gt();
 		});
 	}, f = (e) => {
 		e.key === "Enter" && !mt(e.nativeEvent) && (e.preventDefault(), d());
 	}, p = (e) => {
-		c.run(`remove:${e.id}`, (t) => An([e.id], t), () => {
-			t(X("catalog:wants.removed", { name: pr(e) })), Gt();
+		c.run(`remove:${e.id}`, (t) => Mn([e.id], t), () => {
+			t(X("catalog:wants.removed", { name: hr(e) })), Gt();
 		});
 	}, m = (e) => {
-		c.run(`reset:${e.id}`, (t) => Nn([e.id], t), () => {
-			t(X("catalog:wants.backToSearching", { name: pr(e) })), Gt();
+		c.run(`reset:${e.id}`, (t) => Fn([e.id], t), () => {
+			t(X("catalog:wants.backToSearching", { name: hr(e) })), Gt();
 		});
 	}, h = u.data, g = (h?.items || []).filter((e) => !n || [
 		e.code,
 		e.title,
 		e.performers
-	].join(" ").toLocaleLowerCase().includes(n.toLocaleLowerCase())), _ = Cr(), v = !!_?.mode, [y, b] = (0, Q.useState)(/* @__PURE__ */ new Set()), [S, C] = (0, Q.useState)(null);
+	].join(" ").toLocaleLowerCase().includes(n.toLocaleLowerCase())), _ = Tr(), v = !!_?.mode, [y, b] = (0, Q.useState)(/* @__PURE__ */ new Set()), [S, C] = (0, Q.useState)(null);
 	(0, Q.useEffect)(() => {
 		v || b(/* @__PURE__ */ new Set());
 	}, [v]);
-	let w = g.filter((e) => y.has(e.id)), ee = g.length > 0 && w.length === g.length, T = { receipt: t }, E = {
+	let w = g.filter((e) => y.has(e.id)), T = g.length > 0 && w.length === g.length, E = { receipt: t }, D = {
 		key: "remove",
 		label: X("catalog:shared.remove"),
 		reversal: "undo",
@@ -472,13 +472,13 @@ function Nr({ readOnly: e, toast: t, query: n = "", clearQuery: r }) {
 			body: X("catalog:wants.removeManyBody", { count: e.length })
 		}),
 		run: async (e) => {
-			let { previous: t } = await An(e.map((e) => e.id));
+			let { previous: t } = await Mn(e.map((e) => e.id));
 			return await Gt(), async () => {
-				await Fn(t), await Gt();
+				await Ln(t), await Gt();
 			};
 		},
 		receipt: (e) => X("catalog:wants.removedMany", { count: e.length })
-	}, te = {
+	}, ee = {
 		key: "reset",
 		label: X("catalog:wants.searchAgain"),
 		reversal: "undo",
@@ -487,17 +487,17 @@ function Nr({ readOnly: e, toast: t, query: n = "", clearQuery: r }) {
 			body: X("catalog:wants.searchAgainManyBody", { count: e.length })
 		}),
 		run: async (e) => {
-			let { previous: t } = await Nn(e.map((e) => e.id));
+			let { previous: t } = await Fn(e.map((e) => e.id));
 			return await Gt(), async () => {
-				await Fn(t), await Gt();
+				await Ln(t), await Gt();
 			};
 		},
 		receipt: (e) => X("catalog:wants.searchAgainDone", { count: e.length })
-	}, ne = w.filter((e) => e.code && (e.phase === "searching" || e.phase === "given_up")), D = ar({
-		queryKey: O,
-		queryFn: ({ signal: e }) => nt(`${k}?limit=100`, e),
+	}, te = w.filter((e) => e.code && (e.phase === "searching" || e.phase === "given_up")), O = sr({
+		queryKey: k,
+		queryFn: ({ signal: e }) => nt(`${A}?limit=100`, e),
 		enabled: g.some((e) => e.code && (e.phase === "searching" || e.phase === "given_up"))
-	}), A = D.data?.providers.filter((e) => e.configured) || [], j = A[0]?.key || "";
+	}), j = O.data?.providers.filter((e) => e.configured) || [], M = j[0]?.key || "";
 	return /* @__PURE__ */ (0, $.jsxs)("div", {
 		"aria-busy": u.isPending,
 		className: "flex flex-col gap-8",
@@ -516,7 +516,7 @@ function Nr({ readOnly: e, toast: t, query: n = "", clearQuery: r }) {
 						className: "flex flex-wrap items-end gap-2",
 						children: [/* @__PURE__ */ (0, $.jsx)("div", {
 							className: "min-w-64 grow max-sm:min-w-0",
-							children: /* @__PURE__ */ (0, $.jsx)(de, {
+							children: /* @__PURE__ */ (0, $.jsx)(ue, {
 								"aria-label": X("catalog:shared.code"),
 								placeholder: X("catalog:wants.codePlaceholder"),
 								value: i,
@@ -558,11 +558,11 @@ function Nr({ readOnly: e, toast: t, query: n = "", clearQuery: r }) {
 				kind: et("want-search"),
 				label: X("catalog:wants.searchingResources")
 			}) : null,
-			D.error ? /* @__PURE__ */ (0, $.jsx)(Oe, {
+			O.error ? /* @__PURE__ */ (0, $.jsx)(Oe, {
 				titleKey: "catalog:wants.downloadSettingsFailed",
-				query: D
+				query: O
 			}) : null,
-			D.data && !A.length ? /* @__PURE__ */ (0, $.jsxs)(Te, {
+			O.data && !j.length ? /* @__PURE__ */ (0, $.jsxs)(Te, {
 				tone: "neutral",
 				children: [
 					X("shell:downloadChannels.notConfigured"),
@@ -573,11 +573,11 @@ function Nr({ readOnly: e, toast: t, query: n = "", clearQuery: r }) {
 					})
 				]
 			}) : null,
-			D.data && !D.data.available ? /* @__PURE__ */ (0, $.jsx)(Te, {
+			O.data && !O.data.available ? /* @__PURE__ */ (0, $.jsx)(Te, {
 				tone: "neutral",
 				children: X("catalog:wants.cloudPrimaryOnly")
 			}) : null,
-			h && !g.length ? /* @__PURE__ */ (0, $.jsx)(re, {
+			h && !g.length ? /* @__PURE__ */ (0, $.jsx)(ne, {
 				size: "compact",
 				icon: gn,
 				title: X(n ? "catalog:wants.noSearchMatches" : "catalog:wants.empty"),
@@ -585,7 +585,7 @@ function Nr({ readOnly: e, toast: t, query: n = "", clearQuery: r }) {
 					size: "small",
 					onClick: r,
 					children: X("catalog:shared.clearSearch")
-				}) : !n && !e ? /* @__PURE__ */ (0, $.jsx)(P, {
+				}) : !n && !e ? /* @__PURE__ */ (0, $.jsx)(F, {
 					target: `input[aria-label="${X("catalog:shared.code")}"]`,
 					children: X("catalog:wants.addWork")
 				}) : void 0,
@@ -593,18 +593,18 @@ function Nr({ readOnly: e, toast: t, query: n = "", clearQuery: r }) {
 			}) : null,
 			V.map(([n, r]) => {
 				let i = g.filter((e) => e.phase === n);
-				return i.length ? /* @__PURE__ */ (0, $.jsx)(Mr, {
+				return i.length ? /* @__PURE__ */ (0, $.jsx)(Pr, {
 					phase: n,
 					label: r,
 					rows: i,
 					selecting: v,
 					onRectangle: _ && !c.busy ? (e, t) => b((n) => /* @__PURE__ */ new Set([...t ? n : [], ...e.map(Number)])) : void 0,
-					row: (n) => /* @__PURE__ */ (0, $.jsx)(jr, {
+					row: (n) => /* @__PURE__ */ (0, $.jsx)(Nr, {
 						want: n,
 						readOnly: e,
 						busy: c.busy,
-						downloads: D.data,
-						provider: j,
+						downloads: O.data,
+						provider: M,
 						toast: t,
 						picked: v ? {
 							on: y.has(n.id),
@@ -631,22 +631,22 @@ function Nr({ readOnly: e, toast: t, query: n = "", clearQuery: r }) {
 				prefill: o,
 				close: () => s(null),
 				receipt: t,
-				provider: j
+				provider: M
 			}),
 			/* @__PURE__ */ (0, $.jsx)(K, {
 				visible: v,
 				label: X("catalog:wants.dockLabel"),
 				count: X("catalog:javSelection.selectedCount", { count: w.length }),
 				actions: [{
-					action: te,
+					action: ee,
 					items: w.filter((e) => e.phase === "given_up"),
-					host: T,
+					host: E,
 					disabled: e,
 					done: () => b(/* @__PURE__ */ new Set())
 				}, {
-					action: E,
+					action: D,
 					items: w,
-					host: T,
+					host: E,
 					disabled: e,
 					done: () => b(/* @__PURE__ */ new Set())
 				}],
@@ -654,13 +654,13 @@ function Nr({ readOnly: e, toast: t, query: n = "", clearQuery: r }) {
 					size: "small",
 					variant: "secondary",
 					disabled: !g.length,
-					onClick: () => b(ee ? /* @__PURE__ */ new Set() : new Set(g.map((e) => e.id))),
-					children: X(ee ? "catalog:javSelection.deselectPage" : "catalog:wants.selectAll")
+					onClick: () => b(T ? /* @__PURE__ */ new Set() : new Set(g.map((e) => e.id))),
+					children: X(T ? "catalog:javSelection.deselectPage" : "catalog:wants.selectAll")
 				}), /* @__PURE__ */ (0, $.jsx)(l, {
 					size: "small",
 					variant: "secondary",
-					disabled: !ne.length,
-					onClick: () => C(ne.map(({ id: e, code: t, title: n, cover: r, performers: i, studio: a, release_date: o }) => ({
+					disabled: !te.length,
+					onClick: () => C(te.map(({ id: e, code: t, title: n, cover: r, performers: i, studio: a, release_date: o }) => ({
 						id: e,
 						code: t,
 						title: n || "",
@@ -678,7 +678,7 @@ function Nr({ readOnly: e, toast: t, query: n = "", clearQuery: r }) {
 					children: X("catalog:javSelection.exit")
 				})
 			}),
-			/* @__PURE__ */ (0, $.jsx)(yr, {
+			/* @__PURE__ */ (0, $.jsx)(xr, {
 				items: S,
 				close: () => C(null),
 				readOnly: e,
@@ -688,16 +688,16 @@ function Nr({ readOnly: e, toast: t, query: n = "", clearQuery: r }) {
 	});
 }
 // src/react/jav/discovery-faces.tsx
-function Pr(e) {
+function Ir(e) {
 	return mn(e) || Yt(e.source_name || e.name);
 }
-function Fr({ person: e, name: t, title: n, icon: r, onFilter: i }) {
+function Lr({ person: e, name: t, title: n, icon: r, onFilter: i }) {
 	if (!t) return null;
 	let a = X("catalog:entityHero.subscribeNewReleases");
 	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(H, {
 		name: t,
 		title: n,
-		href: Pr(e ?? { name: t }),
+		href: Ir(e ?? { name: t }),
 		icon: r,
 		external: !!e?.source_url && !e.id,
 		onFilter: i && e ? () => i(e) : void 0
@@ -714,8 +714,8 @@ function Fr({ person: e, name: t, title: n, icon: r, onFilter: i }) {
 		})
 	}) : null] });
 }
-function Ir({ item: e, limit: t = 5 }) {
-	tr();
+function Rr({ item: e, limit: t = 5 }) {
+	rr();
 	let n = Tt(e.performer_refs, e.performers).slice(0, t).map((t) => {
 		let n = t.source_avatar && t.source_actor_id && !t.has_image && !t.has_avatar ? { children: /* @__PURE__ */ (0, $.jsx)(Ue, {
 			code: e.code,
@@ -723,7 +723,7 @@ function Ir({ item: e, limit: t = 5 }) {
 		}) } : { dangerouslySetInnerHTML: { __html: it(t.name, t, null) } }, r = X("catalog:javDiscovery.openActress", { name: Y(t) });
 		return /* @__PURE__ */ (0, $.jsx)("a", {
 			"data-media-avatar": "",
-			href: Pr(t),
+			href: Ir(t),
 			"aria-label": r,
 			...t.source_url && !t.id ? {
 				target: "_blank",
@@ -735,7 +735,7 @@ function Ir({ item: e, limit: t = 5 }) {
 	return /* @__PURE__ */ (0, $.jsx)(Ce, { faces: n });
 }
 // src/react/jav/discovery-context.ts
-function Lr(e, t) {
+function zr(e, t) {
 	let n = [
 		{
 			id: "open",
@@ -775,7 +775,7 @@ function Lr(e, t) {
 	};
 }
 // src/react/jav/jav-facets.tsx
-function Rr(e, t, n, r) {
+function Br(e, t, n, r) {
 	let i = /* @__PURE__ */ new Map();
 	for (let r of e) {
 		let e = new Map(t(r).map((e) => [n(e), e]));
@@ -790,8 +790,8 @@ function Rr(e, t, n, r) {
 	}
 	return [...i.values()].sort((e, t) => Number(r.includes(t.id)) - Number(r.includes(e.id)) || t.count - e.count);
 }
-function zr({ person: e, count: t, pressed: n, onClick: r }) {
-	tr();
+function Vr({ person: e, count: t, pressed: n, onClick: r }) {
+	rr();
 	let i = Y(e);
 	return /* @__PURE__ */ (0, $.jsx)(g, {
 		name: i,
@@ -804,7 +804,7 @@ function zr({ person: e, count: t, pressed: n, onClick: r }) {
 		})
 	});
 }
-function Br({ studio: e }) {
+function Hr({ studio: e }) {
 	let [t, n] = (0, Q.useState)(!1);
 	return e.has_logo && !t ? /* @__PURE__ */ (0, $.jsx)("img", {
 		"data-list-studio-mark": "",
@@ -821,7 +821,7 @@ function Br({ studio: e }) {
 		children: nn(e.name, 1)
 	});
 }
-function Vr({ studio: e, count: t, pressed: n, onClick: r, showCount: i = !0 }) {
+function Ur({ studio: e, count: t, pressed: n, onClick: r, showCount: i = !0 }) {
 	return /* @__PURE__ */ (0, $.jsx)(_, {
 		name: e.name,
 		logo: e.has_logo ? an(e.name, "icon", e.logo_version) : void 0,
@@ -838,17 +838,17 @@ function Vr({ studio: e, count: t, pressed: n, onClick: r, showCount: i = !0 }) 
 		}) : null
 	});
 }
-function Hr({ name: e, studio: t }) {
+function Wr({ name: e, studio: t }) {
 	return /* @__PURE__ */ (0, $.jsxs)("span", {
 		"data-list-library": "",
 		title: e,
-		children: [/* @__PURE__ */ (0, $.jsx)(Br, { studio: t || {
+		children: [/* @__PURE__ */ (0, $.jsx)(Hr, { studio: t || {
 			name: e,
 			has_logo: !1
 		} }), /* @__PURE__ */ (0, $.jsx)("span", { children: e })]
 	});
 }
-function Ur({ studio: e }) {
+function Gr({ studio: e }) {
 	return /* @__PURE__ */ (0, $.jsxs)("span", {
 		className: "inline-flex min-w-0 items-center gap-1.5",
 		children: [/* @__PURE__ */ (0, $.jsx)(w, { studio: e }), /* @__PURE__ */ (0, $.jsx)("span", {
@@ -857,7 +857,7 @@ function Ur({ studio: e }) {
 		})]
 	});
 }
-function Wr({ studio: e }) {
+function Kr({ studio: e }) {
 	if (!e.entity_id) return null;
 	let t = X("catalog:libraryAssistant.openLibrary");
 	return /* @__PURE__ */ (0, $.jsx)(u, {
@@ -865,19 +865,19 @@ function Wr({ studio: e }) {
 		variant: "ghost",
 		size: "small",
 		iconOnly: !0,
-		leadingIcon: vr,
+		leadingIcon: br,
 		"aria-label": `${t} · ${e.name}`,
 		title: t
 	});
 }
 // src/react/jav/discovery-card.tsx
-var Gr = (e) => ({
+var qr = (e) => ({
 	...e,
 	cover: e.has_cover ? St(e, !0) : e.cover_url,
 	origin: `${e.asset_id ? "asset" : "feed"}:${e.id}`
-}), Kr = "relative inline-grid place-items-center overflow-hidden rounded-2lg bg-background-tertiary-default";
-function qr({ item: e, readOnly: t }) {
-	let n = Zn(), [r, i] = (0, Q.useState)("");
+}), Jr = "relative inline-grid place-items-center overflow-hidden rounded-2lg bg-background-tertiary-default";
+function Yr({ item: e, readOnly: t }) {
+	let n = $n(), [r, i] = (0, Q.useState)("");
 	(0, Q.useSyncExternalStore)(vt.subscribe, vt.revision);
 	let a = e.cover_state;
 	if (!a) return /* @__PURE__ */ (0, $.jsx)("span", {
@@ -918,75 +918,75 @@ function qr({ item: e, readOnly: t }) {
 		]
 	});
 }
-function Jr({ item: e, layout: t, javImage: n, readOnly: r, navigate: i, tag: a = "", onTag: o, wanting: s, onWant: d, onResource: f, badge: m, onFilterPerson: h, studioFilter: g }) {
-	tr();
-	let _ = !!h, v = Cr(), y = e.code ? v : null, b = fr(), x = !_ && d && f ? Lr(e, {
+function Xr({ item: e, layout: t, javImage: n, readOnly: r, navigate: i, tag: a = "", onTag: o, wanting: s, onWant: d, onResource: f, badge: m, onFilterPerson: h, studioFilter: g }) {
+	rr();
+	let _ = !!h, v = Tr(), y = e.code ? v : null, b = mr(), x = !_ && d && f ? zr(e, {
 		selection: y,
 		readOnly: r,
 		wanting: !!s,
 		navigate: i,
 		onWant: d,
 		onResource: f
-	}) : null, S = y?.selected.has(e.code), C = !_ && !!v?.dense, w = Tt(e.performer_refs, e.performers), ee = $t(w.map(Y)), T = w[0], E = T ? Y(T) : "", te = _ && e.duration ? Ht(e.duration) : "", ne = wt(e, t, n), D = e.asset_id ? `/assets/${e.asset_id}` : e.code ? `/works/${encodeURIComponent(e.code)}` : e.link, O = !e.code && !!e.link, k = (0, Q.useRef)(null), A = () => {
-		O ? window.open(D, "_blank", "noopener") : e.code && !e.asset_id ? dn(k.current, e.code, () => i(D)) : i(D);
-	}, j = /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
+	}) : null, S = y?.selected.has(e.code), C = !_ && !!v?.dense, w = Tt(e.performer_refs, e.performers), T = $t(w.map(Y)), E = w[0], D = E ? Y(E) : "", ee = _ && e.duration ? Ht(e.duration) : "", te = wt(e, t, n), O = e.asset_id ? `/assets/${e.asset_id}` : e.code ? `/works/${encodeURIComponent(e.code)}` : e.link, k = !e.code && !!e.link, A = (0, Q.useRef)(null), j = () => {
+		k ? window.open(O, "_blank", "noopener") : e.code && !e.asset_id ? dn(A.current, e.code, () => i(O)) : i(O);
+	}, M = /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
 		/* @__PURE__ */ (0, $.jsx)("b", { children: e.code }),
 		" ",
 		e.title ? /* @__PURE__ */ (0, $.jsx)("span", {
-			lang: Jn(e.title),
+			lang: Xn(e.title),
 			children: e.title
 		}) : X("catalog:javDiscovery.titleNotFound")
-	] }), M = {
-		href: D,
-		...O ? {
+	] }), N = {
+		href: O,
+		...k ? {
 			target: "_blank",
 			rel: "noopener noreferrer"
 		} : {},
 		onClick: (e) => {
-			O || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0 || (e.preventDefault(), A());
+			k || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0 || (e.preventDefault(), j());
 		}
 	};
 	return /* @__PURE__ */ (0, $.jsxs)("article", {
-		ref: k,
+		ref: A,
 		"data-media-card": "",
 		"data-jav-card": "",
 		"data-rectangle-key": e.code || void 0,
 		"data-selected": S ? "" : void 0,
-		onMouseDown: Gn,
+		onMouseDown: qn,
 		onContextMenu: x ? (e) => b.onContextMenu(e, x) : void 0,
 		onKeyDown: x ? (e) => b.onKeyDown(e, x) : void 0,
 		onClickCapture: (t) => {
 			t.target.closest("[data-work-context-menu], [data-cast-popover]") || y && (y.mode || Wt(t)) && (t.preventDefault(), t.stopPropagation(), y.toggle(e, t.shiftKey));
 		},
 		onClick: (e) => {
-			e.target.closest("a,button,input,[role=\"dialog\"]") || A();
+			e.target.closest("a,button,input,[role=\"dialog\"]") || j();
 		},
 		children: [
 			b.menu,
-			ne ? /* @__PURE__ */ (0, $.jsxs)("a", {
-				...M,
+			te ? /* @__PURE__ */ (0, $.jsxs)("a", {
+				...N,
 				"data-work-card-link": "",
 				tabIndex: -1,
 				"aria-label": X("catalog:javDiscovery.viewDetails", { code: e.code || e.title }),
 				"data-media-pic": "",
 				"data-jav-cover-box": "",
-				className: Kr,
+				className: Jr,
 				children: [/* @__PURE__ */ (0, $.jsx)(c, {
 					artwork: {
 						kind: "cover",
-						html: ne
+						html: te
 					},
 					identity: wt(e, "small", n),
-					relayout: (e) => bn(e, t)
-				}), te ? /* @__PURE__ */ (0, $.jsx)("span", {
+					relayout: (e) => Sn(e, t)
+				}), ee ? /* @__PURE__ */ (0, $.jsx)("span", {
 					"data-media-duration": "",
-					children: te
+					children: ee
 				}) : null]
 			}) : /* @__PURE__ */ (0, $.jsx)("div", {
 				"data-media-pic": "",
 				"data-jav-cover-box": "",
-				className: Kr,
-				children: /* @__PURE__ */ (0, $.jsx)(qr, {
+				className: Jr,
+				children: /* @__PURE__ */ (0, $.jsx)(Yr, {
 					item: e,
 					readOnly: r
 				})
@@ -1005,7 +1005,7 @@ function Jr({ item: e, layout: t, javImage: n, readOnly: r, navigate: i, tag: a 
 			}) : null,
 			/* @__PURE__ */ (0, $.jsxs)("div", {
 				"data-media-meta": "",
-				children: [/* @__PURE__ */ (0, $.jsx)(Ir, {
+				children: [/* @__PURE__ */ (0, $.jsx)(Rr, {
 					item: e,
 					limit: _ ? 3 : void 0
 				}), /* @__PURE__ */ (0, $.jsxs)("div", {
@@ -1020,21 +1020,21 @@ function Jr({ item: e, layout: t, javImage: n, readOnly: r, navigate: i, tag: a 
 								className: "text-start focus-visible:outline-border-focus-ring",
 								"aria-label": X("catalog:javDiscovery.select", { code: e.code }),
 								"aria-pressed": !!S,
-								children: j
+								children: M
 							}) : /* @__PURE__ */ (0, $.jsx)("a", {
-								...M,
+								...N,
 								"data-work-card-link": "",
 								className: "no-underline focus-visible:outline-border-focus-ring",
-								children: j
+								children: M
 							})
 						}),
 						/* @__PURE__ */ (0, $.jsxs)("div", {
 							"data-media-byline": "",
 							children: [
-								/* @__PURE__ */ (0, $.jsx)(Fr, {
-									person: T,
-									name: E,
-									title: ee,
+								/* @__PURE__ */ (0, $.jsx)(Lr, {
+									person: E,
+									name: D,
+									title: T,
 									onFilter: h,
 									icon: !0
 								}),
@@ -1063,8 +1063,8 @@ function Jr({ item: e, layout: t, javImage: n, readOnly: r, navigate: i, tag: a 
 										"aria-pressed": g.selected,
 										title: e.studio_ref.name,
 										onClick: g.onPress,
-										children: /* @__PURE__ */ (0, $.jsx)(Ur, { studio: e.studio_ref })
-									}), /* @__PURE__ */ (0, $.jsx)(Wr, { studio: {
+										children: /* @__PURE__ */ (0, $.jsx)(Gr, { studio: e.studio_ref })
+									}), /* @__PURE__ */ (0, $.jsx)(Kr, { studio: {
 										name: e.studio_ref.name,
 										entity_id: g.entityId
 									} })] }) : null]
@@ -1132,19 +1132,19 @@ function Jr({ item: e, layout: t, javImage: n, readOnly: r, navigate: i, tag: a 
 	});
 }
 // src/react/jav/jav-code-filter.tsx
-function Yr(e) {
+function Zr(e) {
 	return e.normalize("NFKC").toLowerCase().replace(/[\s_\-‐‑‒–—―]+/g, "");
 }
-function Xr(e, t) {
-	return Yr(e).includes(Yr(t));
+function Qr(e, t) {
+	return Zr(e).includes(Zr(t));
 }
-function Zr({ value: e, onChange: t }) {
+function $r({ value: e, onChange: t }) {
 	let [n, r] = (0, Q.useState)(e), i = X("catalog:columnFilter.search", { column: X("catalog:shared.code") });
 	return /* @__PURE__ */ (0, $.jsxs)("form", {
 		className: "flex flex-col gap-3 p-3",
 		"data-copy-interact": "",
 		onSubmit: (e) => {
-			e.preventDefault(), Yr(n) && t(n.trim());
+			e.preventDefault(), Zr(n) && t(n.trim());
 		},
 		children: [/* @__PURE__ */ (0, $.jsx)(Fe, {
 			size: "small",
@@ -1165,26 +1165,26 @@ function Zr({ value: e, onChange: t }) {
 			}), /* @__PURE__ */ (0, $.jsx)(l, {
 				size: "small",
 				type: "submit",
-				disabled: !Yr(n),
+				disabled: !Zr(n),
 				children: X("follow:shared.search")
 			})]
 		})]
 	});
 }
 // src/react/jav/jav-release-table.tsx
-var Qr = {
+var ei = {
 	widths: ke,
 	visibility: U
-}, $r = {
+}, ti = {
 	...W,
 	taste: "taste"
 };
-function ei({ column: e, label: t, filters: n, onChange: r }) {
-	let i = e === "people" ? "performer" : e === "tags" ? "tag" : "studio", a = Hn(n, i, void 0);
+function ni({ column: e, label: t, filters: n, onChange: r }) {
+	let i = e === "people" ? "performer" : e === "tags" ? "tag" : "studio", a = Wn(n, i, void 0);
 	return /* @__PURE__ */ (0, $.jsx)(Ke, {
 		id: e,
 		label: t,
-		values: xn(n, i),
+		values: Cn(n, i),
 		load: async (t, n, r) => {
 			let i = await Rt(a, e, n, r, t);
 			return {
@@ -1214,17 +1214,17 @@ function ei({ column: e, label: t, filters: n, onChange: r }) {
 		onChange: (e) => r(i, e)
 	});
 }
-function ti({ items: a, waiting: o, empty: s, filters: u, discovery: d, studios: m = [], facets: h, javImage: g, readOnly: _, navigate: b, onTag: x, onFilter: S, onRange: C, onSort: w, wanting: ee, onWant: T, onResource: E, selecting: te = !0, tableTop: O }) {
-	let k = Cr(), A = fr(), M = (e) => Lr(e, {
-		selection: k,
+function ri({ items: a, waiting: o, empty: s, filters: u, discovery: d, studios: m = [], facets: h, javImage: g, readOnly: _, navigate: b, onTag: x, onFilter: S, onRange: C, onSort: w, wanting: T, onWant: E, onResource: D, selecting: ee = !0, tableTop: k }) {
+	let A = Tr(), j = mr(), N = (e) => zr(e, {
+		selection: A,
 		readOnly: _,
-		wanting: ee(e),
+		wanting: T(e),
 		navigate: b,
-		onWant: () => T(e),
-		onResource: () => E(e)
-	}), N = ur(d ? ne : "jav-releases", d ? Et : Cn, d ? D : Qr), P = N.columns.filter((e) => e.required || N.visibility[e.id] !== !1), re = d ? $r : W, ie = Object.entries(re).find(([, e]) => e === (d?.sort ?? u?.sort))?.[0], F = d?.dir ?? u?.dir, ae = vn(u?.column_filters), oe = u ? Sn(u, "tag") : d?.tag ? [d.tag] : [], se = X(d ? "catalog:javTabs.discover" : "catalog:javReleases.list"), ce = new Map(m.map((e) => [e.name, e])), le = (e) => (t) => {
-		t.preventDefault(), k?.mode || Wt(t) ? k?.toggle(e, t.shiftKey) : b(e.asset_id ? `/assets/${e.asset_id}` : `/works/${encodeURIComponent(e.code)}`);
-	}, ue = (e, t) => {
+		onWant: () => E(e),
+		onResource: () => D(e)
+	}), P = fr(d ? te : "jav-releases", d ? Et : Tn, d ? O : ei), F = P.columns.filter((e) => e.required || P.visibility[e.id] !== !1), ne = d ? ti : W, re = Object.entries(ne).find(([, e]) => e === (d?.sort ?? u?.sort))?.[0], I = d?.dir ?? u?.dir, ie = bn(u?.column_filters), ae = u ? wn(u, "tag") : d?.tag ? [d.tag] : [], oe = X(d ? "catalog:javTabs.discover" : "catalog:javReleases.list"), se = new Map(m.map((e) => [e.name, e])), ce = (e) => (t) => {
+		t.preventDefault(), A?.mode || Wt(t) ? A?.toggle(e, t.shiftKey) : b(e.asset_id ? `/assets/${e.asset_id}` : `/works/${encodeURIComponent(e.code)}`);
+	}, le = (e, t) => {
 		switch (e) {
 			case "name": {
 				let e = wt(t, "small", g);
@@ -1235,7 +1235,7 @@ function ti({ items: a, waiting: o, empty: s, filters: u, discovery: d, studios:
 						"data-list-open": "",
 						tabIndex: -1,
 						"aria-hidden": "true",
-						onClick: le(t),
+						onClick: ce(t),
 						children: /* @__PURE__ */ (0, $.jsx)("span", {
 							"data-list-picture": "",
 							children: e ? /* @__PURE__ */ (0, $.jsx)(c, {
@@ -1243,7 +1243,7 @@ function ti({ items: a, waiting: o, empty: s, filters: u, discovery: d, studios:
 									kind: "cover",
 									html: e
 								},
-								relayout: (e) => bn(e, "small")
+								relayout: (e) => Sn(e, "small")
 							}) : /* @__PURE__ */ (0, $.jsx)("span", {
 								title: bt(t) || void 0,
 								children: t.cover_state ? f[t.cover_state] : X("catalog:shared.noCover")
@@ -1256,12 +1256,12 @@ function ti({ items: a, waiting: o, empty: s, filters: u, discovery: d, studios:
 							"data-list-name": "",
 							title: `${t.code} · ${t.title || X("catalog:javDiscovery.titleNotFound")}`,
 							"aria-label": X("catalog:javDiscovery.viewDetails", { code: t.code }),
-							onClick: le(t),
+							onClick: ce(t),
 							children: [
 								/* @__PURE__ */ (0, $.jsx)("b", { children: t.code }),
 								" ",
 								t.title ? /* @__PURE__ */ (0, $.jsx)("span", {
-									lang: Jn(t.title),
+									lang: Xn(t.title),
 									children: t.title
 								}) : X("catalog:javDiscovery.titleNotFound")
 							]
@@ -1272,7 +1272,7 @@ function ti({ items: a, waiting: o, empty: s, filters: u, discovery: d, studios:
 			case "people": {
 				let e = Tt(t.performer_refs, t.performers), n = e[0];
 				return n ? /* @__PURE__ */ (0, $.jsx)(Se, {
-					avatar: /* @__PURE__ */ (0, $.jsx)(Ir, { item: t }),
+					avatar: /* @__PURE__ */ (0, $.jsx)(Rr, { item: t }),
 					cast: /* @__PURE__ */ (0, $.jsx)(p, {
 						people: e,
 						total: t.performer_total,
@@ -1280,16 +1280,16 @@ function ti({ items: a, waiting: o, empty: s, filters: u, discovery: d, studios:
 						code: t.code,
 						subscribe: !0
 					}),
-					children: /* @__PURE__ */ (0, $.jsx)(Fr, {
+					children: /* @__PURE__ */ (0, $.jsx)(Lr, {
 						person: n,
 						name: Y(n),
 						title: n.name
 					})
 				}) : "—";
 			}
-			case "studio": return t.studio ? /* @__PURE__ */ (0, $.jsx)(Hr, {
+			case "studio": return t.studio ? /* @__PURE__ */ (0, $.jsx)(Wr, {
 				name: t.studio,
-				studio: t.studio_ref || ce.get(t.studio)
+				studio: t.studio_ref || se.get(t.studio)
 			}) : "—";
 			case "tags": return t.tags?.length ? /* @__PURE__ */ (0, $.jsx)("div", {
 				"data-media-tags": "",
@@ -1297,7 +1297,7 @@ function ti({ items: a, waiting: o, empty: s, filters: u, discovery: d, studios:
 				children: t.tags.map((e) => /* @__PURE__ */ (0, $.jsx)("button", {
 					type: "button",
 					"data-media-tag": "",
-					"aria-pressed": oe.includes(e),
+					"aria-pressed": ae.includes(e),
 					onClick: () => x(e),
 					children: e
 				}, e))
@@ -1314,13 +1314,13 @@ function ti({ items: a, waiting: o, empty: s, filters: u, discovery: d, studios:
 					size: "small",
 					variant: "ghost",
 					disabled: _ || t.wanted || !!t.asset_id,
-					...at(ee(t)),
-					onClick: () => T(t),
+					...at(T(t)),
+					onClick: () => E(t),
 					children: t.asset_id ? X("catalog:javWant.imported") : t.wanted ? X("catalog:javWant.wanted") : X("catalog:javWant.want")
 				}), /* @__PURE__ */ (0, $.jsx)(l, {
 					size: "small",
 					variant: "secondary",
-					onClick: () => E(t),
+					onClick: () => D(t),
 					children: X("catalog:shared.searchTorrents")
 				})]
 			});
@@ -1335,39 +1335,39 @@ function ti({ items: a, waiting: o, empty: s, filters: u, discovery: d, studios:
 		className: "flex min-w-0 flex-col gap-4",
 		onKeyDown: (e) => {
 			let t = e.target.closest("[data-release-row]"), n = t && a.find((e) => String(e.id) === t.dataset.releaseId);
-			n && !o && A.onKeyDown(e, M(n), t);
+			n && !o && j.onKeyDown(e, N(n), t);
 		},
 		children: [
-			A.menu,
-			/* @__PURE__ */ (0, $.jsx)(be, {
+			j.menu,
+			/* @__PURE__ */ (0, $.jsx)(ye, {
 				tab: d ? "discover" : "releases",
 				children: /* @__PURE__ */ (0, $.jsx)(Ge, {
-					preferences: N,
-					label: se
+					preferences: P,
+					label: oe
 				})
 			}),
-			/* @__PURE__ */ (0, $.jsx)(j, {
-				ref: O,
+			/* @__PURE__ */ (0, $.jsx)(M, {
+				ref: k,
 				follow: !0,
-				preferences: N,
-				rectangleSelecting: !!k?.mode,
-				onRectangle: te && !o && a.length ? k?.selectRectangle : void 0,
-				onRowClick: te && !o && k?.mode ? (e) => {
+				preferences: P,
+				rectangleSelecting: !!A?.mode,
+				onRectangle: ee && !o && a.length ? A?.selectRectangle : void 0,
+				onRowClick: ee && !o && A?.mode ? (e) => {
 					let t = a.find((t) => String(t.id) === e);
-					t && k.toggle(t);
+					t && A.toggle(t);
 				} : void 0,
 				children: /* @__PURE__ */ (0, $.jsxs)(We, {
-					"aria-label": se,
-					sortDescriptor: ie ? {
-						column: ie,
-						direction: F === "asc" ? "ascending" : "descending"
+					"aria-label": oe,
+					sortDescriptor: re ? {
+						column: re,
+						direction: I === "asc" ? "ascending" : "descending"
 					} : void 0,
 					onSortChange: (e) => {
-						let t = re[String(e.column)];
+						let t = ne[String(e.column)];
 						t && w(t, e.direction === "ascending" ? "asc" : "desc");
 					},
 					children: [/* @__PURE__ */ (0, $.jsxs)(i, { children: [
-						k?.mode ? /* @__PURE__ */ (0, $.jsx)(t, {
+						A?.mode ? /* @__PURE__ */ (0, $.jsx)(t, {
 							id: "selection",
 							width: 44,
 							"aria-label": X("catalog:javReleases.selectVideos"),
@@ -1375,42 +1375,42 @@ function ti({ items: a, waiting: o, empty: s, filters: u, discovery: d, studios:
 								"data-table-selection": "",
 								slot: null,
 								"aria-label": X("catalog:catalogList.selectAllOnPage"),
-								isSelected: k.all,
-								isIndeterminate: k.mixed,
+								isSelected: A.all,
+								isIndeterminate: A.mixed,
 								isDisabled: o || !a.length,
-								onChange: k.selectPage
+								onChange: A.selectPage
 							})
 						}) : null,
-						P.map((e) => /* @__PURE__ */ (0, $.jsx)(t, {
+						F.map((e) => /* @__PURE__ */ (0, $.jsx)(t, {
 							id: e.id,
 							isRowHeader: e.id === "name",
-							allowsSorting: e.id in re,
-							...N.columnProps(e.id),
+							allowsSorting: e.id in ne,
+							...P.columnProps(e.id),
 							children: ({ sortDirection: t }) => /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsxs)("span", {
 								className: "flex items-center gap-0.5",
 								children: [d?.headers[e.id] ?? (u && C && (e.id === "release" || e.id === "dur" || e.id === "score") ? /* @__PURE__ */ (0, $.jsx)(qe, {
 									id: e.id,
 									label: e.label,
 									kind: ut[e.id],
-									value: ae[e.id],
-									rangeQuery: e.id === "release" ? wn(u) : void 0,
+									value: ie[e.id],
+									rangeQuery: e.id === "release" ? En(u) : void 0,
 									onChange: (t) => C(e.id, t)
 								}) : u && h && S && [
 									"people",
 									"studio",
 									"tags"
-								].includes(e.id) ? /* @__PURE__ */ (0, $.jsx)(ei, {
+								].includes(e.id) ? /* @__PURE__ */ (0, $.jsx)(ni, {
 									column: e.id,
 									label: e.label,
 									filters: u,
 									onChange: S
-								}) : e.label), e.id in re ? /* @__PURE__ */ (0, $.jsx)("span", {
+								}) : e.label), e.id in ne ? /* @__PURE__ */ (0, $.jsx)("span", {
 									"data-sort-indicator": !0,
 									"data-direction": t || void 0,
 									children: /* @__PURE__ */ (0, $.jsx)(y, {})
 								}) : null]
 							}), /* @__PURE__ */ (0, $.jsx)(Je, {
-								preferences: N,
+								preferences: P,
 								id: e.id
 							})] })
 						}, e.id)),
@@ -1418,7 +1418,7 @@ function ti({ items: a, waiting: o, empty: s, filters: u, discovery: d, studios:
 							id: "remaining-space",
 							"aria-label": X("catalog:catalogList.rowSpacer"),
 							"data-table-space": "",
-							width: N.spaceWidth,
+							width: P.spaceWidth,
 							minWidth: 0
 						})
 					] }), /* @__PURE__ */ (0, $.jsx)(e, {
@@ -1428,8 +1428,8 @@ function ti({ items: a, waiting: o, empty: s, filters: u, discovery: d, studios:
 							"data-list-skeleton-row": "",
 							"aria-hidden": "true",
 							children: [
-								k?.mode ? /* @__PURE__ */ (0, $.jsx)(r, {}) : null,
-								P.map((e) => /* @__PURE__ */ (0, $.jsx)(r, { children: /* @__PURE__ */ (0, $.jsx)("span", { dangerouslySetInnerHTML: { __html: ct(e.id) } }) }, e.id)),
+								A?.mode ? /* @__PURE__ */ (0, $.jsx)(r, {}) : null,
+								F.map((e) => /* @__PURE__ */ (0, $.jsx)(r, { children: /* @__PURE__ */ (0, $.jsx)("span", { dangerouslySetInnerHTML: { __html: ct(e.id) } }) }, e.id)),
 								/* @__PURE__ */ (0, $.jsx)(r, { "data-table-space": "" })
 							]
 						}, `skeleton-${t}`)) : a.map((e) => /* @__PURE__ */ (0, $.jsxs)(n, {
@@ -1438,17 +1438,17 @@ function ti({ items: a, waiting: o, empty: s, filters: u, discovery: d, studios:
 							"data-release-row": "",
 							"data-release-id": e.id,
 							"data-rectangle-key": e.code,
-							"data-board-selected": k?.selected.has(e.code) || void 0,
-							onContextMenu: (t) => A.onContextMenu(t, M(e)),
+							"data-board-selected": A?.selected.has(e.code) || void 0,
+							onContextMenu: (t) => j.onContextMenu(t, N(e)),
 							children: [
-								k?.mode ? /* @__PURE__ */ (0, $.jsx)(r, { children: /* @__PURE__ */ (0, $.jsx)(v, {
+								A?.mode ? /* @__PURE__ */ (0, $.jsx)(r, { children: /* @__PURE__ */ (0, $.jsx)(v, {
 									"data-table-selection": "",
 									slot: null,
 									"aria-label": X("catalog:javDiscovery.select", { code: e.code }),
-									isSelected: k.selected.has(e.code),
-									onChange: () => k.toggle(e)
+									isSelected: A.selected.has(e.code),
+									onChange: () => A.toggle(e)
 								}) }) : null,
-								P.map((t) => /* @__PURE__ */ (0, $.jsx)(r, { children: ue(t.id, e) }, t.id)),
+								F.map((t) => /* @__PURE__ */ (0, $.jsx)(r, { children: le(t.id, e) }, t.id)),
 								/* @__PURE__ */ (0, $.jsx)(r, { "data-table-space": "" })
 							]
 						}, e.id))
@@ -1459,9 +1459,9 @@ function ti({ items: a, waiting: o, empty: s, filters: u, discovery: d, studios:
 	});
 }
 // src/react/jav/jav-releases.tsx
-var ni = `<div data-catalog-tier="performers" data-skeleton="tiers">${Yn("performer")}</div><div data-catalog-tier="studios">${Yn("studio")}</div>`;
-function ri({ value: e }) {
-	let t = yn(e);
+var ii = `<div data-catalog-tier="performers" data-skeleton="tiers">${Zn("performer")}</div><div data-catalog-tier="studios">${Zn("studio")}</div>`;
+function ai({ value: e }) {
+	let t = xn(e);
 	return /* @__PURE__ */ (0, $.jsx)("span", {
 		"data-jav-taste-score": "",
 		title: X("catalog:javScore.taste", { score: t.score }),
@@ -1471,9 +1471,9 @@ function ri({ value: e }) {
 		})
 	});
 }
-var ii = (e) => Ft(e).then((t) => (t.has_cover && _t(e, t), t.has_cover));
-function ai({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clearText: a }) {
-	let [o, s] = (0, Q.useState)(() => Tn(location.search)), c = (0, Q.useSyncExternalStore)(rt().subscribe, () => On("jav-releases", 24));
+var oi = (e) => Ft(e).then((t) => (t.has_cover && _t(e, t), t.has_cover));
+function si({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clearText: a }) {
+	let [o, s] = (0, Q.useState)(() => Dn(location.search)), c = (0, Q.useSyncExternalStore)(rt().subscribe, () => An("jav-releases", 24));
 	(0, Q.useEffect)(() => {
 		new URLSearchParams(location.search).has("size") || o.size === c || (s((e) => ({
 			...e,
@@ -1488,15 +1488,15 @@ function ai({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 		})), Z({ page: "" }));
 	}, [r, o.q]);
 	let f = (e, t) => {
-		let n = Hn(o, e, t);
+		let n = Wn(o, e, t);
 		s(n), Z({
 			[e]: "",
 			column_filters: n.column_filters || "",
 			page: ""
 		});
 	}, p = (e, t) => {
-		let n = xn(o, e);
-		f(e, n === void 0 ? [t] : Xn(n, t, !ft(n, t)));
+		let n = Cn(o, e);
+		f(e, n === void 0 ? [t] : Qn(n, t, !ft(n, t)));
 	}, g = (e) => {
 		s((t) => ({
 			...t,
@@ -1506,7 +1506,7 @@ function ai({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 			column_filters: e,
 			page: ""
 		});
-	}, _ = (e, t) => g(_r(vn(o.column_filters), e, t)), v = (e) => {
+	}, _ = (e, t) => g(yr(bn(o.column_filters), e, t)), v = (e) => {
 		s((t) => ({
 			...t,
 			code: e,
@@ -1515,29 +1515,29 @@ function ai({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 			code: e,
 			page: ""
 		});
-	}, y = vn(o.column_filters), b = (e, t) => ({
+	}, y = bn(o.column_filters), b = (e, t) => ({
 		active: !!y[e],
 		shouldCloseOnInteractOutside: e === "release" ? fn : void 0,
 		render: (n) => /* @__PURE__ */ (0, $.jsx)(Ye, {
 			label: t,
 			kind: ut[e],
 			value: y[e],
-			rangeQuery: e === "release" ? wn(o) : void 0,
+			rangeQuery: e === "release" ? En(o) : void 0,
 			onChange: (t) => {
 				_(e, t), n();
 			}
 		})
-	}), x = (0, Q.useRef)(null), C = (0, Q.useRef)(null), ee = ({ pageIndex: e, pageSize: t }) => {
+	}), x = (0, Q.useRef)(null), C = (0, Q.useRef)(null), T = ({ pageIndex: e, pageSize: t }) => {
 		let n = e + 1, r = t !== o.size;
-		r && Dn("jav-releases", t), s((e) => ({
+		r && kn("jav-releases", t), s((e) => ({
 			...e,
 			page: n,
 			size: t
 		})), Z({
 			page: n > 1 ? String(n) : "",
 			...r && { size: String(t) }
-		}), j !== "list" && x.current?.scrollIntoView({ block: "start" });
-	}, te = () => {
+		}), M !== "list" && x.current?.scrollIntoView({ block: "start" });
+	}, ee = () => {
 		s((e) => ({
 			...e,
 			performer: "",
@@ -1555,7 +1555,7 @@ function ai({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 			column_filters: "",
 			page: ""
 		}), a();
-	}, ne = (e, t) => {
+	}, te = (e, t) => {
 		s((n) => ({
 			...n,
 			sort: e,
@@ -1568,7 +1568,7 @@ function ai({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 			seed: "",
 			page: ""
 		});
-	}, D = () => {
+	}, O = () => {
 		let e = Math.random().toString(36).slice(2, 10);
 		s((t) => ({
 			...t,
@@ -1584,35 +1584,35 @@ function ai({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 		});
 	};
 	(0, Q.useEffect)(() => {
-		let e = [...x.current?.querySelectorAll("[data-catalog-tier],[data-filter-row=\"bottom\"]") || []].map((e) => hr(e, { drag: !0 }));
+		let e = [...x.current?.querySelectorAll("[data-catalog-tier],[data-filter-row=\"bottom\"]") || []].map((e) => _r(e, { drag: !0 }));
 		return () => e.forEach((e) => e.destroy());
 	}, []);
-	let O = rt();
-	(0, Q.useSyncExternalStore)(O.subscribe, O.version, O.version);
-	let k = Jt(), j = Qn(), M = st(Ut({
+	let k = rt();
+	(0, Q.useSyncExternalStore)(k.subscribe, k.version, k.version);
+	let A = Jt(), M = er(), N = st(Ut({
 		active: !0,
 		home: !1,
 		portrait: !1
-	})), N = ar({
-		queryKey: En(o),
+	})), P = sr({
+		queryKey: On(o),
 		queryFn: ({ signal: e }) => zt(o, e),
 		placeholderData: en,
 		retry: !1,
 		refetchOnWindowFocus: !1
-	}), P = N.data?.metadata_job, F = (0, Q.useRef)(!1);
-	F.current = P?.status === "running";
-	let se = _n.getQueryData(E)?.metadata_job, ue = ar({
-		queryKey: E,
+	}), F = P.data?.metadata_job, I = (0, Q.useRef)(!1);
+	I.current = F?.status === "running";
+	let oe = _n.getQueryData(D)?.metadata_job, le = sr({
+		queryKey: D,
 		retry: !1,
 		refetchOnWindowFocus: !1,
-		enabled: P?.status === "running" || se?.status === "running",
+		enabled: F?.status === "running" || oe?.status === "running",
 		queryFn: ({ signal: e }) => Lt(e),
-		refetchInterval: on(() => F.current)
-	}), de = ue.data && ue.dataUpdatedAt >= N.dataUpdatedAt ? ue.data.metadata_job : P, me = de?.status === "running", ge = (0, Q.useRef)(!1);
+		refetchInterval: on(() => I.current)
+	}), ue = le.data && le.dataUpdatedAt >= P.dataUpdatedAt ? le.data.metadata_job : F, pe = ue?.status === "running", he = (0, Q.useRef)(!1);
 	(0, Q.useEffect)(() => {
-		ge.current && !me && N.refetch(), ge.current = me;
-	}, [me, N]);
-	let ve = (0, Q.useRef)(""), be = JSON.stringify([
+		he.current && !pe && P.refetch(), he.current = pe;
+	}, [pe, P]);
+	let _e = (0, Q.useRef)(""), ye = JSON.stringify([
 		o.performer,
 		o.studio,
 		o.tag,
@@ -1622,46 +1622,46 @@ function ai({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 		o.sort,
 		o.dir,
 		o.seed
-	]), xe = !N.isPlaceholderData && (N.data?.metadata_unread || 0) > 0 && !me, I = Zn(), Se = () => void I.run("start", async (e) => {
+	]), be = !P.isPlaceholderData && (P.data?.metadata_unread || 0) > 0 && !pe, xe = $n(), Se = () => void xe.run("start", async (e) => {
 		let t = await gt("start", o, "", e);
-		return await _n.cancelQueries({ queryKey: E }), t;
-	}, (e) => _n.setQueryData(E, e));
+		return await _n.cancelQueries({ queryKey: D }), t;
+	}, (e) => _n.setQueryData(D, e));
 	(0, Q.useEffect)(() => {
-		xe && !I.busy && ve.current !== be && (ve.current = be, Se());
+		be && !xe.busy && _e.current !== ye && (_e.current = ye, Se());
 	}, [
-		xe,
 		be,
-		I.busy
+		ye,
+		xe.busy
 	]);
-	let Ce = Zn(), we = (e) => {
+	let Ce = $n(), we = (e) => {
 		Ce.run(String(e.id), (t) => tt({ code: e.code }, t), () => {
-			t(X("catalog:javWant.added")), Gt(), N.refetch();
+			t(X("catalog:javWant.added")), Gt(), P.refetch();
 		});
-	}, L = N.data, Ee = (L?.facets.tags || []).map((e) => ({
+	}, L = P.data, Ee = (L?.facets.tags || []).map((e) => ({
 		id: e.name,
 		label: e.name,
 		count: e.count,
-		selected: Sn(o, "tag").includes(e.name)
-	})), R = N.isPending || N.isPlaceholderData;
-	Tr(R ? [] : L?.items || []);
-	let z = R || me && !Ee.length, B = L ? void 0 : N.error, V = wr(!R), De = !!(o.performer || o.studio || o.tag || o.column_filters || o.q || o.code), H = Math.max(1, Math.ceil((L?.total || 0) / o.size));
+		selected: wn(o, "tag").includes(e.name)
+	})), R = P.isPending || P.isPlaceholderData;
+	Dr(R ? [] : L?.items || []);
+	let z = R || pe && !Ee.length, B = L ? void 0 : P.error, V = Er(!R), De = !!(o.performer || o.studio || o.tag || o.column_filters || o.q || o.code), H = Math.max(1, Math.ceil((L?.total || 0) / o.size));
 	(0, Q.useEffect)(() => {
-		!L || N.isPlaceholderData || o.page <= H || (s((e) => ({
+		!L || P.isPlaceholderData || o.page <= H || (s((e) => ({
 			...e,
 			page: H
 		})), Z({ page: H > 1 ? String(H) : "" }));
 	}, [
 		L,
-		N.isPlaceholderData,
+		P.isPlaceholderData,
 		o.page,
 		H
 	]);
-	let U = !R && !N.error && !L?.items.length ? /* @__PURE__ */ (0, $.jsx)(re, {
+	let U = !R && !P.error && !L?.items.length ? /* @__PURE__ */ (0, $.jsx)(ne, {
 		icon: d,
 		title: X(De ? "catalog:javReleases.noMatches" : "catalog:javReleases.emptyTitle"),
 		actions: De ? /* @__PURE__ */ (0, $.jsx)(l, {
 			size: "small",
-			onClick: te,
+			onClick: ee,
 			children: X("catalog:shared.clearFilters")
 		}) : /* @__PURE__ */ (0, $.jsx)(u, {
 			size: "small",
@@ -1673,42 +1673,42 @@ function ai({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 	return /* @__PURE__ */ (0, $.jsxs)("section", {
 		ref: x,
 		"aria-label": X("catalog:entityHero.subscribeNewReleases"),
-		"aria-busy": R || N.isFetching,
+		"aria-busy": R || P.isFetching,
 		className: "flex min-w-0 scroll-mt-24 flex-col gap-4",
 		children: [
 			R ? /* @__PURE__ */ (0, $.jsx)("div", {
 				"data-catalog-tiers": "",
-				className: fe,
+				className: de,
 				"aria-busy": "true",
-				dangerouslySetInnerHTML: { __html: ni }
+				dangerouslySetInnerHTML: { __html: ii }
 			}) : null,
 			L && (L.facets.performers.length || L.facets.studios.length) ? /* @__PURE__ */ (0, $.jsxs)("div", {
 				"data-catalog-tiers": "",
 				"data-release-tiers": "",
-				className: fe,
+				className: de,
 				children: [L.facets.performers.length ? /* @__PURE__ */ (0, $.jsx)("div", {
 					"data-catalog-tier": "performers",
 					role: "group",
 					"aria-label": X("catalog:javReleases.filterByActress"),
-					children: L.facets.performers.map((e) => /* @__PURE__ */ (0, $.jsx)(zr, {
+					children: L.facets.performers.map((e) => /* @__PURE__ */ (0, $.jsx)(Vr, {
 						person: e,
 						count: e.count,
-						pressed: Sn(o, "performer").includes(e.name),
+						pressed: wn(o, "performer").includes(e.name),
 						onClick: () => p("performer", e.name)
 					}, e.name))
 				}) : null, L.facets.studios.length ? /* @__PURE__ */ (0, $.jsx)("div", {
 					"data-catalog-tier": "studios",
 					role: "group",
 					"aria-label": X("catalog:javReleases.filterByLabel"),
-					children: L.facets.studios.map((e) => /* @__PURE__ */ (0, $.jsx)(Vr, {
+					children: L.facets.studios.map((e) => /* @__PURE__ */ (0, $.jsx)(Ur, {
 						studio: e,
 						count: e.count,
-						pressed: Sn(o, "studio").includes(e.name),
+						pressed: wn(o, "studio").includes(e.name),
 						onClick: () => p("studio", e.name)
 					}, e.name))
 				}) : null]
 			}) : null,
-			/* @__PURE__ */ (0, $.jsx)(oe, {
+			/* @__PURE__ */ (0, $.jsx)(ae, {
 				label: X("catalog:javReleases.filtersLabel"),
 				topLabel: X("catalog:catalogFilter.viewsAndTags"),
 				attrs: {
@@ -1723,11 +1723,11 @@ function ai({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 					"data-catalog-scroll": "",
 					children: z ? /* @__PURE__ */ (0, $.jsx)("div", {
 						"data-filter-tag-strip": "",
-						"data-skeleton": _e,
+						"data-skeleton": ge,
 						"data-loading": "",
 						"aria-hidden": !0,
 						dangerouslySetInnerHTML: { __html: Zt() }
-					}) : /* @__PURE__ */ (0, $.jsx)(ce, {
+					}) : /* @__PURE__ */ (0, $.jsx)(se, {
 						choices: Ee,
 						onSelect: (e) => p("tag", e)
 					})
@@ -1744,23 +1744,23 @@ function ai({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 							count: L?.candidate_total || 0
 						}) : X("catalog:countLabel.works", { count: L?.total || 0 })
 					}),
-					j !== "list" && /* @__PURE__ */ (0, $.jsx)(ye, { tab: "releases" }),
-					De ? /* @__PURE__ */ (0, $.jsx)(ie, {
-						onPress: te,
+					M !== "list" && /* @__PURE__ */ (0, $.jsx)(ve, { tab: "releases" }),
+					De ? /* @__PURE__ */ (0, $.jsx)(re, {
+						onPress: ee,
 						children: X("catalog:shared.clearFilters")
 					}) : null,
-					/* @__PURE__ */ (0, $.jsx)(le, {
+					/* @__PURE__ */ (0, $.jsx)(ce, {
 						tools: /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(Be, {
-							onPress: D,
-							busy: o.sort === "random" && N.isFetching
+							onPress: O,
+							busy: o.sort === "random" && P.isFetching
 						}), /* @__PURE__ */ (0, $.jsx)(h, { cardLayout: /* @__PURE__ */ (0, $.jsx)(Le, {
 							label: X("catalog:entityFilter.javCardLayout"),
-							value: k,
-							options: pe,
-							onChange: Wn
+							value: A,
+							options: fe,
+							onChange: Kn
 						}) })] }),
 						fields: /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
-							/* @__PURE__ */ (0, $.jsx)(ae, {
+							/* @__PURE__ */ (0, $.jsx)(ie, {
 								id: "jav-release-performers",
 								orderKey: "performer",
 								label: X("catalog:shared.performers"),
@@ -1771,14 +1771,14 @@ function ai({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 									id: e.name,
 									label: e.name,
 									count: e.count,
-									selected: Sn(o, "performer").includes(e.name),
+									selected: wn(o, "performer").includes(e.name),
 									leading: /* @__PURE__ */ (0, $.jsx)(S, { person: e })
 								})),
 								onSelect: (e) => p("performer", e),
-								active: xn(o, "performer") !== void 0,
-								onClear: xn(o, "performer") === void 0 ? void 0 : () => f("performer", void 0)
+								active: Cn(o, "performer") !== void 0,
+								onClear: Cn(o, "performer") === void 0 ? void 0 : () => f("performer", void 0)
 							}),
-							/* @__PURE__ */ (0, $.jsx)(ae, {
+							/* @__PURE__ */ (0, $.jsx)(ie, {
 								id: "jav-release-studios",
 								orderKey: "studio",
 								label: X("catalog:shared.label"),
@@ -1789,14 +1789,14 @@ function ai({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 									id: e.name,
 									label: e.name,
 									count: e.count,
-									selected: Sn(o, "studio").includes(e.name),
+									selected: wn(o, "studio").includes(e.name),
 									leading: /* @__PURE__ */ (0, $.jsx)(w, { studio: e })
 								})),
 								onSelect: (e) => p("studio", e),
-								active: xn(o, "studio") !== void 0,
-								onClear: xn(o, "studio") === void 0 ? void 0 : () => f("studio", void 0)
+								active: Cn(o, "studio") !== void 0,
+								onClear: Cn(o, "studio") === void 0 ? void 0 : () => f("studio", void 0)
 							}),
-							/* @__PURE__ */ (0, $.jsx)(ae, {
+							/* @__PURE__ */ (0, $.jsx)(ie, {
 								id: "jav-release-tags",
 								orderKey: "tags",
 								label: X("catalog:shared.tags"),
@@ -1804,8 +1804,8 @@ function ai({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 								error: B,
 								choices: Ee,
 								onSelect: (e) => p("tag", e),
-								active: xn(o, "tag") !== void 0,
-								onClear: xn(o, "tag") === void 0 ? void 0 : () => f("tag", void 0)
+								active: Cn(o, "tag") !== void 0,
+								onClear: Cn(o, "tag") === void 0 ? void 0 : () => f("tag", void 0)
 							})
 						] }),
 						sorts: /* @__PURE__ */ (0, $.jsx)(He, {
@@ -1817,7 +1817,7 @@ function ai({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 								pressed: e === o.sort,
 								dir: o.dir
 							})),
-							onSort: (e, t) => ne(e, t),
+							onSort: (e, t) => te(e, t),
 							filters: {
 								release_date: b("release", X("catalog:catalogList.releaseDate")),
 								duration: b("dur", X("catalog:catalogList.duration")),
@@ -1825,7 +1825,7 @@ function ai({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 								taste: b("taste", X("catalog:javSort.taste")),
 								code: {
 									active: !!o.code,
-									render: (e) => /* @__PURE__ */ (0, $.jsx)(Zr, {
+									render: (e) => /* @__PURE__ */ (0, $.jsx)($r, {
 										value: o.code || "",
 										onChange: (t) => {
 											v(t), e();
@@ -1837,24 +1837,24 @@ function ai({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 					})
 				] })
 			}),
-			j === "cards" && o.column_filters ? /* @__PURE__ */ (0, $.jsx)(m, {
+			M === "cards" && o.column_filters ? /* @__PURE__ */ (0, $.jsx)(m, {
 				encoded: o.column_filters,
-				columns: [...Cn, {
+				columns: [...Tn, {
 					id: "taste",
 					label: X("catalog:javSort.taste")
 				}],
 				onChange: g
 			}) : null,
-			R && j === "cards" ? /* @__PURE__ */ (0, $.jsx)("div", {
+			R && M === "cards" ? /* @__PURE__ */ (0, $.jsx)("div", {
 				role: "status",
 				"aria-label": X("catalog:javReleases.loading"),
-				dangerouslySetInnerHTML: { __html: Kt("discover", k) }
+				dangerouslySetInnerHTML: { __html: Kt("discover", A) }
 			}) : null,
-			N.error ? /* @__PURE__ */ (0, $.jsx)(Oe, {
+			P.error ? /* @__PURE__ */ (0, $.jsx)(Oe, {
 				titleKey: "catalog:javReleases.failed",
-				query: N
+				query: P
 			}) : null,
-			xe && I.error ? /* @__PURE__ */ (0, $.jsx)(Te, {
+			be && xe.error ? /* @__PURE__ */ (0, $.jsx)(Te, {
 				tone: "error",
 				title: /* @__PURE__ */ (0, $.jsx)("span", {
 					"data-copy-key": "catalog.javMetadata.requestFailed",
@@ -1863,88 +1863,88 @@ function ai({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 				action: /* @__PURE__ */ (0, $.jsx)(l, {
 					variant: "secondary",
 					size: "small",
-					disabled: !!I.busy,
+					disabled: !!xe.busy,
 					onClick: Se,
 					children: X("catalog:shared.retryNow")
 				}),
-				children: I.error
+				children: xe.error
 			}) : null,
-			me && de ? /* @__PURE__ */ (0, $.jsx)("div", {
+			pe && ue ? /* @__PURE__ */ (0, $.jsx)("div", {
 				"data-jav-metadata": "",
 				className: "min-w-0",
 				children: /* @__PURE__ */ (0, $.jsx)(Xe, {
 					kind: et("jav-discovery-metadata"),
 					label: X("catalog:javMetadata.loadingProgress", {
-						completed: de.completed,
-						count: de.total
+						completed: ue.completed,
+						count: ue.total
 					}),
-					value: de.completed,
-					total: de.total
+					value: ue.completed,
+					total: ue.total
 				})
 			}) : null,
-			e || R ? null : /* @__PURE__ */ (0, $.jsx)(T, {
+			e || R ? null : /* @__PURE__ */ (0, $.jsx)(E, {
 				scope: X("catalog:javReleases.coverQueueScope"),
-				fetchOne: ii,
+				fetchOne: oi,
 				codes: (L?.items || []).filter((e) => e.cover_state === "queued" && !e.cover_url).map((e) => e.code),
 				settled: (e, n) => {
 					t(e === n ? X("catalog:javReleases.coversFetched", { count: n }) : X("catalog:javReleases.coversPartial", {
 						got: e,
 						count: n
-					})), N.refetch();
+					})), P.refetch();
 				}
 			}),
-			j === "cards" && U,
+			M === "cards" && U,
 			Ce.error ? /* @__PURE__ */ (0, $.jsx)(Te, {
 				tone: "error",
 				children: Ce.error
 			}) : null,
-			j === "list" ? R || L ? /* @__PURE__ */ (0, $.jsx)(ti, {
+			M === "list" ? R || L ? /* @__PURE__ */ (0, $.jsx)(ri, {
 				empty: U,
 				items: L?.items || [],
 				waiting: R,
 				filters: o,
 				tableTop: C,
-				selecting: !N.isPlaceholderData,
+				selecting: !P.isPlaceholderData,
 				studios: L?.facets.studios || [],
-				javImage: O.value.javImage,
+				javImage: k.value.javImage,
 				readOnly: e,
 				navigate: i,
 				facets: L?.facets,
 				onFilter: f,
 				onRange: _,
 				onTag: (e) => p("tag", e),
-				onSort: ne,
+				onSort: te,
 				wanting: (e) => Ce.busy === String(e.id),
 				onWant: we,
-				onResource: (e) => n(Gr(e))
+				onResource: (e) => n(qr(e))
 			}) : null : R ? null : /* @__PURE__ */ (0, $.jsx)("div", {
 				"data-media-grid": "",
-				className: he,
-				style: { "--card-ratio": M },
+				className: me,
+				style: { "--card-ratio": N },
 				...V,
-				children: (L?.items || []).map((t) => /* @__PURE__ */ (0, $.jsx)(Jr, {
+				children: (L?.items || []).map((t) => /* @__PURE__ */ (0, $.jsx)(Xr, {
 					item: t,
-					layout: k,
-					javImage: O.value.javImage,
+					layout: A,
+					javImage: k.value.javImage,
 					readOnly: e,
 					navigate: i,
-					tag: Sn(o, "tag"),
+					tag: wn(o, "tag"),
 					onTag: (e) => p("tag", e),
 					wanting: Ce.busy === String(t.id),
 					onWant: () => we(t),
-					onResource: () => n(Gr(t)),
-					badge: o.sort === "taste" || y.taste ? /* @__PURE__ */ (0, $.jsx)(ri, { value: t.taste_score }) : void 0
+					onResource: () => n(qr(t)),
+					badge: o.sort === "taste" || y.taste ? /* @__PURE__ */ (0, $.jsx)(ai, { value: t.taste_score }) : void 0
 				}, t.id))
 			}),
-			L && !R ? /* @__PURE__ */ (0, $.jsx)(A, {
+			L && !R ? /* @__PURE__ */ (0, $.jsx)(j, {
 				label: X("catalog:javTabs.newReleases"),
 				total: L.total,
 				pagination: {
 					pageIndex: o.page - 1,
 					pageSize: o.size
 				},
-				onChange: ee,
-				scrollTarget: j === "list" ? C : void 0,
+				onChange: T,
+				scrollTarget: M === "list" ? C : void 0,
 				stickyHeader: () => x.current?.querySelector("[data-filter-frame]") ?? null,
 				unit: X("catalog:catalogList.footerUnit"),
 				pageUnit: X("catalog:catalogList.footerPageUnit"),
@@ -1954,23 +1954,23 @@ function ai({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 	});
 }
 // src/react/jav/online-catalog-table.tsx
-var oi = Kn({
-	rowSortingFeature: Ln,
-	rowSelectionFeature: In,
+var ci = Jn({
+	rowSortingFeature: zn,
+	rowSelectionFeature: Rn,
 	columnVisibilityFeature: pt,
 	columnOrderingFeature: lt
-}), si = [{
+}), li = [{
 	id: "select",
 	label: X("catalog:javReleases.selectVideos"),
 	width: 44,
 	min: 44,
 	max: 44,
 	required: !0
-}, ...cn], ci = X("catalog:javTabs.online");
-function li({ items: a, waiting: o, javImage: s, maker: l, genres: u, sorting: d, headers: f, empty: m, onSort: h, onFilter: g, onStudio: _, onTag: b }) {
-	let x = Cr(), S = !!x?.mode, C = !o && a.some((e) => e.code), w = ur(R, si, z), ee = (0, Q.useMemo)(() => {
+}, ...cn], ui = X("catalog:javTabs.online");
+function di({ items: a, waiting: o, javImage: s, maker: l, genres: u, sorting: d, headers: f, empty: m, onSort: h, onFilter: g, onStudio: _, onTag: b }) {
+	let x = Tr(), S = !!x?.mode, C = !o && a.some((e) => e.code), w = fr(R, li, z), T = (0, Q.useMemo)(() => {
 		let e = Ct();
-		return e.columns(si.map((t) => e.accessor((e) => {
+		return e.columns(li.map((t) => e.accessor((e) => {
 			switch (t.id) {
 				case "release": return e.release_date;
 				case "dur": return e.duration;
@@ -1982,9 +1982,9 @@ function li({ items: a, waiting: o, javImage: s, maker: l, genres: u, sorting: d
 			header: t.label,
 			enableSorting: L.some(([e]) => e === t.id)
 		})));
-	}, []), T = lr({
-		features: oi,
-		columns: ee,
+	}, []), E = dr({
+		features: ci,
+		columns: T,
 		data: a,
 		getRowId: (e) => e.catalogId,
 		manualSorting: !0,
@@ -2007,7 +2007,7 @@ function li({ items: a, waiting: o, javImage: s, maker: l, genres: u, sorting: d
 			}], [n] = typeof e == "function" ? e(t) : e, r = L.find(([e]) => e === n?.id)?.[0];
 			r && n && h(r, n.desc ? "desc" : "asc");
 		}
-	}), E = T.getHeaderGroups()[0].headers, te = (e, t) => {
+	}), D = E.getHeaderGroups()[0].headers, ee = (e, t) => {
 		switch (e) {
 			case "select": return t.code ? /* @__PURE__ */ (0, $.jsx)(v, {
 				"data-table-selection": "",
@@ -2039,7 +2039,7 @@ function li({ items: a, waiting: o, javImage: s, maker: l, genres: u, sorting: d
 									kind: "cover",
 									html: e
 								},
-								relayout: (e) => bn(e, "small")
+								relayout: (e) => Sn(e, "small")
 							}) : /* @__PURE__ */ (0, $.jsx)("span", { children: X("catalog:shared.noCover") })
 						})
 					}), /* @__PURE__ */ (0, $.jsx)("span", {
@@ -2057,7 +2057,7 @@ function li({ items: a, waiting: o, javImage: s, maker: l, genres: u, sorting: d
 							}) : null, /* @__PURE__ */ (0, $.jsx)("span", {
 								"data-list-name": "",
 								"data-external-link-label": t.code ? void 0 : "",
-								lang: Jn(t.title),
+								lang: Xn(t.title),
 								children: t.title
 							})]
 						})
@@ -2069,14 +2069,14 @@ function li({ items: a, waiting: o, javImage: s, maker: l, genres: u, sorting: d
 				if (!n) return "—";
 				let r = Y(n);
 				return /* @__PURE__ */ (0, $.jsx)(Se, {
-					avatar: /* @__PURE__ */ (0, $.jsx)(Ir, { item: t }),
+					avatar: /* @__PURE__ */ (0, $.jsx)(Rr, { item: t }),
 					cast: /* @__PURE__ */ (0, $.jsx)(p, {
 						people: e,
 						code: t.code,
 						subscribe: !0,
 						onFilter: g
 					}),
-					children: /* @__PURE__ */ (0, $.jsx)(Fr, {
+					children: /* @__PURE__ */ (0, $.jsx)(Lr, {
 						person: n,
 						name: r,
 						title: n.name,
@@ -2094,11 +2094,11 @@ function li({ items: a, waiting: o, javImage: s, maker: l, genres: u, sorting: d
 						className: "min-w-0 max-w-full cursor-pointer",
 						"aria-pressed": l === e.id,
 						onClick: () => _(e.id),
-						children: /* @__PURE__ */ (0, $.jsx)(Hr, {
+						children: /* @__PURE__ */ (0, $.jsx)(Wr, {
 							name: t.studio,
 							studio: e
 						})
-					}), /* @__PURE__ */ (0, $.jsx)(Wr, { studio: e })]
+					}), /* @__PURE__ */ (0, $.jsx)(Kr, { studio: e })]
 				}) : "—";
 			}
 			case "tags": return t.tagOptions.length ? /* @__PURE__ */ (0, $.jsx)("div", {
@@ -2124,7 +2124,7 @@ function li({ items: a, waiting: o, javImage: s, maker: l, genres: u, sorting: d
 			});
 			case "dur": return Ht(t.duration) || "—";
 			case "code": return t.code || "—";
-			default: return /* @__PURE__ */ (0, $.jsx)(I, {
+			default: return /* @__PURE__ */ (0, $.jsx)(xe, {
 				href: t.link,
 				target: "_blank",
 				rel: "noopener noreferrer",
@@ -2145,33 +2145,33 @@ function li({ items: a, waiting: o, javImage: s, maker: l, genres: u, sorting: d
 		"data-release-table": "",
 		"data-online-catalog-table": "",
 		className: "flex min-w-0 flex-col gap-4",
-		children: [/* @__PURE__ */ (0, $.jsx)(be, {
+		children: [/* @__PURE__ */ (0, $.jsx)(ye, {
 			tab: "online",
 			children: /* @__PURE__ */ (0, $.jsx)(Ge, {
 				preferences: w,
-				label: ci
+				label: ui
 			})
-		}), /* @__PURE__ */ (0, $.jsx)(j, {
+		}), /* @__PURE__ */ (0, $.jsx)(M, {
 			follow: !0,
 			preferences: w,
 			rectangleSelecting: S,
 			onRectangle: C ? x?.selectRectangle : void 0,
 			onRowClick: C && x ? (e, t) => {
 				if (!S && !Wt(t)) return;
-				let n = T.getRow(e)?.original;
+				let n = E.getRow(e)?.original;
 				n?.code && x.toggle(n, t.shiftKey);
 			} : void 0,
 			children: /* @__PURE__ */ (0, $.jsxs)(We, {
-				"aria-label": ci,
+				"aria-label": ui,
 				sortDescriptor: {
 					column: d.sort,
 					direction: d.dir === "asc" ? "ascending" : "descending"
 				},
-				onSortChange: (e) => T.setSorting([{
+				onSortChange: (e) => E.setSorting([{
 					id: String(e.column),
 					desc: e.direction === "descending"
 				}]),
-				children: [/* @__PURE__ */ (0, $.jsxs)(i, { children: [E.map((e) => {
+				children: [/* @__PURE__ */ (0, $.jsxs)(i, { children: [D.map((e) => {
 					let n = e.id;
 					return n === "select" ? /* @__PURE__ */ (0, $.jsx)(t, {
 						id: n,
@@ -2215,15 +2215,15 @@ function li({ items: a, waiting: o, javImage: s, maker: l, genres: u, sorting: d
 						id: `skeleton-${t}`,
 						"data-list-skeleton-row": "",
 						"aria-hidden": "true",
-						children: [E.map((e) => /* @__PURE__ */ (0, $.jsx)(r, { children: e.id === "select" ? null : /* @__PURE__ */ (0, $.jsx)("span", { dangerouslySetInnerHTML: { __html: ct(e.id, !0) } }) }, e.id)), /* @__PURE__ */ (0, $.jsx)(r, { "data-table-space": "" })]
-					}, t)) : T.getRowModel().rows.map((e) => /* @__PURE__ */ (0, $.jsxs)(n, {
+						children: [D.map((e) => /* @__PURE__ */ (0, $.jsx)(r, { children: e.id === "select" ? null : /* @__PURE__ */ (0, $.jsx)("span", { dangerouslySetInnerHTML: { __html: ct(e.id, !0) } }) }, e.id)), /* @__PURE__ */ (0, $.jsx)(r, { "data-table-space": "" })]
+					}, t)) : E.getRowModel().rows.map((e) => /* @__PURE__ */ (0, $.jsxs)(n, {
 						id: e.id,
 						"data-catalog-row": "",
 						"data-release-row": "",
 						"data-rectangle-key": e.original.code || void 0,
 						"data-rectangle-disabled": !e.original.code || void 0,
 						"data-board-selected": e.getIsSelected() || void 0,
-						children: [e.getVisibleCells().map((t) => /* @__PURE__ */ (0, $.jsx)(r, { children: te(t.column.id, e.original) }, t.id)), /* @__PURE__ */ (0, $.jsx)(r, { "data-table-space": "" })]
+						children: [e.getVisibleCells().map((t) => /* @__PURE__ */ (0, $.jsx)(r, { children: ee(t.column.id, e.original) }, t.id)), /* @__PURE__ */ (0, $.jsx)(r, { "data-table-space": "" })]
 					}, e.id))
 				})]
 			})
@@ -2231,8 +2231,8 @@ function li({ items: a, waiting: o, javImage: s, maker: l, genres: u, sorting: d
 	});
 }
 // src/react/jav/online-catalog.tsx
-var ui = rn(["performer"]), di = [];
-async function fi(e, t) {
+var fi = rn(["performer"]), pi = [];
+async function mi(e, t) {
 	let n = !1, r = (await Promise.all(e.items.map(async (e) => {
 		if (!e.cover_url) return null;
 		try {
@@ -2254,7 +2254,7 @@ async function fi(e, t) {
 		coverOmitted: r.length < e.items.length
 	};
 }
-function pi() {
+function hi() {
 	let e = new URLSearchParams(location.search);
 	return {
 		performer: e.get("performer") || "",
@@ -2265,24 +2265,24 @@ function pi() {
 		page: Math.max(1, Math.floor(Number(e.get("page"))) || 1)
 	};
 }
-var mi = ["release", "dur"], hi = new Intl.Collator(void 0, {
+var gi = ["release", "dur"], _i = new Intl.Collator(void 0, {
 	numeric: !0,
 	sensitivity: "base"
 });
-function gi(e, { sort: t, dir: n }) {
+function vi(e, { sort: t, dir: n }) {
 	if (t === "release" && n === "desc") return e;
 	let r = (e) => t === "dur" ? e.duration : t === "code" ? e.code : e.date;
 	return [...e].sort((e, t) => {
 		let i = r(e), a = r(t);
 		if (!i || !a) return Number(!i) - Number(!a);
-		let o = typeof i == "number" && typeof a == "number" ? i - a : hi.compare(String(i), String(a));
+		let o = typeof i == "number" && typeof a == "number" ? i - a : _i.compare(String(i), String(a));
 		return n === "asc" ? o : -o;
 	});
 }
-function _i(e) {
+function yi(e) {
 	return e ? e.split(",") : [];
 }
-function vi(e, t) {
+function bi(e, t) {
 	let n = /* @__PURE__ */ new Map();
 	for (let r of e) {
 		let e = n.get(r.name);
@@ -2290,8 +2290,8 @@ function vi(e, t) {
 	}
 	return [...n.values()];
 }
-function yi({ filters: e, data: t, people: n, selected: r, personLabel: i, pending: a, error: o, go: s, close: c }) {
-	let [u, d] = (0, Q.useState)(i), f = $n("online-performer", u, ui), p = (t, n) => {
+function xi({ filters: e, data: t, people: n, selected: r, personLabel: i, pending: a, error: o, go: s, close: c }) {
+	let [u, d] = (0, Q.useState)(i), f = tr("online-performer", u, fi), p = (t, n) => {
 		s({
 			...e,
 			performer: t,
@@ -2311,7 +2311,7 @@ function yi({ filters: e, data: t, people: n, selected: r, personLabel: i, pendi
 			},
 			"data-copy-interact": "",
 			children: [
-				/* @__PURE__ */ (0, $.jsx)(de, {
+				/* @__PURE__ */ (0, $.jsx)(ue, {
 					size: "small",
 					label: X("follow:addJavFeed.actressName"),
 					value: u,
@@ -2357,7 +2357,7 @@ function yi({ filters: e, data: t, people: n, selected: r, personLabel: i, pendi
 			children: [/* @__PURE__ */ (0, $.jsx)("p", {
 				className: "mb-1 px-3 text-caption-1-regular text-text-secondary",
 				children: X("catalog:javOnline.facetScope")
-			}), /* @__PURE__ */ (0, $.jsx)(F, {
+			}), /* @__PURE__ */ (0, $.jsx)(I, {
 				pending: a,
 				withAvatar: !0,
 				choices: n.map(({ id: e, value: t, count: n }) => ({
@@ -2386,51 +2386,51 @@ function yi({ filters: e, data: t, people: n, selected: r, personLabel: i, pendi
 		}) : null]
 	});
 }
-function bi({ navigate: e, query: t = "" }) {
-	let n = tr(), [r, i] = (0, Q.useState)(pi), [o, s] = (0, Q.useState)(ln), [c, u] = (0, Q.useState)(() => new URLSearchParams(location.search).get("code") || ""), [d, f] = (0, Q.useState)(() => {
-		let { release: e, dur: t } = vn(new URLSearchParams(location.search).get("column_filters") || void 0);
+function Si({ navigate: e, query: t = "" }) {
+	let n = rr(), [r, i] = (0, Q.useState)(hi), [o, s] = (0, Q.useState)(ln), [c, u] = (0, Q.useState)(() => new URLSearchParams(location.search).get("code") || ""), [d, f] = (0, Q.useState)(() => {
+		let { release: e, dur: t } = bn(new URLSearchParams(location.search).get("column_filters") || void 0);
 		return {
 			release: e,
 			dur: t
 		};
 	}), [p, m] = (0, Q.useState)(un), [g, _] = (0, Q.useState)({}), [v, y] = (0, Q.useState)(""), x = rt();
 	(0, Q.useSyncExternalStore)(x.subscribe, x.version, x.version);
-	let S = Qn(), T = Jt(), E = st(Ut({
+	let S = er(), E = Jt(), D = st(Ut({
 		active: !0,
 		home: !1,
 		portrait: !1
-	})), te = X("catalog:javTabs.online"), ne = X("catalog:shared.performers"), D = X("catalog:shared.label"), O = X("catalog:shared.tags"), k = X("catalog:catalogList.releaseDate"), A = or(), j = ar({
+	})), ee = X("catalog:javTabs.online"), te = X("catalog:shared.performers"), O = X("catalog:shared.label"), k = X("catalog:shared.tags"), A = X("catalog:catalogList.releaseDate"), j = cr(), M = sr({
 		queryKey: ["jav-catalog", r],
 		retry: !1,
 		refetchOnWindowFocus: !1,
 		staleTime: 3e5,
 		placeholderData: en,
-		queryFn: async ({ signal: e }) => fi(await nt(`/api/jav/catalog?${new URLSearchParams({
+		queryFn: async ({ signal: e }) => mi(await nt(`/api/jav/catalog?${new URLSearchParams({
 			...r,
 			page: String(r.page)
 		})}`, e), e)
-	}), M = j.isPending || j.isPlaceholderData, P = j.isPending, ie = j.data ? void 0 : j.error;
+	}), N = M.isPending || M.isPlaceholderData, F = M.isPending, re = M.data ? void 0 : M.error;
 	(0, Q.useEffect)(() => {
-		let e = j.data;
-		if (M || !e || e.page === r.page) return;
+		let e = M.data;
+		if (N || !e || e.page === r.page) return;
 		let t = {
 			...r,
 			page: e.page
 		};
-		A.setQueryData(["jav-catalog", t], e), i(t), Z({ page: e.page > 1 ? String(e.page) : "" });
+		j.setQueryData(["jav-catalog", t], e), i(t), Z({ page: e.page > 1 ? String(e.page) : "" });
 	}, [
 		r,
-		j.data,
-		A,
-		M
+		M.data,
+		j,
+		N
 	]);
-	let F = (e, t = {}) => {
+	let I = (e, t = {}) => {
 		i(e), Z({
 			...e,
 			...t,
 			page: e.page > 1 ? String(e.page) : ""
 		});
-	}, se = (e, t) => {
+	}, oe = (e, t) => {
 		s({
 			sort: e,
 			dir: t
@@ -2438,13 +2438,13 @@ function bi({ navigate: e, query: t = "" }) {
 			sort: e === "release" ? "" : e,
 			dir: t === "asc" ? "asc" : ""
 		});
-	}, ue = rr(), de = rr(), me = rr(), ge = (0, Q.useRef)(null), ve = (0, Q.useRef)(null), be = nr(p), xe = (e) => {
+	}, le = ar(), ue = ar(), pe = ar(), he = (0, Q.useRef)(null), _e = (0, Q.useRef)(null), ye = ir(p), be = (e) => {
 		m(e), Z({ status: e === "all" ? "" : e });
-	}, I = !!(r.performer || r.actress), Se = I ? "online-performer" : r.maker ? "online-studio" : r.genre ? "online-tags" : "", Ce = v || Se, we = dr(ve, ge, "[data-glide-anchor]", Ce), R = (e) => ({
+	}, xe = !!(r.performer || r.actress), Se = xe ? "online-performer" : r.maker ? "online-studio" : r.genre ? "online-tags" : "", Ce = v || Se, we = pr(_e, he, "[data-glide-anchor]", Ce), R = (e) => ({
 		anchor: Ce === e,
 		onPointerEnter: we.hover,
 		onOpenChange: (t) => y((n) => t ? e : n === e ? "" : n)
-	}), z = r.actress || (M ? "" : j.data?.selected_actress || ""), B = j.data?.items ?? di, V = (0, Q.useMemo)(() => {
+	}), z = r.actress || (N ? "" : M.data?.selected_actress || ""), B = M.data?.items ?? pi, V = (0, Q.useMemo)(() => {
 		let e = t.toLocaleLowerCase();
 		return e ? B.filter((t) => [
 			t.code,
@@ -2463,7 +2463,7 @@ function bi({ navigate: e, query: t = "" }) {
 		B,
 		t,
 		n
-	]), H = _i(r.genre), Oe = Rr(V, (e) => e.people, (e) => e.dmm_id, [z]), U = Rr(V, (e) => e.studio ? [e.studio] : [], (e) => e.id, [r.maker]), ke = Rr(V, (e) => e.tags, (e) => e.id, H), Ae = /* @__PURE__ */ new Map();
+	]), H = yi(r.genre), Oe = Br(V, (e) => e.people, (e) => e.dmm_id, [z]), U = Br(V, (e) => e.studio ? [e.studio] : [], (e) => e.id, [r.maker]), ke = Br(V, (e) => e.tags, (e) => e.id, H), Ae = /* @__PURE__ */ new Map();
 	for (let { value: e } of ke) Ae.set(e.name, (Ae.get(e.name) || 0) + 1);
 	let je = ke.map(({ id: e, value: t, count: n }) => ({
 		id: e,
@@ -2475,13 +2475,13 @@ function bi({ navigate: e, query: t = "" }) {
 			className: "ml-2 text-caption-1-regular text-text-secondary",
 			children: t.source_name
 		})] }) : void 0
-	})), W = new Set(vi(ke.map(({ value: e }) => e), H).map((e) => e.id)), Me = je.filter((e) => W.has(e.id)), Ne = Oe.find((e) => e.id === z)?.value, Pe = j.data?.performer_options.find((e) => e.id === z), Fe = Ne ? Y(Ne) : Pe ? Y({
+	})), W = new Set(bi(ke.map(({ value: e }) => e), H).map((e) => e.id)), Me = je.filter((e) => W.has(e.id)), Ne = Oe.find((e) => e.id === z)?.value, Pe = M.data?.performer_options.find((e) => e.id === z), Fe = Ne ? Y(Ne) : Pe ? Y({
 		...Pe,
 		id: Pe.entity_id,
 		dmm_id: Pe.id
 	}) : At(r.performer || z), Ie = U.find((e) => e.id === r.maker)?.value.name || g[`studio:${r.maker}`] || r.maker, G = (e) => ke.find((t) => t.id === e)?.value.name || g[`tag:${e}`] || e, Re = (e) => {
 		let t = e.dmm_id === z;
-		F({
+		I({
 			...r,
 			performer: t ? "" : e.source_name || e.name,
 			actress: t ? "" : e.dmm_id || "",
@@ -2492,7 +2492,7 @@ function bi({ navigate: e, query: t = "" }) {
 		t && _((n) => ({
 			...n,
 			[`studio:${e}`]: t.name
-		})), F({
+		})), I({
 			...r,
 			maker: e === r.maker ? "" : e,
 			page: 1
@@ -2504,7 +2504,7 @@ function bi({ navigate: e, query: t = "" }) {
 			[`tag:${e}`]: G(e)
 		}));
 		let n = e ? t ? H.filter((t) => t !== e) : [...H, e] : [];
-		F({
+		I({
 			...r,
 			genre: n.join(","),
 			page: 1
@@ -2514,8 +2514,8 @@ function bi({ navigate: e, query: t = "" }) {
 		max: r.date
 	} } : d.release, Ve = (e, t) => {
 		f(e);
-		let n = { column_filters: _r({ release: e.release }, "dur", e.dur) };
-		t ? F(t, n) : Z(n);
+		let n = { column_filters: yr({ release: e.release }, "dur", e.dur) };
+		t ? I(t, n) : Z(n);
 	}, Ue = (e, t) => {
 		let n = e === "release" && t?.range.min === t?.range.max ? String(t?.range.min || "") : "";
 		Ve({
@@ -2531,33 +2531,33 @@ function bi({ navigate: e, query: t = "" }) {
 	}, Ge = (e, t) => /* @__PURE__ */ (0, $.jsx)(C, {
 		id: e,
 		orderKey: "performer",
-		label: ne,
-		active: I,
+		label: te,
+		active: xe,
 		toolbar: t,
 		view: t ? R(e) : void 0,
-		children: (e) => /* @__PURE__ */ (0, $.jsx)(yi, {
+		children: (e) => /* @__PURE__ */ (0, $.jsx)(xi, {
 			filters: r,
-			data: j.data,
+			data: M.data,
 			people: Oe,
 			selected: z,
 			personLabel: Fe,
-			pending: M,
-			error: ie,
-			go: F,
+			pending: N,
+			error: re,
+			go: I,
 			close: e
 		})
-	}), Ke = (e, t) => /* @__PURE__ */ (0, $.jsx)(ae, {
+	}), Ke = (e, t) => /* @__PURE__ */ (0, $.jsx)(ie, {
 		id: e,
 		orderKey: "studio",
 		toolbar: t,
 		view: t ? R(e) : void 0,
-		label: D,
+		label: O,
 		active: !!r.maker,
 		hint: X("catalog:javOnline.facetScope"),
 		onSelect: ze,
 		onClear: r.maker ? () => ze("") : void 0,
-		pending: M,
-		error: ie,
+		pending: N,
+		error: re,
 		withAvatar: !0,
 		choices: U.map(({ id: e, value: t, count: n }) => ({
 			id: e,
@@ -2567,46 +2567,46 @@ function bi({ navigate: e, query: t = "" }) {
 			selected: e === r.maker,
 			leading: /* @__PURE__ */ (0, $.jsx)(w, { studio: t })
 		}))
-	}), Je = (e, t) => /* @__PURE__ */ (0, $.jsx)(ae, {
+	}), Je = (e, t) => /* @__PURE__ */ (0, $.jsx)(ie, {
 		id: e,
 		orderKey: "tags",
 		toolbar: t,
 		view: t ? R(e) : void 0,
-		label: O,
+		label: k,
 		active: !!r.genre,
 		hint: X("catalog:javOnline.facetScope"),
 		onSelect: K,
 		onClear: H.length ? () => K("") : void 0,
-		pending: M,
-		error: ie,
+		pending: N,
+		error: re,
 		choices: je
 	}), Xe = (e) => {
-		e === "performer" ? F({
+		e === "performer" ? I({
 			...r,
 			performer: "",
 			actress: "",
 			page: 1
-		}) : e === "maker" ? F({
+		}) : e === "maker" ? I({
 			...r,
 			maker: "",
 			page: 1
 		}) : e === "release" || e === "dur" ? Ue(e, void 0) : e === "code" && We("");
 	}, Ze = [];
-	I && Ze.push({
+	xe && Ze.push({
 		kind: "clear",
 		key: "performer",
-		label: `${ne} ${Fe}`
+		label: `${te} ${Fe}`
 	}), r.maker && Ze.push({
 		kind: "clear",
 		key: "maker",
-		label: `${D} ${Ie}`
+		label: `${O} ${Ie}`
 	});
-	for (let e of mi) {
+	for (let e of gi) {
 		let t = e === "release" ? Be : d.dur;
 		t && Ze.push({
 			kind: "clear",
 			key: e,
-			label: `${e === "release" ? k : X("catalog:catalogList.duration")} ${dt(ut[e], t.range)}`
+			label: `${e === "release" ? A : X("catalog:catalogList.duration")} ${dt(ut[e], t.range)}`
 		});
 	}
 	c && Ze.push({
@@ -2619,8 +2619,8 @@ function bi({ navigate: e, query: t = "" }) {
 		key: e,
 		label: G(e)
 	});
-	let Qe = p !== "all" || !!(c || d.dur || !r.date && d.release), q = (0, Q.useMemo)(() => M ? [] : gi(Qe ? V.filter((e) => (p === "all" || e.pre_order === (p === "preOrder")) && (!c || Xr(e.code, c)) && (r.date || !d.release || gr("date", d.release.range, e.date)) && (!d.dur || gr("duration", d.dur.range, e.duration))) : V, o).map((e, t) => {
-		let n = vi(e.tags, _i(r.genre));
+	let Qe = p !== "all" || !!(c || d.dur || !r.date && d.release), q = (0, Q.useMemo)(() => N ? [] : vi(Qe ? V.filter((e) => (p === "all" || e.pre_order === (p === "preOrder")) && (!c || Qr(e.code, c)) && (r.date || !d.release || vr("date", d.release.range, e.date)) && (!d.dur || vr("duration", d.dur.range, e.duration))) : V, o).map((e, t) => {
+		let n = bi(e.tags, yi(r.genre));
 		return {
 			id: t + 1,
 			catalogId: e.id,
@@ -2643,7 +2643,7 @@ function bi({ navigate: e, query: t = "" }) {
 			preOrder: e.pre_order
 		};
 	}), [
-		M,
+		N,
 		Qe,
 		V,
 		p,
@@ -2654,10 +2654,10 @@ function bi({ navigate: e, query: t = "" }) {
 		d.dur,
 		o
 	]), $e = (0, Q.useMemo)(() => q.filter((e) => e.code), [q]);
-	Tr($e);
-	let et = wr(!M && $e.length > 0), tt = o.sort !== "release" || o.dir === "asc", it = S === "list" && (M || !!j.data), at = j.data && !M && !q.length && !j.error && !j.data.coverUnverified ? /* @__PURE__ */ (0, $.jsx)(re, {
-		icon: N,
-		title: X(V.length || t ? "catalog:javOnline.noPageMatches" : j.data.total ? "catalog:javOnline.noCoveredWorks" : "catalog:javOnline.noMatches"),
+	Dr($e);
+	let et = Er(!N && $e.length > 0), tt = o.sort !== "release" || o.dir === "asc", it = S === "list" && (N || !!M.data), at = M.data && !N && !q.length && !M.error && !M.data.coverUnverified ? /* @__PURE__ */ (0, $.jsx)(ne, {
+		icon: P,
+		title: X(V.length || t ? "catalog:javOnline.noPageMatches" : M.data.total ? "catalog:javOnline.noCoveredWorks" : "catalog:javOnline.noMatches"),
 		actions: V.length || t ? /* @__PURE__ */ (0, $.jsx)(l, {
 			size: "small",
 			onClick: () => {
@@ -2676,33 +2676,33 @@ function bi({ navigate: e, query: t = "" }) {
 		children: null
 	}) : null;
 	return /* @__PURE__ */ (0, $.jsxs)("section", {
-		"aria-label": te,
-		"aria-busy": M,
+		"aria-label": ee,
+		"aria-busy": N,
 		className: "flex min-w-0 flex-col gap-4",
 		children: [
-			P ? /* @__PURE__ */ (0, $.jsx)("div", {
+			F ? /* @__PURE__ */ (0, $.jsx)("div", {
 				className: "contents",
 				dangerouslySetInnerHTML: { __html: qt() }
 			}) : Oe.length || U.length ? /* @__PURE__ */ (0, $.jsxs)("div", {
 				"data-catalog-tiers": "",
-				className: fe,
+				className: de,
 				children: [Oe.length ? /* @__PURE__ */ (0, $.jsx)("div", {
-					ref: ue,
+					ref: le,
 					"data-catalog-tier": "performers",
 					role: "group",
 					"aria-label": X("catalog:javReleases.filterByActress"),
-					children: Oe.map(({ id: e, value: t, count: n }) => /* @__PURE__ */ (0, $.jsx)(zr, {
+					children: Oe.map(({ id: e, value: t, count: n }) => /* @__PURE__ */ (0, $.jsx)(Vr, {
 						person: t,
 						count: n,
 						pressed: e === z,
 						onClick: () => Re(t)
 					}, e))
 				}) : null, U.length ? /* @__PURE__ */ (0, $.jsx)("div", {
-					ref: de,
+					ref: ue,
 					"data-catalog-tier": "studios",
 					role: "group",
 					"aria-label": X("catalog:javReleases.filterByLabel"),
-					children: U.map(({ id: e, value: t, count: n }) => /* @__PURE__ */ (0, $.jsx)(Vr, {
+					children: U.map(({ id: e, value: t, count: n }) => /* @__PURE__ */ (0, $.jsx)(Ur, {
 						studio: t,
 						count: n,
 						pressed: e === r.maker,
@@ -2711,7 +2711,7 @@ function bi({ navigate: e, query: t = "" }) {
 					}, e))
 				}) : null]
 			}) : null,
-			/* @__PURE__ */ (0, $.jsx)(oe, {
+			/* @__PURE__ */ (0, $.jsx)(ae, {
 				label: X("catalog:catalogFilter.filterAndSort"),
 				topLabel: X("catalog:catalogFilter.viewsAndTags"),
 				attrs: {
@@ -2721,26 +2721,26 @@ function bi({ navigate: e, query: t = "" }) {
 				},
 				topClassName: "gap-1.5 overflow-visible",
 				bottomClassName: "min-h-12",
-				busy: M,
-				panes: /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [be.pane, /* @__PURE__ */ (0, $.jsx)("span", {
-					ref: ve,
+				busy: N,
+				panes: /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [ye.pane, /* @__PURE__ */ (0, $.jsx)("span", {
+					ref: _e,
 					"data-view-glide": "",
 					"aria-hidden": "true"
 				})] }),
 				top: /* @__PURE__ */ (0, $.jsxs)("div", {
-					ref: me,
+					ref: pe,
 					"data-catalog-scroll": "",
-					children: [be.choices(X("catalog:javOnline.pageStatus"), Ee.map(([e, t]) => ({
+					children: [ye.choices(X("catalog:javOnline.pageStatus"), Ee.map(([e, t]) => ({
 						key: e,
 						label: X(t),
 						attrs: { "data-online-status": e }
-					})), xe), P ? /* @__PURE__ */ (0, $.jsx)("div", {
+					})), be), F ? /* @__PURE__ */ (0, $.jsx)("div", {
 						"data-filter-tag-strip": "",
-						"data-skeleton": _e,
+						"data-skeleton": ge,
 						"data-loading": "",
 						"aria-hidden": !0,
 						dangerouslySetInnerHTML: { __html: Zt() }
-					}) : /* @__PURE__ */ (0, $.jsx)(ce, {
+					}) : /* @__PURE__ */ (0, $.jsx)(se, {
 						choices: Me,
 						onSelect: K
 					})]
@@ -2750,14 +2750,14 @@ function bi({ navigate: e, query: t = "" }) {
 					children: [
 						/* @__PURE__ */ (0, $.jsx)("span", {
 							"data-catalog-readout": "",
-							children: M ? /* @__PURE__ */ (0, $.jsx)("span", {
+							children: N ? /* @__PURE__ */ (0, $.jsx)("span", {
 								"data-skeleton": "count",
 								"aria-hidden": !0,
 								className: "skeleton-sheen inline-block h-3.5 w-28 rounded-md"
-							}) : j.data && (j.data.coverOmitted || Qe || t) ? X("catalog:javOnline.coveredCount", {
+							}) : M.data && (M.data.coverOmitted || Qe || t) ? X("catalog:javOnline.coveredCount", {
 								shown: q.length,
-								total: j.data.total
-							}) : X("catalog:countLabel.works", { count: j.data?.total || 0 })
+								total: M.data.total
+							}) : X("catalog:countLabel.works", { count: M.data?.total || 0 })
 						}),
 						tt ? /* @__PURE__ */ (0, $.jsx)("span", {
 							className: "whitespace-nowrap text-caption-1-regular text-text-secondary",
@@ -2767,17 +2767,17 @@ function bi({ navigate: e, query: t = "" }) {
 							className: "whitespace-nowrap text-caption-1-regular text-text-secondary",
 							children: X("catalog:javOnline.pageFilters")
 						}) : null,
-						!it && /* @__PURE__ */ (0, $.jsx)(ye, { tab: "online" })
+						!it && /* @__PURE__ */ (0, $.jsx)(ve, { tab: "online" })
 					]
-				}), /* @__PURE__ */ (0, $.jsx)(le, {
+				}), /* @__PURE__ */ (0, $.jsx)(ce, {
 					tools: /* @__PURE__ */ (0, $.jsx)($.Fragment, { children: /* @__PURE__ */ (0, $.jsx)(h, { cardLayout: /* @__PURE__ */ (0, $.jsx)(Le, {
 						label: X("catalog:entityFilter.javCardLayout"),
-						value: T,
-						options: pe,
-						onChange: Wn
+						value: E,
+						options: fe,
+						onChange: Kn
 					}) }) }),
 					fieldGroup: {
-						ref: ge,
+						ref: he,
 						role: "group",
 						"aria-label": X("catalog:javDiscover.filtersLabel"),
 						onPointerLeave: we.leave
@@ -2796,14 +2796,14 @@ function bi({ navigate: e, query: t = "" }) {
 							pressed: o.sort === e,
 							dir: o.dir
 						})),
-						onSort: (e, t) => se(e, t),
+						onSort: (e, t) => oe(e, t),
 						filters: {
 							release: {
 								active: !!Be,
 								required: !0,
 								shouldCloseOnInteractOutside: fn,
 								render: (e) => /* @__PURE__ */ (0, $.jsx)(Ye, {
-									label: k,
+									label: A,
 									kind: "date",
 									value: Be,
 									rangeValues: V.map((e) => e.date),
@@ -2825,7 +2825,7 @@ function bi({ navigate: e, query: t = "" }) {
 							},
 							code: {
 								active: !!c,
-								render: (e) => /* @__PURE__ */ (0, $.jsx)(Zr, {
+								render: (e) => /* @__PURE__ */ (0, $.jsx)($r, {
 									value: c,
 									onChange: (t) => {
 										We(t), e();
@@ -2836,7 +2836,7 @@ function bi({ navigate: e, query: t = "" }) {
 					})
 				})] })
 			}),
-			Ze.length ? /* @__PURE__ */ (0, $.jsx)(ee, {
+			Ze.length ? /* @__PURE__ */ (0, $.jsx)(T, {
 				items: Ze,
 				hidden: !1,
 				actions: {
@@ -2846,7 +2846,7 @@ function bi({ navigate: e, query: t = "" }) {
 						u(""), f({
 							release: void 0,
 							dur: void 0
-						}), F({
+						}), I({
 							performer: "",
 							actress: "",
 							maker: "",
@@ -2860,45 +2860,45 @@ function bi({ navigate: e, query: t = "" }) {
 					}
 				}
 			}) : null,
-			M ? /* @__PURE__ */ (0, $.jsx)(a, {
+			N ? /* @__PURE__ */ (0, $.jsx)(a, {
 				role: "status",
 				children: X("catalog:javOnline.loading")
 			}) : null,
-			j.error ? /* @__PURE__ */ (0, $.jsx)(Te, {
+			M.error ? /* @__PURE__ */ (0, $.jsx)(Te, {
 				tone: "error",
 				title: X("catalog:javOnline.failed"),
 				action: /* @__PURE__ */ (0, $.jsx)(l, {
 					variant: "secondary",
-					onClick: () => void j.refetch(),
+					onClick: () => void M.refetch(),
 					children: X("catalog:shared.retryNow")
 				}),
-				children: Pt(j.error)
+				children: Pt(M.error)
 			}) : null,
-			j.data?.coverUnverified && !M ? /* @__PURE__ */ (0, $.jsx)(Te, {
+			M.data?.coverUnverified && !N ? /* @__PURE__ */ (0, $.jsx)(Te, {
 				tone: "neutral",
 				action: /* @__PURE__ */ (0, $.jsx)(l, {
 					variant: "secondary",
-					onClick: () => void j.refetch(),
+					onClick: () => void M.refetch(),
 					children: X("catalog:shared.retryNow")
 				}),
 				children: X("catalog:javOnline.coverUnverified")
 			}) : null,
-			it ? /* @__PURE__ */ (0, $.jsx)(li, {
+			it ? /* @__PURE__ */ (0, $.jsx)(di, {
 				items: q,
-				waiting: M,
+				waiting: N,
 				javImage: x.value.javImage,
 				empty: at,
 				maker: r.maker,
 				genres: H,
 				sorting: o,
-				onSort: se,
+				onSort: oe,
 				headers: {
 					people: Ge("online-column-performer", !1),
 					studio: Ke("online-column-studio", !1),
 					tags: Je("online-column-tags", !1),
 					release: /* @__PURE__ */ (0, $.jsx)(qe, {
 						id: "online-column-release",
-						label: k,
+						label: A,
 						kind: "date",
 						value: Be,
 						rangeValues: V.map((e) => e.date),
@@ -2915,7 +2915,7 @@ function bi({ navigate: e, query: t = "" }) {
 						id: "online-column-code",
 						label: X("catalog:shared.code"),
 						active: !!c,
-						children: (e) => /* @__PURE__ */ (0, $.jsx)(Zr, {
+						children: (e) => /* @__PURE__ */ (0, $.jsx)($r, {
 							value: c,
 							onChange: (t) => {
 								We(t), e();
@@ -2927,18 +2927,18 @@ function bi({ navigate: e, query: t = "" }) {
 				onStudio: ze,
 				onTag: K
 			}) : at,
-			S === "cards" && M ? /* @__PURE__ */ (0, $.jsx)("div", {
+			S === "cards" && N ? /* @__PURE__ */ (0, $.jsx)("div", {
 				className: "contents",
-				dangerouslySetInnerHTML: { __html: sn(E) }
+				dangerouslySetInnerHTML: { __html: sn(D) }
 			}) : null,
 			S === "cards" && q.length > 0 ? /* @__PURE__ */ (0, $.jsx)("div", {
 				"data-media-grid": "",
-				className: he,
-				style: { "--card-ratio": E },
+				className: me,
+				style: { "--card-ratio": D },
 				...et,
-				children: q.map((t) => /* @__PURE__ */ (0, $.jsx)(Jr, {
+				children: q.map((t) => /* @__PURE__ */ (0, $.jsx)(Xr, {
 					item: t,
-					layout: T,
+					layout: E,
 					javImage: x.value.javImage,
 					readOnly: !0,
 					navigate: e,
@@ -2960,17 +2960,17 @@ function bi({ navigate: e, query: t = "" }) {
 					}) : void 0
 				}, t.catalogId))
 			}) : null,
-			j.data && !M && j.data.pages > 1 ? /* @__PURE__ */ (0, $.jsxs)("div", {
+			M.data && !N && M.data.pages > 1 ? /* @__PURE__ */ (0, $.jsxs)("div", {
 				className: "flex flex-wrap items-center justify-end gap-x-4 gap-y-2",
-				children: [j.data.total > j.data.pages * j.data.size ? /* @__PURE__ */ (0, $.jsx)("span", {
+				children: [M.data.total > M.data.pages * M.data.size ? /* @__PURE__ */ (0, $.jsx)("span", {
 					"data-copy-key": "jav.online.pageLimit",
 					className: "text-caption-1-regular text-text-secondary",
-					children: X("catalog:javOnline.pageLimit", { count: j.data.pages })
+					children: X("catalog:javOnline.pageLimit", { count: M.data.pages })
 				}) : null, /* @__PURE__ */ (0, $.jsx)(De, {
-					label: te,
-					page: j.data.page,
-					pages: j.data.pages,
-					onPage: (e) => F({
+					label: ee,
+					page: M.data.page,
+					pages: M.data.pages,
+					onPage: (e) => I({
 						...r,
 						page: e
 					})
@@ -2980,35 +2980,35 @@ function bi({ navigate: e, query: t = "" }) {
 	});
 }
 // src/react/jav/jav-page.tsx
-var xi = Un("x"), Si = Un("refresh-cw");
-function Ci({ tab: e, readOnly: t, navigate: n, receipt: r }) {
-	let [i, a] = (0, Q.useState)(null), o = ir(), s = new URLSearchParams(o.search), c = (0, Q.useRef)("");
+var Ci = Gn("x"), wi = Gn("refresh-cw");
+function Ti({ tab: e, readOnly: t, navigate: n, receipt: r }) {
+	let [i, a] = (0, Q.useState)(null), o = or(), s = new URLSearchParams(o.search), c = (0, Q.useRef)("");
 	o.pathname === "/jav" && Xt(s.get("tab")) === e && (c.current = s.get("q") || "");
 	let l = c.current, u = (e) => Z({ q: e });
-	return /* @__PURE__ */ (0, $.jsx)(Er, {
+	return /* @__PURE__ */ (0, $.jsx)(Or, {
 		readOnly: t,
 		receipt: r,
 		dock: e !== "wants",
 		children: /* @__PURE__ */ (0, $.jsxs)("div", {
-			className: me,
-			children: [e === "releases" ? /* @__PURE__ */ (0, $.jsx)(ai, {
+			className: pe,
+			children: [e === "releases" ? /* @__PURE__ */ (0, $.jsx)(si, {
 				readOnly: t,
 				receipt: r,
 				resource: a,
 				query: l.trim(),
 				navigate: n,
 				clearText: () => u("")
-			}) : e === "discover" ? /* @__PURE__ */ (0, $.jsx)(Di, {
+			}) : e === "discover" ? /* @__PURE__ */ (0, $.jsx)(ki, {
 				readOnly: t,
 				receipt: r,
 				resource: a,
 				query: l.trim(),
 				navigate: n,
 				clearText: () => u("")
-			}) : e === "online" ? /* @__PURE__ */ (0, $.jsx)(bi, {
+			}) : e === "online" ? /* @__PURE__ */ (0, $.jsx)(Si, {
 				navigate: n,
 				query: l.trim()
-			}) : /* @__PURE__ */ (0, $.jsx)(Nr, {
+			}) : /* @__PURE__ */ (0, $.jsx)(Fr, {
 				readOnly: t,
 				toast: r,
 				query: l.trim(),
@@ -3021,21 +3021,21 @@ function Ci({ tab: e, readOnly: t, navigate: n, receipt: r }) {
 		})
 	}, e);
 }
-var wi = {
+var Ei = {
 	release: "release_date",
 	dur: "duration",
 	score: "source_score",
 	taste: "taste_score"
-}, Ti = 24;
-function Ei(e) {
+}, Di = 24;
+function Oi(e) {
 	return Tt(e.performer_refs, e.performers).map((t) => ({
 		...t,
 		avatar_code: e.code
 	}));
 }
-function Di({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clearText: a }) {
-	let o = new URLSearchParams(location.search), [s, c] = (0, Q.useState)(() => o.get("scope") === "library" ? "library" : "external"), [d, f] = (0, Q.useState)(() => o.get("tag") || ""), [p, m] = (0, Q.useState)(() => o.get("performer") || ""), [g, _] = (0, Q.useState)(() => o.get("code") || ""), [v, y] = (0, Q.useState)(() => o.get("studio") || ""), [x, ee] = (0, Q.useState)(() => vn(o.get("column_filters") || void 0)), [T, D] = (0, Q.useState)(() => Ot(o).sort), [O, k] = (0, Q.useState)(() => Ot(o).direction === "asc"), j = (e = {}) => {
-		f(""), m(""), y(""), _(""), ee({}), Z({
+function ki({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clearText: a }) {
+	let o = new URLSearchParams(location.search), [s, c] = (0, Q.useState)(() => o.get("scope") === "library" ? "library" : "external"), [d, f] = (0, Q.useState)(() => o.get("tag") || ""), [p, m] = (0, Q.useState)(() => o.get("performer") || ""), [g, _] = (0, Q.useState)(() => o.get("code") || ""), [v, y] = (0, Q.useState)(() => o.get("studio") || ""), [x, T] = (0, Q.useState)(() => bn(o.get("column_filters") || void 0)), [E, O] = (0, Q.useState)(() => Ot(o).sort), [k, A] = (0, Q.useState)(() => Ot(o).direction === "asc"), M = (e = {}) => {
+		f(""), m(""), y(""), _(""), T({}), Z({
 			tag: "",
 			performer: "",
 			studio: "",
@@ -3043,47 +3043,47 @@ function Di({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 			column_filters: "",
 			...e
 		});
-	}, M = (e) => {
-		e !== s && (c(e), j({ scope: e === "external" ? "" : e }));
-	}, P = (e) => {
-		f(e), Z({ tag: e });
+	}, N = (e) => {
+		e !== s && (c(e), M({ scope: e === "external" ? "" : e }));
 	}, F = (e) => {
+		f(e), Z({ tag: e });
+	}, I = (e) => {
 		m(e), Z({ performer: e });
-	}, ue = (e) => {
+	}, le = (e) => {
 		y(e), Z({ studio: e });
-	}, de = (e) => {
+	}, ue = (e) => {
 		_(e), Z({ code: e });
-	}, me = (e, t) => {
-		let n = _r(x, e, t);
-		ee(vn(n)), Z({ column_filters: n });
-	}, ge = (e, t) => {
-		D(e), k(t === "asc"), Z({
+	}, pe = (e, t) => {
+		let n = yr(x, e, t);
+		T(bn(n)), Z({ column_filters: n });
+	}, he = (e, t) => {
+		O(e), A(t === "asc"), Z({
 			sort: e === "taste" ? "" : e,
 			dir: t === "asc" ? t : ""
 		});
-	}, ve = (0, Q.useRef)(null), be = (0, Q.useRef)(null), I = rr(), Se = rr(), Ce = dr(ve, be, "[aria-pressed=\"true\"]", s), we = (0, Q.useRef)(null);
+	}, _e = (0, Q.useRef)(null), ye = (0, Q.useRef)(null), xe = ar(), Se = ar(), Ce = pr(_e, ye, "[aria-checked=\"true\"]", s), we = (0, Q.useRef)(null);
 	(0, Q.useEffect)(() => {
-		let e = [...we.current?.querySelectorAll("[data-catalog-scroll],[data-filter-row=\"bottom\"]") || []].map((e) => hr(e, { drag: !0 }));
+		let e = [...we.current?.querySelectorAll("[data-catalog-scroll],[data-filter-row=\"bottom\"]") || []].map((e) => _r(e, { drag: !0 }));
 		return () => e.forEach((e) => e.destroy());
 	}, []);
 	let L = rt();
 	(0, Q.useSyncExternalStore)(L.subscribe, L.version, L.version);
-	let Ee = Jt(), R = Qn(), z = (0, Q.useRef)(null), [B, V] = cr(ne), De = st(Ut({
+	let Ee = Jt(), R = er(), z = (0, Q.useRef)(null), [B, V] = ur(te), De = st(Ut({
 		active: !0,
 		home: !1,
 		portrait: !1
-	})), H = O ? "asc" : "desc", U = ar({
-		queryKey: Dt(s, T, H),
+	})), H = k ? "asc" : "desc", U = sr({
+		queryKey: Dt(s, E, H),
 		retry: !1,
 		refetchOnWindowFocus: !1,
 		queryFn: ({ signal: e }) => It(s, e, {
-			sort: T,
+			sort: E,
 			direction: H
 		})
 	}), ke = U.data?.metadata_job, Ae = (0, Q.useRef)(!1);
 	Ae.current = ke?.status === "running";
-	let je = ar({
-		queryKey: E,
+	let je = sr({
+		queryKey: D,
 		retry: !1,
 		refetchOnWindowFocus: !1,
 		enabled: s === "external",
@@ -3094,35 +3094,35 @@ function Di({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 		let e = Me(Fe), t = Pe.current.endsWith(":running") && Fe && Fe.status !== "running";
 		Pe.current = e, t && e !== Ne.current && U.refetch();
 	}, [Me(Fe)]);
-	let Ie = Zn(), G = Zn(), Re = (0, Q.useRef)("start"), ze = async (e, t) => {
+	let Ie = $n(), G = $n(), Re = (0, Q.useRef)("start"), ze = async (e, t) => {
 		let n = await ht(e, {
-			sort: T,
+			sort: E,
 			direction: H,
 			jobId: W?.job_id
 		}, t);
 		e !== "start" && await U.refetch({
 			cancelRefetch: !0,
 			throwOnError: !0
-		}), await _n.cancelQueries({ queryKey: E }), Ne.current = Me(n.metadata_job), _n.setQueryData(E, n);
+		}), await _n.cancelQueries({ queryKey: D }), Ne.current = Me(n.metadata_job), _n.setQueryData(D, n);
 	}, K = (e) => {
 		G.busy || (Re.current = e, G.run(e, (t) => ze(e === "start" ? "start" : e === "stop" ? "cancel" : "refresh", t), () => {}));
 	}, Be = (0, Q.useRef)(!1), Ve = s === "external" && W?.status !== "running" && (U.data?.items || []).some((e) => e.metadata_state === "pending" || e.metadata_state === "stale");
 	(0, Q.useEffect)(() => {
 		Ve && !Be.current && (Be.current = !0, K("start"));
 	}, [Ve]);
-	let Ue = U.data?.items || [], We = Rr(Ue, (e) => e.tags || [], (e) => e, [d]).map(({ id: e, count: t }) => ({
+	let Ue = U.data?.items || [], We = Br(Ue, (e) => e.tags || [], (e) => e, [d]).map(({ id: e, count: t }) => ({
 		id: e,
 		label: e,
 		count: t,
 		selected: d === e
-	})), Ge = Rr(Ue, Ei, (e) => e.name, [p]), Ke = Rr(Ue, (e) => e.studio_ref ? [e.studio_ref] : e.studio ? [{
+	})), Ge = Br(Ue, Oi, (e) => e.name, [p]), Ke = Br(Ue, (e) => e.studio_ref ? [e.studio_ref] : e.studio ? [{
 		name: e.studio,
 		has_logo: !1
-	}] : [], (e) => e.name, [v]), qe = (e) => P(d === e ? "" : e), Je = (e) => F(p === e ? "" : e), Ze = (e) => ue(v === e ? "" : e), Qe = !!(r || d || p || v || g || x.release || x.dur || x.score || x.taste), q = () => {
-		j(), r && a();
-	}, $e = Ue.filter((e) => (!d || e.tags?.includes(d)) && (!g || Xr(e.code, g)) && (!p || Ei(e).some((e) => e.name === p)) && (!v || (e.studio_ref?.name || e.studio) === v) && Object.keys(wi).every((t) => {
-		let n = x[t], r = t === "taste" ? e.taste_score ?? e.score : e[wi[t]];
-		return !n || gr(ut[t], n.range, r);
+	}] : [], (e) => e.name, [v]), qe = (e) => F(d === e ? "" : e), Je = (e) => I(p === e ? "" : e), Ze = (e) => le(v === e ? "" : e), Qe = !!(r || d || p || v || g || x.release || x.dur || x.score || x.taste), q = () => {
+		M(), r && a();
+	}, $e = Ue.filter((e) => (!d || e.tags?.includes(d)) && (!g || Qr(e.code, g)) && (!p || Oi(e).some((e) => e.name === p)) && (!v || (e.studio_ref?.name || e.studio) === v) && Object.keys(Ei).every((t) => {
+		let n = x[t], r = t === "taste" ? e.taste_score ?? e.score : e[Ei[t]];
+		return !n || vr(ut[t], n.range, r);
 	}) && (!r || [
 		e.code,
 		e.title,
@@ -3139,7 +3139,7 @@ function Di({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 			value: x[e],
 			rangeValues: e === "release" ? Ue.map((e) => e.release_date) : void 0,
 			onChange: (t) => {
-				me(e, t), n();
+				pe(e, t), n();
 			}
 		})
 	}), it = (e, t) => {
@@ -3151,15 +3151,15 @@ function Di({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 			shouldCloseOnInteractOutside: n.shouldCloseOnInteractOutside,
 			children: n.render
 		});
-	}, ot = (e) => /* @__PURE__ */ (0, $.jsx)(Zr, {
+	}, ot = (e) => /* @__PURE__ */ (0, $.jsx)($r, {
 		value: g,
 		onChange: (t) => {
-			de(t), e();
+			ue(t), e();
 		}
 	}), J = U.isPending, Y = J || s === "external" && !We.length && W?.status === "running", ct = U.data ? void 0 : U.error, lt = (e) => {
 		let t = e ? "jav-discover" : "discover-column";
 		return {
-			people: /* @__PURE__ */ (0, $.jsx)(ae, {
+			people: /* @__PURE__ */ (0, $.jsx)(ie, {
 				id: `${t}-performers`,
 				orderKey: "performer",
 				toolbar: e,
@@ -3176,10 +3176,10 @@ function Di({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 					selected: p === e,
 					leading: /* @__PURE__ */ (0, $.jsx)(S, { person: t })
 				})),
-				onSelect: (e) => F(p === e ? "" : e),
-				onClear: p ? () => F("") : void 0
+				onSelect: (e) => I(p === e ? "" : e),
+				onClear: p ? () => I("") : void 0
 			}),
-			studio: /* @__PURE__ */ (0, $.jsx)(ae, {
+			studio: /* @__PURE__ */ (0, $.jsx)(ie, {
 				id: `${t}-studios`,
 				orderKey: "studio",
 				toolbar: e,
@@ -3195,10 +3195,10 @@ function Di({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 					selected: v === e,
 					leading: /* @__PURE__ */ (0, $.jsx)(w, { studio: t })
 				})),
-				onSelect: (e) => ue(v === e ? "" : e),
-				onClear: v ? () => ue("") : void 0
+				onSelect: (e) => le(v === e ? "" : e),
+				onClear: v ? () => le("") : void 0
 			}),
-			tags: /* @__PURE__ */ (0, $.jsx)(ae, {
+			tags: /* @__PURE__ */ (0, $.jsx)(ie, {
 				id: `${t}-tags`,
 				orderKey: "tags",
 				toolbar: e,
@@ -3208,7 +3208,7 @@ function Di({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 				error: ct,
 				choices: We,
 				onSelect: qe,
-				onClear: d ? () => P("") : void 0
+				onClear: d ? () => F("") : void 0
 			})
 		};
 	}, dt = lt(!0), ft = (e) => {
@@ -3216,9 +3216,9 @@ function Di({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 			t(X("catalog:javWant.added")), Gt(), U.refetch();
 		});
 	}, pt = Math.max(0, Math.ceil($e.length / B.pageSize) - 1), mt = Math.min(B.pageIndex, pt), gt = mt * B.pageSize, _t = R === "list" ? $e.slice(gt, gt + B.pageSize) : $e;
-	Tr(_t);
-	let vt = wr(!J), yt = !J && !U.error && !$e.length ? /* @__PURE__ */ (0, $.jsx)(re, {
-		icon: N,
+	Dr(_t);
+	let vt = Er(!J), yt = !J && !U.error && !$e.length ? /* @__PURE__ */ (0, $.jsx)(ne, {
+		icon: P,
 		title: X(Qe ? "catalog:javDiscover.noMatches" : "catalog:javDiscover.noTasteMatches"),
 		actions: /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(u, {
 			size: "small",
@@ -3255,13 +3255,13 @@ function Di({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 			}) : Ge.length || Ke.length ? /* @__PURE__ */ (0, $.jsxs)("div", {
 				"data-catalog-tiers": "",
 				"data-discover-tiers": "",
-				className: fe,
+				className: de,
 				children: [Ge.length ? /* @__PURE__ */ (0, $.jsx)("div", {
-					ref: I,
+					ref: xe,
 					"data-catalog-tier": "performers",
 					role: "group",
 					"aria-label": X("catalog:javReleases.filterByActress"),
-					children: Ge.slice(0, Ti).map(({ id: e, value: t, count: n }) => /* @__PURE__ */ (0, $.jsx)(zr, {
+					children: Ge.slice(0, Di).map(({ id: e, value: t, count: n }) => /* @__PURE__ */ (0, $.jsx)(Vr, {
 						person: t,
 						count: n,
 						pressed: p === e,
@@ -3272,7 +3272,7 @@ function Di({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 					"data-catalog-tier": "studios",
 					role: "group",
 					"aria-label": X("catalog:javReleases.filterByLabel"),
-					children: Ke.slice(0, Ti).map(({ id: e, value: t, count: n }) => /* @__PURE__ */ (0, $.jsx)(Vr, {
+					children: Ke.slice(0, Di).map(({ id: e, value: t, count: n }) => /* @__PURE__ */ (0, $.jsx)(Ur, {
 						studio: t,
 						count: n,
 						pressed: v === e,
@@ -3280,7 +3280,7 @@ function Di({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 					}, e))
 				}) : null]
 			}) : null,
-			/* @__PURE__ */ (0, $.jsx)(oe, {
+			/* @__PURE__ */ (0, $.jsx)(ae, {
 				label: X("catalog:javDiscover.filtersLabel"),
 				topLabel: X("catalog:javDiscover.scopeLabel"),
 				attrs: {
@@ -3292,25 +3292,26 @@ function Di({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 				topClassName: "gap-1.5 overflow-visible",
 				bottomClassName: "min-h-12",
 				panes: /* @__PURE__ */ (0, $.jsx)("span", {
-					ref: ve,
+					ref: _e,
 					"data-view-glide": "",
 					"aria-hidden": "true"
 				}),
 				top: /* @__PURE__ */ (0, $.jsxs)("div", {
 					"data-catalog-scroll": "",
 					children: [/* @__PURE__ */ (0, $.jsxs)("div", {
-						ref: be,
-						role: "group",
+						ref: ye,
+						role: "radiogroup",
 						"aria-label": X("catalog:javDiscover.scopeLabel"),
 						"data-catalog-views": "",
 						onPointerLeave: Ce.leave,
+						onKeyDown: vn,
 						children: [[["external", X("catalog:javDiscover.external")], ["library", X("catalog:javDiscover.library")]].map(([e, t]) => /* @__PURE__ */ (0, $.jsx)("button", {
 							type: "button",
 							"data-catalog-view": e,
 							"data-entity-press": "",
-							"aria-pressed": s === e,
+							...yn(s === e),
 							onPointerEnter: Ce.hover,
-							onClick: () => M(e),
+							onClick: () => N(e),
 							children: t
 						}, e)), Y || We.length ? /* @__PURE__ */ (0, $.jsx)("span", {
 							"data-entity-sep": "",
@@ -3318,11 +3319,11 @@ function Di({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 						}) : null]
 					}), Y ? /* @__PURE__ */ (0, $.jsx)("div", {
 						"data-filter-tag-strip": "",
-						"data-skeleton": _e,
+						"data-skeleton": ge,
 						"data-loading": "",
 						"aria-hidden": !0,
 						dangerouslySetInnerHTML: { __html: Zt() }
-					}) : /* @__PURE__ */ (0, $.jsx)(ce, {
+					}) : /* @__PURE__ */ (0, $.jsx)(se, {
 						choices: We,
 						onSelect: qe
 					})]
@@ -3337,28 +3338,28 @@ function Di({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 								"aria-hidden": !0,
 								className: "relative inline-block h-3.5 w-37.5 rounded-md align-middle skeleton-sheen"
 							}) : X("catalog:countLabel.works", { count: $e.length })
-						}), /* @__PURE__ */ (0, $.jsx)(xe, { currentHref: () => location.pathname + location.search })]
+						}), /* @__PURE__ */ (0, $.jsx)(be, { currentHref: () => location.pathname + location.search })]
 					}),
-					R !== "list" && /* @__PURE__ */ (0, $.jsx)(ye, { tab: "discover" }),
-					Qe ? /* @__PURE__ */ (0, $.jsx)(ie, {
+					R !== "list" && /* @__PURE__ */ (0, $.jsx)(ve, { tab: "discover" }),
+					Qe ? /* @__PURE__ */ (0, $.jsx)(re, {
 						onPress: q,
 						children: X("catalog:shared.clearFilters")
 					}) : null,
-					/* @__PURE__ */ (0, $.jsx)(le, {
-						tools: /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [s === "external" ? /* @__PURE__ */ (0, $.jsx)(se, {
+					/* @__PURE__ */ (0, $.jsx)(ce, {
+						tools: /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [s === "external" ? /* @__PURE__ */ (0, $.jsx)(oe, {
 							"data-entity-batch": "",
 							"data-jav-metadata-update": "",
 							label: W?.status === "running" ? X("catalog:javDiscover.stopUpdating") : X("catalog:javDiscover.updateMetadata"),
 							disabled: J,
 							"data-skeleton-action": J ? "" : void 0,
 							busy: !!G.busy,
-							icon: W?.status === "running" ? xi : Si,
+							icon: W?.status === "running" ? Ci : wi,
 							onPress: () => K(W?.status === "running" ? "stop" : "update")
 						}) : null, /* @__PURE__ */ (0, $.jsx)(h, { cardLayout: /* @__PURE__ */ (0, $.jsx)(Le, {
 							label: X("catalog:entityFilter.javCardLayout"),
 							value: Ee,
-							options: pe,
-							onChange: Wn
+							options: fe,
+							onChange: Kn
 						}) })] }),
 						fields: /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
 							dt.people,
@@ -3367,14 +3368,14 @@ function Di({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 						] }),
 						sorts: /* @__PURE__ */ (0, $.jsx)(He, {
 							group: "discover",
-							sorts: te.map(([e, t, n]) => ({
+							sorts: ee.map(([e, t, n]) => ({
 								key: e,
 								label: t,
 								ariaLabel: n,
-								pressed: e === T,
+								pressed: e === E,
 								dir: H
 							})),
-							onSort: (e, t) => ge(e, t),
+							onSort: (e, t) => he(e, t),
 							filters: {
 								release_date: nt("release", X("catalog:catalogList.releaseDate")),
 								duration: nt("dur", X("catalog:catalogList.duration")),
@@ -3445,13 +3446,13 @@ function Di({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 				tone: "error",
 				children: Ie.error
 			}) : null,
-			R === "list" ? J || U.data ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(ti, {
+			R === "list" ? J || U.data ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(ri, {
 				empty: yt,
 				items: _t,
 				waiting: J,
 				tableTop: z,
 				discovery: {
-					sort: T,
+					sort: E,
 					dir: H,
 					tag: d,
 					headers: {
@@ -3473,12 +3474,12 @@ function Di({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 				navigate: i,
 				onTag: qe,
 				onSort: (e, t) => {
-					e !== "random" && ge(e, t);
+					e !== "random" && he(e, t);
 				},
 				wanting: (e) => Ie.busy === String(e.id),
 				onWant: ft,
-				onResource: (e) => n(Gr(e))
-			}), J ? null : /* @__PURE__ */ (0, $.jsx)(A, {
+				onResource: (e) => n(qr(e))
+			}), J ? null : /* @__PURE__ */ (0, $.jsx)(j, {
 				label: X("catalog:javTabs.discover"),
 				total: $e.length,
 				pagination: {
@@ -3492,28 +3493,28 @@ function Di({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 				pageUnit: X("catalog:catalogList.footerPageUnit")
 			})] }) : null : /* @__PURE__ */ (0, $.jsx)("div", {
 				"data-media-grid": "",
-				className: he,
+				className: me,
 				style: { "--card-ratio": De },
 				...vt,
 				children: $e.map((t) => {
-					let r = yn(t.taste_score ?? t.score), a = [
+					let r = xn(t.taste_score ?? t.score), a = [
 						r.label,
 						X("catalog:javScore.taste", { score: kt(t.taste_score ?? t.score) }),
 						U.data?.ranking_method === "mmr" && t.ranking_score != null ? X("catalog:javScore.ranking", { score: kt(t.ranking_score) }) : "",
 						t.source_score == null ? "" : X("catalog:javScore.siteRating", { rating: t.source_score.toFixed(1) }),
-						...Vn(t.reasons, t.reason_codes, t.reason_params)
+						...Un(t.reasons, t.reason_codes, t.reason_params)
 					].filter(Boolean).join(" · ");
-					return /* @__PURE__ */ (0, $.jsx)(Jr, {
+					return /* @__PURE__ */ (0, $.jsx)(Xr, {
 						item: t,
 						layout: Ee,
 						javImage: L.value.javImage,
 						readOnly: e,
 						navigate: i,
 						tag: d,
-						onTag: P,
+						onTag: F,
 						wanting: Ie.busy === String(t.id),
 						onWant: () => ft(t),
-						onResource: () => n(Gr(t)),
+						onResource: () => n(qr(t)),
 						badge: /* @__PURE__ */ (0, $.jsx)("button", {
 							"data-jav-taste-score": "",
 							type: "button",
@@ -3534,6 +3535,6 @@ function Di({ readOnly: e, receipt: t, resource: n, query: r, navigate: i, clear
 		]
 	});
 }
-export { Ci as JavPage };
+export { Ti as JavPage };
 
-//# debugId=c68af59e-9968-4351-9f80-75057deea9eb
+//# debugId=31d6793c-e2e6-484b-87bd-f31b5275ecb2

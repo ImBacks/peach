@@ -27,13 +27,6 @@ export const SEGMENT = 'flex min-h-7 flex-none cursor-pointer items-center gap-1
   + ' data-selected:bg-background-primary-default data-selected:text-text-primary data-selected:shadow-card'
   + ' dark:data-selected:bg-background-primary-hover';
 
-/** `aria-selected` 而不是 `data-selected` 的宿主（自己写的 `<button role="tab">`）用这一串。 */
-export const SEGMENT_ARIA = 'flex min-h-7 flex-none cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1 max-sm:px-2'
-  + ' text-body-medium whitespace-nowrap text-text-secondary outline-none transition-colors'
-  + ' hover:text-text-primary focus-visible:ring-2 focus-visible:ring-border-focus-ring'
-  + ' aria-selected:bg-background-primary-default aria-selected:text-text-primary aria-selected:shadow-card'
-  + ' dark:aria-selected:bg-background-primary-hover';
-
 /** 只摆字形的那一档（版式、大图／紧凑）：每格正方，字形 16px，配上面的 `SEGMENTED_TRACK`。 */
 export const SEGMENT_ICON = 'flex size-7 flex-none cursor-pointer items-center justify-center rounded-md'
   + ' text-text-secondary outline-none transition-colors'
