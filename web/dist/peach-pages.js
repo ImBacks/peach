@@ -2,7 +2,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "519d679e-eb35-47d1-a903-9d544545eee1", e._sentryDebugIdIdentifier = "sentry-dbid-519d679e-eb35-47d1-a903-9d544545eee1");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "dae1a00f-1d07-4128-9067-f4cdb2c85f0c", e._sentryDebugIdIdentifier = "sentry-dbid-dae1a00f-1d07-4128-9067-f4cdb2c85f0c");
 	} catch {}
 })();
 var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t, n) => () => {
@@ -41533,54 +41533,54 @@ var Iv = {
 function zv(e) {
 	Rv.get(e)?.destroy();
 }
-function Bv(e, { variant: t = "", axes: n } = {}) {
+function Bv(e, { variant: t = "", axes: n, position: r } = {}) {
 	if (!e) return null;
 	if (e.dataset.overlayScrollbar) {
 		if (!n || e.dataset.overlayAxes === n.join("")) return null;
 		zv(e);
 	}
-	let r = e === document.documentElement, i = r ? ["y"] : n ?? ["y", "x"], a = getComputedStyle(e), o = !r && (a.position === "absolute" || a.position === "fixed" || e.matches("dialog,[popover]")), s = r ? document.body : o ? e : e.parentElement;
-	if (!s) return null;
-	e.dataset.overlayScrollbar = "true", e.dataset.overlayAxes = i.join("");
-	let c = s.style.position, l = new AbortController(), u = !1, d = r ? null : document.createElement("div");
-	d && (d.className = "ui-ov-edges", d.hidden = !0, d.setAttribute("aria-hidden", "true"), d.innerHTML = "<span class=\"ui-ov-edge-top\"></span><span class=\"ui-ov-edge-bottom\"></span>", s.append(d));
-	let f = i.map((e) => {
+	let i = e === document.documentElement, a = i ? ["y"] : n ?? ["y", "x"], o = r ?? getComputedStyle(e).position, s = !i && (o === "absolute" || o === "fixed" || e.matches("dialog,[popover]")), c = i ? document.body : s ? e : e.parentElement;
+	if (!c) return null;
+	e.dataset.overlayScrollbar = "true", e.dataset.overlayAxes = a.join("");
+	let l = c.style.position, u = new AbortController(), d = !1, f = i ? null : document.createElement("div");
+	f && (f.className = "ui-ov-edges", f.hidden = !0, f.setAttribute("aria-hidden", "true"), f.innerHTML = "<span class=\"ui-ov-edge-top\"></span><span class=\"ui-ov-edge-bottom\"></span>", c.append(f));
+	let p = a.map((e) => {
 		let n = document.createElement("div");
 		n.className = `ovtrack ${e === "y" ? "ov-y" : "ov-x"}${t ? ` ${t}` : ""}`, n.dataset.overlayScrollbarAxis = e, n.dataset.overlayTrack = e, n.hidden = !0;
 		let r = document.createElement("div");
-		return r.className = "ovthumb", r.dataset.overlayThumb = "", n.append(r), s.append(n), {
+		return r.className = "ovthumb", r.dataset.overlayThumb = "", n.append(r), c.append(n), {
 			axis: e,
 			track: n,
 			thumb: r,
 			range: 0,
 			travel: 0
 		};
-	}), p = () => {
+	}), m = () => {
 		let t = 0, n = 0, r = e;
-		for (; r && r !== s;) {
+		for (; r && r !== c;) {
 			let e = r;
 			t += e.offsetLeft, n += e.offsetTop, r = e.offsetParent;
 		}
-		if (r === s) return {
+		if (r === c) return {
 			left: t,
 			top: n
 		};
-		let i = s.getBoundingClientRect(), a = e.getBoundingClientRect();
+		let i = c.getBoundingClientRect(), a = e.getBoundingClientRect();
 		return {
-			left: a.left - i.left - s.clientLeft,
-			top: a.top - i.top - s.clientTop
+			left: a.left - i.left - c.clientLeft,
+			top: a.top - i.top - c.clientTop
 		};
-	}, m = r, h = !1, g = () => {
-		m || (m = !0, getComputedStyle(s).position === "static" && (s.style.position = "relative", u = !0));
-		let { left: t, top: n } = r || o ? {
+	}, h = i, g = !1, _ = () => {
+		h || (h = !0, getComputedStyle(c).position === "static" && (c.style.position = "relative", d = !0));
+		let { left: t, top: n } = i || s ? {
 			left: 0,
 			top: 0
-		} : p();
+		} : m();
 		return {
 			left: t,
 			top: n,
-			hostWidth: r ? 0 : s.clientWidth,
-			hostHeight: r ? 0 : s.clientHeight,
+			hostWidth: i ? 0 : c.clientWidth,
+			hostHeight: i ? 0 : c.clientHeight,
 			width: e.clientWidth,
 			height: e.clientHeight,
 			contentWidth: e.scrollWidth,
@@ -41588,99 +41588,99 @@ function Bv(e, { variant: t = "", axes: n } = {}) {
 			scrollTop: e.scrollTop,
 			scrollLeft: e.scrollLeft
 		};
-	}, _ = ({ axis: e, track: t }, n) => {
-		r || (e === "y" ? (t.style.top = `${n.top + 8}px`, t.style.height = `${Math.max(0, n.height - 16)}px`, t.style.right = `${n.hostWidth - n.left - n.width}px`) : (t.style.left = `${n.left + 8}px`, t.style.width = `${Math.max(0, n.width - 16)}px`, t.style.bottom = `${n.hostHeight - n.top - n.height}px`));
-	}, v = 0, y = "", b = (t = e.scrollTop, n = e.scrollLeft) => {
-		if (o) {
+	}, v = ({ axis: e, track: t }, n) => {
+		i || (e === "y" ? (t.style.top = `${n.top + 8}px`, t.style.height = `${Math.max(0, n.height - 16)}px`, t.style.right = `${n.hostWidth - n.left - n.width}px`) : (t.style.left = `${n.left + 8}px`, t.style.width = `${Math.max(0, n.width - 16)}px`, t.style.bottom = `${n.hostHeight - n.top - n.height}px`));
+	}, y = 0, b = "", x = (t = e.scrollTop, n = e.scrollLeft) => {
+		if (s) {
 			let e = `translate(${n}px,${t}px)`;
-			f.forEach(({ track: t }) => {
+			p.forEach(({ track: t }) => {
 				t.style.transform = e;
-			}), d && (d.style.transform = e);
+			}), f && (f.style.transform = e);
 		}
-		if (d) {
-			let n = v > 1 && t > 1, r = v > 1 && t < v - 1, i = `${n}:${r}`;
-			i !== y && (y = i, d.hidden = !n && !r, d.classList.toggle("ui-can-scroll-top", n), d.classList.toggle("ui-can-scroll-bottom", r), n || r ? (e.style.setProperty("--scroll-edge-top", n ? "16px" : "0px"), e.style.setProperty("--scroll-edge-bottom", r ? "16px" : "0px")) : (e.style.removeProperty("--scroll-edge-top"), e.style.removeProperty("--scroll-edge-bottom")), e.toggleAttribute("data-scroll-edges", !o && (n || r)));
+		if (f) {
+			let n = y > 1 && t > 1, r = y > 1 && t < y - 1, i = `${n}:${r}`;
+			i !== b && (b = i, f.hidden = !n && !r, f.classList.toggle("ui-can-scroll-top", n), f.classList.toggle("ui-can-scroll-bottom", r), n || r ? (e.style.setProperty("--scroll-edge-top", n ? "16px" : "0px"), e.style.setProperty("--scroll-edge-bottom", r ? "16px" : "0px")) : (e.style.removeProperty("--scroll-edge-top"), e.style.removeProperty("--scroll-edge-bottom")), e.toggleAttribute("data-scroll-edges", !s && (n || r)));
 		}
-		f.forEach(({ axis: e, thumb: r, range: i, travel: a }) => {
+		p.forEach(({ axis: e, thumb: r, range: i, travel: a }) => {
 			if (i <= 1) return;
 			let o = a > 0 ? Math.max(0, Math.min(1, (e === "y" ? t : n) / i)) * a : 0;
 			r.style.transform = `translate${e === "y" ? "Y" : "X"}(${o}px)`;
 		});
-	}, x = null, S = () => {
-		x === null && (x = requestAnimationFrame(() => {
-			x = null, b();
+	}, S = null, C = () => {
+		S === null && (S = requestAnimationFrame(() => {
+			S = null, x();
 		}));
-	}, C = () => {
-		if (h) return;
-		w !== null && (cancelAnimationFrame(w), w = null);
-		let t = g();
-		if (v = t.contentHeight - t.height, d) {
+	}, w = () => {
+		if (g) return;
+		T !== null && (cancelAnimationFrame(T), T = null);
+		let t = _();
+		if (y = t.contentHeight - t.height, f) {
 			let n = e.dataset.modalBody;
-			n !== void 0 && (d.dataset.modalEdges = n), d.style.left = `${t.left}px`, d.style.top = `${t.top}px`, d.style.width = `${t.width}px`, d.style.height = `${t.height}px`;
+			n !== void 0 && (f.dataset.modalEdges = n), f.style.left = `${t.left}px`, f.style.top = `${t.top}px`, f.style.width = `${t.width}px`, f.style.height = `${t.height}px`;
 		}
-		f.forEach((e) => {
-			let { axis: n, track: i, thumb: a } = e, o = n === "y", s = o ? t.height : t.width, c = o ? t.contentHeight : t.contentWidth, l = c - s;
+		p.forEach((e) => {
+			let { axis: n, track: r, thumb: a } = e, o = n === "y", s = o ? t.height : t.width, c = o ? t.contentHeight : t.contentWidth, l = c - s;
 			if (e.range = l, e.travel = 0, l <= 1) {
-				i.hidden = !0;
+				r.hidden = !0;
 				return;
 			}
-			i.hidden = !1, _(e, t);
-			let u = r ? o ? i.clientHeight : i.clientWidth : Math.max(0, s - 16);
+			r.hidden = !1, v(e, t);
+			let u = i ? o ? r.clientHeight : r.clientWidth : Math.max(0, s - 16);
 			if (!u) return;
 			let d = Math.min(u, Math.max(24, s / c * u));
 			e.travel = u - d, a.style[o ? "height" : "width"] = `${d}px`;
-		}), b(t.scrollTop, t.scrollLeft);
-	}, w = null, T = () => {
-		w === null && (w = requestAnimationFrame(() => {
-			w = null, C();
+		}), x(t.scrollTop, t.scrollLeft);
+	}, T = null, E = () => {
+		T === null && (T = requestAnimationFrame(() => {
+			T = null, w();
 		}));
 	};
-	(r ? document : e).addEventListener("scroll", S, {
+	(i ? document : e).addEventListener("scroll", C, {
 		passive: !0,
-		signal: l.signal
+		signal: u.signal
 	});
-	let E = new ResizeObserver(C);
-	E.observe(e), r || e.addEventListener("load", T, {
+	let D = new ResizeObserver(w);
+	D.observe(e), i || e.addEventListener("load", E, {
 		capture: !0,
-		signal: l.signal
+		signal: u.signal
 	});
-	let D;
-	if (r) E.observe(document.body);
+	let O;
+	if (i) D.observe(document.body);
 	else {
 		let t = /* @__PURE__ */ new Set(), n = () => {
 			let n = new Set([...e.children].filter((e) => !e.matches(".ovtrack,.ui-ov-edges")));
 			t.forEach((e) => {
-				n.has(e) || (E.unobserve(e), t.delete(e));
+				n.has(e) || (D.unobserve(e), t.delete(e));
 			}), n.forEach((e) => {
-				t.has(e) || (E.observe(e), t.add(e));
+				t.has(e) || (D.observe(e), t.add(e));
 			});
 		};
-		n(), D = new MutationObserver(() => {
-			n(), T();
-		}), D.observe(e, { childList: !0 });
+		n(), O = new MutationObserver(() => {
+			n(), E();
+		}), O.observe(e, { childList: !0 });
 	}
-	f.forEach(({ axis: t, track: n, thumb: r }) => n.addEventListener("pointerdown", (i) => {
-		let a = t === "y", o = n.getBoundingClientRect(), s = r.getBoundingClientRect(), c = a ? o.height - s.height : o.width - s.width, u = a ? e.scrollHeight - e.clientHeight : e.scrollWidth - e.clientWidth;
-		if (c <= 0 || u <= 0) return;
+	p.forEach(({ axis: t, track: n, thumb: r }) => n.addEventListener("pointerdown", (i) => {
+		let a = t === "y", o = n.getBoundingClientRect(), s = r.getBoundingClientRect(), c = a ? o.height - s.height : o.width - s.width, l = a ? e.scrollHeight - e.clientHeight : e.scrollWidth - e.clientWidth;
+		if (c <= 0 || l <= 0) return;
 		let d = (e) => a ? e.clientY : e.clientX, f = a ? s.top : s.left, p = a ? s.bottom : s.right, m = d(i) >= f && d(i) <= p ? d(i) - f : (a ? s.height : s.width) / 2, h = a ? o.top : o.left, g = (t) => {
-			let n = Math.max(0, Math.min(u, (d(t) - h - m) / c * u));
+			let n = Math.max(0, Math.min(l, (d(t) - h - m) / c * l));
 			a ? e.scrollTop = n : e.scrollLeft = n;
 		}, _ = () => {
 			n.classList.remove("dragging"), n.removeEventListener("pointermove", g), n.removeEventListener("pointerup", _), n.removeEventListener("pointercancel", _);
 		};
-		n.classList.add("dragging"), n.setPointerCapture(i.pointerId), n.addEventListener("pointermove", g, { signal: l.signal }), n.addEventListener("pointerup", _, { signal: l.signal }), n.addEventListener("pointercancel", _, { signal: l.signal }), g(i), i.preventDefault();
-	}, { signal: l.signal }));
-	let O = Object.assign(C, {
+		n.classList.add("dragging"), n.setPointerCapture(i.pointerId), n.addEventListener("pointermove", g, { signal: u.signal }), n.addEventListener("pointerup", _, { signal: u.signal }), n.addEventListener("pointercancel", _, { signal: u.signal }), g(i), i.preventDefault();
+	}, { signal: u.signal }));
+	let k = Object.assign(w, {
 		repair() {
 			let e = !1;
-			for (let t of [...f.map(({ track: e }) => e), ...d ? [d] : []]) t.parentElement !== s && (s.append(t), e = !0);
-			e && T();
+			for (let t of [...p.map(({ track: e }) => e), ...f ? [f] : []]) t.parentElement !== c && (c.append(t), e = !0);
+			e && E();
 		},
 		destroy() {
-			Rv.get(e) === O && (h = !0, Rv.delete(e), l.abort(), E.disconnect(), D?.disconnect(), x !== null && cancelAnimationFrame(x), w !== null && cancelAnimationFrame(w), f.forEach(({ track: e }) => e.remove()), d?.remove(), delete e.dataset.overlayScrollbar, delete e.dataset.overlayAxes, delete e.dataset.scrollEdges, e.style.removeProperty("--scroll-edge-top"), e.style.removeProperty("--scroll-edge-bottom"), u && s.style.position === "relative" && ![...Rv.keys()].some((e) => e.parentElement === s) && (s.style.position = c));
+			Rv.get(e) === k && (g = !0, Rv.delete(e), u.abort(), D.disconnect(), O?.disconnect(), S !== null && cancelAnimationFrame(S), T !== null && cancelAnimationFrame(T), p.forEach(({ track: e }) => e.remove()), f?.remove(), delete e.dataset.overlayScrollbar, delete e.dataset.overlayAxes, delete e.dataset.scrollEdges, e.style.removeProperty("--scroll-edge-top"), e.style.removeProperty("--scroll-edge-bottom"), d && c.style.position === "relative" && ![...Rv.keys()].some((e) => e.parentElement === c) && (c.style.position = l));
 		}
 	});
-	return Rv.set(e, O), O;
+	return Rv.set(e, k), k;
 }
 // src/ui-kit/scroll.ts
 var Vv = /* @__PURE__ */ new Map(), Hv, Uv = 240, Wv = 50, Gv = 70, Kv = .55, qv = .35, Jv = 480;
@@ -62395,4 +62395,4 @@ Lt(), zI();
 var VI = document.getElementById("peach-page"), HI = VI ? BI[VI.dataset.page ?? ""] : void 0;
 VI && HI && (0, Kt.createRoot)(VI).render(/* @__PURE__ */ (0, K.jsx)(A6, { children: /* @__PURE__ */ (0, K.jsx)(HI, { data: { ...VI.dataset } }) }));
 
-//# debugId=519d679e-eb35-47d1-a903-9d544545eee1
+//# debugId=dae1a00f-1d07-4128-9067-f4cdb2c85f0c
