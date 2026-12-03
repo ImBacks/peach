@@ -21,7 +21,8 @@ import { fetchCoverNow, type CoverNow } from '../jav/jav';
 import type { FeedNew } from './feed-new';
 import { t } from '../../i18n';
 import { useWorkContextMenu, type WorkContextOperation } from '../components/work-context-menu';
-import { Button } from '@/components/base/buttons/button';
+import { Button, ButtonLink } from '@/components/base/buttons/button';
+import { Note } from '../components/note';
 import { selectMode, selected, followSelected, subscribeShell } from '@peach/shell';
 import { useRectangleSelection } from '../components/rectangle-selection';
 import { SelectionDock } from '../components/selection-dock';
@@ -217,7 +218,13 @@ export function FeedNewRow({ feedNew, host, wire, act, settled, error, retry }: 
   // 提示条与进度条套一层 `peach-react` 进去（与骨架同一个写法）。
   if (error) return <RetryNote message={error} onRetry={() => retry?.()} />;
   if (!feedNew && reserve) return <div dangerouslySetInnerHTML={{ __html: feedNewSkeletonHtml() }} />;
-  return html ? <><div className="peach-react" data-feed-cover-queue><CoverQueue scope={t('follow:newReleasesRow.coverQueueScope')} codes={queued} fetchOne={cover} /></div>
+  // 连不上图片主机：这一行的封面取不回来是网络的事，给出去改连接方式的那一页。
+  const network = feedNew?.coverNetwork ? <div className="peach-react" data-feed-network="">
+    <Note tone="warning" action={<ButtonLink size="small" variant="secondary" href="/sources">{t('shell:feedNew.configureConnection')}</ButtonLink>}>
+      {t('shell:feedNew.dmmUnreachable', { count: feedNew.coverNetwork })}
+    </Note>
+  </div> : null;
+  return html ? <>{network}<div className="peach-react" data-feed-cover-queue><CoverQueue scope={t('follow:newReleasesRow.coverQueueScope')} codes={queued} fetchOne={cover} /></div>
     {menu.menu}<div ref={box} data-feed-selection="" className="contents" {...rectangle}
     onClick={(event) => { void click(event) }} onContextMenu={context} onKeyDown={context} dangerouslySetInnerHTML={{ __html: html }} />
     {/* 浮条留在新作横排的样式范围内，由浏览器顶层定位。 */}

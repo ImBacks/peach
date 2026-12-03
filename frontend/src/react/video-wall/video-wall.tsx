@@ -7,11 +7,13 @@ import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'motion/
 import { FocusScope } from 'react-aria/FocusScope';
 import { cardArtwork } from '@peach/card-art';
 import { fmtDur, requestErrorMessage } from '@peach/legacy/core';
-import { setActionBusy, spinnerHtml } from '@peach/legacy/ui';
+import { spinnerHtml } from '@peach/legacy/ui';
 import { isOverlayPath, peachHistory } from '@peach/history';
 import { Button } from '@/components/base/buttons/button';
 import type { MediaCardActions, MediaCardHelpers, MediaItem } from '../catalog-grid/types';
 import { Note } from '../components/note';
+import { EmptyStateView, type EmptyStateContent } from '../components/empty-state';
+import { WALL_LOAD_MORE } from './wall-empty';
 import { ArtSlot } from '../components/art-slot';
 import { busyProps } from '../settings/busy-props';
 import { useWallCamera } from './use-wall-camera';
@@ -40,7 +42,8 @@ interface VideoWallProps {
   loading?: boolean;
   error?: string;
   retry?(): void;
-  emptyHtml?: string;
+  /** 一张都没有时那一屏（`wallEmpty`）。 */
+  empty?: EmptyStateContent | null;
   loadMore(): Promise<void>;
   actions: MediaCardActions;
   helpers: MediaCardHelpers;
@@ -101,7 +104,7 @@ function WallFocusDialog({ children, itemId, playing, covered, modal, direction 
 }
 
 /** 单一播放宿主常驻在墙内，视口裁剪只影响海报磁贴。 */
-export function VideoWall({ items, finite, hasMore, busy, loading = false, error: queryError = '', retry, emptyHtml = '', loadMore, actions, helpers, javImage, sessionKey }: VideoWallProps) {
+export function VideoWall({ items, finite, hasMore, busy, loading = false, error: queryError = '', retry, empty = null, loadMore, actions, helpers, javImage, sessionKey }: VideoWallProps) {
   const pool = String(items[0]?.id);
   const [session] = useState(() => {
     const saved = wallSessions.get(sessionKey);
@@ -538,10 +541,10 @@ export function VideoWall({ items, finite, hasMore, busy, loading = false, error
           defaultValue={new URLSearchParams(location.search).get('q') || ''}
           onBlur={event => { if (!event.currentTarget.value.trim() && !event.currentTarget.form?.contains(event.relatedTarget as Node | null)) setSearchOpen(false) }} /> : null}
       </form>
-      {finite ? <aside data-wall-filter-notice="" className="ui-project-banner" role="status">
-        <div><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info" /></svg><p>{t('catalog:videoWall.filteredOnly')}</p></div>
-        <Button size="small" variant="ghost" onClick={() => peachHistory.push(unfilteredWallAddress())}>{t('catalog:shared.clearFilters')}</Button>
-      </aside> : null}
+      {finite ? <div data-wall-filter-notice="">
+        <Note tone="neutral" action={<Button size="small" variant="secondary" onClick={() => peachHistory.push(unfilteredWallAddress())}>
+          {t('catalog:shared.clearFilters')}</Button>}>{t('catalog:videoWall.filteredOnly')}</Note>
+      </div> : null}
     </div>
     <div ref={camera.viewport} data-wall-viewport="" tabIndex={modalOpen ? -1 : 0} role="region" aria-label={t('catalog:videoWall.viewportLabel')}
       data-wall-depth={curved || undefined}
@@ -639,12 +642,10 @@ export function VideoWall({ items, finite, hasMore, busy, loading = false, error
         {queryError}
       </Note>
     </div> : null}
-    {!loading && !queryError && !items.length ? <div data-wall-empty="" onClick={async event => {
-      const control = (event.target as Element).closest('[data-wall-load-more]');
-      if (!control || busy || moreFlight.current) return;
-      setActionBusy(control);
-      try { await more() } finally { setActionBusy(control, false) }
-    }} dangerouslySetInnerHTML={{ __html:emptyHtml }} /> : null}
+    {!loading && !queryError && !items.length ? <div data-wall-empty="">
+      {empty ? <EmptyStateView content={empty} busy={busy ? WALL_LOAD_MORE : undefined}
+        onAction={id => { if (id === WALL_LOAD_MORE) void more() }} /> : null}
+    </div> : null}
     {hasMore && finite && items.length > 0 ? <div data-wall-footer=""><Button size="small" variant="secondary" {...busyProps(busy)} onClick={() => void more()}>
       {busy ? <span dangerouslySetInnerHTML={{ __html:spinnerHtml() }} /> : null}{t('catalog:shared.loadMore')}</Button></div> : null}
     {moreError ? <div data-wall-error="">

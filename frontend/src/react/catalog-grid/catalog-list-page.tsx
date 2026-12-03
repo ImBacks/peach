@@ -11,6 +11,7 @@ import { fmtDur, fmtSize, requestErrorMessage } from '@peach/legacy/core';
 import { Checkbox } from '@/components/base/checkbox/checkbox';
 import { Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '@/components/base/table/table';
 import { ChevronSortDown } from '@/components/foundations/icons/chevrons';
+import { EmptyStateView } from '../components/empty-state';
 import { apiGet } from '../../api';
 import { ArtSlot } from '../components/art-slot';
 import { useLibraryTints } from '../components/library-tint';
@@ -193,12 +194,12 @@ export function CatalogListPage(props: CatalogGridProps & {
       }
     },
   });
-  /* 一部都没有时与卡片网格同一份空态（壳给的 `emptyHtml`：回收站、馆藏全空、筛选无结果各一种），
+  /* 一部都没有时与卡片网格同一份空态（壳给的 `empty`：回收站、馆藏全空、筛选无结果各一种），
      不画空表格与列设置；资料页不给空态，它自己在作品区外说「还没有视频」。 */
   if (result.data && !result.isPlaceholderData && !result.isError && total === 0 && !Object.keys(filters).length) {
-    const html = props.emptyHtml?.({ trash: props.mode !== 'entity' && props.filters?.state === 'trash',
-      libraryEmpty: !!(result.data as { libraryEmpty?: boolean }).libraryEmpty }) || '';
-    return <div data-catalog-view-mode="list" data-media-empty="" dangerouslySetInnerHTML={{ __html: html }} />;
+    const empty = props.empty?.({ trash: props.mode !== 'entity' && props.filters?.state === 'trash',
+      libraryEmpty: !!(result.data as { libraryEmpty?: boolean }).libraryEmpty });
+    return <div data-catalog-view-mode="list" data-media-empty="">{empty ? <EmptyStateView content={empty} /> : null}</div>;
   }
   return <>
     {result.isPending

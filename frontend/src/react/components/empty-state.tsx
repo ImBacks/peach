@@ -5,9 +5,14 @@
  * 钩子，不参与样式。标准与紧凑两档共用图标、字体、背景和边框。
  *
  * 空态常替卡片落进网格里（外层常是 `display: contents` 的包裹），所以自己铺满整行、
- * 跨满所有列，同旧版 `.ui-emptystate`；不然只占一列卡宽，旁边空出一大片。 */
+ * 跨满所有列；不然只占一列卡宽，旁边空出一大片。 */
 import type { ComponentType, ReactNode } from 'react';
-import { Button } from '@/components/base/buttons/button';
+import { Button, ButtonLink } from '@/components/base/buttons/button';
+import { busyProps } from '../settings/busy-props';
+import { spriteGlyph } from './sprite-glyph';
+import type { EmptyStateContent } from './empty-state-content';
+
+export type { EmptyStateAction, EmptyStateContent } from './empty-state-content';
 
 type Glyph = ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
 
@@ -40,4 +45,15 @@ export function EmptyState(
       {actions ? <div className="mt-2 flex flex-wrap justify-center gap-2">{actions}</div> : null}
     </div>
   );
+}
+
+/** 按数据画空态。`busy` 是正在跑的那个 `id`：按钮保持可聚焦，写 `aria-busy`。 */
+export function EmptyStateView({ content, onAction, busy }: {
+  content: EmptyStateContent; onAction?(id: string): void; busy?: string;
+}) {
+  const actions = content.actions?.length ? content.actions.map((action) => action.href
+    ? <ButtonLink key={action.href} size="small" variant={action.primary ? 'primary' : 'secondary'} href={action.href}>{action.label}</ButtonLink>
+    : <Button key={action.id} size="small" variant={action.primary ? 'primary' : 'secondary'} data-empty-action={action.id}
+      {...busyProps(!!action.id && busy === action.id)} onClick={() => { if (action.id) onAction?.(action.id) }}>{action.label}</Button>) : undefined;
+  return <EmptyState icon={spriteGlyph(content.icon)} title={content.title} actions={actions}>{content.hint}</EmptyState>;
 }

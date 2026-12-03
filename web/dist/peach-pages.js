@@ -2,7 +2,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "39a466d7-e587-45c6-af51-3de9aaa2eca5", e._sentryDebugIdIdentifier = "sentry-dbid-39a466d7-e587-45c6-af51-3de9aaa2eca5");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "8b067206-cb0c-4b9a-9789-bde0700b4ebc", e._sentryDebugIdIdentifier = "sentry-dbid-8b067206-cb0c-4b9a-9789-bde0700b4ebc");
 	} catch {}
 })();
 var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t, n) => () => {
@@ -5781,23 +5781,11 @@ var We = "peach.settings.v1", Ge = {
 		addMediaLink: "Add media",
 		clearFilters: "Clear filters",
 		clearToSeeAll: "Clear filters or search to see everything.",
-		entityHint: "Add videos and fill in their metadata.",
 		fillMetadata: "Fill in metadata",
 		javNoMetadata: "Scanned videos without release metadata are listed under All content.",
-		noAgencies: "No agencies yet",
-		noCreators: "No creators yet",
 		noJavMatches: "No matching JAV videos",
 		noMatches: "No matching videos",
-		noMetadata: "Nothing here yet",
-		noPerformers: "No performers yet",
-		noSellers: "No sellers yet",
-		noSeries: "No series yet",
-		noStudios: "No studios yet",
-		noTags: "No tags yet",
 		noVideos: "No videos yet",
-		onlineCreatorsHint: "Follow a source and fetch its content to see its creators.",
-		onlineHint: "Follow a source and fetch its content to see its metadata.",
-		onlineTagsHint: "Follow a source and fetch its content to see its tags.",
 		startCollection: "Add a media directory or follow a source to start your collection.",
 		studios: "Studios",
 		viewAll: "View all content"
@@ -14241,23 +14229,11 @@ var We = "peach.settings.v1", Ge = {
 		addMediaLink: "添加媒体",
 		clearFilters: "清除筛选",
 		clearToSeeAll: "清除筛选或搜索条件后查看全部内容。",
-		entityHint: "添加视频并补全资料。",
 		fillMetadata: "补全影片资料",
 		javNoMetadata: "已扫描但尚未补充发行资料的视频可在全部内容中查看。",
-		noAgencies: "还没有事务所",
-		noCreators: "还没有创作者",
 		noJavMatches: "还没有符合条件的 JAV 作品",
 		noMatches: "没有符合条件的内容",
-		noMetadata: "还没有资料",
-		noPerformers: "还没有艺人",
-		noSellers: "还没有卖家",
-		noSeries: "还没有系列",
-		noStudios: "还没有厂牌",
-		noTags: "还没有标签",
 		noVideos: "还没有视频",
-		onlineCreatorsHint: "关注来源并获取内容以查看创作者。",
-		onlineHint: "关注来源并获取内容以查看资料。",
-		onlineTagsHint: "关注来源并获取内容以查看标签。",
 		startCollection: "添加媒体目录或关注来源，开始建立你的馆藏。",
 		studios: "厂牌",
 		viewAll: "查看全部内容"
@@ -61778,4 +61754,4 @@ Rt(), gI();
 var vI = document.getElementById("peach-page"), yI = vI ? _I[vI.dataset.page ?? ""] : void 0;
 vI && yI && (0, qt.createRoot)(vI).render(/* @__PURE__ */ (0, G.jsx)(u6, { children: /* @__PURE__ */ (0, G.jsx)(yI, { data: { ...vI.dataset } }) }));
 
-//# debugId=39a466d7-e587-45c6-af51-3de9aaa2eca5
+//# debugId=8b067206-cb0c-4b9a-9789-bde0700b4ebc
