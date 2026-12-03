@@ -1,4 +1,4 @@
-<!-- translated-from: docs/zh-CN/dev/WRITING.md sha256:3e735dded095 -->
+<!-- translated-from: docs/zh-CN/dev/WRITING.md sha256:8ee37e88b1c4 -->
 
 # Documentation and interface copy
 
@@ -142,6 +142,6 @@ In Markdown, the Chinese words "兜底", "落盘", "闭环", and "链路" are va
 
 The Python check reads AST strings, static parts of f-strings, and comments; for HTML it reads body text, comments, and visible attributes. For JS/TS, `frontend/scripts/copy-check.ts` uses Oxc to parse comments, strings, templates, and JSX, ignoring variable names, static property keys, and module paths. The frontend copy check runs with the frontend lint tests in the official entry point, and in CI through `web-bundle`; checking Python-only documentation doesn't require Node.
 
-The commit template isn't finished prose, and `docs/reference-snapshots/upstream/` holds original third-party text whose relative links belong to the upstream repositories. Both are excluded in the configuration. Evidence summaries, ADRs, skills, and dependency source notes written by Peach itself are still checked; build folders and dependency install folders aren't project documentation.
+The commit template isn't finished prose and is excluded in the configuration. Evidence summaries, ADRs, skills, and dependency source notes written by Peach itself are still checked; build folders and dependency install folders aren't project documentation.
 
 For a necessary exception, follow [seiso's exception syntax](https://github.com/scarletkc/seiso/blob/main/docs/guides/checking.md#explain-an-exception) and state the full rule ID and the reason. Decide first whether a rule hint is valid; don't hide project problems by widening the exclusions.

@@ -4,7 +4,7 @@ kind: reference
 
 # Skullet 与内容优先显示
 
-取证日期：2026-11-07。本文是人工取证笔记，不作为上游原文快照登记。版本与摘要见 `docs/reference-sources.json` 的 `skullet-skeleton`；上游原文见 [包说明快照](upstream/skullet-skeleton.md)。
+取证日期：2026-11-07。本文是人工取证笔记，不作为上游原文快照登记。版本、摘要与许可见 `docs/reference-sources.json` 的 `skullet-skeleton`。
 
 来源：[在线演示](https://skullet.lochie.me/)、[官方源码](https://github.com/lochie/skullet)。
 

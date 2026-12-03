@@ -1,10 +1,10 @@
 # BoardUI 实测：弹窗、菜单与通知
 
-本文件记录 BoardUI Modal、Dropdown 菜单、Notification 与媒体库菜单的源码和实测，以及 Peach 当时据此做的采用与差异。它是人工取证笔记，不登记进 `docs/reference-sources.json`；Modal 的上游原文由该表的 `boardui-modal` 锁定在 `upstream/boardui-modal.json`。现行规则见 [界面组件契约](../dev/UI_COMPONENT_CONTRACTS.md)「动效」与「表单与浮层」。
+本文件记录 BoardUI Modal、Dropdown 菜单、Notification 与媒体库菜单的源码和实测，以及 Peach 当时据此做的采用与差异。它是人工取证笔记，不登记进 `docs/reference-sources.json`；Modal 的上游注册表由该表的 `boardui-modal` 登记哈希。现行规则见 [界面组件契约](../dev/UI_COMPONENT_CONTRACTS.md)「动效」与「表单与浮层」。
 
 ## Modal
 
-2026-11-25 核对 [Modal 文档](https://www.boardui.com/zh-hans/components/modal) 与锁定注册表 [`upstream/boardui-modal.json`](upstream/boardui-modal.json)，两者给出同一行为：遮罩独立淡入淡出；面板以 300ms 在「不透明、原尺寸、清晰」与「透明、0.85 倍、4px 模糊」之间过渡；减少动态效果时保留淡入淡出。
+2026-11-25 核对 [Modal 文档](https://www.boardui.com/zh-hans/components/modal) 与登记为 `boardui-modal` 的注册表，两者给出同一行为：遮罩独立淡入淡出；面板以 300ms 在「不透明、原尺寸、清晰」与「透明、0.85 倍、4px 模糊」之间过渡；减少动态效果时保留淡入淡出。
 
 Peach 共用 `ModalFrame`，使用上游常规参数与语义遮罩色（`--color-scrim`，黑 60%；上游黑 70%），沿用 Portal、键盘瞬时过渡与站内减少动态效果规则。
 
