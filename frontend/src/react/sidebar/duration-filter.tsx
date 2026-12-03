@@ -69,10 +69,12 @@ export function Duration({ host, filters, commit: onCommit = host.setDuration }:
     setRange(next);
     return next;
   };
+  /* 数字框的 onChange 发生在 React Aria 提交的半路：它随后还要按旧值改写框里的文字。宿主提交会同步
+   * 重绘，抢在那一步之前把新值画进去，框里就留下旧数字，失焦时又把旧数字提交一遍。提交挪到这一轮之后。 */
   const applyNumber = (end: End, value: number | null) => {
     const next = move(end, value);
     setScaleMax(scaleFor(next));
-    onCommit(...next);
+    queueMicrotask(() => onCommit(...next));
   };
   const commitLatest = useRef(() => onCommit(...latest.current));
   commitLatest.current = () => onCommit(...latest.current);
