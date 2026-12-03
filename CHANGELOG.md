@@ -38,6 +38,8 @@ Entries are written for users to scan: one sentence each, saying where something
 - **Updates**: Serve macOS incremental updates from GitHub Releases and keep a Cloudflare backup (#911). / **更新**：macOS 增量包从 GitHub Release 下载，Cloudflare 保留备份（#911）。
 - **Library**: Open performer and author profiles from search suggestions and expand stacked avatars for works with multiple performers. / **馆藏**：可从搜索建议打开艺人和作者资料，并展开共演作品的堆叠头像。
 - **Interface**: Processing options show sample time and resource costs. Settings and empty states use shorter instructions (#958). / **界面**：处理选项就地说明样例耗时和资源占用，精简设置与空状态的重复提示（#958）。
+- **Interface**: Status cards show failures as clickable counts, stats cards open details, and both follow views share one table frame (#989). / **界面**：卡片的失败数可点开查看，读数卡可展开详情，关注列表两种视图共用同一表格外框（#989）。
+- **Interface**: Edition queues show the code and title on one line, with edition and quality badges below (#989). / **界面**：版次队列首行显示番号和标题，下一行分列版次与规格徽章（#989）。
 
 ### Fixed / 修复
 
