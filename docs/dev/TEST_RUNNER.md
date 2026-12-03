@@ -1,4 +1,4 @@
-<!-- translated-from: docs/zh-CN/dev/TEST_RUNNER.md sha256:c7eb56bc499a -->
+<!-- translated-from: docs/zh-CN/dev/TEST_RUNNER.md sha256:264255a60d09 -->
 
 # Test runner
 
@@ -193,7 +193,7 @@ There are 2 slots by default. You can change this with the environment variable 
 
 | Run | Slots taken |
 | --- | --- |
-| Estimated serial duration of the pending files reaches 60% of a full run, including a fresh `full` | All, taken one by one in order starting from slot 1 |
+| Estimated serial duration of the pending files reaches 60% of a full run, including a fresh `full` | All, taken in whatever order they free up once the run is at the head of the queue |
 | Other `auto`, explicit scopes, and resumes | 1 |
 | `-Focus` that includes `frontend/e2e/` files, or more than 10 test files | 1 |
 | Other `-Focus`: at most 10 Python or Vitest test files | None |
@@ -202,7 +202,9 @@ There are 2 slots by default. You can change this with the environment variable 
 Rules:
 
 - The estimated duration adds up each file's locally measured seconds in `test-timings.json`; unmeasured files use the median, and browser smoke tests are no lower than their prior value. Looking only at the `full` label isn't enough: when `auto` selects several scopes, the files it runs come close to a full run.
-- Waiters place queue tickets in `slots.lock.queue/` and take slots in arrival order. A full run at the front of the queue that has taken only some slots keeps its ticket, so later runs can't jump ahead of it. While waiting, it prints each slot's scope, PID, worktree path, start time, and elapsed time once a minute.
+- Waiters place queue tickets in `slots.lock.queue/` and take slots in arrival order. Each slot has an ownership lock `slot-<n>.lock` and a use lock `slot-<n>.lend.lock`, and a normal run takes both. Only the head of the queue takes ownership: it takes whichever slot frees up, keeps a partial set and its ticket, and takes the use locks to start once it owns enough; later runs can't jump ahead of it.
+- Backfill ([ADR-0185](../adr/0185-test-slot-reservation-and-backfill.md)): a slot the head holds but can't use yet may lend its use lock to a later run that needs 1 slot, provided that run's expected wall-clock seconds are no longer than the head's remaining wait for all its slots. The estimate comes from local measurements and how this run is batched; if any file has never been measured, there is no estimate. There is no backfill when a holder or the borrower has no estimate, or when a holder is past its estimate. If a backfill overruns, the head starts at most that overrun later, and no new backfill starts in the meantime.
+- While waiting, it prints each slot's scope, PID, worktree path, start time, elapsed time, and expected time left once a minute, and marks slots held by the head of the queue or lent to a backfill.
 - The queue has no time limit; only an explicit limit such as `scripts/machine_lock.py --wait` times out, exiting with `2` without running the command.
 - Slots are OS file locks, released when the holding process exits or is killed; holder records whose PID has exited or been reused by another process aren't reported.
 - A run that holds slots writes its PID to `PEACH_TEST_SLOTS_HELD`, so child runs it dispatches run directly without queuing. Slot variables aren't part of the environment identity, so sessions with different slot settings still accept each other's records.

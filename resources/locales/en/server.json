@@ -1997,8 +1997,8 @@
     },
     "updateTasks": {
       "gateBusy": "The task gate is busy. It will retry automatically.",
-      "stateUnreadable": "Can't read the task protection state. Check the data directory and try again.",
-      "stateInvalid": "The task protection state is invalid. Check the data directory and try again.",
+      "stateUnreadable": "Can't read the task protection file {{file}} ({{error}}). Quit Peach, make sure no installer is running, then delete the file and try again.",
+      "stateInvalid": "The task protection file {{file}} is invalid. Quit Peach, make sure no installer is running, then delete the file and try again.",
       "preparingInstall": "An update is being prepared for installation, so new tasks can't start right now. Wait for the installation to finish.",
       "installInProgress": "An update is already being installed. Wait for it to finish.",
       "reservedBusy": "{{message}}",

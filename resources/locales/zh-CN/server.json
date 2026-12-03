@@ -1997,8 +1997,8 @@
     },
     "updateTasks": {
       "gateBusy": "任务闸门正忙，稍后自动重试。",
-      "stateUnreadable": "任务保护状态无法读取，请检查数据目录后重试。",
-      "stateInvalid": "任务保护状态无效，请检查数据目录后重试。",
+      "stateUnreadable": "无法读取任务保护文件 {{file}}（{{error}}）。退出 Peach 并确认没有安装程序在运行，然后删除该文件再重试。",
+      "stateInvalid": "任务保护文件 {{file}} 内容无效。退出 Peach 并确认没有安装程序在运行，然后删除该文件再重试。",
       "preparingInstall": "正在准备安装更新，暂时不能启动新任务。请等待安装完成。",
       "installInProgress": "已有更新安装正在进行，请等待完成。",
       "reservedBusy": "{{message}}",
