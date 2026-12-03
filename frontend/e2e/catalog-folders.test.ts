@@ -36,11 +36,8 @@ describe('首页文件夹浏览', () => {
         }));
       const windowButtons = await headerButtons();
       assert.equal(windowButtons.length, 2);
-      // 全屏是 32px 方形图标键；关闭是 BoardUI CloseButton md 档：同为 32px，圆形。
-      const [fullscreenButton, close] = windowButtons;
-      assert.deepEqual(fullscreenButton, { width: 32, height: 32, borderRadius: '10px', iconWidth: '16px', iconHeight: '16px' });
-      assert.deepEqual({ width: close!.width, height: close!.height, round: parseFloat(close!.borderRadius) >= 16 },
-        { width: 32, height: 32, round: true });
+      assert.deepEqual(windowButtons[0], { width: 32, height: 32, borderRadius: '10px', iconWidth: '16px', iconHeight: '16px' });
+      assert.deepEqual(windowButtons[1], windowButtons[0]);
       const rows = dialog.locator('[data-media-directory-row]');
       await rows.first().waitFor();
       assert.equal(await dialog.locator('thead th[data-key="select"]').count(), 0);

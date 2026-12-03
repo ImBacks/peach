@@ -46,6 +46,7 @@
     "src/react/components/rating-stars.tsx": 1,
     "src/react/components/recommendation-reason.tsx": 1,
     "src/react/components/section-toc.tsx": 1,
+    "src/react/components/settings-dialog-close.tsx": 1,
     "src/react/components/sort-controls.tsx": 1,
     "src/react/cover-crop/cover-crop-page.tsx": 1,
     "src/react/data-cleanup/cleanup-entry-card.tsx": 1,

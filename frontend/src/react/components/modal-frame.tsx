@@ -9,7 +9,7 @@ import type { ComponentProps } from 'react';
 import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useFocusVisible } from 'react-aria';
 import { Dialog, Heading, Modal, ModalOverlay } from 'react-aria-components';
-import { CloseButton } from '@/components/base/buttons/close-button';
+import { RiCloseLine } from '@remixicon/react';
 import { IconButton } from '@/components/base/buttons/icon-button';
 import { cx } from '@/utils/cx';
 import { t } from '../../i18n';
@@ -99,19 +99,20 @@ export function ModalFrame({ isOpen, onOpenChange, width, label, children, surfa
   );
 }
 
-type ModalCloseProps = Omit<ComponentProps<typeof CloseButton>, 'aria-label' | 'size'> & { label?: string };
+type ModalCloseProps = Omit<ComponentProps<typeof IconButton>, 'aria-label' | 'size' | 'icon'> & {
+  label?: string;
+  icon?: ComponentProps<typeof IconButton>['icon'];
+};
 
-/** 弹层页头的关闭键：BoardUI CloseButton 的 md 档，`disabled` 时不响应。 */
-export function ModalClose({ label = t('catalog:shared.close'), ...props }: ModalCloseProps) {
-  return <CloseButton {...props} data-modal-close="" size="md" aria-label={label} />;
+export function ModalClose({ label = t('catalog:shared.close'), icon = RiCloseLine, ...props }: ModalCloseProps) {
+  return <IconButton {...props} data-modal-close="" size="small" icon={icon} aria-label={label} />;
 }
 
 const stageCloseGlyph = spriteGlyph('x');
 
 /** 播放舞台按 #closeStage 定位；叉号与播放器控件使用同一枚线条图标。 */
 export function StageClose({ onClose, label = t('catalog:shared.close') }: { onClose(): void; label?: string }) {
-  return <IconButton data-modal-close="" data-stage-close="" id="closeStage" size="small" icon={stageCloseGlyph}
-    aria-label={label} title={label} onClick={onClose} />;
+  return <ModalClose data-stage-close="" id="closeStage" icon={stageCloseGlyph} label={label} title={label} onClick={onClose} />;
 }
 
 export function ModalHeader({ title, description, meta, leading, actions, onClose, closeLabel, closeDisabled, ...props }:

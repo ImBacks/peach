@@ -271,6 +271,13 @@
   color: var(--color-text-tertiary);
 }
 
+/* BoardUI 的 Input 与 Textarea 聚焦时把占位符提到正文色，空框看着像已经填了值；
+ * 这里让占位符聚焦前后都是同一档浅色。BoardUI 副本不改（ADR-0031）。 */
+.peach-react [data-input-size] input:focus::placeholder,
+.peach-react textarea:focus::placeholder {
+  color: var(--color-text-tertiary);
+}
+
 /* 框下的说明与原因常是服务端原话：长路径和无空格的串就地折行，不撑宽卡片。 */
 .peach-react [data-input-size] > [slot="errorMessage"],
 .peach-react [data-input-size] > [slot="description"] {

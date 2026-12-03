@@ -23,7 +23,7 @@ function SavePlaylistDialog<T>({ title, count, save, close }: {
 }) {
   const [name, setName] = useState(title);
   return <FormModal<T> title={t('shell:playlistDialog.saveAsTitle')} description={t('shell:playlistDialog.saveMixHint', { count })}
-    confirmLabel={t('shell:playlistDialog.saveAsTitle')} surfaceData={{ 'data-playlist-dialog': 'save' }}
+    confirmLabel={t('shell:playlistDialog.saveAsTitle')} surfaceData={{ 'data-playlist-dialog': 'save' }} focusField
     onConfirm={() => {
       const value = name.trim();
       if (!value) throw new Error(t('shell:playlistDialog.nameRequired'));
@@ -50,7 +50,7 @@ function AddToPlaylistDialog<T>({ lists, add, close }: {
   const toggle = (id: number, on: boolean) => setChosen(current => on ? [...current, id] : current.filter(value => value !== id));
   return <FormModal<T> title={t('shell:playlistDialog.addTitle')} description={t('shell:playlistDialog.addHint')}
     confirmLabel={t('shell:shared.save')} confirmDisabled={!name.trim() && !chosen.length}
-    surfaceData={{ 'data-playlist-dialog': 'add' }}
+    surfaceData={{ 'data-playlist-dialog': 'add' }} focusField
     onConfirm={() => add({ name: name.trim(), chosen: lists.filter(list => chosen.includes(list.id)).map(list => list.id) })}
     onClose={close}>
     <NameField value={name} onChange={setName} />

@@ -21,11 +21,11 @@ import { useOverlayScrollbar } from './overlay-scrollbar';
 
 export interface FormModalResult<T> { confirmed: boolean; result?: T }
 
-/** 打开时的第一个可输入字段；没有就落在主按钮上。 */
+/** `focusField` 时打开就落在第一个可输入字段上；默认落在主按钮上，手机上不弹键盘。 */
 const FIRST_FIELD = 'input:not([type="checkbox"],[type="radio"],[type="file"],[type="hidden"],[type="range"]),textarea';
 
 export function FormModal<T = unknown>({ title, description, confirmLabel, cancelLabel = t('shell:shared.cancel'),
-  confirmDisabled = false, danger = false, backdropCloses = true, validate, onConfirm, onClose, footer,
+  confirmDisabled = false, danger = false, backdropCloses = true, focusField = false, validate, onConfirm, onClose, footer,
   surfaceData, portalContainer, children }: {
   title: ReactNode;
   description?: ReactNode;
@@ -36,6 +36,8 @@ export function FormModal<T = unknown>({ title, description, confirmLabel, cance
   danger?: boolean;
   /** 表单长、填了一半点空处就丢的，传 false；传函数则每次点空处问一次（没改动才关）。 */
   backdropCloses?: boolean | (() => boolean);
+  /** 只填一个名字就提交的小表单传 true：打开即聚焦输入框。 */
+  focusField?: boolean;
   /** 提交前的本地校验：返回 false 时不进忙态，由字段自己标出哪里不对。 */
   validate?(): boolean;
   onConfirm?(): T | Promise<T>;
@@ -58,7 +60,8 @@ export function FormModal<T = unknown>({ title, description, confirmLabel, cance
   const dismiss = () => { if (!pending.current) finish({ confirmed: false }) };
   useEffect(() => {
     playUiSound('pop');
-    (form.current?.querySelector<HTMLElement>(`[data-modal-fields] :is(${FIRST_FIELD})`) ?? confirm.current)?.focus();
+    const field = focusField ? form.current?.querySelector<HTMLElement>(`[data-modal-fields] :is(${FIRST_FIELD})`) : null;
+    (field ?? confirm.current)?.focus();
   }, []);
   const submit = async (event: FormEvent) => {
     event.preventDefault();
