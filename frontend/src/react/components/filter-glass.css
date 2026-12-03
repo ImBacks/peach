@@ -96,6 +96,8 @@
   font-size: 13px;
   line-height: 20px;
 }
+/* 筛选条把条里的按钮统一撑到紧凑档高度（`styles.css`），SearchField 那枚 16px 的圆形清除键不在此列。 */
+.peach-react [data-filter-search] [role="group"] button { height: 16px; min-height: 16px; }
 /* 收起的那一档：只剩放大镜，框本身不占地方但仍可聚焦，点这枚键或 Tab 到它就展开。收起时一定没词，
    SearchField 的清除键不占位。 */
 .peach-react [data-filter-search][data-compact]:not(:focus-within, [data-open], [data-filled]) { flex-basis: 32px; min-width: 32px; }

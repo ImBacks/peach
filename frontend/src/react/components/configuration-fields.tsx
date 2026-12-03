@@ -46,7 +46,7 @@ export function ConfigurationNumber({ value, onChange, unit, className, ...props
   return <div className={cx('flex items-center gap-2', className)} onInput={event => {
     if (event.target instanceof HTMLInputElement) onChange(event.target.value);
   }}>
-    <NumberField {...props} value={value.trim() === '' ? NaN : Number(value)} formatOptions={WHOLE_NUMBER}
+    <NumberField {...props} className="min-w-0 flex-1" value={value.trim() === '' ? NaN : Number(value)} formatOptions={WHOLE_NUMBER}
       commitBehavior="validate" isWheelDisabled onChange={next => onChange(Number.isNaN(next) ? '' : String(next))} />
     {unit ? <span aria-hidden className="shrink-0 text-body-regular text-text-secondary">{unit}</span> : null}
   </div>;
