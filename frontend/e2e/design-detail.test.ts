@@ -975,8 +975,8 @@ describe('设计决定：关注详情、作品详情、播放器与侧栏', () =
         const range = document.querySelector('#durationRange')!;
         const bounds = document.querySelector('#drawer')!.getBoundingClientRect();
         return {
-          // Board RangeSlider 的已选段按两端百分比写在行内样式上。
-          fill: getComputedStyle(range.querySelector('[style*="inset-inline-start"]')!).backgroundImage,
+          // Board RangeSlider 的已选段按两端百分比写在行内样式上；两端都是 0% 时浏览器把它并成 `inset-inline`。
+          fill: getComputedStyle(range.querySelector('[style*="inset-inline"]')!).backgroundImage,
           fields: [...document.querySelectorAll<HTMLInputElement>('[data-sidebar-duration-numbers] input')].map(input => {
             const box = input.getBoundingClientRect();
             return {
