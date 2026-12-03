@@ -600,6 +600,19 @@ describe('播放墙的浏览与详情', () => {
         const video = document.querySelector<HTMLVideoElement>('[data-wall-player] video');
         return !!video && video.readyState >= 2 && !video.paused && video.currentTime > 0;
       }, undefined, { timeout: 30_000 });
+      const video = page.locator('[data-wall-player] video.vjs-tech');
+      await video.click({ button:'right' });
+      const menu = page.locator('#playerMenu:popover-open');
+      const loop = menu.getByRole('menuitemcheckbox');
+      await loop.waitFor({ timeout:5_000 });
+      assert.equal(await loop.evaluate(button => document.activeElement === button), true);
+      const wasLooping = await video.evaluate(node => (node as HTMLVideoElement).loop);
+      await loop.click();
+      assert.equal(await video.evaluate(node => (node as HTMLVideoElement).loop), !wasLooping);
+      await video.click({ button:'right' });
+      await menu.waitFor({ timeout:5_000 });
+      await page.keyboard.press('Escape');
+      await menu.waitFor({ state:'hidden' });
       const playingStyle = await page.locator('[data-wall-focus]').evaluate(root => {
         return { art:getComputedStyle(root.querySelector('[data-wall-scene]')!).visibility,
           controlsInDetails:!!root.querySelector('[data-wall-details-panel] [data-wall-focus-actions]'),

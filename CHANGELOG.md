@@ -54,6 +54,7 @@ Entries are written for users to scan: one sentence each, saying where something
 - **Interface**: When the theme follows a dark system setting, secondary text matches the dark theme (#1003). / **界面**：主题跟随系统且系统为深色时，次级文字与深色主题一致（#1003）。
 - **Interface**: Checkboxes in duplicate file rows and selectable tables line up with the first line of text (#1002). / **界面**：重复文件行和可勾选表格里的勾选框与第一行文字对齐（#1002）。
 - **Updates**: Updates no longer stop at "Can't read the task protection state" after an interrupted task, and the message names the file to remove (#961). / **更新**：任务中断后升级不再卡在「任务保护状态无法读取」，读不出时提示要删除的文件（#961）。
+- **Playback**: The video wall keeps the right-click menu open while a video plays. / **播放**：播放墙中右键点击正在播放的视频后，可以正常选择菜单项。
 - **Interface**: AI help opens the matching Chinese or English manual section for the running version, including offline help references. / **界面**：AI 帮助按运行版本打开对应的中英文手册章节，离线说明也可查看对应来源。
 - **Desktop**: Open Peach from the macOS menu bar in your default browser (#896). / **桌面**：从 macOS 菜单栏在系统默认浏览器中打开 Peach（#896）。
 - **Interface**: Documentation links in Settings and the AI assistant open the guide in the interface language. / **界面**：配置页和 AI 助手里的文档链接按界面语言打开对应语言的文档。
