@@ -3,7 +3,7 @@
  * 按下去换成填实的星；三样都直接改这一行的节点，不重画整行——重画会把横滚的位置和自动滚动
  * 一起打回起点。一条都没有就整块不出。 */
 import { useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type KeyboardEvent } from 'react';
-import { RiEyeLine, RiEyeOffLine, RiStarLine } from '@remixicon/react';
+import { RiErrorWarningLine, RiEyeLine, RiEyeOffLine, RiStarLine } from '@remixicon/react';
 import { OpenDetailsIcon } from '../components/action-icons';
 import { createPortal } from 'react-dom';
 import { ShellActionsContext } from '../router/router';
@@ -218,9 +218,11 @@ export function FeedNewRow({ feedNew, host, wire, act, settled, error, retry }: 
   // 提示条与进度条套一层 `peach-react` 进去（与骨架同一个写法）。
   if (error) return <RetryNote message={error} onRetry={() => retry?.()} />;
   if (!feedNew && reserve) return <div dangerouslySetInnerHTML={{ __html: feedNewSkeletonHtml() }} />;
-  // 连不上图片主机：这一行的封面取不回来是网络的事，给出去改连接方式的那一页。
+  // 连不上图片主机：这一行的封面取不回来是网络的事，给出去改连接方式的那一页。中性语气的灰底压在封面行上方
+  // 容易被读成普通说明，句首留一枚小的提示字形。
   const network = feedNew?.coverNetwork ? <div className="peach-react" data-feed-network="">
-    <Note tone="warning" action={<ButtonLink size="small" variant="secondary" href="/sources">{t('shell:feedNew.configureConnection')}</ButtonLink>}>
+    <Note tone="neutral" action={<ButtonLink size="small" variant="secondary" href="/sources">{t('shell:feedNew.configureConnection')}</ButtonLink>}>
+      <RiErrorWarningLine aria-hidden className="mr-1.5 -mt-0.5 inline-block size-4 align-middle text-foreground-icon-secondary" />
       {t('shell:feedNew.dmmUnreachable', { count: feedNew.coverNetwork })}
     </Note>
   </div> : null;

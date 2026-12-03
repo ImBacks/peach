@@ -96,8 +96,10 @@ body[data-wall-open] :is(body>header,[data-network-banner],#drawer,#main,#catalo
   box-sizing:border-box; border:var(--wall-sleeve-inset) solid transparent; background:rgba(247,244,238,.08) padding-box;
 }
 .peach-react :is([data-wall-error],[data-wall-empty]) { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(420px,calc(100% - 48px)); z-index:7; }
-/* 墙上的主按钮是米白底（上面 `--gradient-button-primary-*`），空态里的主去处字色跟着换成墙底色，不然白字压米白底看不见。 */
-.peach-react [data-wall-empty] { --color-text-white:#070707; }
+/* 空态卡：EmptyState 的卡底取 `--color-background-secondary-default`，墙把它定成了 #161419（给浮层用），
+   空态卡要和墙底同一层近黑，改取墙自己的 `--ground`。墙上的主按钮是米白底（上面 `--gradient-button-primary-*`），
+   主去处的字色跟着换成墙底色，不然白字压米白底看不见。 */
+.peach-react [data-wall-empty] { --color-background-secondary-default:var(--ground); --color-text-white:var(--ground); }
 .peach-react [data-wall-error] { display:flex; flex-direction:column; gap:12px; }
 .peach-react [data-wall-slot] {
   left:var(--wall-left); top:var(--wall-top); width:var(--wall-width); height:var(--wall-height);
