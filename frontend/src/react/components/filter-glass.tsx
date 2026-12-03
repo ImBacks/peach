@@ -11,6 +11,7 @@ import { Button } from '@/components/base/buttons/button';
 import { SearchField } from '@/components/base/search-field/search-field';
 import { spinnerHtml } from '@peach/legacy/ui';
 
+import { spriteGlyph } from './sprite-glyph';
 import { useSearchText } from './use-search-text';
 import { useDatalistSuggest } from '../search/datalist-suggest';
 import type { SuggestOption } from '../follow-manage/follow-search';
@@ -36,6 +37,8 @@ export function FilterIconButton({ label, icon, busy = false, busyStyle = 'spinn
     onClick={() => { if (!busy) onPress() }} />;
 }
 
+/** 放大镜取雪碧图那枚描边字形，同下排图标键与首屏骨架；SearchField 默认的 Remix 填色字形重一档。 */
+const SearchGlyph = spriteGlyph('search');
 type SearchSuggest = { key: string; load(term: string, signal: AbortSignal): Promise<SuggestOption[]> };
 
 /** 候选单独一棵：只有给了 `suggest` 的那几处才用得到查询客户端，其余页面的查找不依赖它。
@@ -77,7 +80,7 @@ export function FilterSearch({ label, value, onQuery, placeholder = t('shell:sha
         const input = host.current?.querySelector('input');
         if (input && !(event.target as Element).closest('input,button')) input.focus();
       }}>
-      <SearchField size="small" aria-label={label} placeholder={placeholder} clearLabel={t('shell:shared.clearFind')}
+      <SearchField size="small" icon={SearchGlyph} aria-label={label} placeholder={placeholder} clearLabel={t('shell:shared.clearFind')}
         value={search.text} onChange={search.change} onClear={() => search.commit('')} onKeyDown={search.onKeyDown}
         spellCheck="false" autoComplete="off" enterKeyHint="search" />
       {suggest ? <SearchHints suggest={suggest} text={search.text} host={host} /> : null}

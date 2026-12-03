@@ -23,13 +23,13 @@ export const filterTagsSkeletonHtml = () =>
 export const filterAlphabetSkeletonHtml = () => '<span data-alpha-jump aria-hidden="true" class="flex min-w-0 gap-0.5 overflow-hidden">'
   + '<span class="grid h-8 min-w-8 flex-none place-items-center"><span class="skeleton-sheen size-3 rounded-sm"></span></span>'.repeat(8)
   + '</span>';
-/** 同 `FilterSearch` 那枚 Board SearchField 的层次：外层管宽度，`role="group"` 的外壳画玻璃面，图标占 20px 一格。
+/** 同 `FilterSearch` 那枚 Board SearchField 的层次：外层管宽度，`role="group"` 的外壳画玻璃面，放大镜同真框取雪碧图那枚描边字形。
  *  玻璃面与收起那一档都由 `react/components/filter-glass.css` 按这副结构画，换成真框时不跳。 */
 export const filterSearchSkeletonHtml = (compact = false, value = new URLSearchParams(location.search).get('q') || '') =>
   `<span data-filter-search${compact ? ' data-compact' : ''}${value ? ' data-filled' : ''} aria-hidden="true">`
   + '<span class="flex w-full flex-col"><span role="group" class="relative flex w-full items-center">'
   + '<span class="flex w-full min-w-0 items-center gap-2"><span class="flex min-w-0 flex-1 items-center gap-0.5">'
-  + '<span class="relative ms-1 size-5 shrink-0"><svg class="absolute inset-0 size-5" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#ri-search-line"/></svg></span>'
+  + `<span class="relative ms-1 size-5 shrink-0">${islandGlyph('search', 'absolute inset-0 size-5')}</span>`
   + `<input tabindex="-1" inert type="search" value="${esc(value)}" placeholder="${esc(t('shell:shared.find'))}">`
   + '</span></span></span></span></span>';
 export const facetFilterSkeletonFields = (prefix: string): FilterSkeletonField[] => [
