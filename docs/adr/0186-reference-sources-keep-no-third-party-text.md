@@ -1,4 +1,4 @@
-<!-- translated-from: docs/zh-CN/adr/0186-reference-sources-keep-no-third-party-text.md sha256:a5dd6ab48320 -->
+<!-- translated-from: docs/zh-CN/adr/0186-reference-sources-keep-no-third-party-text.md sha256:a78e54e6783a -->
 
 # ADR-0186: Reference sources are registered without storing their text, record licenses, and let authors opt out
 
@@ -28,7 +28,7 @@ Checking every entry showed that among the other copies, 8 had no open license (
 
 **2. Text for line-by-line comparison is cached locally.** The cache lives in `state/reference-snapshots/<source id>` under the Peach data directory; it isn't in Git and isn't shipped in any artifact. A cached copy counts as the old text only when it matches the registered hash: when a check finds the live content equal to the entry, it fills the cache, and `accept` after a human review writes the new text. A machine without a cache still runs the checks and, when something changed, reports only the hash and links. When the revision of a GitHub source moves, the check prints a compare link between the old and new commits.
 
-**3. Every entry records its license.** `license.id` takes the SPDX identifier GitHub detects; a repository without a license file gets 未声明 ("not declared"), and one that can't be verified gets 未取得 ("not obtained"). GitHub sources also record the path and blob of the license file at the registered revision (`null` without one). When the revision moves, the check looks up the license file at the new revision and reports any change; `accept` then refuses until `--license` names the new license. The license file at a given commit can't change, so nothing is looked up while the revision stays put.
+**3. Every entry records its license.** `license.id` takes the SPDX identifier GitHub detects; a repository without a license file gets the SPDX value `NONE`, and one that can't be verified gets `NOASSERTION`. GitHub sources also record the path and blob of the license file at the registered revision (`null` without one). When the revision moves, the check looks up the license file at the new revision and reports any change; `accept` then refuses until `--license` names the new license. The license file at a given commit can't change, so nothing is looked up while the revision stays put.
 
 **4. Authors can opt out.** The entry is reduced to `id`, `name`, `url`, and `opted_out` (the date and a link to the request). The checks, the pre-release check, and `accept` all skip it, and validation rejects registering the same repository as a tracked source again. The local cache is deleted, and the third-party notices say tracking has stopped. Ideas already borrowed and their credits stay.
 

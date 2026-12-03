@@ -27,7 +27,7 @@ jakubkrehel/skills 的 explain-interface（证据分级）。
 逐行对照的原文由脚本缓存在数据根 `state/reference-snapshots/`，不手工复制进仓库。
 
 新登记时写 `license`：GitHub 来源取该 revision 上 GitHub 识别的 SPDX 标识及许可文件 `path`、`blob`，
-没有许可文件写「未声明」且 `file` 为 `null`，核不到写「未取得」；只在 README 声明的写 `note` 说明依据。
+没有许可文件写 `NONE` 且 `file` 为 `null`，核不到写 `NOASSERTION`；只在 README 声明的写 `note` 说明依据。
 
 作者要求退出时：条目只留 `id`、`name`、`url` 和 `opted_out`（日期、请求链接），删本机缓存，
 第三方声明注明不再跟踪；已借鉴的思路与署名保留，校验会拒绝同一仓库再登记。

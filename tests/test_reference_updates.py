@@ -372,7 +372,8 @@ class ReferenceUpdateTests(unittest.TestCase):
         fetcher = mock.Mock(side_effect=AssertionError("volatile HTML is not evidence"))
         for revision, changed in (("a" * 40, False), ("b" * 40, True)):
             result = self.checker.inspect_source(
-                Path("."), source, fetcher=fetcher, revision_resolver=lambda _source: revision,
+                Path("."), source, fetcher=fetcher,
+                revision_resolver=lambda _source, revision=revision: revision,
                 license_resolver=lambda _repo, _rev: source["license"]["file"])
             self.assertEqual(result["changed"], changed)
             self.assertIsNone(result["live"])

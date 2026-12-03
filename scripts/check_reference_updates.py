@@ -41,9 +41,9 @@ SHA256 = re.compile(r"[0-9a-f]{64}")
 GIT_SHA = re.compile(r"[0-9a-f]{40}")
 GITHUB_REPO = re.compile(
     r"https://(?:github\.com|raw\.githubusercontent\.com)/([^/]+)/([^/#?]+)", re.IGNORECASE)
-#: 没有对应 SPDX 标识时的固定写法：仓库里找不到许可文件，或许可无法核实。
-LICENSE_UNDECLARED = "未声明"
-LICENSE_UNKNOWN = "未取得"
+#: SPDX 的两个特殊值：NONE 是来源没有声明许可，NOASSERTION 是许可无法核实。
+LICENSE_UNDECLARED = "NONE"
+LICENSE_UNKNOWN = "NOASSERTION"
 ACTIVE_FIELDS = {"id", "cadence", "name", "url", "checked_on", "sha256", "git", "volatile",
                  "note", "license", "role", "consumers"}
 OPTED_OUT_FIELDS = {"id", "name", "url", "opted_out"}
@@ -207,6 +207,25 @@ def _validate_license(source: dict) -> list[str]:
     return []
 
 
+def _validate_evidence(root: Path, source: dict) -> list[str]:
+    """证据字段：不存原文，note 指向我们自己的笔记，sha256 合法且与 volatile、cadence 相容。"""
+    source_id = source.get("id", "<missing>")
+    problems: list[str] = []
+    if "snapshot" in source:
+        problems.append(t("check_reference_updates.snapshotField", id=source_id))
+    note = source.get("note")
+    if note is not None and not (root / note).is_file():
+        problems.append(t("check_reference_updates.noteMissing", id=source_id, path=note))
+    sha = source.get("sha256")
+    if sha is not None and not SHA256.fullmatch(sha):
+        problems.append(t("check_reference_updates.badSha256", id=source_id))
+    if source.get("volatile") and sha is not None:
+        problems.append(t("check_reference_updates.volatileSha256", id=source_id))
+    if not source.get("volatile") and sha is None and source.get("cadence") != "manual":
+        problems.append(t("check_reference_updates.baselineMissing", id=source_id))
+    return problems
+
+
 def validate_registry(root: Path, registry: dict) -> list[str]:
     problems: list[str] = []
     seen: set[str] = set()
@@ -227,18 +246,7 @@ def validate_registry(root: Path, registry: dict) -> list[str]:
             continue
         if extra := sorted(set(source) - ACTIVE_FIELDS):
             problems.append(t("check_reference_updates.unknownFields", id=source_id, fields=extra))
-        if "snapshot" in source:
-            problems.append(t("check_reference_updates.snapshotField", id=source_id))
-        note = source.get("note")
-        if note is not None and not (root / note).is_file():
-            problems.append(t("check_reference_updates.noteMissing", id=source_id, path=note))
-        sha = source.get("sha256")
-        if sha is not None and not SHA256.fullmatch(sha):
-            problems.append(t("check_reference_updates.badSha256", id=source_id))
-        if source.get("volatile") and sha is not None:
-            problems.append(t("check_reference_updates.volatileSha256", id=source_id))
-        if not source.get("volatile") and sha is None and source.get("cadence") != "manual":
-            problems.append(t("check_reference_updates.baselineMissing", id=source_id))
+        problems.extend(_validate_evidence(root, source))
         git = source.get("git")
         if git and len(git.get("revision", "")) != 40:
             problems.append(t("check_reference_updates.revisionNotFull", id=source_id))

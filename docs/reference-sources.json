@@ -274,7 +274,7 @@
       "checked_on": "2026-10-13",
       "sha256": "3af49d9dcb22463f0926d006ad67bbcefa32d5a2185f81c7754c26b5bba4020d",
       "license": {
-        "id": "未声明",
+        "id": "NONE",
         "note": "Vercel 网站页面，没有附开放许可"
       },
       "role": "报告与证据型页面的版式、层级、语言和数据表达参考；Peach 仅复用可迁移原则。",
@@ -293,7 +293,7 @@
       "checked_on": "2026-09-03",
       "sha256": "a0476522c5a3cd154866216a20c7c5f388c69db2e8a21c8b756d69103b2ea1dd",
       "license": {
-        "id": "未声明",
+        "id": "NONE",
         "note": "Vercel 网站页面，没有附开放许可"
       },
       "role": "统计页使用空间语义表格与标签排行密度的项目级依据；未取得的 Vercel DOM 和像素不作复刻证据。",
@@ -340,7 +340,7 @@
       "volatile": true,
       "note": "docs/reference-snapshots/fiu758-studio-logo-discovery.md",
       "license": {
-        "id": "未声明",
+        "id": "NONE",
         "note": "网站页面，没有附开放许可；仓库只存我们自己写的取证笔记"
       },
       "role": "只作厂牌日文分类名和 Logo 候选发现；第三方博客不直接升级为 Peach 真相或已安装素材。",
@@ -356,7 +356,7 @@
       "checked_on": "2026-09-08",
       "note": "docs/reference-snapshots/rule34-follow-tags-and-collections.md",
       "license": {
-        "id": "未声明",
+        "id": "NONE",
         "note": "网站页面，没有附开放许可；仓库只存我们自己写的取证笔记"
       },
       "role": "关注页标签类型配色、Rule34Video 内容标签补全与跨作者合集排除证据。",
@@ -378,7 +378,7 @@
       "checked_on": "2026-08-28",
       "note": "docs/reference-snapshots/f95-masked-gofile-media.md",
       "license": {
-        "id": "未声明",
+        "id": "NONE",
         "note": "网站页面，没有附开放许可；仓库只存我们自己写的取证笔记"
       },
       "role": "F95 Cookie 解掩码、文件站目标校验、Gofile 文件列表未取得说明与 Mix 计数边界。",
@@ -399,7 +399,7 @@
       "volatile": true,
       "note": "docs/reference-snapshots/follow-fanbox-gofile-paheal.md",
       "license": {
-        "id": "未声明",
+        "id": "NONE",
         "note": "网站页面，没有附开放许可；仓库只存我们自己写的取证笔记"
       },
       "role": "FANBOX 多图顺序、Gofile Bearer 文件列表、Paheal 标签订阅和出处去重证据。",
@@ -452,7 +452,7 @@
       "volatile": true,
       "note": "docs/reference-snapshots/beeg-profile-layout.md",
       "license": {
-        "id": "未声明",
+        "id": "NONE",
         "note": "网站页面，没有附开放许可；仓库只存我们自己写的取证笔记"
       },
       "role": "女优、厂牌与关注页的无标题信息轨道参考；资料页以单个 32px PicsIcon 在标签左侧切换视频与照片，合集详情按 Peach 现有详情结构适配。",
@@ -474,7 +474,7 @@
       "checked_on": "2026-09-03",
       "sha256": "50468690366deda685f72207244387493756a87e58c1fc587307de10cd7477e8",
       "license": {
-        "id": "未声明",
+        "id": "NONE",
         "note": "Vercel 网站页面，没有附开放许可"
       },
       "role": "人工复核 Fieldset、固定高度 Scroller、Empty State 结构与快速导航请求隔离的项目级依据。",
@@ -494,7 +494,7 @@
       "checked_on": "2026-09-03",
       "sha256": "028e0fdfe4eabff3e1fafe8fcc84b1263cdb370448f1f2f550b5edd141fb47d1",
       "license": {
-        "id": "未声明",
+        "id": "NONE",
         "note": "Vercel 网站页面，没有附开放许可"
       },
       "role": "设置 Dialog 动效、搜索前缀、用户动作 Spinner、等待按钮可聚焦 busy 状态、后台等待（现由 loading.dev 语义动画承担，见 `loading-dev-*`）与无更多历史内容中性反馈的项目级依据。",
@@ -517,7 +517,7 @@
       "volatile": true,
       "note": "docs/reference-snapshots/vercel-notifications-note.md",
       "license": {
-        "id": "未声明",
+        "id": "NONE",
         "note": "网站页面，没有附开放许可；仓库只存我们自己写的取证笔记"
       },
       "role": "口味页底部补充说明的中性 Note 结构依据；信息图标使用 2px 圆端描边，无真实动作时不伪造链接。",
@@ -536,7 +536,7 @@
       "volatile": true,
       "note": "docs/reference-snapshots/youtube-player-controls-user-screenshot.md",
       "license": {
-        "id": "未声明",
+        "id": "NONE",
         "note": "网站页面，没有附开放许可；仓库只存我们自己写的取证笔记"
       },
       "role": "实际 YouTube e937390a DOM、CSS、JS 与用户截图锁定播放器几何、状态和设置面板；官方帮助锁定氛围模式和影院模式语义。；窄屏折叠门槛与统一悬停提示取自播放器 9470c977 的 www-player.css 与 base.js。",
@@ -587,7 +587,7 @@
       "volatile": true,
       "note": "docs/reference-snapshots/youtube-stats-buffer-measured.md",
       "license": {
-        "id": "未声明",
+        "id": "NONE",
         "note": "网站页面，没有附开放许可；仓库只存我们自己写的取证笔记"
       },
       "role": "播放统计中的连接速度、网络活动和缓冲健康滚动历史图参考；Peach 保留自己的播放器、色彩与数据口径。时间轴不采用本条，见笔记的移植说明。",
@@ -605,7 +605,7 @@
       "checked_on": "2026-09-03",
       "sha256": "41d0602d64c6a941e350d01b3c70b86e6a57a3f55d621ba43af26e081b46e347",
       "license": {
-        "id": "未声明",
+        "id": "NONE",
         "note": "Vercel 网站页面，没有附开放许可"
       },
       "role": "分类切换条的组件归属、条数上限、计数徽标与可访问性语义；secondary 变体是 Peach 现有 chip 条的规范原型。",
@@ -624,7 +624,7 @@
       "checked_on": "2026-09-03",
       "sha256": "20e383d97024c9a0ff7a26fcdcd120a1bc0904bdfb10ffe96a6e03f8dd758849",
       "license": {
-        "id": "未声明",
+        "id": "NONE",
         "note": "Vercel 网站页面，没有附开放许可"
       },
       "role": "判定分段器只用于 2–3 项互斥视图、超过 3 项或长标签改用 Tabs 的分界线。",
@@ -1097,7 +1097,7 @@
         "revision": "66e949f0a1d2edf9a2c6fab24a2c9e5dadf976ee"
       },
       "license": {
-        "id": "未取得",
+        "id": "NOASSERTION",
         "note": "仓库已无法访问；登记时 README 写 MIT"
       },
       "role": "javm（MIT）只作行为证据：库健康计数（待办第 26 条）、字段级跨源融合与广告片识别。它写死的遥测地址与流媒体截流不照搬（第 63 条）。上游仓库 2026-11-05 起返回 404（删除或转为私有），只在点名时检查。",
@@ -1182,7 +1182,7 @@
         "revision": "a63303dc42119aa91a7cf0a9cacd04359b2af466"
       },
       "license": {
-        "id": "未声明",
+        "id": "NONE",
         "file": null
       },
       "role": "AMMDS 的部署形态与版本号参照，配合文档仓核对待办第 27、44、61、67、68 条所引的版本。",
@@ -1377,7 +1377,7 @@
         "revision": "d9e3ed31520b6afb6ad3ad5abd90b8f17a955e60"
       },
       "license": {
-        "id": "未声明",
+        "id": "NONE",
         "file": null
       },
       "role": "javinfo 的归档仓没有许可证，只借思路不借代码；它依赖的 r18 旧 API 已失效，没有 Peach 缺的解析器（待办第 65 条）。",

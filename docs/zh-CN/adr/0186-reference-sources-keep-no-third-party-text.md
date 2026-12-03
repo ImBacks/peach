@@ -26,7 +26,7 @@ Peach 定期查看同类项目和设计资料的变化，借鉴思路并在第�
 
 **二、逐行对照用的原文缓存在本机。** 缓存位置是 Peach 数据目录下的 `state/reference-snapshots/<来源 id>`，不进 Git、不随任何制品分发。缓存内容与登记哈希一致时才当作旧文：巡检发现线上与登记一致就补写缓存，人工审完 `accept` 时写入新原文。没有缓存的机器照常巡检，有变化时只报哈希和链接。GitHub 来源的 revision 前移时，巡检给出新旧提交的对比链接。
 
-**三、每条登记记录许可。** `license.id` 取 GitHub 识别出的 SPDX 标识；仓库没有许可文件写「未声明」，无法核实写「未取得」。GitHub 来源还记录登记 revision 上许可文件的路径和 blob（没有许可文件记 `null`）。revision 前移时巡检查询新 revision 的许可文件，变了就报出来；`accept` 须用 `--license` 写明新许可才肯接受。同一个提交上的许可文件不会变，revision 没前移就不查。
+**三、每条登记记录许可。** `license.id` 取 GitHub 识别出的 SPDX 标识；仓库没有许可文件写 SPDX 的 `NONE`，无法核实写 `NOASSERTION`。GitHub 来源还记录登记 revision 上许可文件的路径和 blob（没有许可文件记 `null`）。revision 前移时巡检查询新 revision 的许可文件，变了就报出来；`accept` 须用 `--license` 写明新许可才肯接受。同一个提交上的许可文件不会变，revision 没前移就不查。
 
 **四、作者可以要求退出。** 登记改成只有 `id`、`name`、`url` 和 `opted_out`（日期与请求链接）的条目：巡检、发版检查和 `accept` 都跳过，校验也不许同一仓库再登记成跟踪来源。删除本机缓存，第三方声明注明不再跟踪。已经借鉴过的思路和署名照常保留。
 
