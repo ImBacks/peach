@@ -15,8 +15,8 @@
 
 /* 落影随主题换浓淡。不写 `light-dark()`：构建会把它改写成依赖 `color-scheme` 声明的变量，这份样式表里
    没有那一条，落影就整条失效。主题标记是 `<html>` 上的 `.dark`，和 `color-scheme` 同进退。 */
-[data-sidebar-drawer]{--sidebar-drop:#0000000d;--sidebar-pick-drop:#00000014;--sidebar-thumb-drop:#0000001a;--navigation-menu-hover:var(--glass-control-hover)}
-.dark [data-sidebar-drawer]{--sidebar-drop:#00000080;--sidebar-pick-drop:#0000008c;--sidebar-thumb-drop:#00000080}
+[data-sidebar-drawer]{--sidebar-drop:#0000000d;--sidebar-pick-drop:#00000014;--navigation-menu-hover:var(--glass-control-hover)}
+.dark [data-sidebar-drawer]{--sidebar-drop:#00000080;--sidebar-pick-drop:#0000008c}
 
 /* ── 基础几何 ── */
 [data-sidebar-chip][data-online]{border-color:color-mix(in srgb,#5AC8D8 42%,transparent);background:color-mix(in srgb,#5AC8D8 10%,transparent)}
@@ -71,16 +71,6 @@ html>body{padding-left:var(--railW)}
 [data-sidebar-cost=metered]{background:var(--meter)}
 /* 时长双滑块：两条 range 叠在同一条轨上，轨与填充是两层 span，`--lo`、`--hi` 由岛写。 */
 [data-sidebar-duration]{padding:3px 2px 8px}
-[data-sidebar-range]{position:relative;height:28px;--lo:0%;--hi:100%}
-[data-sidebar-range-base],[data-sidebar-range-fill]{position:absolute;left:0;right:0;top:12px;height:4px;border-radius:var(--pill-radius);background:var(--line)}
-[data-sidebar-range-fill]{left:var(--lo);right:calc(100% - var(--hi));background:var(--ink)}
-[data-sidebar-range] input{position:absolute;inset:0;width:100%;height:28px;margin:0;background:none;pointer-events:none;appearance:none;-webkit-appearance:none}
-[data-sidebar-range] input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ground);border:2px solid var(--ink);pointer-events:auto;cursor:grab;transition:box-shadow .12s ease}
-[data-sidebar-range] input:hover::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--hover)}
-[data-sidebar-range] input:hover::-moz-range-thumb{box-shadow:0 0 0 4px var(--hover)}
-[data-sidebar-range] input:focus-visible::-webkit-slider-thumb{outline:2px solid var(--tungsten);outline-offset:2px}
-[data-sidebar-range] input:focus-visible::-moz-range-thumb{outline:2px solid var(--tungsten);outline-offset:2px}
-[data-sidebar-range] input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--ground);border:2px solid var(--ink);pointer-events:auto;cursor:grab}
 [data-sidebar-chip][data-offline]{opacity:.42;cursor:not-allowed;text-decoration:none}
 [data-sidebar-chip][data-offline] [data-sidebar-count]{text-decoration:none}
 
@@ -223,15 +213,6 @@ body[class~=drawer-open]{--railW:296px}
 [data-sidebar-toggle]>span{flex:1;min-width:0}
 [data-sidebar-toggle]>svg{order:3;flex:none;margin-left:auto}
 [data-sidebar-drawer] [data-sidebar-group][data-sidebar-kind]>[data-sidebar-collapse]>[data-sidebar-collapse-body]{padding:0 0 0 10px}
-[data-sidebar-range] [data-sidebar-range-base],[data-sidebar-range] [data-sidebar-range-fill]{height:6px;top:11px}
-[data-sidebar-range] [data-sidebar-range-base]{background:var(--glass-control-selected);box-shadow:inset 0 1px 1px #0000000f}
-[data-sidebar-range] [data-sidebar-range-fill]{background:linear-gradient(90deg,var(--color-accent-400),var(--color-accent-600));box-shadow:inset 0 1px 0 #ffffff3d,0 1px 2px #0450e229}
-/* 前面带 `body` 是为了压过上面基础几何里的手柄。抓住的时候手柄涨一圈，松开按同一条弹簧收回去；
-   位置不参与任何过渡，手柄要贴着指针走。 */
-body :is([data-sidebar-range] input)::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border:1px solid var(--color-border-button-default);border-radius:50%;background:radial-gradient(circle at center,#fff 3px,#e5e5e5 3.5px,#fff 4px);box-shadow:0 2px 4px var(--sidebar-thumb-drop),inset 0 1px 0 #ffffffcc;cursor:grab;transition:scale calc(var(--spring-press-ms) * 1ms) var(--spring-press),box-shadow .15s}
-body :is([data-sidebar-range] input):active::-webkit-slider-thumb{scale:1.18;transition:scale .06s ease-out}
-body :is([data-sidebar-range] input):active::-moz-range-thumb{scale:1.18;transition:scale .06s ease-out}
-body :is([data-sidebar-range] input)::-moz-range-thumb{width:18px;height:18px;border:1px solid var(--color-border-button-default);border-radius:50%;background:radial-gradient(circle at center,#fff 3px,#e5e5e5 3.5px,#fff 4px);box-shadow:0 2px 4px var(--sidebar-thumb-drop),inset 0 1px 0 #ffffffcc;cursor:grab;transition:scale calc(var(--spring-press-ms) * 1ms) var(--spring-press),box-shadow .15s}
 [data-sidebar-duration-numbers]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 [data-sidebar-duration-numbers] input{font-variant-numeric:tabular-nums}
 [data-sidebar-range]{margin-top:12px}
@@ -291,8 +272,6 @@ body :is([data-sidebar-range] input)::-moz-range-thumb{width:18px;height:18px;bo
   html>body,[data-sidebar-drawer][data-sidebar-drawer],[data-sidebar-resize],[data-sidebar-resize-line],[data-sidebar-resize-hint]{transition:none}
 }
 
-[data-sidebar-range] input { z-index: 1; }
-[data-sidebar-range] input[data-active] { z-index: 2; }
 
 /* 分组工具独立于折叠触发器，收起来源列表时仍可浏览文件。 */
 [data-sidebar-tool-group]{position:relative}

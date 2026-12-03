@@ -163,6 +163,23 @@ it('保存时令牌随表单交给服务端，回来后清空，提示改成已�
   expect(field(host, 'CloudDrive2 API 令牌')?.placeholder).toBe('已保存，留空不改');
 });
 
+it('等待上限是整数框：保存时带上框里正在写的数，越界时标错不提交', async () => {
+  const fetcher = fetchMock(200, state());
+  vi.stubGlobal('fetch', fetcher);
+  const host = await mount(<DownloadSettings initial={state()} receipt={vi.fn()} />);
+  const hours = host.querySelector<HTMLInputElement>('[data-settings-field="hours"] input')!;
+  expect(hours.value).toBe('168');
+  await type(hours, '2000');
+  await submit(section(host, '云下载'));
+  await settle();
+  expect(fetcher).not.toHaveBeenCalled();
+  expect(hours.getAttribute('aria-invalid')).toBe('true');
+  await type(hours, '24');
+  await submit(section(host, '云下载'));
+  await settle();
+  expect(sentBody(fetcher)).toMatchObject({ wait_hours: '24' });
+});
+
 it('检查报出缺的权限、目标目录与剩余配额，保存与账号密码登录使用主按钮', async () => {
   vi.stubGlobal('fetch', fetchMock(200, {
     ok: true, address: 'http://127.0.0.1:19798', permissions: [{ name: 'a', label: '提交离线任务', granted: true },

@@ -769,7 +769,6 @@
     "feedScheduleInterval": "Subscription fetch interval",
     "fetchingFeeds": "Fetching subscriptions",
     "initialRangeSaved": "Initial fetch range saved",
-    "invalidInterval": "Enter a whole number from 15 to 10080 (minutes).",
     "lastCheckFailed": "Last auto-check failed",
     "lastFetchFailed": "Last auto-fetch failed",
     "nextRun": "Next run {{time}}",

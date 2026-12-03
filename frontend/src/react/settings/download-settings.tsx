@@ -25,6 +25,7 @@ import type {
   DownloadCheckReport, DownloadConfig, DownloadSaveResult, DownloadSettingsState, PikPakLoginResult,
 } from '../bundle';
 import { ActivityStatus } from '../components/activity-motion';
+import { ConfigurationNumber } from '../components/configuration-fields';
 import { NavigationOrderRows } from '../components/navigation-order';
 import { Note } from '../components/note';
 import { SourceLabel, providerIcon } from '../components/source-label';
@@ -295,7 +296,7 @@ function DownloadForm({ state, settle, receipt, pikpakAccount, active }: CardPro
             <Help>{t('settings:cloudDownload.addPikpakMount')}</Help>
           )}
         </div></> : null}
-        <Input label={t('settings:cloudDownload.maxWait')} inputMode="numeric" autoComplete="off"
+        <ConfigurationNumber label={t('settings:cloudDownload.maxWait')} minValue={1} maxValue={state.max_wait_hours}
           data-settings-field="hours" validationBehavior="aria" isInvalid={Boolean(errors.hours)}
           hint={errors.hours || t('settings:cloudDownload.waitHint', { max: state.max_wait_hours })}
           onBlur={() => validation.update('hours', hoursError())}

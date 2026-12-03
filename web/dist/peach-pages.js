@@ -2,7 +2,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "39a466d7-e587-45c6-af51-3de9aaa2eca5", e._sentryDebugIdIdentifier = "sentry-dbid-39a466d7-e587-45c6-af51-3de9aaa2eca5");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "04afe17e-214f-41f9-a37b-9535fa54d542", e._sentryDebugIdIdentifier = "sentry-dbid-04afe17e-214f-41f9-a37b-9535fa54d542");
 	} catch {}
 })();
 var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t, n) => () => {
@@ -5675,7 +5675,8 @@ var We = "peach.settings.v1", Ge = {
 		minimumLabel: "Min (min)",
 		minutes_one: "{{count, number}} min",
 		minutes_other: "{{count, number}} min",
-		noLimit: "No limit"
+		noLimit: "No limit",
+		range: "Duration range (minutes)"
 	},
 	favoritesTabs: {
 		agencies: "Agencies",
@@ -6927,7 +6928,6 @@ var We = "peach.settings.v1", Ge = {
 		feedScheduleInterval: "Subscription fetch interval",
 		fetchingFeeds: "Fetching subscriptions",
 		initialRangeSaved: "Initial fetch range saved",
-		invalidInterval: "Enter a whole number from 15 to 10080 (minutes).",
 		lastCheckFailed: "Last auto-check failed",
 		lastFetchFailed: "Last auto-fetch failed",
 		nextRun: "Next run {{time}}",
@@ -14135,7 +14135,8 @@ var We = "peach.settings.v1", Ge = {
 		minimum: "最短时长（分钟）",
 		minimumLabel: "最短（分）",
 		minutes: "{{count, number}} 分钟",
-		noLimit: "不限"
+		noLimit: "不限",
+		range: "时长范围（分钟）"
 	},
 	favoritesTabs: {
 		agencies: "事务所",
@@ -15372,7 +15373,6 @@ var We = "peach.settings.v1", Ge = {
 		feedScheduleInterval: "订阅源拉取间隔",
 		fetchingFeeds: "正在拉取订阅源",
 		initialRangeSaved: "已保存首次采集范围",
-		invalidInterval: "请输入 15–10080 的整数（分钟）。",
 		lastCheckFailed: "上次自动检查失败",
 		lastFetchFailed: "上次自动拉取失败",
 		nextRun: "下一轮 {{time}}",
@@ -61778,4 +61778,4 @@ Rt(), gI();
 var vI = document.getElementById("peach-page"), yI = vI ? _I[vI.dataset.page ?? ""] : void 0;
 vI && yI && (0, qt.createRoot)(vI).render(/* @__PURE__ */ (0, G.jsx)(u6, { children: /* @__PURE__ */ (0, G.jsx)(yI, { data: { ...vI.dataset } }) }));
 
-//# debugId=39a466d7-e587-45c6-af51-3de9aaa2eca5
+//# debugId=04afe17e-214f-41f9-a37b-9535fa54d542
