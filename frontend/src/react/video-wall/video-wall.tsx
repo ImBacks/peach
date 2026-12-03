@@ -10,6 +10,7 @@ import { fmtDur, requestErrorMessage } from '@peach/legacy/core';
 import { setActionBusy, spinnerHtml } from '@peach/legacy/ui';
 import { isOverlayPath, peachHistory } from '@peach/history';
 import { Button } from '@/components/base/buttons/button';
+import { SearchField } from '@/components/base/search-field/search-field';
 import type { MediaCardActions, MediaCardHelpers, MediaItem } from '../catalog-grid/types';
 import { Note } from '../components/note';
 import { ArtSlot } from '../components/art-slot';
@@ -154,6 +155,10 @@ export function VideoWall({ items, finite, hasMore, busy, loading = false, error
   const [searchText, setSearchText] = useState('');
   const searchSuggestions = useDatalistSuggest('wall', searchText, WALL_SUGGEST, searchOpen);
   const searchButton = useRef<HTMLButtonElement>(null);
+  const searchForm = useRef<HTMLFormElement>(null);
+  // SearchField 不交出输入框的 ref：展开后从表单里找到它，挂上候选。
+  const bindSuggestions = searchSuggestions.bind;
+  useEffect(() => { if (searchOpen) bindSuggestions(searchForm.current?.querySelector('input[name="q"]') ?? null) }, [searchOpen, bindSuggestions]);
   const [portal] = useState(() => {
     const node = document.createElement('div'); node.className = 'peach-react'; return node;
   });
@@ -518,7 +523,7 @@ export function VideoWall({ items, finite, hasMore, busy, loading = false, error
         data-tooltip-copy-key="catalog.videoWall.detailsSidebar" onClick={() => setSidePreferred(value => !value)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M15 4v16" /></svg>
       </Button> : null}
-      <form data-wall-search="" data-open={searchOpen || undefined} role="search" onSubmit={event => {
+      <form ref={searchForm} data-wall-search="" data-open={searchOpen || undefined} role="search" onSubmit={event => {
         event.preventDefault();
         const params = new URLSearchParams(location.search);
         const text = String(new FormData(event.currentTarget).get('q') || '').trim();
@@ -533,10 +538,13 @@ export function VideoWall({ items, finite, hasMore, busy, loading = false, error
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search" /></svg>
         </button>
         {searchOpen ? searchSuggestions.list : null}
-        {searchOpen ? <input type="search" name="q" aria-label={t('catalog:videoWall.searchLabel')} placeholder={t('catalog:videoWall.searchPlaceholder')} autoFocus
-          ref={searchSuggestions.bind} autoComplete="off" onInput={event => setSearchText(event.currentTarget.value)}
+        {searchOpen ? <SearchField name="q" aria-label={t('catalog:videoWall.searchLabel')} placeholder={t('catalog:videoWall.searchPlaceholder')} autoFocus
+          autoComplete="off" clearLabel={t('catalog:shared.clearSearch')} onChange={setSearchText}
           defaultValue={new URLSearchParams(location.search).get('q') || ''}
-          onBlur={event => { if (!event.currentTarget.value.trim() && !event.currentTarget.form?.contains(event.relatedTarget as Node | null)) setSearchOpen(false) }} /> : null}
+          onBlur={event => {
+            const input = event.target as HTMLInputElement;
+            if (!input.value.trim() && !input.form?.contains(event.relatedTarget as Node | null)) setSearchOpen(false);
+          }} /> : null}
       </form>
       {finite ? <aside data-wall-filter-notice="" className="ui-project-banner" role="status">
         <div><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info" /></svg><p>{t('catalog:videoWall.filteredOnly')}</p></div>

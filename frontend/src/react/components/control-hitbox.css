@@ -20,15 +20,20 @@
 }
 
 /* Keep the extra area above and below the button, away from adjacent controls. */
-.peach-react [data-filter-row="bottom"] button[data-filter-action]:not(:disabled)::after,
-.peach-react button[data-filter-search-clear]:not(:disabled)::after {
+.peach-react [data-filter-row="bottom"] button[data-filter-action]:not(:disabled)::after {
   content: '';
   position: absolute;
   inset: -4px 0;
 }
 
-.peach-react button[data-filter-search-clear] {
+/* SearchField 的清除键只有 16px：命中区上下撑满 32px 的框，左右各让出 4px。 */
+.peach-react [data-filter-search] [role="group"] button {
   position: relative;
+}
+.peach-react [data-filter-search] [role="group"] button:not(:disabled)::after {
+  content: '';
+  position: absolute;
+  inset: -8px -4px;
 }
 
 /* The disclosure sits in a 32px or taller row next to the folder name. */

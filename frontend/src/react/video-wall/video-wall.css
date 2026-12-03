@@ -177,11 +177,17 @@ body[data-wall-open] :is(body>header,[data-network-banner],#drawer,#main,#catalo
 }
 .peach-react [data-wall-bar] > [data-wall-search][data-open] { max-width:320px; }
 .peach-react [data-wall-search] [data-wall-round] { flex:none; background:transparent; backdrop-filter:none; }
+/* 输入框是 Board 的 SearchField：外壳的底色与描边让给这条胶囊，放大镜就是左边那枚圆键，SearchField 自己的
+   那枚图标不画；清除键照用它自带的。 */
+.peach-react [data-wall-search] > [data-rac] { flex:1; min-width:0; justify-content:center; }
+.peach-react [data-wall-search] [role="group"] {
+  height:44px; padding:0 12px 0 0; border-radius:0; background:transparent; box-shadow:none;
+}
+.peach-react [data-wall-search] [role="group"] > div > div > span:first-child { display:none; }
 .peach-react [data-wall-search] input {
-  flex:1; min-width:0; height:100%; padding:0 18px 0 2px; border:0; border-radius:0; outline:0; background:transparent; color:var(--ink); font:inherit; font-size:14px;
+  padding:0 2px; color:var(--ink); font:inherit; font-size:14px;
 }
 .peach-react [data-wall-search] input::placeholder { color:var(--muted); }
-.peach-react [data-wall-search] input::-webkit-search-cancel-button { appearance:none; }
 .peach-react [data-wall-search]:has(input:focus-visible) { outline:2px solid var(--ink); outline-offset:3px; }
 @media (prefers-reduced-motion:reduce) { .peach-react [data-wall-bar] > [data-wall-search] { transition:none; } }
 .peach-react [data-wall-footer] { position:absolute; left:24px; bottom:calc(24px + env(safe-area-inset-bottom)); z-index:5; }
