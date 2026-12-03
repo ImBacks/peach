@@ -14,6 +14,7 @@ import { errorMessage } from '../../api';
 import { boundedPreference } from '../../number-setting';
 import { momentText } from '../activity/tasks';
 import { ActionSpinner } from '../components/action-spinner';
+import { FieldErrorText } from '../components/configuration-fields';
 import { Note } from '../components/note';
 import {
   SCHEDULE_RUNS, SCHEDULES, SETTINGS_KEY, THUMBNAIL_JOBS_KEY, fetchSettings, fetchThumbnailJobs, schedulePollInterval,
@@ -208,13 +209,14 @@ function ScheduleRow({ kind }: { kind: keyof typeof SCHEDULES }) {
               value={draft} onChange={(value) => { setDraft(value); setInvalid(false) }} onBlur={commit}
               onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); commit() } }}
               isDisabled={!data.available} isReadOnly={status.isFetching || save.isPending} isInvalid={invalid}
+              aria-describedby={invalid ? `${row.id}-error` : undefined}
               aria-busy={(save.isPending && savingFrom === 'interval') || undefined} />
             <span className="text-body-2-regular text-text-secondary">{t('settings:numberSetting.unitMinutes')}</span>
           </div> : null}
           {savingFrom === 'interval' ? saving : null}
         </div>
       </SettingsRow>
-      {invalid ? <Stack><ErrorText>{t('settings:followSchedule.invalidInterval')}</ErrorText></Stack> : null}
+      {invalid ? <Stack><FieldErrorText id={`${row.id}-error`} role="alert">{t('settings:followSchedule.invalidInterval')}</FieldErrorText></Stack> : null}
       {data?.running
         ? <Stack><TaskProgress embedded kind={activityKind(row.activity)} label={row.running()} /></Stack> : null}
       <ScheduleFailure kind={kind} status={data} title={row.failure()} />

@@ -30,6 +30,7 @@ import { CoverCrop } from '../cover-crop/cover-crop-page';
 import { queryClient } from '../query';
 import { detailTags, itemKey, type DetailEntityRef, type DetailItem, type DetailTag, type ItemDetailHelpers } from './item-detail';
 import { t } from '../../i18n';
+import { Note } from '../components/note';
 
 const Glyph = ({ name }: { name: string }) => <span className="contents" dangerouslySetInnerHTML={{ __html: icon(name) }} />;
 
@@ -356,7 +357,7 @@ function CoverRow({ item, value, onChange }: { item: DetailItem; value: CoverDra
                 onClick={() => { setFailure(''); onChange({ kind: 'keep' }) }}>{t('catalog:itemEdit.undoRestore')}</Button> : null}
             </div>
             {state ? <span data-edit-source="" data-owner={item.cover_user && value.kind === 'keep' ? 'user' : undefined}>{state}</span> : null}
-            {failure ? <span data-cover-failure="" role="alert">{failure}</span> : null}
+            {failure ? <div data-cover-failure=""><Note tone="error">{failure}</Note></div> : null}
           </div>
         </div>
         {samples.length ? <CollapseRegion open={picking} data-cover-samples-region="">

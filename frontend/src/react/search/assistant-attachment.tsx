@@ -195,6 +195,6 @@ export function useAssistantAttachment(disabled: boolean) {
   </div> : null;
   return {
     file: readyFile, reading: Boolean(readingFile), clear, fileInput, choose: () => input.current?.click(),
-    onPaste, dropTarget, dragging: dragging && !disabled, preview, status: error ? <ErrorText>{error}</ErrorText> : null,
+    onPaste, dropTarget, dragging: dragging && !disabled, preview, status: error ? <ErrorText className="basis-full">{error}</ErrorText> : null,
   };
 }

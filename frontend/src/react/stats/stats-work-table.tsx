@@ -11,6 +11,7 @@ import { ListIdentity, ListPeople, useCatalogArtworkWindow } from '../catalog-gr
 import type { MediaItem } from '../catalog-grid/types';
 import { DataTable, type DataTableProps } from '../components/data-table';
 import { ListCredits } from '../components/list-credits';
+import { Note } from '../components/note';
 import { busyProps, useAction } from '../settings/use-action';
 import { showToast } from '../toaster';
 
@@ -68,6 +69,6 @@ export function StatsWorkTable<T extends WorkRow>({ columns, selectionScope = ''
       ]}
       controls={chosen => <Button size="small" variant="secondary" {...busyProps(request.busy === 'copy')}
         onClick={() => copy(chosen)}>{t('cleanup:links.copyLink')}</Button>} />
-    {request.error ? <p role="alert" className="text-body-2-regular text-text-error-primary">{request.error}</p> : null}
+    {request.error ? <Note tone="error">{request.error}</Note> : null}
   </>;
 }

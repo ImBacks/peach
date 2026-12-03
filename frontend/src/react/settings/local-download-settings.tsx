@@ -4,7 +4,6 @@
  * Peach 媒体库目录」的映射。下载完成后由服务端按这张映射登记，Peach 通过本地挂载或
  * SMB 或 WebDAV 盘符读取同一个目录。密码只往本机凭据文件写，读接口只回「存没存过」。 */
 import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent } from 'react';
-import { spinnerHtml } from '@peach/legacy/ui';
 
 import { Button } from '@/components/base/buttons/button';
 import { Checkbox } from '@/components/base/checkbox/checkbox';
@@ -17,6 +16,7 @@ import type {
 } from '../bundle';
 import { serverLabel } from '../../core/server-text';
 import { t } from '../../i18n';
+import { FieldErrorText } from '../components/configuration-fields';
 import { Note } from '../components/note';
 import {
   ErrorText, Fact, FactList, FieldLabel, Footer, Help, Section, Stack,
@@ -24,6 +24,7 @@ import {
 import { busyProps, useAction } from './use-action';
 import { useCheckReceipt } from './use-check-receipt';
 import { downloadAddressError, invalidDownloadPath, trimDownloadAddress, useFieldValidation } from './field-validation';
+import { ActionSpinner } from '../components/action-spinner';
 
 const CHECK_URL = '/api/configuration/downloads/qbittorrent/check';
 const addressError = (value: string) => {
@@ -183,7 +184,7 @@ export function LocalDownloadSettings({ state, settle, receipt }: {
               ? <ErrorText>{t('settings:localDownload.noLocalRoots', { section: t('navigation:configurationSections.library') })}</ErrorText>
               : <Help>{t('settings:localDownload.noLocalRoots', { section: t('navigation:configurationSections.library') })}</Help>
           )}
-          {errors.mediaRoot && localRoots.length ? <ErrorText id={mediaRootErrorId}>{errors.mediaRoot}</ErrorText> : null}
+          {errors.mediaRoot && localRoots.length ? <FieldErrorText id={mediaRootErrorId} role="alert">{errors.mediaRoot}</FieldErrorText> : null}
           <Help>{t('settings:localDownload.mediaRootHelp')}</Help>
         </div>
         {failure ? <ErrorText>{failure}</ErrorText> : null}
@@ -204,12 +205,11 @@ export function LocalDownloadSettings({ state, settle, receipt }: {
       ) : null}
       <Footer status={state.available ? undefined : t('settings:cloudDownload.primaryOnly')}>
         <Button type="button" variant="secondary" disabled={!state.available || action.busy === 'save'}
-          {...busyProps(action.busy === 'check')} onClick={check}>
-          {action.busy === 'check' ? <span aria-hidden dangerouslySetInnerHTML={{ __html: spinnerHtml() }} /> : null}
+          {...busyProps(action.busy === 'check')} leadingIcon={action.busy === 'check' ? ActionSpinner : undefined} onClick={check}>
           {t('settings:cloudDownload.testConnection')}
         </Button>
-        <Button type="submit" disabled={!state.available || action.busy === 'check'} {...busyProps(action.busy === 'save')}>
-          {action.busy === 'save' ? <span aria-hidden dangerouslySetInnerHTML={{ __html: spinnerHtml() }} /> : null}
+        <Button type="submit" disabled={!state.available || action.busy === 'check'} {...busyProps(action.busy === 'save')}
+          leadingIcon={action.busy === 'save' ? ActionSpinner : undefined}>
           {t('settings:shared.saveSettings')}
         </Button>
       </Footer>

@@ -23,6 +23,7 @@ import { StatusLabel } from '../components/status-label';
 import { apiSend, errorMessage } from '../../api';
 import type { PushDiscoveryPrefix, PushDiscoveryState } from '../bundle';
 import { CodeBlock } from '../components/code-block';
+import { FieldErrorText } from '../components/configuration-fields';
 import { Note } from '../components/note';
 import { Disclosure, ErrorText, FieldLabel, Footer, Help, Rows, Section, Stack } from './section';
 import { busyProps, useAction } from './use-action';
@@ -185,7 +186,7 @@ export function PushDiscoveryForm({ initial, receipt }: {
                       onSelectionChange={(key) => { if (key !== null) { edit(index, { root: String(key) }); validation.clear(); } }}>
                       {roots.map((root) => <SelectItem key={root} id={root} glyph="folder-open">{root}</SelectItem>)}
                     </Select>
-                    {rootError ? <ErrorText id={`${errorId}-${index}`}>{rootError}</ErrorText> : null}
+                    {rootError ? <FieldErrorText id={`${errorId}-${index}`} role="alert">{rootError}</FieldErrorText> : null}
                   </div>
                   <Button variant="secondary" iconOnly leadingIcon={DeleteIcon} aria-label={t('settings:pushDiscovery.removeRow')}
                     onClick={() => { setRows((list) => list.filter((_row, i) => i !== index)); validation.clear(); }} />

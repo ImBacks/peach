@@ -265,12 +265,8 @@ html[data-theme-snapshot] [data-settings-panel] :is([data-settings-glide],[data-
 html[class~=board-high-contrast] [data-settings-panel] [data-settings-card][data-settings-card]{background:var(--page)}
 html[class~=board-high-contrast] [data-settings-panel] [data-settings-card][data-settings-card]>[data-settings-nav]{background:var(--ground);animation:none}
 [data-settings-panel] [data-settings-head]{gap:12px}
-[data-settings-panel] [data-settings-save-status]{display:inline-flex;align-items:center;gap:4px;margin-inline-start:auto;min-width:0;color:var(--color-text-secondary);font:var(--board-compact)}
-[data-settings-panel] [data-settings-save-status="saved"]{color:var(--color-notification-success-foreground)}
-[data-settings-panel] [data-settings-save-status="failed"]{color:var(--color-notification-error-foreground)}
-[data-settings-panel] [data-setting-row] [data-setting-save-error]{color:var(--color-notification-error-foreground)}
-[data-settings-panel] [data-settings-save-status] span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-[data-settings-panel] [data-settings-save-status] svg{width:14px;height:14px;flex:none}
+[data-settings-panel] [data-settings-save-status]{display:inline-flex;align-items:center;margin-inline-start:auto;min-width:0}
+[data-settings-panel] [data-settings-save-status]>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 [data-settings-panel] [data-setting-row] b{font:var(--board-body)}
 [data-settings-panel] [data-setting-row] small{font:var(--board-compact)}
 @media (max-width:760px){[data-settings-panel] [data-settings-card][data-settings-card] [data-settings-scroll]{padding-top:16px}}

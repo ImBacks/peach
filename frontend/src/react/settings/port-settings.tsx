@@ -10,7 +10,7 @@ import type { ConfigurationGroupProps } from '../bundle';
 import { Note } from '../components/note';
 import { ConfigurationChoice, ConfigurationInput } from '../components/configuration-fields';
 import { RESTART_REDIRECT_MS } from '../restart-redirect';
-import { ErrorText, Footer, Help, Section, Stack } from './section';
+import { Footer, Help, Section, Stack } from './section';
 import { busyProps, useAction } from './use-action';
 import { bodyFieldErrors, serverLabel } from '../../core/server-text';
 import { t } from '../../i18n';
@@ -81,9 +81,7 @@ export function PortSettings({ data, receipt }: ConfigurationGroupProps) {
     {editable ? <>
       {network?.editable ? <>
         <ConfigurationChoice id="configHost" label={t('settings:accessAddress.whoCanConnect')} value={host} onChange={setHost} options={HOST_OPTIONS}
-          isDisabled={Boolean(action.busy)} isInvalid={Boolean(fields.host)}>
-          {fields.host ? <ErrorText>{fields.host}</ErrorText> : null}
-        </ConfigurationChoice>
+          isDisabled={Boolean(action.busy)} isInvalid={Boolean(fields.host)} errorMessage={fields.host} />
         {host === '0.0.0.0' ? <ConfigurationInput id="configMdnsName" data-settings-field="mdns_name" label={t('settings:accessUrls.lanUrl')} value={name}
           onChange={value => { setName(value); validation.update('mdns_name'); }}
           onBlur={() => validation.update('mdns_name', nameError(name))}

@@ -18,7 +18,7 @@ import { avatarInner, cardIdentity, entityAvatar } from '@peach/card-art';
 import { apiGet, apiSend, errorMessage } from '../../api';
 import { entityDisplayName } from '../../core/entity-names';
 import { useEntityNames } from '../use-entity-names';
-import { TabCount } from '../components/board-tabs';
+import { CountBadge } from '../components/status-label';
 import { PillTabList } from '../components/pill-tabs';
 import { composingKey } from '../components/ime';
 import { identityParts } from '../components/media-card';
@@ -603,7 +603,7 @@ function Tabs({ tabs, kind, onPick, wire }: {
       data-pill-selected={kind === k ? '' : undefined} data-pill-variant="gray"
       // 页签选择保留输入焦点，便于继续输入与使用方向键。
       onMouseDown={(event) => event.preventDefault()} onClick={() => onPick(k)}>
-      {label}{total ? <TabCount value={total} /> : null}
+      {label}{total ? <CountBadge className="ml-1.5" value={total} /> : null}
     </button>
   );
   return (

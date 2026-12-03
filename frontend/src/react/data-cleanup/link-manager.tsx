@@ -26,7 +26,8 @@ import { useBackgroundJob } from '../background-job';
 import { runBulkAction, type BulkAction } from '../components/bulk-action';
 import { DataTable, type DataColumn } from '../components/data-table';
 import type { DockAction } from '../components/selection-dock';
-import { BoardTabs, TabCount } from '../components/board-tabs';
+import { BoardTabs } from '../components/board-tabs';
+import { CountBadge } from '../components/status-label';
 import { SnapshotStat } from '../components/snapshot-stat';
 import { EmptyState } from '../components/empty-state';
 import { cardClass } from '../components/card';
@@ -234,8 +235,8 @@ export function LinkManager() {
           <BoardTabs<'gone' | 'unclear'> label={t('cleanup:links.columnResult')} panelPrefix="link-results"
             className="self-start max-w-full" value={active} onChange={setGroup}
             tabs={[
-              { value: 'gone', label: t('cleanup:links.dead'), badge: <TabCount value={gone.length} /> },
-              { value: 'unclear', label: t('cleanup:links.unreached'), badge: <TabCount value={unclear.length} /> },
+              { value: 'gone', label: t('cleanup:links.dead'), badge: <CountBadge className="ml-1.5" value={gone.length} /> },
+              { value: 'unclear', label: t('cleanup:links.unreached'), badge: <CountBadge className="ml-1.5" value={unclear.length} /> },
             ]} />
           <div role="tabpanel" id="link-results-panel-gone" aria-labelledby="link-results-tab-gone" hidden={active !== 'gone'}>
             {active === 'gone' && (gone.length ? (

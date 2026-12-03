@@ -5,6 +5,7 @@
  * 手动输入在失焦或回车时提交，步进按钮和方向键立即提交。 */
 import { useLayoutEffect, useRef, useState } from 'react';
 import { RiAddLine, RiSubtractLine } from '@remixicon/react';
+import { hintTextClassName } from '@/components/base/input/hint-text';
 import { NumberField } from '@/components/base/number-field/number-field';
 import { Switch } from '@/components/base/switch/switch';
 import { Button } from '@/components/base/buttons/button';
@@ -158,7 +159,7 @@ export function NumberSetting({ id, label, value, disabled = false, onApply }: {
             {unit}{days ? ` · ${days}` : null}
           </span>
         </div>
-        <span id={`${id}-error`} className="text-caption-1-regular text-text-error-primary" role="status" hidden={!error}>
+        <span id={`${id}-error`} className={hintTextClassName(true)} role="status" hidden={!error}>
           {error ? t('settings:numberSetting.rangeError', { min, max, unit }) : ''}
         </span>
       </div>

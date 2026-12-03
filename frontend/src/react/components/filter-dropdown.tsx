@@ -10,6 +10,7 @@ import { MenuDialog } from './menu-dialog';
 import { Note } from './note';
 import { spriteGlyph } from './sprite-glyph';
 import { ColumnFilterPopover } from './table-column-filter';
+import { CountBadge } from './status-label';
 
 export interface FilterChoice {
   id: string;
@@ -41,7 +42,7 @@ export function FilterChoiceList({ choices, onSelect, pending, withAvatar }: {
       onClick={() => onSelect(choice.id)}>
       {choice.leading}
       <span className="min-w-0 flex-1 truncate">{choice.content ?? choice.label}</span>
-      {choice.count != null ? <span data-count-badge="" className="shrink-0 text-caption-1-regular tabular-nums text-text-tertiary">{choice.count.toLocaleString()}</span> : null}
+      {choice.count != null ? <CountBadge variant="inline" badge="" value={choice.count} className="shrink-0 text-caption-1-regular text-text-tertiary" /> : null}
       {choice.selected ? <CheckGlyph aria-hidden="true" className="size-4 shrink-0" /> : null}
     </button>)}
     {!pending && visible < choices.length ? <Button size="small" variant="ghost" className="w-full"

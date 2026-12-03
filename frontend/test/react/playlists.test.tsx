@@ -109,7 +109,7 @@ describe('首屏', () => {
     const note = host.querySelector('[data-media-error]')!;
     expect(note.textContent).toContain('数据库被锁住');
     fail = false;
-    await click(note.querySelector('[data-note-action]'));
+    await click(note.querySelector('[data-note-action] button'));
     await settle();
     expect(card(host, 1)).not.toBeNull();
     expect(host.querySelector('[data-media-error]')).toBeNull();

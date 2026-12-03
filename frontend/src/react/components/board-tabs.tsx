@@ -32,16 +32,6 @@ export interface BoardTabsProps<V extends string> {
   orderGroup?: NavigationGroup;
 }
 
-/** 页签与分组标题后面挂的那个计数徽标（遗留层 `.ui-board-tab-count` 的同款）：12/16 半档字重、主文字色
- *  10% 的底，整块降到五成，是附注不是读数。口径由调用方给，徽标自己不算数。 */
-export function TabCount({ value }: { value: number }) {
-  return (
-    <span data-tab-count=""
-      className="ml-1.5 inline-block rounded-sm bg-text-primary/10 px-1 py-px text-caption-1-medium text-text-primary opacity-50">
-      {value.toLocaleString()}
-    </span>
-  );
-}
 
 const TAB = 'relative flex flex-none cursor-pointer items-center whitespace-nowrap rounded-md'
   + ' px-3 py-2 text-body-regular text-text-secondary outline-none'

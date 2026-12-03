@@ -8,7 +8,6 @@ import { cloneElement, useEffect, useRef, useState, type ComponentProps, type Re
 import { cx } from '@/utils/cx';
 import { IconButton, type IconButtonProps } from '@/components/base/buttons/icon-button';
 import { Button } from '@/components/base/buttons/button';
-import { spinnerHtml } from '@peach/legacy/ui';
 
 import { spriteGlyph } from './sprite-glyph';
 import { useSearchText } from './use-search-text';
@@ -21,17 +20,16 @@ import { useViewGlide } from './use-view-glide';
 import { t } from '../../i18n';
 import { filterTagSkeletonCells } from '../../filter-controls-skeleton';
 import './filter-glass.css';
+import { ActionSpinner } from './action-spinner';
+import { CountBadge } from './status-label';
 
 export const FILTER_TOOLBAR_POPOVER_OFFSET = 12;
-
-const BusyIcon = ({ className }: { className?: string }) => <span aria-hidden className={className}
-  dangerouslySetInnerHTML={{ __html: spinnerHtml(t('shell:shared.processing')) }} />;
 
 /** 筛选栏动作使用紧凑档（`size="small"`，32px）和蓝色动作表面。 */
 export function FilterIconButton({ label, icon, busy = false, busyStyle = 'spinner', onPress, ...props }:
   Omit<IconButtonProps, 'aria-label' | 'size' | 'onClick'> & { label: string; busy?: boolean; busyStyle?: 'spinner' | 'strand'; onPress(): void }) {
   return <IconButton {...props} className={cx('shrink-0', props.className)} data-filter-action="" size="small"
-    icon={busy && busyStyle === 'spinner' ? BusyIcon : icon}
+    icon={busy && busyStyle === 'spinner' ? ActionSpinner : icon}
     aria-label={label} title={props.title || label} aria-busy={busy || undefined} aria-disabled={busy || undefined}
     onClick={() => { if (!busy) onPress() }} />;
 }
@@ -221,7 +219,7 @@ export function FilterTagStrip({ choices, onSelect, pending = false }: {
   return <div ref={scroll} data-filter-tag-strip="">
     {shown.map(choice => <FilterPill key={choice.id} data-filter-tag={choice.id} pressed={!!choice.selected}
       onPress={() => onSelect(choice.id)}>
-      {choice.label}{choice.count != null ? <span data-count-badge="" className="text-caption-1-regular tabular-nums">{choice.count.toLocaleString()}</span> : null}
+      {choice.label}{choice.count != null ? <CountBadge variant="inline" badge="" value={choice.count} className="text-caption-1-regular" /> : null}
     </FilterPill>)}
   </div>;
 }

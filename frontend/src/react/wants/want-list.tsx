@@ -111,7 +111,7 @@ function WantRow({ want, readOnly, busy, onReset, onRemove, onCloudDownload, dow
         </p>
         {facts(want) ? <p className="text-body-2-regular text-text-secondary">{facts(want)}</p> : null}
         {note ? <p data-want-note="" className="text-caption-1-regular text-text-secondary">{note}</p> : null}
-        {want.scrape_error ? <ErrorLine text={want.scrape_error} prefix={t('catalog:wants.metadataNotFound')} tone="muted" /> : null}
+        {want.scrape_error ? <ErrorLine text={want.scrape_error} prefix={t('catalog:wants.metadataNotFound')} /> : null}
         <div data-want-actions="" className="mt-1 flex flex-wrap items-center gap-2">
           {pages.map(page => <ButtonLink key={page.source} data-button-link="" variant="secondary" size="small" trailingIcon={RiExternalLinkLine}
             href={page.url} target="_blank" rel="noopener noreferrer"><ScrapeSourceLabel source={page.source} label={page.label} /></ButtonLink>)}

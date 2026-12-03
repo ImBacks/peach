@@ -12,6 +12,7 @@ import { RiCheckboxCircleLine } from '@remixicon/react';
 import { Disclosure } from '../settings/section';
 import { EmptyState } from '../components/empty-state';
 import { t } from '../../i18n';
+import { StatusLabel } from '../components/status-label';
 
 type Glyph = RemixiconComponentType;
 const ICONS: Record<string, Glyph> = {
@@ -58,7 +59,9 @@ function ChapterRow({ chapter, progress, loading, start }: {
 }
 
 function CompletedLabel() {
-  return <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-notification-success-background px-2 py-1 text-caption-1-medium text-notification-success-foreground"><RiCheckboxCircleLine aria-hidden className="size-4" /><span data-copy-key="guide.chapter.completed">{t('onboarding:shared.completed')}</span></span>;
+  return <StatusLabel tone="success" className="shrink-0"><span className="inline-flex items-center gap-1">
+    <RiCheckboxCircleLine aria-hidden className="size-3.5" /><span data-copy-key="guide.chapter.completed">{t('onboarding:shared.completed')}</span>
+  </span></StatusLabel>;
 }
 
 export function needsGuideConfiguration(chapter: GuideChapter): boolean {

@@ -8,10 +8,6 @@
   display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 8px;
   padding: 0 24px 16px;
 }
-[data-directory-refresh][aria-busy='true'] svg { animation: spin .8s linear infinite; }
-@media (prefers-reduced-motion: reduce) {
-  [data-directory-refresh][aria-busy='true'] svg { animation: none; }
-}
 [data-media-directory-toolbar] { display: flex; flex: none; align-items: center; gap: 12px; min-width: 0; padding: 4px 24px 12px; }
 [data-media-directory-body] { --media-directory-header-height: 45px; display: flex; flex: 0 1 auto; flex-direction: column; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 24px; }
 .peach-react [data-media-directory-body] [data-board-data-table] { display: flex; min-height: 0; max-height: 100%; }

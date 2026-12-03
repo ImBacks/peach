@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { HintText } from '@/components/base/input/hint-text';
 import { InputBase, TextField } from '@/components/base/input/input';
 import { Label } from '@/components/base/input/label';
 import type { SidebarHost, SidebarProps } from './sidebar-api';
@@ -31,9 +32,7 @@ function DurationNumber({ end, value, apply }: { end: End; value: number | null;
         if (event.key === 'Enter') { event.preventDefault(); commit(event.currentTarget) }
         if (event.key === 'Escape') { setDraft(value === null ? '' : String(value)); setInvalid(false) }
       }} />
-    {invalid ? <span role="alert" className="text-caption-1-regular text-text-error-primary">
-      {t('navigation:durationFilter.invalid')}
-    </span> : null}
+    {invalid ? <HintText isInvalid role="alert">{t('navigation:durationFilter.invalid')}</HintText> : null}
   </TextField>;
 }
 

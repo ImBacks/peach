@@ -7,7 +7,7 @@ import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'motion/
 import { FocusScope } from 'react-aria/FocusScope';
 import { cardArtwork } from '@peach/card-art';
 import { fmtDur, requestErrorMessage } from '@peach/legacy/core';
-import { setActionBusy, spinnerHtml } from '@peach/legacy/ui';
+import { setActionBusy } from '@peach/legacy/ui';
 import { isOverlayPath, peachHistory } from '@peach/history';
 import { Button } from '@/components/base/buttons/button';
 import type { MediaCardActions, MediaCardHelpers, MediaItem } from '../catalog-grid/types';
@@ -30,6 +30,7 @@ import { removeWallBootSkeleton } from './wall-boot';
 import { t } from '../../i18n';
 import './video-wall.css';
 import { ModalClose } from '../components/modal-frame';
+import { ActionSpinner } from '../components/action-spinner';
 
 interface VideoWallProps {
   sessionKey: string;
@@ -645,8 +646,8 @@ export function VideoWall({ items, finite, hasMore, busy, loading = false, error
       setActionBusy(control);
       try { await more() } finally { setActionBusy(control, false) }
     }} dangerouslySetInnerHTML={{ __html:emptyHtml }} /> : null}
-    {hasMore && finite && items.length > 0 ? <div data-wall-footer=""><Button size="small" variant="secondary" {...busyProps(busy)} onClick={() => void more()}>
-      {busy ? <span dangerouslySetInnerHTML={{ __html:spinnerHtml() }} /> : null}{t('catalog:shared.loadMore')}</Button></div> : null}
+    {hasMore && finite && items.length > 0 ? <div data-wall-footer=""><Button size="small" variant="secondary" {...busyProps(busy)}
+      leadingIcon={busy ? ActionSpinner : undefined} onClick={() => void more()}>{t('catalog:shared.loadMore')}</Button></div> : null}
     {moreError ? <div data-wall-error="">
       <Note tone="error" action={<Button size="small" variant="secondary" {...busyProps(busy)} onClick={() => void more()}>
         {t('catalog:shared.retryNow')}</Button>}>

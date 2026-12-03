@@ -11,6 +11,7 @@ import { apiGet, apiSend, errorMessage } from '../../api';
 import { t } from '../../i18n';
 import { Disclosure } from '../settings/section';
 import { overlayHost } from '../components/overlay-host';
+import { FieldErrorText } from '../components/configuration-fields';
 
 interface Plan { canonical_name: string; original_names: string[]; eligible: boolean;
   refs: { provider: string; kind: string; id: string }[] }
@@ -106,25 +107,22 @@ function Fields({ entityId, submit, confirmButton }: {
           <Select ref={originalField} aria-labelledby="seed-name-original-label"
             aria-describedby={originalMissing ? 'seed-name-original-error' : undefined}
             isRequired isInvalid={originalMissing} validationBehavior="aria" selectedKey={originalName || null}
-            renderValue={originalName || <span className={originalMissing ? 'text-text-error-primary' : 'text-text-secondary'}>
-              {t('catalog:seedName.originalPlaceholder')}
-            </span>}
+            renderValue={originalName || <span className="text-text-secondary">{t('catalog:seedName.originalPlaceholder')}</span>}
             onSelectionChange={key => { if (key !== null) setOriginal(String(key)) }}>
             {read.data.original_names.map(value => <SelectItem key={value} id={value}>{value}</SelectItem>)}
           </Select>
-          {originalMissing && <div id="seed-name-original-error" className="text-caption-1-medium text-text-error-primary" role="alert">
+          {originalMissing && <FieldErrorText id="seed-name-original-error" role="alert">
             {t('catalog:seedName.originalRequired')}
-          </div>}
+          </FieldErrorText>}
         </div>
         <Input ref={nameField} label={t('catalog:seedName.chinese')} value={name} onChange={setName}
           maxLength={40} isRequired validationBehavior="aria" isInvalid={attempted && Boolean(nameError)}
-          hint={attempted && nameError ? <span className="text-text-error-primary" role="alert">{nameError}</span> : undefined} />
+          errorMessage={nameError ? <span role="alert">{nameError}</span> : undefined} />
         <Checkbox isSelected={traditional} onChange={setTraditional}>{t('catalog:seedName.traditional')}</Checkbox>
         <Input ref={evidenceField} label={t('catalog:seedName.evidence')} value={url} onChange={setUrl} type="url"
           validationBehavior="aria" isInvalid={attempted && Boolean(evidenceError)}
-          hint={attempted && evidenceError
-            ? <span className="text-text-error-primary" role="alert">{evidenceError}</span>
-            : t('catalog:seedName.evidenceHelp')} />
+          errorMessage={evidenceError ? <span role="alert">{evidenceError}</span> : undefined}
+          hint={t('catalog:seedName.evidenceHelp')} />
       </> : <p>{t('catalog:seedName.noIdentity')}</p>}
     </> : read.isError ? <p role="alert">{errorMessage(read.error)}</p> : <p>{t('catalog:seedName.loading')}</p>}
     <div>{t('catalog:seedName.delivery')}</div>
