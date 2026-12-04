@@ -449,7 +449,7 @@
   font-size: var(--text-caption-1-regular);
   line-height: 18px;
   padding: 1px 6px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   background: var(--color-background-tertiary-default);
   font-weight: 500;
 }
