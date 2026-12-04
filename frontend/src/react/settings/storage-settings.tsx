@@ -109,7 +109,7 @@ function CategoryRow(
         : <span aria-hidden className="w-4 shrink-0" />}
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <p className="flex items-center gap-2 text-body-regular text-text-primary">
-          <i aria-hidden className={`size-2.5 shrink-0 rounded-xs ${CATEGORY_SWATCH[category.key] || REST_SWATCH}`} />
+          <i aria-hidden className={cx('size-2.5 shrink-0 rounded-xs', CATEGORY_SWATCH[category.key] || REST_SWATCH)} />
           <span data-copy-key={`storage.category.${category.key}.label`}>{category.label}</span>
         </p>
         <p data-copy-key={`storage.category.${category.key}.description`} className="text-body-2-regular text-text-secondary">{category.description}</p>

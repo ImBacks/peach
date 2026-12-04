@@ -1,3 +1,4 @@
+import { cx } from '@/utils/cx';
 import { FileDropArea } from '../components/file-drop-field';
 import type { UploadReading } from '../../api';
 import { UploadProgress } from '../components/upload-progress';
@@ -78,12 +79,11 @@ export function AvatarPicker({ kind, entityId, name, onPicked }: AvatarPickerPro
           不然按钮有一半藏在图底下。按钮收成 28px 的圆——它坐在一个圆的边上，方钮压在弧线
           上会遮掉一大块脸；一圈页面底色的描边把它和图分开。BoardUI 的 IconButton 只有方形，
           形状归组件自己管，所以这里是一枚原生按钮，底色、描边、悬停与焦点环取它同一套 token。
-          悬停时底色透出身后的脸：暗色那档的悬停色本来就带 60% 透明，浅色那档是实色，
-          这里给它补同样的 60%，两档读起来是同一个动作。 */}
+          悬停时底色透出身后的脸，取透底悬停面 `hover-see-through`（`../base.css`），两档都是 60% 透明。 */}
       <span className="absolute right-1 bottom-1 z-10">
         <button type="button" aria-haspopup="dialog" aria-label={t('catalog:avatarPicker.changeFor', { name })}
           onClick={() => setOpen(true)}
-          className="flex size-7 cursor-pointer items-center justify-center rounded-full border border-border-button-default bg-background-primary-default text-foreground-icon-primary shadow-xs outline-none ring-2 ring-background-full transition-colors hover:border-border-button-hover hover:bg-background-primary-hover/60 dark:hover:bg-background-primary-hover focus-visible:ring-border-focus-ring active:bg-background-primary-active">
+          className="flex size-7 cursor-pointer items-center justify-center rounded-full border border-border-button-default bg-background-primary-default text-foreground-icon-primary shadow-xs outline-none ring-2 ring-background-full transition-colors hover:border-border-button-hover hover:bg-hover-see-through focus-visible:ring-border-focus-ring active:bg-background-primary-active">
           <RiAddLine aria-hidden className="size-4" />
         </button>
       </span>
@@ -383,7 +383,8 @@ function CropStep({ kind, entityId, choice, busy, confirm }: {
       <footer data-modal-footer="spread">
         {/* 圆预览就是它上线之后的样子。背景图和上面那张是同一个地址，不多取一次。 */}
         <span aria-hidden data-crop-preview
-          className={`${person ? 'rounded-full' : 'rounded-lg'} ${kind === 'series' ? 'aspect-3/4 w-12' : 'size-crop-preview'} shrink-0 border border-separator-border bg-background-secondary-default bg-(image:--crop-preview) bg-(position:--crop-preview-at) bg-(length:--crop-preview-size) bg-no-repeat`}
+          className={cx(person ? 'rounded-full' : 'rounded-lg', kind === 'series' ? 'aspect-3/4 w-12' : 'size-crop-preview',
+            'shrink-0 border border-separator-border bg-background-secondary-default bg-(image:--crop-preview) bg-(position:--crop-preview-at) bg-(length:--crop-preview-size) bg-no-repeat')}
           style={preview ? {
             '--crop-preview': `url("${src}")`,
             '--crop-preview-size': preview.size,

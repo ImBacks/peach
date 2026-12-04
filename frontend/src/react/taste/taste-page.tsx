@@ -71,9 +71,9 @@ import { Tooltip, TooltipTrigger } from '@/components/base/tooltip/tooltip';
 const RANK_PREVIEW = 10;
 
 const MENU_ROW = cx(MENU_ITEM, MENU_ITEM_INTERACTIVE, 'text-body-2-medium');
-const CARD = `${cardClass()} flex flex-col gap-4`;
+const CARD = cardClass({ className: 'flex flex-col gap-4' });
 /** 卡里的一格：旧 `.tastelead`／`.tastesource` 用的是浮层那一档面，比卡面亮一级。 */
-const TILE = 'rounded-xl bg-background-primary-default p-3';
+const TILE = cardClass({ variant: 'raised', radius: 'tile', padding: 'tile' });
 
 /* 中文正文写成常量：JSX 里换行的文字会在接缝处多出一个空格，中文句子里看得见。 */
 const REFRESH_TITLE = t('manage:taste.readHistoryTooltip');
@@ -157,7 +157,7 @@ function SiteAvatar({ name, domain }: { name: string; domain: string }) {
 /** 实体圆标。`card-art` 的 `avatarInner` 是唯一那份回落链实现，页面不重画一遍。 */
 function EntityAvatar({ html }: { html: string }) {
   return (
-    <span className={`relative inline-grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-media-placeholder text-caption-1-medium text-text-secondary ${LEGACY_AVATAR_IMG}`}
+    <span className={cx('relative inline-grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-media-placeholder text-caption-1-medium text-text-secondary', LEGACY_AVATAR_IMG)}
       dangerouslySetInnerHTML={{ __html: html }} />
   );
 }
@@ -223,7 +223,7 @@ function RankList({ rows, kind, visual, empty, onSignal }: RankListProps) {
             <li key={`${row.name}:${index}`} className="min-w-0">
               {clickable
                 ? <button type="button" onClick={() => onSignal(kind, row.name)}
-                    className={`${shape} cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring`}>
+                    className={cx(shape, 'cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring')}>
                     {body}
                   </button>
                 : <div className={shape}>{body}</div>}
@@ -283,16 +283,16 @@ function AnalysisCard({ data, onSignal, navigate }:
             大一档、限宽 64ch。「有多少把握」是它的注脚，旧版就是一句灰字配一枚 8px 圆点。 */}
         <p className="max-w-prose text-title-2-regular wrap-anywhere text-text-primary">{codedText(analysis, 'headline')}</p>
         <p className="flex flex-wrap items-center gap-2 text-body-2-regular text-text-secondary">
-          <i aria-hidden className={`size-2 shrink-0 rounded-full ${confidence.level === 'high'
+          <i aria-hidden className={cx('size-2 shrink-0 rounded-full', confidence.level === 'high'
             ? 'bg-status-lime-text'
-            : confidence.level === 'medium' ? 'bg-status-yellow-text' : 'bg-text-tertiary'}`} />
+            : confidence.level === 'medium' ? 'bg-status-yellow-text' : 'bg-text-tertiary')} />
           <span className="min-w-0 wrap-anywhere">{codedText(confidence, 'label') || t('manage:taste.stillLearning')}</span>
         </p>
       </header>
       {analysis.points?.length ? (
         <div className="inline-grid w-full gap-3 sm:grid-cols-2">
           {analysis.points.map((point) => (
-            <div key={point.label} className={`flex min-w-0 flex-col gap-1 ${TILE}`}>
+            <div key={point.label} className={cx(TILE, 'flex flex-col gap-1')}>
               <span className="text-caption-1-regular text-text-secondary">{codedText(point, 'label')}</span>
               {/* 带结构化标签的那条逐个画成可点的标签，点了按这个标签去馆藏。外观是作品卡与 JAV 表格
                   共用的那枚标签（`data-media-tag`），次数跟在名字后面，字色同标签云的计数。 */}
@@ -317,7 +317,7 @@ function AnalysisCard({ data, onSignal, navigate }:
         <div className="flex flex-col gap-2">
           {leads.map((lead) => (
             <button key={lead.key} type="button" onClick={lead.act}
-              className={`flex w-full min-w-0 cursor-pointer items-center gap-3 ${TILE} text-left outline-none hover:bg-background-primary-hover focus-visible:ring-2 focus-visible:ring-border-focus-ring`}>
+              className={cx(TILE, 'flex w-full cursor-pointer items-center gap-3 text-left outline-none hover:bg-background-primary-hover focus-visible:ring-2 focus-visible:ring-border-focus-ring')}>
               <span className="flex min-w-0 grow flex-col gap-1">
                 <b className="text-body-2-medium wrap-anywhere text-text-primary">{lead.title}</b>
                 <small className="text-caption-1-regular wrap-anywhere text-text-secondary">{lead.detail}</small>

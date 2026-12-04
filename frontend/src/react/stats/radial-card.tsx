@@ -6,6 +6,7 @@
  * 点下去是钉住。图下那排格子是同一份状态的按钮，键盘也够得着；上游的可点选图例只有一个
  * 选中态，分不出「看一眼」和「钉住」，所以圈的形状与点击走 `radialBarProps` 接到这里。
  * 差异登记在 `../evilcharts/ORIGIN.md`。 */
+import { cx } from '@/utils/cx';
 import { useState } from 'react';
 import { Sector, type SectorProps } from 'recharts';
 
@@ -103,10 +104,10 @@ export function RadialCard(
             onClick={() => toggle(index)}
             onPointerEnter={() => setHovered(index)} onPointerLeave={() => setHovered(-1)}
             onFocus={() => setHovered(index)} onBlur={() => setHovered(-1)}
-            className={`flex min-w-0 cursor-pointer flex-col items-start gap-1 rounded-xl bg-background-tertiary-default p-2.5 text-left outline-none aria-pressed:ring-1 aria-pressed:ring-inset focus-visible:ring-2 focus-visible:ring-border-focus-ring ${TILE_PINNED[index % 6]}`}>
+            className={cx('flex min-w-0 cursor-pointer flex-col items-start gap-1 rounded-xl bg-background-tertiary-default p-2.5 text-left outline-none aria-pressed:ring-1 aria-pressed:ring-inset focus-visible:ring-2 focus-visible:ring-border-focus-ring', TILE_PINNED[index % 6])}>
             {/* 名字折成几行时色块跟第一行对齐，不悬在几行中间。 */}
             <span className="flex min-w-0 max-w-full items-start gap-1.5 text-caption-1-regular text-text-secondary">
-              <i aria-hidden className={`mt-0.5 size-3 shrink-0 rounded-sm ${TILE_SWATCH[index % 6]}`} />
+              <i aria-hidden className={cx('mt-0.5 size-3 shrink-0 rounded-sm', TILE_SWATCH[index % 6])} />
               <span className="inline-flex min-w-0 items-start gap-1.5 wrap-anywhere">
                 {row.mark ? <SourceMark mark={row.mark} /> : null}{row.name}
               </span>

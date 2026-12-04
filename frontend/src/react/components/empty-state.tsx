@@ -6,6 +6,7 @@
  *
  * 空态常替卡片落进网格里（外层常是 `display: contents` 的包裹），所以自己铺满整行、
  * 跨满所有列；不然只占一列卡宽，旁边空出一大片。 */
+import { cx } from '@/utils/cx';
 import type { ComponentType, ReactNode } from 'react';
 import { Button, ButtonLink } from '@/components/base/buttons/button';
 import { busyProps } from '../settings/busy-props';
@@ -33,8 +34,8 @@ export function EmptyState(
     size?: keyof typeof SIZE; framed?: boolean },
 ) {
   return (
-    <div data-empty-state="" data-empty-size={size} data-empty-framed={framed ? '' : undefined} className={`col-span-full flex w-full min-w-0 max-w-full flex-col items-center justify-center gap-2 text-center ${
-      framed ? 'rounded-floating border border-separator-border bg-background-secondary-default ' : ''}${SIZE[size]}`}>
+    <div data-empty-state="" data-empty-size={size} data-empty-framed={framed ? '' : undefined} className={cx('col-span-full flex w-full min-w-0 max-w-full flex-col items-center justify-center gap-2 text-center',
+      framed && 'rounded-floating border border-separator-border bg-background-secondary-default', SIZE[size])}>
       <span aria-hidden className="mb-2 flex size-empty-glyph shrink-0 items-center justify-center rounded-floating border border-text-primary/15 p-2.5 text-text-secondary">
         <Icon aria-hidden className="size-8 shrink-0" />
       </span>

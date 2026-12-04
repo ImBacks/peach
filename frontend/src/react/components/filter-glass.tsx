@@ -194,7 +194,7 @@ export function FilterToolbarControls({ tools, fields, fieldGroup, sorts }: {
 /* 浮层上的筛选药丸：8px 圆角、13px 字，未选中是一圈虚线 `--glass-low`，悬停转实线；选中的
  * 线与填充归调用方（标签类型药丸取自己的类型色，见 `../styles.css` 的 `[data-tag-pill]`）。 */
 const FILTER_PILL = 'flex h-8 flex-none cursor-pointer items-center gap-1.75 rounded-lg border border-dashed'
-  + ' border-(--glass-low) bg-transparent px-2.5 text-body-2-regular leading-5 whitespace-nowrap text-inherit'
+  + ' border-(--glass-low) bg-transparent px-2.5 text-body-2-regular whitespace-nowrap text-inherit'
   + ' outline-none hover:border-solid focus-visible:ring-2 focus-visible:ring-border-focus-ring';
 
 export function FilterPill(

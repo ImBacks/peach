@@ -1,20 +1,20 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "ac5e2de4-8e7d-423d-96c6-6e8b2c8c8a1b", e._sentryDebugIdIdentifier = "sentry-dbid-ac5e2de4-8e7d-423d-96c6-6e8b2c8c8a1b");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "d58ccf7b-2754-4c4a-ba3c-e96296687bbe", e._sentryDebugIdIdentifier = "sentry-dbid-d58ccf7b-2754-4c4a-ba3c-e96296687bbe");
 	} catch {}
 })();
-import { $542a13ca2fa5b484$export$5b6b19405a83ff9d as e, $7705c033048f6da7$export$353f5b6fc5456de1 as t, $b4f18e3395fe64d7$export$3d96ec278d3efce4 as n, $b4f18e3395fe64d7$export$3e41faf802a29e71 as r, $b4f18e3395fe64d7$export$b2539bed5023c21c as i, $d1116acdf220c2da$export$35a3bebf7ef2d934 as a, ActivePoints as o, ActivityMotion as s, AnimatedItems as c, Button as l, ButtonLink as u, CHART_CARD as d, CHART_COLORS as f, CartesianLabelListContextProvider as p, CategoryTick as m, ChartBackground as h, ChartContainer as g, ChartHead as _, ChartLegend as v, ChartLegendContent as y, ChartTip as b, ChartTooltip as x, ChartTooltipContent as S, DataLabelColorsContextProvider as C, DataLabelThemeContextProvider as w, DefaultZIndexes as T, DeleteIcon as E, Disclosure as D, Dots as ee, E3 as te, EmptyState as ne, EvilBarChart as O, FLOW_LABEL_X as k, FLOW_VIEWBOX as A, FileDropArea as re, FillObjectDefinition as j, Gg as M, ImageWithFallback as ie, Input as N, LEGACY_AVATAR_IMG as ae, LabelListFromLabelProp as oe, Layer as P, LoadingIndicator as se, MENU_ITEM as ce, MENU_ITEM_INTERACTIVE as le, MENU_POPOVER_SURFACE as ue, MenuDialog as de, Note as F, OV as fe, PolarLabelContextProvider as pe, PolarLabelFromLabelProp as me, Progress as he, RegisterGraphicalItemId as ge, Rf as _e, SEGMENT as ve, SEGMENTED_TRACK as ye, STAT_STRIP as be, SegmentedTabList as xe, Select$1 as Se, SelectItem$1 as Ce, SetPolarGraphicalItem as we, SetPolarLegendPayload as Te, SetTooltipEntrySettings as Ee, StatButton as De, TASTE_REFRESH_KEY as Oe, TASTE_REFRESH_TASK as ke, TASTE_WINDOWS as Ae, TaskProgress as je, Text as Me, Tooltip as Ne, TooltipTrigger as Pe, UploadProgress as Fe, Wt as Ie, Xt as Le, ZIndexLayer as Re, _8 as ze, __toESM as Be, aB as Ve, activityKind as He, adaptEventsOfChild as Ue, addRadiusAxis as We, arrayTooltipSearcher as Ge, avatarInner as Ke, busyProps as I, cB as qe, cardClass as Je, categoryAxisWidth as Ye, clsx as Xe, cn as Ze, codedText as L, configureTasteBrowser as Qe, confirmModal as $e, createSelector as R, cx as et, defaultPolarRadiusAxisProps as tt, errorMessage as z, f1 as nt, fetchTaste as rt, fetchTasteJob as it, firstGrapheme as at, fitLabel as ot, flowGraph as st, flowLabel as ct, fmtSize as lt, g4 as ut, getAxisTypeBasedOnLayout as dt, getBandSizeOfAxis as ft, getClassNameFromUnknown as pt, getColorsCount as mt, getDotSymbol as ht, getFillUrl as gt, getLegendPayloadDot as _t, getPercentValue as vt, getSeriesFillId as yt, getTooltipNameProp as bt, getValueByDataKey as xt, historySpan as St, identity as Ct, importTasteExport as wt, interpolate as Tt, isArrayLike as Et, isCategoricalAxis as Dt, isNullish as Ot, iteratee as kt, jobText as At, joinList as jt, keepPreviousData as Mt, mM as Nt, matchAnimationItems as Pt, matchByIndex as Ft, noop as It, polarToCartesian as B, pv as Lt, queryClient as Rt, r2 as zt, radarRows as Bt, rankDetail as Vt, rankShares as Ht, removeRadiusAxis as Ut, removeTasteSource as Wt, require_jsx_runtime as Gt, require_react as Kt, resolveDefaultProps as qt, selectAngleAxis as Jt, selectAngleAxisRangeWithReversed as Yt, selectChartDataAndAlwaysIgnoreIndexes as Xt, selectChartLayout as Zt, selectPolarViewBox as Qt, selectRadiusAxis as $t, serverLabel as en, serverLabelList as tn, siteMarkUrl as nn, splitFill as rn, startTasteRefresh as an, svgPropertiesAndEvents as on, svgPropertiesNoEvents as V, svgPropertiesNoEventsFromUnknown as sn, t as H, tasteDate as cn, tasteDimensions as ln, tasteHours as un, tasteKey as dn, tasteMetricsSkeleton as fn, tasteRefetchInterval as pn, tasteSkeleton as mn, tasteTime as hn, tone as gn, topScores as _n, uo as vn, useAnimationCallbacks as yn, useAnimationStartSnapshot as bn, useAppDispatch as xn, useAppSelector as U, useBackgroundJob as Sn, useBackwardsCompatibleTheme as Cn, useEffectiveDataKey as wn, useFillPaint as Tn, useGraphicalItemIdentity as En, useGraphicalItemThemeFill as Dn, useIsPanorama as On, useMutation as kn, usePolarChartLayout as An, useQuery as jn, useRechartsTheme as Mn, useSeriesDataLabelColors as Nn, useSeriesLabelThemeResolver as Pn, useThemeFillObject as Fn, useThemedActiveStyles as In, useUnthemedColors as Ln, withFillColor as Rn } from "./peach-app.js";
+import { $542a13ca2fa5b484$export$5b6b19405a83ff9d as e, $7705c033048f6da7$export$353f5b6fc5456de1 as t, $b4f18e3395fe64d7$export$3d96ec278d3efce4 as n, $b4f18e3395fe64d7$export$3e41faf802a29e71 as r, $b4f18e3395fe64d7$export$b2539bed5023c21c as i, $d1116acdf220c2da$export$35a3bebf7ef2d934 as a, ActivePoints as o, ActivityMotion as s, AnimatedItems as c, Button as l, ButtonLink as u, CHART_CARD as d, CHART_COLORS as f, CartesianLabelListContextProvider as p, CategoryTick as m, ChartBackground as h, ChartContainer as g, ChartHead as _, ChartLegend as v, ChartLegendContent as y, ChartTip as b, ChartTooltip as x, ChartTooltipContent as S, DataLabelColorsContextProvider as C, DataLabelThemeContextProvider as w, DefaultZIndexes as T, DeleteIcon as E, Disclosure as D, Dots as ee, E3 as te, EmptyState as ne, EvilBarChart as O, FLOW_LABEL_X as k, FLOW_VIEWBOX as A, FileDropArea as re, FillObjectDefinition as ie, Gg as j, ImageWithFallback as ae, Input as M, LEGACY_AVATAR_IMG as oe, LabelListFromLabelProp as se, Layer as N, LoadingIndicator as ce, MENU_ITEM as le, MENU_ITEM_INTERACTIVE as ue, MENU_POPOVER_SURFACE as de, MenuDialog as fe, Note as P, OV as pe, PolarLabelContextProvider as me, PolarLabelFromLabelProp as he, Progress as ge, RegisterGraphicalItemId as _e, Rf as ve, SEGMENT as ye, SEGMENTED_TRACK as be, STAT_STRIP as xe, SegmentedTabList as Se, Select$1 as Ce, SelectItem$1 as we, SetPolarGraphicalItem as Te, SetPolarLegendPayload as Ee, SetTooltipEntrySettings as De, StatButton as Oe, TASTE_REFRESH_KEY as ke, TASTE_REFRESH_TASK as Ae, TASTE_WINDOWS as je, TaskProgress as Me, Text as Ne, Tooltip as Pe, TooltipTrigger as Fe, UploadProgress as Ie, Wt as Le, Xt as Re, ZIndexLayer as ze, _8 as Be, __toESM as Ve, aB as He, activityKind as Ue, adaptEventsOfChild as We, addRadiusAxis as Ge, arrayTooltipSearcher as Ke, avatarInner as qe, busyProps as F, cB as Je, cardClass as Ye, categoryAxisWidth as Xe, clsx as Ze, cn as Qe, codedText as I, configureTasteBrowser as $e, confirmModal as et, createSelector as L, cx as R, defaultPolarRadiusAxisProps as tt, errorMessage as z, f1 as nt, fetchTaste as rt, fetchTasteJob as it, firstGrapheme as at, fitLabel as ot, flowGraph as st, flowLabel as ct, fmtSize as lt, g4 as ut, getAxisTypeBasedOnLayout as dt, getBandSizeOfAxis as ft, getClassNameFromUnknown as pt, getColorsCount as mt, getDotSymbol as ht, getFillUrl as gt, getLegendPayloadDot as _t, getPercentValue as vt, getSeriesFillId as yt, getTooltipNameProp as bt, getValueByDataKey as xt, historySpan as St, identity as Ct, importTasteExport as wt, interpolate as Tt, isArrayLike as Et, isCategoricalAxis as Dt, isNullish as Ot, iteratee as kt, jobText as At, joinList as jt, keepPreviousData as Mt, mM as Nt, matchAnimationItems as Pt, matchByIndex as Ft, noop as It, polarToCartesian as B, pv as Lt, queryClient as Rt, r2 as zt, radarRows as Bt, rankDetail as Vt, rankShares as Ht, removeRadiusAxis as Ut, removeTasteSource as Wt, require_jsx_runtime as Gt, require_react as Kt, resolveDefaultProps as qt, selectAngleAxis as Jt, selectAngleAxisRangeWithReversed as Yt, selectChartDataAndAlwaysIgnoreIndexes as Xt, selectChartLayout as Zt, selectPolarViewBox as Qt, selectRadiusAxis as $t, serverLabel as en, serverLabelList as tn, siteMarkUrl as nn, splitFill as rn, startTasteRefresh as an, svgPropertiesAndEvents as on, svgPropertiesNoEvents as V, svgPropertiesNoEventsFromUnknown as sn, t as H, tasteDate as cn, tasteDimensions as ln, tasteHours as un, tasteKey as dn, tasteMetricsSkeleton as fn, tasteRefetchInterval as pn, tasteSkeleton as mn, tasteTime as hn, tone as gn, topScores as _n, uo as vn, useAnimationCallbacks as yn, useAnimationStartSnapshot as bn, useAppDispatch as xn, useAppSelector as U, useBackgroundJob as Sn, useBackwardsCompatibleTheme as Cn, useEffectiveDataKey as wn, useFillPaint as Tn, useGraphicalItemIdentity as En, useGraphicalItemThemeFill as Dn, useIsPanorama as On, useMutation as kn, usePolarChartLayout as An, useQuery as jn, useRechartsTheme as Mn, useSeriesDataLabelColors as Nn, useSeriesLabelThemeResolver as Pn, useThemeFillObject as Fn, useThemedActiveStyles as In, useUnthemedColors as Ln, withFillColor as Rn } from "./peach-app.js";
 import { SnapshotStat as zn } from "./peach-app.snapshot-stat-DUcHhH00.js";
 import { ActivityHeat as Bn, BAR_DOMAIN as Vn, ExpandableRanking as Hn, PolarAngleAxis as Un, Polygon as Wn, barLabel as Gn, selectPolarAngleAxisTicks as Kn, selectPolarAxisScale as qn, selectPolarAxisTicks as Jn } from "./peach-app.expandable-ranking-C7fLvC66.js";
 import { Page as Yn } from "./peach-app.page-QAncjzM1.js";
 import { PolarChart as Xn, defaultPolarChartProps as Zn, selectUnfilteredPolarItems as Qn } from "./peach-app.PolarChart-CeCYLBHr.js";
-import { BrowserIcon as $n } from "./peach-app.browser-icon-N9Od-bAf.js";
-var er = R([(e, t) => Kn(e, "angleAxis", t, !1)], (e) => {
+import { BrowserIcon as $n } from "./peach-app.browser-icon-BO5ehGJ_.js";
+var er = L([(e, t) => Kn(e, "angleAxis", t, !1)], (e) => {
 	if (e) return e.map((e) => e.coordinate);
-}), tr = R([(e, t) => Jn(e, "radiusAxis", t, !1)], (e) => {
+}), tr = L([(e, t) => Jn(e, "radiusAxis", t, !1)], (e) => {
 	if (e) return e.map((e) => e.coordinate);
-}), W = /* @__PURE__ */ Be(Kt()), nr = [
+}), W = /* @__PURE__ */ Ve(Kt()), nr = [
 	"gridType",
 	"radialLines",
 	"angleAxisId",
@@ -119,7 +119,7 @@ var lr = (e, t, n, r) => {
 }, dr = (e) => {
 	var t = e.cx, n = e.cy, r = e.radius, i = K({}, V(e));
 	return /*#__PURE__*/ W.createElement("circle", G({}, i, {
-		className: Xe("recharts-polar-grid-concentric-circle", e.className),
+		className: Ze("recharts-polar-grid-concentric-circle", e.className),
 		cx: t,
 		cy: n,
 		r
@@ -127,7 +127,7 @@ var lr = (e, t, n, r) => {
 }, fr = (e) => {
 	var t = e.radius, n = K({}, V(e));
 	return /*#__PURE__*/ W.createElement("path", G({}, n, {
-		className: Xe("recharts-polar-grid-concentric-polygon", e.className),
+		className: Ze("recharts-polar-grid-concentric-polygon", e.className),
 		d: lr(t, e.cx, e.cy, e.polarAngles)
 	}));
 }, pr = (e) => {
@@ -168,7 +168,7 @@ var lr = (e, t, n, r) => {
 		polarRadius: T,
 		zIndex: _
 	}, v);
-	return /*#__PURE__*/ W.createElement(Re, { zIndex: E.zIndex }, /*#__PURE__*/ W.createElement("g", { className: "recharts-polar-grid" }, i.definition != null && /*#__PURE__*/ W.createElement("defs", null, i.definition), /*#__PURE__*/ W.createElement(pr, G({
+	return /*#__PURE__*/ W.createElement(ze, { zIndex: E.zIndex }, /*#__PURE__*/ W.createElement("g", { className: "recharts-polar-grid" }, i.definition != null && /*#__PURE__*/ W.createElement("defs", null, i.definition), /*#__PURE__*/ W.createElement(pr, G({
 		gridType: s,
 		radialLines: c
 	}, E, {
@@ -299,7 +299,7 @@ function jr(e) {
 		var t = e.type, r = Dr(e, br), i = dt(n, "radiusAxis", t);
 		if (i != null) return J(J({}, r), {}, { type: i });
 	}, [e, n]);
-	return (0, W.useEffect)(() => r == null ? It : (t(We(r)), () => {
+	return (0, W.useEffect)(() => r == null ? It : (t(Ge(r)), () => {
 		t(Ut(r));
 	}), [t, r]), null;
 }
@@ -337,7 +337,7 @@ var Mr = (e, t, n, r) => {
 		y2: l.y
 	});
 	return /*#__PURE__*/ W.createElement("line", q({ className: "recharts-polar-radius-axis-line" }, u));
-}, Ir = (e, t, n) => /*#__PURE__*/ W.isValidElement(e) ? /*#__PURE__*/ W.cloneElement(e, t) : typeof e == "function" ? e(t) : /*#__PURE__*/ W.createElement(Me, q({}, t, { className: "recharts-polar-radius-axis-tick-value" }), n), Lr = (e, t) => {
+}, Ir = (e, t, n) => /*#__PURE__*/ W.isValidElement(e) ? /*#__PURE__*/ W.cloneElement(e, t) : typeof e == "function" ? e(t) : /*#__PURE__*/ W.createElement(Ne, q({}, t, { className: "recharts-polar-radius-axis-tick-value" }), n), Lr = (e, t) => {
 	var n = e.angle, r = e.tickFormatter, i = e.stroke, a = e.tick, o = Dr(e, Sr), s = Nr(e.orientation), c = V(o), l = sn(a), u = t.map((t, o) => {
 		var u = Mr(t, e.angle, e.cx, e.cy), d = J(J(J(J({
 			textAnchor: s,
@@ -346,12 +346,12 @@ var Mr = (e, t, n, r) => {
 			stroke: "none",
 			fill: i
 		}, l), {}, { index: o }, u), {}, { payload: t });
-		return /*#__PURE__*/ W.createElement(P, q({
-			className: Xe("recharts-polar-radius-axis-tick", pt(a)),
+		return /*#__PURE__*/ W.createElement(N, q({
+			className: Ze("recharts-polar-radius-axis-tick", pt(a)),
 			key: `tick-${t.coordinate}`
-		}, Ue(e, t, o)), Ir(a, d, r ? r(t.value, o) : t.value));
+		}, We(e, t, o)), Ir(a, d, r ? r(t.value, o) : t.value));
 	});
-	return /*#__PURE__*/ W.createElement(P, { className: "recharts-polar-radius-axis-ticks" }, u);
+	return /*#__PURE__*/ W.createElement(N, { className: "recharts-polar-radius-axis-ticks" }, u);
 }, Rr = (e) => {
 	var t = e.radiusAxisId, n = Cn((e) => e.axis, {
 		stroke: e.stroke,
@@ -361,7 +361,7 @@ var Mr = (e, t, n, r) => {
 	}, Ar), r = U(Qt), i = U((e) => qn(e, "radiusAxis", t)), a = U((e) => Jn(e, "radiusAxis", t, !1));
 	if (r == null || !a || !a.length || i == null) return null;
 	var o = J(J(J({}, e), n), {}, { scale: i }, r), s = o.tick, c = o.axisLine;
-	return /*#__PURE__*/ W.createElement(Re, { zIndex: o.zIndex }, /*#__PURE__*/ W.createElement(P, { className: Xe("recharts-polar-radius-axis", kr, o.className) }, c && Fr(o, a), s && Lr(o, a), /*#__PURE__*/ W.createElement(pe, Pr(o.angle, o.cx, o.cy, a), /*#__PURE__*/ W.createElement(me, { label: o.label }), o.children)));
+	return /*#__PURE__*/ W.createElement(ze, { zIndex: o.zIndex }, /*#__PURE__*/ W.createElement(N, { className: Ze("recharts-polar-radius-axis", kr, o.className) }, c && Fr(o, a), s && Lr(o, a), /*#__PURE__*/ W.createElement(me, Pr(o.angle, o.cx, o.cy, a), /*#__PURE__*/ W.createElement(he, { label: o.label }), o.children)));
 };
 function zr(e) {
 	var t = qt(e, tt);
@@ -437,13 +437,13 @@ function Kr(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-var qr = (e, t) => qn(e, "radiusAxis", t), Jr = R([qr], (e) => {
+var qr = (e, t) => qn(e, "radiusAxis", t), Jr = L([qr], (e) => {
 	if (e != null) return { scale: e };
-}), Yr = R([$t, qr], (e, t) => {
+}), Yr = L([$t, qr], (e, t) => {
 	if (e != null && t != null) return Ur(Ur({}, e), {}, { scale: t });
-}), Xr = (e, t, n, r) => Jn(e, "radiusAxis", t, r), Zr = (e, t, n) => Jt(e, n), Qr = (e, t, n) => qn(e, "angleAxis", n), $r = R([Zr, Qr], (e, t) => {
+}), Xr = (e, t, n, r) => Jn(e, "radiusAxis", t, r), Zr = (e, t, n) => Jt(e, n), Qr = (e, t, n) => qn(e, "angleAxis", n), $r = L([Zr, Qr], (e, t) => {
 	if (e != null && t != null) return Ur(Ur({}, e), {}, { scale: t });
-}), ei = (e, t, n, r) => Jn(e, "angleAxis", n, r), ti = R([
+}), ei = (e, t, n, r) => Jn(e, "angleAxis", n, r), ti = L([
 	Zr,
 	Qr,
 	Qt,
@@ -457,15 +457,15 @@ var qr = (e, t) => qn(e, "radiusAxis", t), Jr = R([qr], (e) => {
 		cy: n.cy,
 		range: r
 	};
-}), ni = (e, t, n, r, i) => i, ri = R([
+}), ni = (e, t, n, r, i) => i, ri = L([
 	Zt,
 	Yr,
 	Xr,
 	$r,
 	ei
-], (e, t, n, r, i) => Dt(e, "radiusAxis") ? ft(t, n, !1) : ft(r, i, !1)), ii = R([Qn, ni], (e, t) => {
+], (e, t, n, r, i) => Dt(e, "radiusAxis") ? ft(t, n, !1) : ft(r, i, !1)), ii = L([Qn, ni], (e, t) => {
 	if (e != null) return e.find((e) => e.type === "radar" && t === e.id)?.dataKey;
-}), ai = R([
+}), ai = L([
 	Jr,
 	ti,
 	Xt,
@@ -598,7 +598,7 @@ var gi = (e, t, n) => {
 			ignoreDataEntryColors: !0
 		}
 	};
-	return /*#__PURE__*/ W.createElement(Ee, { tooltipEntrySettings: l });
+	return /*#__PURE__*/ W.createElement(De, { tooltipEntrySettings: l });
 });
 function vi(e) {
 	var t = e.points, n = e.props, r = n.dot, i = n.dataKey;
@@ -685,7 +685,7 @@ function xi(e) {
 		baseLinePoints: a ? n : void 0,
 		connectNulls: o
 	}));
-	return /*#__PURE__*/ W.createElement(P, { className: "recharts-radar-polygon" }, u, /*#__PURE__*/ W.createElement(vi, {
+	return /*#__PURE__*/ W.createElement(N, { className: "recharts-radar-polygon" }, u, /*#__PURE__*/ W.createElement(vi, {
 		props: r,
 		points: t
 	}));
@@ -723,7 +723,7 @@ function Ci(e) {
 			baseLinePoints: r,
 			props: t
 		});
-	}), /*#__PURE__*/ W.createElement(oe, { label: t.label }), t.children);
+	}), /*#__PURE__*/ W.createElement(se, { label: t.label }), t.children);
 }
 function wi(e) {
 	var t = (0, W.useRef)(void 0), n = (0, W.useRef)(void 0);
@@ -752,8 +752,8 @@ var Ti = {
 function Ei(e) {
 	var t = e.hide, n = e.className, r = e.points;
 	if (t) return null;
-	var i = Xe("recharts-radar", n);
-	return /*#__PURE__*/ W.createElement(Re, { zIndex: e.zIndex }, /*#__PURE__*/ W.createElement(P, { className: i }, e.fillObject != null && /*#__PURE__*/ W.createElement("defs", null, /*#__PURE__*/ W.createElement(j, {
+	var i = Ze("recharts-radar", n);
+	return /*#__PURE__*/ W.createElement(ze, { zIndex: e.zIndex }, /*#__PURE__*/ W.createElement(N, { className: i }, e.fillObject != null && /*#__PURE__*/ W.createElement("defs", null, /*#__PURE__*/ W.createElement(ie, {
 		id: yt(e.id),
 		fillObject: e.fillObject,
 		color: e.fill
@@ -789,10 +789,10 @@ function Oi(e) {
 		strokeWidth: i.strokeWidth ?? d?.strokeWidth,
 		strokeDasharray: i.strokeDasharray ?? (Array.isArray(f) ? f.join(",") : f)
 	}), g = qt(h, Ti), _ = i.fill ?? (a == null ? g.fill : hi(g.stroke, d?.fill)), v = Nn(hi(g.stroke, g.fill));
-	return /*#__PURE__*/ W.createElement(ge, {
+	return /*#__PURE__*/ W.createElement(_e, {
 		id: g.id,
 		type: "radar"
-	}, (e) => /*#__PURE__*/ W.createElement(W.Fragment, null, /*#__PURE__*/ W.createElement(we, {
+	}, (e) => /*#__PURE__*/ W.createElement(W.Fragment, null, /*#__PURE__*/ W.createElement(Te, {
 		type: "radar",
 		id: e,
 		data: void 0,
@@ -800,7 +800,7 @@ function Oi(e) {
 		hide: g.hide,
 		angleAxisId: g.angleAxisId,
 		radiusAxisId: g.radiusAxisId
-	}), /*#__PURE__*/ W.createElement(Te, { legendPayload: gi(g, _, l) }), /*#__PURE__*/ W.createElement(_i, {
+	}), /*#__PURE__*/ W.createElement(Ee, { legendPayload: gi(g, _, l) }), /*#__PURE__*/ W.createElement(_i, {
 		dataKey: g.dataKey,
 		stroke: g.stroke,
 		strokeWidth: g.strokeWidth,
@@ -872,7 +872,7 @@ var Pi = ["axis"], Fi = Ai(Ai({}, Zn), {}, {
 		chartName: "RadarChart",
 		defaultTooltipEventType: "axis",
 		validateTooltipEventTypes: Pi,
-		tooltipPayloadSearcher: Ge,
+		tooltipPayloadSearcher: Ke,
 		categoricalChartProps: n,
 		ref: t
 	});
@@ -930,7 +930,7 @@ var Pi = ["axis"], Fi = Ai(Ai({}, Zn), {}, {
 }));
 Ri.displayName = "DefaultDot";
 var zi = W.memo(({ cx: e, cy: t, dotId: n, fillOpacity: r, gradientUrl: i, className: a, maskId: o }) => /* @__PURE__ */ (0, X.jsxs)("g", {
-	className: Ze(a, "text-background"),
+	className: Qe(a, "text-background"),
 	mask: o ? `url(#${o})` : void 0,
 	children: [
 		/* @__PURE__ */ (0, X.jsx)("defs", { children: /* @__PURE__ */ (0, X.jsx)("clipPath", {
@@ -968,7 +968,7 @@ var zi = W.memo(({ cx: e, cy: t, dotId: n, fillOpacity: r, gradientUrl: i, class
 }));
 zi.displayName = "PrimaryBorderDot";
 var Bi = W.memo(({ cx: e, cy: t, dotId: n, fillOpacity: r, gradientUrl: i, className: a, maskId: o }) => /* @__PURE__ */ (0, X.jsxs)("g", {
-	className: Ze(a, "text-background"),
+	className: Qe(a, "text-background"),
 	mask: o ? `url(#${o})` : void 0,
 	children: [
 		/* @__PURE__ */ (0, X.jsx)("defs", { children: /* @__PURE__ */ (0, X.jsx)("clipPath", {
@@ -1023,7 +1023,7 @@ function Z({ config: e, data: t, children: n, className: r, chartProps: i, backg
 		children: /* @__PURE__ */ (0, X.jsxs)(g, {
 			className: r,
 			config: e,
-			children: [/* @__PURE__ */ (0, X.jsx)(se, { isLoading: c }), /* @__PURE__ */ (0, X.jsxs)(Ii, {
+			children: [/* @__PURE__ */ (0, X.jsx)(ce, { isLoading: c }), /* @__PURE__ */ (0, X.jsxs)(Ii, {
 				id: u,
 				data: c ? p : t,
 				...i,
@@ -1271,7 +1271,7 @@ Z.Radar = function({ dataKey: e, variant: t = "filled", fillOpacity: n = Hi, isG
 // src/react/taste/charts.tsx
 function aa(e) {
 	let { x: t = 0, cx: n, textAnchor: r, payload: i, ...a } = e, o = String(i?.value ?? ""), s = typeof n == "number" ? n * 2 : 0, c = s ? r === "start" ? s - t : r === "end" ? t : 2 * Math.min(t, s - t) : 56;
-	return /* @__PURE__ */ (0, X.jsxs)("g", { children: [/* @__PURE__ */ (0, X.jsx)("title", { children: o }), /* @__PURE__ */ (0, X.jsx)(Me, {
+	return /* @__PURE__ */ (0, X.jsxs)("g", { children: [/* @__PURE__ */ (0, X.jsx)("title", { children: o }), /* @__PURE__ */ (0, X.jsx)(Ne, {
 		...a,
 		x: t,
 		textAnchor: r,
@@ -1368,7 +1368,7 @@ function ma({ rows: e, label: t }) {
 					dataKey: "name",
 					interval: 0,
 					tick: /* @__PURE__ */ (0, X.jsx)(m, { along: "y" }),
-					width: Ye(n.map((e) => e.name))
+					width: Xe(n.map((e) => e.name))
 				}),
 				/* @__PURE__ */ (0, X.jsx)(O.XAxis, {
 					hide: !0,
@@ -1433,7 +1433,7 @@ function ha({ flows: e }) {
 						}),
 						fillOpacity: 0,
 						strokeOpacity: a(e, e.label) ? .55 : .08,
-						className: et("outline-none transition-opacity", oa[e.color]),
+						className: R("outline-none transition-opacity", oa[e.color]),
 						onPointerEnter: () => n({
 							value: e.value,
 							label: e.label,
@@ -1494,16 +1494,21 @@ function ha({ flows: e }) {
 	});
 }
 // src/react/taste/browser-sources.tsx
-var ga = "flex min-w-0 items-center gap-3 rounded-xl bg-background-primary-default p-3";
+var ga = Ye({
+	variant: "raised",
+	radius: "tile",
+	padding: "tile",
+	className: "flex items-center gap-3"
+});
 function _a({ browsers: e, sources: t, range: n, children: r }) {
 	let [i, a] = (0, W.useState)(!1), [o, s] = (0, W.useState)(""), [c, u] = (0, W.useState)(""), d = kn({
-		mutationFn: (e) => Qe(e, n),
+		mutationFn: (e) => $e(e, n),
 		onSuccess: (e) => {
 			Rt.setQueryData(dn(n), e.dashboard), a(!1), s(""), u("");
 		}
 	});
 	return /* @__PURE__ */ (0, X.jsxs)("section", {
-		className: `${Je()} flex flex-col gap-4`,
+		className: Ye({ className: "flex flex-col gap-4" }),
 		"aria-label": H("manage:tasteSources.dataSources"),
 		children: [
 			/* @__PURE__ */ (0, X.jsxs)("div", {
@@ -1518,7 +1523,7 @@ function _a({ browsers: e, sources: t, range: n, children: r }) {
 					children: H("manage:tasteSources.addBrowser")
 				})]
 			}),
-			d.error ? /* @__PURE__ */ (0, X.jsx)(F, {
+			d.error ? /* @__PURE__ */ (0, X.jsx)(P, {
 				tone: "error",
 				children: z(d.error)
 			}) : null,
@@ -1532,7 +1537,7 @@ function _a({ browsers: e, sources: t, range: n, children: r }) {
 					});
 				},
 				children: [
-					/* @__PURE__ */ (0, X.jsx)(N, {
+					/* @__PURE__ */ (0, X.jsx)(M, {
 						label: H("manage:tasteSources.browserName"),
 						value: o,
 						onChange: s,
@@ -1540,7 +1545,7 @@ function _a({ browsers: e, sources: t, range: n, children: r }) {
 						isRequired: !0,
 						isDisabled: d.isPending
 					}),
-					/* @__PURE__ */ (0, X.jsx)(N, {
+					/* @__PURE__ */ (0, X.jsx)(M, {
 						label: H("manage:tasteSources.profilePath"),
 						value: c,
 						onChange: u,
@@ -1562,7 +1567,7 @@ function _a({ browsers: e, sources: t, range: n, children: r }) {
 							type: "submit",
 							variant: "secondary",
 							disabled: !o.trim() || !c.trim(),
-							...I(d.isPending),
+							...F(d.isPending),
 							children: H("manage:shared.add")
 						})]
 					})
@@ -1610,12 +1615,12 @@ function _a({ browsers: e, sources: t, range: n, children: r }) {
 								children: [/* @__PURE__ */ (0, X.jsx)(l, {
 									variant: "secondary",
 									size: "small",
-									...I(d.isPending),
+									...F(d.isPending),
 									iconOnly: !0,
-									leadingIcon: e.enabled ? fe : M,
+									leadingIcon: e.enabled ? pe : j,
 									"aria-label": `${e.enabled ? H("manage:tasteSources.stopReading") : H("manage:customSources.enable")} ${e.name}`,
 									onClick: () => {
-										e.enabled ? $e({
+										e.enabled ? et({
 											title: H("manage:tasteSources.stopReadingTitle", { browser: e.name }),
 											body: H("manage:tasteSources.stopReadingBody"),
 											confirmLabel: H("manage:tasteSources.stopReading"),
@@ -1633,10 +1638,10 @@ function _a({ browsers: e, sources: t, range: n, children: r }) {
 									size: "small",
 									iconOnly: !0,
 									leadingIcon: E,
-									...I(d.isPending),
+									...F(d.isPending),
 									"aria-label": H("manage:tasteSources.deleteBrowserTitle", { browser: e.name }),
 									onClick: () => {
-										$e({
+										et({
 											title: H("manage:tasteSources.deleteBrowserTitle", { browser: e.name }),
 											body: H("manage:tasteSources.deleteBrowserBody"),
 											confirmLabel: H("manage:tasteSources.deleteBrowser"),
@@ -1658,7 +1663,11 @@ function _a({ browsers: e, sources: t, range: n, children: r }) {
 	});
 }
 // src/react/taste/taste-page.tsx
-var va = 10, ya = et(ce, le, "text-body-2-medium"), ba = `${Je()} flex flex-col gap-4`, xa = "rounded-xl bg-background-primary-default p-3", Sa = H("manage:taste.readHistoryTooltip"), Ca = H("manage:taste.noSourceHint"), wa = H("manage:taste.noLeadHint"), Ta = H("manage:taste.noCategoryHint"), Ea = H("manage:taste.gapHint"), Da = H("manage:taste.noBrowserTagHint"), Oa = H("manage:taste.noBrowserCreatorHint"), ka = H("manage:taste.noDomainHint"), Aa = H("manage:taste.noPeachTagHint"), ja = H("manage:taste.noPeachCreatorHint"), Ma = H("manage:taste.noPeachActressHint"), Na = H("manage:taste.guideLocal"), Pa = H("manage:taste.guideRemote"), Fa = H("manage:taste.guideRefresh"), Ia = H("manage:taste.removeSourceBody"), La = "peach-taste-guide-dismissed", Ra = "\0", za = (e, t) => {
+var va = 10, ya = R(le, ue, "text-body-2-medium"), ba = Ye({ className: "flex flex-col gap-4" }), xa = Ye({
+	variant: "raised",
+	radius: "tile",
+	padding: "tile"
+}), Sa = H("manage:taste.readHistoryTooltip"), Ca = H("manage:taste.noSourceHint"), wa = H("manage:taste.noLeadHint"), Ta = H("manage:taste.noCategoryHint"), Ea = H("manage:taste.gapHint"), Da = H("manage:taste.noBrowserTagHint"), Oa = H("manage:taste.noBrowserCreatorHint"), ka = H("manage:taste.noDomainHint"), Aa = H("manage:taste.noPeachTagHint"), ja = H("manage:taste.noPeachCreatorHint"), Ma = H("manage:taste.noPeachActressHint"), Na = H("manage:taste.guideLocal"), Pa = H("manage:taste.guideRemote"), Fa = H("manage:taste.guideRefresh"), Ia = H("manage:taste.removeSourceBody"), La = "peach-taste-guide-dismissed", Ra = "\0", za = (e, t) => {
 	let [n = "", r = ""] = e.split(Ra);
 	return /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [
 		n,
@@ -1681,7 +1690,7 @@ function Q({ icon: e, term: t, figure: n, detail: r, accent: i, onOpen: a }) {
 		accent: i,
 		meta: r
 	});
-	return a ? /* @__PURE__ */ (0, X.jsx)(De, {
+	return a ? /* @__PURE__ */ (0, X.jsx)(Oe, {
 		onPress: a,
 		children: o
 	}) : o;
@@ -1702,7 +1711,7 @@ function Ua(e) {
 function Wa({ name: e, domain: t }) {
 	return /* @__PURE__ */ (0, X.jsxs)("span", {
 		className: "relative inline-grid size-8 shrink-0 place-items-center overflow-hidden rounded-lg bg-background-tertiary-default text-caption-1-medium text-text-secondary",
-		children: [at(e).toUpperCase(), /* @__PURE__ */ (0, X.jsx)(ie, {
+		children: [at(e).toUpperCase(), /* @__PURE__ */ (0, X.jsx)(ae, {
 			src: nn({ domain: t }),
 			alt: "",
 			loading: "lazy",
@@ -1714,7 +1723,7 @@ function Wa({ name: e, domain: t }) {
 }
 function Ga({ html: e }) {
 	return /* @__PURE__ */ (0, X.jsx)("span", {
-		className: `relative inline-grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-media-placeholder text-caption-1-medium text-text-secondary ${ae}`,
+		className: R("relative inline-grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-media-placeholder text-caption-1-medium text-text-secondary", oe),
 		dangerouslySetInnerHTML: { __html: e }
 	});
 }
@@ -1755,7 +1764,7 @@ function Ka({ rows: e, kind: t, visual: n, empty: r, onSignal: i }) {
 					name: e.name,
 					domain: s
 				}) : null,
-				n !== "none" && n !== "domain" && (e.entity_id || e.has_avatar || !s) ? /* @__PURE__ */ (0, X.jsx)(Ga, { html: Ke(e.name, e.entity_id ? {
+				n !== "none" && n !== "domain" && (e.entity_id || e.has_avatar || !s) ? /* @__PURE__ */ (0, X.jsx)(Ga, { html: qe(e.name, e.entity_id ? {
 					id: e.entity_id,
 					has_image: !!e.has_image,
 					image_version: e.image_version,
@@ -1782,7 +1791,7 @@ function Ka({ rows: e, kind: t, visual: n, empty: r, onSignal: i }) {
 				children: o ? /* @__PURE__ */ (0, X.jsx)("button", {
 					type: "button",
 					onClick: () => i(t, e.name),
-					className: `${l} cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring`,
+					className: R(l, "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"),
 					children: c
 				}) : /* @__PURE__ */ (0, X.jsx)("div", {
 					className: l,
@@ -1797,15 +1806,15 @@ function qa({ label: e, panels: t, onSignal: a, id: o, selected: s, onSelect: c 
 		id: o,
 		selectedKey: s,
 		onSelectionChange: c ? (e) => c(String(e)) : void 0,
-		className: et(Je({ padding: "none" }), "flex flex-col", o && Ha),
+		className: R(Ye({ padding: "none" }), "flex flex-col", o && Ha),
 		children: [/* @__PURE__ */ (0, X.jsx)("div", {
 			className: "px-4 pt-3",
-			children: /* @__PURE__ */ (0, X.jsx)(xe, {
+			children: /* @__PURE__ */ (0, X.jsx)(Se, {
 				"aria-label": e,
-				className: ye,
+				className: be,
 				children: t.map((e) => /* @__PURE__ */ (0, X.jsx)(r, {
 					id: e.id,
-					className: ve,
+					className: ye,
 					children: e.name
 				}, e.id))
 			})
@@ -1824,13 +1833,13 @@ function Ja({ data: e, onSignal: n, navigate: r }) {
 	if (!i?.headline) return null;
 	let a = i.confidence || {}, o = [...(i.explore || []).map((e) => ({
 		key: `tag:${e.tag}`,
-		title: L(e, "title"),
-		detail: L(e, "detail"),
+		title: I(e, "title"),
+		detail: I(e, "detail"),
 		act: () => n("tag", e.tag)
 	})), ...(i.next_steps || []).map((e) => ({
 		key: `route:${e.route}`,
-		title: L(e, "title"),
-		detail: L(e, "detail"),
+		title: I(e, "title"),
+		detail: I(e, "detail"),
 		act: () => r(e.route)
 	}))];
 	return /* @__PURE__ */ (0, X.jsxs)("section", {
@@ -1846,16 +1855,16 @@ function Ja({ data: e, onSignal: n, navigate: r }) {
 					}),
 					/* @__PURE__ */ (0, X.jsx)("p", {
 						className: "max-w-prose text-title-2-regular wrap-anywhere text-text-primary",
-						children: L(i, "headline")
+						children: I(i, "headline")
 					}),
 					/* @__PURE__ */ (0, X.jsxs)("p", {
 						className: "flex flex-wrap items-center gap-2 text-body-2-regular text-text-secondary",
 						children: [/* @__PURE__ */ (0, X.jsx)("i", {
 							"aria-hidden": !0,
-							className: `size-2 shrink-0 rounded-full ${a.level === "high" ? "bg-status-lime-text" : a.level === "medium" ? "bg-status-yellow-text" : "bg-text-tertiary"}`
+							className: R("size-2 shrink-0 rounded-full", a.level === "high" ? "bg-status-lime-text" : a.level === "medium" ? "bg-status-yellow-text" : "bg-text-tertiary")
 						}), /* @__PURE__ */ (0, X.jsx)("span", {
 							className: "min-w-0 wrap-anywhere",
-							children: L(a, "label") || H("manage:taste.stillLearning")
+							children: I(a, "label") || H("manage:taste.stillLearning")
 						})]
 					})
 				]
@@ -1863,13 +1872,13 @@ function Ja({ data: e, onSignal: n, navigate: r }) {
 			i.points?.length ? /* @__PURE__ */ (0, X.jsx)("div", {
 				className: "inline-grid w-full gap-3 sm:grid-cols-2",
 				children: i.points.map((e) => /* @__PURE__ */ (0, X.jsxs)("div", {
-					className: `flex min-w-0 flex-col gap-1 ${xa}`,
+					className: R(xa, "flex flex-col gap-1"),
 					children: [/* @__PURE__ */ (0, X.jsx)("span", {
 						className: "text-caption-1-regular text-text-secondary",
-						children: L(e, "label")
+						children: I(e, "label")
 					}), e.items?.length ? /* @__PURE__ */ (0, X.jsx)("ul", {
 						className: "flex flex-wrap gap-1.5",
-						"aria-label": L(e, "label"),
+						"aria-label": I(e, "label"),
 						children: e.items.map((e) => /* @__PURE__ */ (0, X.jsx)("li", {
 							className: "min-w-0",
 							children: /* @__PURE__ */ (0, X.jsxs)(t, {
@@ -1888,7 +1897,7 @@ function Ja({ data: e, onSignal: n, navigate: r }) {
 						}, e.name))
 					}) : /* @__PURE__ */ (0, X.jsx)("span", {
 						className: "text-body-2-regular break-words text-text-primary",
-						children: L(e, "text")
+						children: I(e, "text")
 					})]
 				}, e.label))
 			}) : null,
@@ -1897,7 +1906,7 @@ function Ja({ data: e, onSignal: n, navigate: r }) {
 				children: o.map((e) => /* @__PURE__ */ (0, X.jsxs)("button", {
 					type: "button",
 					onClick: e.act,
-					className: `flex w-full min-w-0 cursor-pointer items-center gap-3 ${xa} text-left outline-none hover:bg-background-primary-hover focus-visible:ring-2 focus-visible:ring-border-focus-ring`,
+					className: R(xa, "flex w-full cursor-pointer items-center gap-3 text-left outline-none hover:bg-background-primary-hover focus-visible:ring-2 focus-visible:ring-border-focus-ring"),
 					children: [/* @__PURE__ */ (0, X.jsxs)("span", {
 						className: "flex min-w-0 grow flex-col gap-1",
 						children: [/* @__PURE__ */ (0, X.jsx)("b", {
@@ -1957,7 +1966,7 @@ function Ya({ onboarding: e, done: t }) {
 						target: "_blank",
 						rel: "noopener noreferrer",
 						className: "text-text-primary underline-offset-4 hover:underline",
-						children: ["Google Takeout", /* @__PURE__ */ (0, X.jsx)(Ie, {
+						children: ["Google Takeout", /* @__PURE__ */ (0, X.jsx)(Le, {
 							"aria-hidden": !0,
 							className: "size-(--icon-inline) shrink-0"
 						})]
@@ -1966,7 +1975,7 @@ function Ya({ onboarding: e, done: t }) {
 						target: "_blank",
 						rel: "noopener noreferrer",
 						className: "text-text-primary underline-offset-4 hover:underline",
-						children: ["browserexport", /* @__PURE__ */ (0, X.jsx)(Ie, {
+						children: ["browserexport", /* @__PURE__ */ (0, X.jsx)(Le, {
 							"aria-hidden": !0,
 							className: "size-(--icon-inline) shrink-0"
 						})]
@@ -2004,13 +2013,13 @@ function Xa({ busy: t, onRefresh: n, onImport: r, onImportBookmarks: i }) {
 		"data-button-group": !0,
 		"data-split-button": !0,
 		"data-variant": "primary",
-		children: [/* @__PURE__ */ (0, X.jsxs)(Pe, { children: [/* @__PURE__ */ (0, X.jsx)(a, { children: /* @__PURE__ */ (0, X.jsx)(l, {
+		children: [/* @__PURE__ */ (0, X.jsxs)(Fe, { children: [/* @__PURE__ */ (0, X.jsx)(a, { children: /* @__PURE__ */ (0, X.jsx)(l, {
 			size: "small",
 			leadingIcon: te,
 			onClick: n,
-			...I(t),
+			...F(t),
 			children: H("manage:taste.readBrowserHistory")
-		}) }), /* @__PURE__ */ (0, X.jsx)(Ne, {
+		}) }), /* @__PURE__ */ (0, X.jsx)(Pe, {
 			size: "md",
 			children: Sa
 		})] }), /* @__PURE__ */ (0, X.jsx)(l, {
@@ -2021,7 +2030,7 @@ function Xa({ busy: t, onRefresh: n, onImport: r, onImportBookmarks: i }) {
 			"aria-label": H("manage:taste.moreHistoryOptions"),
 			"aria-haspopup": "dialog",
 			"aria-expanded": s,
-			...I(t),
+			...F(t),
 			onClick: () => {
 				t || c(!0);
 			}
@@ -2032,8 +2041,8 @@ function Xa({ busy: t, onRefresh: n, onImport: r, onImportBookmarks: i }) {
 		onOpenChange: c,
 		placement: "bottom end",
 		offset: 4,
-		className: ue,
-		children: /* @__PURE__ */ (0, X.jsxs)(de, {
+		className: de,
+		children: /* @__PURE__ */ (0, X.jsxs)(fe, {
 			"aria-label": H("manage:taste.moreHistoryOptions"),
 			className: "flex w-52 flex-col gap-1 outline-none",
 			children: [
@@ -2050,7 +2059,7 @@ function Xa({ busy: t, onRefresh: n, onImport: r, onImportBookmarks: i }) {
 					type: "button",
 					className: ya,
 					onClick: () => u(r),
-					children: [/* @__PURE__ */ (0, X.jsx)(_e, {
+					children: [/* @__PURE__ */ (0, X.jsx)(ve, {
 						"aria-hidden": !0,
 						className: "size-4 shrink-0"
 					}), H("manage:taste.importHistoryFile")]
@@ -2081,7 +2090,7 @@ function Za({ sources: e, browsers: t, window: n, toast: r, emptyActions: i }) {
 		range: n,
 		children: [a.error ? /* @__PURE__ */ (0, X.jsx)("div", {
 			className: "sm:col-span-2",
-			children: /* @__PURE__ */ (0, X.jsx)(F, {
+			children: /* @__PURE__ */ (0, X.jsx)(P, {
 				tone: "error",
 				children: z(a.error)
 			})
@@ -2091,10 +2100,10 @@ function Za({ sources: e, browsers: t, window: n, toast: r, emptyActions: i }) {
 			children: [
 				/* @__PURE__ */ (0, X.jsx)("span", {
 					className: "inline-grid size-8 shrink-0 place-items-center rounded-lg text-text-secondary",
-					children: e.browser === "browserexport" ? /* @__PURE__ */ (0, X.jsx)(_e, {
+					children: e.browser === "browserexport" ? /* @__PURE__ */ (0, X.jsx)(ve, {
 						"aria-hidden": !0,
 						className: "size-4"
-					}) : /* @__PURE__ */ (0, X.jsx)(ze, {
+					}) : /* @__PURE__ */ (0, X.jsx)(Be, {
 						"aria-hidden": !0,
 						className: "size-4"
 					})
@@ -2119,9 +2128,9 @@ function Za({ sources: e, browsers: t, window: n, toast: r, emptyActions: i }) {
 					className: "shrink-0",
 					iconOnly: !0,
 					leadingIcon: E,
-					...I(a.isPending),
+					...F(a.isPending),
 					onClick: () => {
-						a.isPending || $e({
+						a.isPending || et({
 							title: H("manage:taste.removeSource"),
 							body: Ia,
 							confirmLabel: H("manage:taste.removeSource"),
@@ -2133,7 +2142,7 @@ function Za({ sources: e, browsers: t, window: n, toast: r, emptyActions: i }) {
 			]
 		}, e.source_key)) }) : t.length ? null : /* @__PURE__ */ (0, X.jsx)(ne, {
 			size: "compact",
-			icon: ze,
+			icon: Be,
 			title: H("manage:taste.noSourcesTitle"),
 			actions: i,
 			children: Ca
@@ -2147,10 +2156,10 @@ function Qa(e) {
 		placeholderData: Mt,
 		refetchInterval: pn
 	}), { job: b, running: x, outcome: S, start: C } = Sn({
-		queryKey: Oe,
+		queryKey: ke,
 		queryFn: ({ signal: e }) => it(e),
 		start: () => an(d),
-		taskKey: ke,
+		taskKey: Ae,
 		onFinish: (e) => {
 			e.status !== "failed" && (Rt.invalidateQueries({ queryKey: ["taste"] }), o(e.warnings?.length ? H("manage:taste.partialHistory") : H("manage:taste.analysisUpdated")));
 		}
@@ -2177,21 +2186,21 @@ function Qa(e) {
 		"aria-label": H("shell:spinner.loading"),
 		dangerouslySetInnerHTML: { __html: mn() }
 	});
-	if (!k) return /* @__PURE__ */ (0, X.jsx)(Yn, { children: /* @__PURE__ */ (0, X.jsx)(F, {
+	if (!k) return /* @__PURE__ */ (0, X.jsx)(Yn, { children: /* @__PURE__ */ (0, X.jsx)(P, {
 		tone: "error",
 		title: H("manage:taste.loadFailedTitle"),
 		children: y.error ? z(y.error) : H("manage:taste.loadFailedBody")
 	}) });
-	let A = k.summary || {}, j = k.coverage || {}, M = k.rankings || {}, ie = k.storage || {}, N = ln(M.browser_categories || []), ae = Bt(N).length > 0, oe = k.gaps || [], P = j.tagged || 0, se = j.identified || 0, ce = C.error ? z(C.error) : D.error ? z(D.error) : w.error ? z(w.error) : S?.status === "failed" ? At(S, "error") || H("manage:taste.readNotFound") : "", le = /* @__PURE__ */ (0, X.jsxs)("div", {
+	let A = k.summary || {}, ie = k.coverage || {}, j = k.rankings || {}, ae = k.storage || {}, M = ln(j.browser_categories || []), oe = Bt(M).length > 0, se = k.gaps || [], N = ie.tagged || 0, ce = ie.identified || 0, le = C.error ? z(C.error) : D.error ? z(D.error) : w.error ? z(w.error) : S?.status === "failed" ? At(S, "error") || H("manage:taste.readNotFound") : "", ue = /* @__PURE__ */ (0, X.jsxs)("div", {
 		className: "flex flex-wrap justify-center gap-2",
 		children: [/* @__PURE__ */ (0, X.jsx)(l, {
 			variant: "secondary",
-			...I(x || C.isPending || D.isPending),
+			...F(x || C.isPending || D.isPending),
 			onClick: O,
 			children: H("manage:taste.readBrowserHistory")
 		}), /* @__PURE__ */ (0, X.jsx)(l, {
 			variant: "secondary",
-			...I(D.isPending),
+			...F(D.isPending),
 			onClick: () => _.current?.click(),
 			children: H("manage:taste.importHistoryFile")
 		})]
@@ -2202,7 +2211,7 @@ function Qa(e) {
 			variant: "secondary",
 			href: "/",
 			children: H("manage:shared.browseCollection")
-		}) : le : /* @__PURE__ */ (0, X.jsx)(l, {
+		}) : ue : /* @__PURE__ */ (0, X.jsx)(l, {
 			size: "small",
 			variant: "secondary",
 			onClick: () => f("all"),
@@ -2216,27 +2225,27 @@ function Qa(e) {
 				children: [
 					/* @__PURE__ */ (0, X.jsxs)("div", {
 						className: "flex flex-wrap items-center justify-between gap-3",
-						children: [/* @__PURE__ */ (0, X.jsxs)(xe, {
+						children: [/* @__PURE__ */ (0, X.jsxs)(Se, {
 							"aria-label": H("manage:taste.evidenceLabel"),
-							className: ye,
+							className: be,
 							children: [/* @__PURE__ */ (0, X.jsx)(r, {
 								id: "peach",
-								className: ve,
+								className: ye,
 								children: H("manage:taste.peachActivity")
 							}), /* @__PURE__ */ (0, X.jsx)(r, {
 								id: "browser",
-								className: ve,
+								className: ye,
 								children: H("manage:taste.browserHistory")
 							})]
 						}), /* @__PURE__ */ (0, X.jsxs)("div", {
 							className: "flex flex-wrap items-center gap-2",
-							children: [/* @__PURE__ */ (0, X.jsx)(Se, {
+							children: [/* @__PURE__ */ (0, X.jsx)(Ce, {
 								"aria-label": H("manage:taste.rangeLabel"),
 								selectedKey: d,
 								onSelectionChange: (e) => {
 									e !== null && f(String(e));
 								},
-								children: Ae.map(([e, t]) => /* @__PURE__ */ (0, X.jsx)(Ce, {
+								children: je.map(([e, t]) => /* @__PURE__ */ (0, X.jsx)(we, {
 									id: e,
 									children: t
 								}, e))
@@ -2281,18 +2290,18 @@ function Qa(e) {
 						"aria-live": "polite",
 						className: "flex flex-col gap-3 empty:hidden",
 						children: [
-							x ? /* @__PURE__ */ (0, X.jsx)(je, {
-								kind: He("taste-refresh"),
+							x ? /* @__PURE__ */ (0, X.jsx)(Me, {
+								kind: Ue("taste-refresh"),
 								label: At(b, "message") || H("manage:taste.refreshing"),
 								value: b?.checked,
 								total: b?.total
 							}) : null,
-							D.isPending && (T?.sent ? /* @__PURE__ */ (0, X.jsx)(je, {
+							D.isPending && (T?.sent ? /* @__PURE__ */ (0, X.jsx)(Me, {
 								kind: "gather",
 								label: H("manage:taste.importing")
 							}) : /* @__PURE__ */ (0, X.jsx)("div", {
 								className: "rounded-2lg bg-background-tertiary-default px-4 py-3",
-								children: /* @__PURE__ */ (0, X.jsx)(Fe, {
+								children: /* @__PURE__ */ (0, X.jsx)(Ie, {
 									reading: T,
 									label: /* @__PURE__ */ (0, X.jsxs)("span", {
 										className: "inline-flex items-center gap-2",
@@ -2300,12 +2309,12 @@ function Qa(e) {
 									})
 								})
 							})),
-							!y.isPlaceholderData && k.stale && k.error ? /* @__PURE__ */ (0, X.jsx)(F, {
+							!y.isPlaceholderData && k.stale && k.error ? /* @__PURE__ */ (0, X.jsx)(P, {
 								tone: "error",
 								action: /* @__PURE__ */ (0, X.jsx)(l, {
 									variant: "secondary",
 									size: "small",
-									...I(w.isPending),
+									...F(w.isPending),
 									onClick: () => w.mutate(d),
 									children: H("manage:shared.retryNow")
 								}),
@@ -2313,15 +2322,15 @@ function Qa(e) {
 									time: hn(k.computed_at),
 									error: en(k.message_code ?? "", k.error, k.message_params)
 								})
-							}) : !y.isPlaceholderData && k.stale ? /* @__PURE__ */ (0, X.jsx)(je, {
-								kind: He("taste-refresh"),
+							}) : !y.isPlaceholderData && k.stale ? /* @__PURE__ */ (0, X.jsx)(Me, {
+								kind: Ue("taste-refresh"),
 								label: H("manage:taste.updatingStale", { time: hn(k.computed_at) })
 							}) : null,
-							ce ? /* @__PURE__ */ (0, X.jsx)(F, {
+							le ? /* @__PURE__ */ (0, X.jsx)(P, {
 								tone: "error",
-								children: ce
+								children: le
 							}) : null,
-							S?.warnings?.length ? /* @__PURE__ */ (0, X.jsx)(F, {
+							S?.warnings?.length ? /* @__PURE__ */ (0, X.jsx)(P, {
 								tone: "warning",
 								children: tn(S.warnings, S.warning_codes, S.warning_params).join(H("shell:format.semicolonSeparator"))
 							}) : null
@@ -2333,7 +2342,7 @@ function Qa(e) {
 							role: "status",
 							"aria-label": H("shell:spinner.loading"),
 							"aria-busy": "true",
-							className: be,
+							className: xe,
 							dangerouslySetInnerHTML: { __html: fn(p === "peach" ? "peach" : "browser") }
 						})
 					}) : /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [/* @__PURE__ */ (0, X.jsxs)(n, {
@@ -2341,7 +2350,7 @@ function Qa(e) {
 						className: "flex flex-col gap-5",
 						children: [
 							/* @__PURE__ */ (0, X.jsxs)("div", {
-								className: be,
+								className: xe,
 								children: [
 									/* @__PURE__ */ (0, X.jsx)(Q, {
 										accent: 0,
@@ -2355,16 +2364,16 @@ function Qa(e) {
 										accent: 1,
 										icon: Nt,
 										term: H("manage:tasteSkeleton.tasteDimensions"),
-										figure: N.length.toLocaleString(),
-										detail: Ua(N) || H("manage:taste.noTopDimension"),
+										figure: M.length.toLocaleString(),
+										detail: Ua(M) || H("manage:taste.noTopDimension"),
 										onOpen: () => $("taste-browser-profile")
 									}),
 									/* @__PURE__ */ (0, X.jsx)(Q, {
 										accent: 2,
 										icon: Lt,
 										term: H("manage:tasteSkeleton.browsingLeads"),
-										figure: oe.length.toLocaleString(),
-										detail: Ua(oe) || H("manage:taste.noBrowsingLeads"),
+										figure: se.length.toLocaleString(),
+										detail: Ua(se) || H("manage:taste.noBrowsingLeads"),
 										onOpen: () => {
 											g("gaps"), $("taste-browser-dimensions");
 										}
@@ -2375,8 +2384,8 @@ function Qa(e) {
 										term: H("manage:taste.bookmarks"),
 										figure: Number(A.bookmarks || 0).toLocaleString(),
 										detail: H("manage:taste.privateExports", {
-											count: Number(ie.exports || 0),
-											size: lt(ie.bytes || 0)
+											count: Number(ae.exports || 0),
+											size: lt(ae.bytes || 0)
 										}),
 										onOpen: () => $("taste-sources")
 									})
@@ -2384,17 +2393,17 @@ function Qa(e) {
 							}),
 							/* @__PURE__ */ (0, X.jsxs)("section", {
 								id: "taste-browser-profile",
-								className: et(ae ? `${ba} md:flex-row md:gap-6` : ba, Ha),
+								className: R(oe ? `${ba} md:flex-row md:gap-6` : ba, Ha),
 								"aria-label": H("manage:taste.browsingProfile"),
 								children: [/* @__PURE__ */ (0, X.jsxs)("div", {
-									className: ae ? "flex shrink-0 flex-col gap-2 pb-5 md:w-80 md:pr-6 md:pb-0" : "flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1",
+									className: oe ? "flex shrink-0 flex-col gap-2 pb-5 md:w-80 md:pr-6 md:pb-0" : "flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1",
 									children: [
 										/* @__PURE__ */ (0, X.jsx)("span", {
 											className: "text-caption-1-regular text-text-secondary",
 											children: H("manage:taste.browsingProfile")
 										}),
-										ae ? /* @__PURE__ */ (0, X.jsx)(pa, {
-											rows: N,
+										oe ? /* @__PURE__ */ (0, X.jsx)(pa, {
+											rows: M,
 											label: H("manage:taste.topDimensions")
 										}) : null,
 										/* @__PURE__ */ (0, X.jsx)("small", {
@@ -2404,8 +2413,8 @@ function Qa(e) {
 									]
 								}), /* @__PURE__ */ (0, X.jsx)("div", {
 									className: "flex min-w-0 grow flex-col",
-									children: N.length ? /* @__PURE__ */ (0, X.jsx)(ma, {
-										rows: N,
+									children: M.length ? /* @__PURE__ */ (0, X.jsx)(ma, {
+										rows: M,
 										label: H("manage:taste.dimensionRanking")
 									}) : /* @__PURE__ */ (0, X.jsx)(ne, {
 										size: "compact",
@@ -2444,7 +2453,7 @@ function Qa(e) {
 										id: "tags",
 										name: H("manage:shared.tags"),
 										props: {
-											rows: M.browser_tags || [],
+											rows: j.browser_tags || [],
 											kind: "tag",
 											visual: "none",
 											empty: Da
@@ -2454,7 +2463,7 @@ function Qa(e) {
 										id: "creators",
 										name: H("manage:shared.creators"),
 										props: {
-											rows: M.browser_creators || [],
+											rows: j.browser_creators || [],
 											kind: "creator",
 											visual: "creator",
 											empty: Oa
@@ -2464,7 +2473,7 @@ function Qa(e) {
 										id: "performers",
 										name: H("manage:shared.actresses"),
 										props: {
-											rows: M.browser_performers || [],
+											rows: j.browser_performers || [],
 											kind: "performer",
 											visual: "entity",
 											empty: H("manage:taste.noActressHistory")
@@ -2474,7 +2483,7 @@ function Qa(e) {
 										id: "domains",
 										name: H("manage:taste.topSites"),
 										props: {
-											rows: M.domains || [],
+											rows: j.domains || [],
 											kind: "",
 											visual: "domain",
 											empty: ka
@@ -2484,7 +2493,7 @@ function Qa(e) {
 										id: "gaps",
 										name: H("manage:tasteSkeleton.browsingLeads"),
 										props: {
-											rows: oe,
+											rows: se,
 											kind: "",
 											visual: "none",
 											empty: Ea
@@ -2498,11 +2507,11 @@ function Qa(e) {
 						className: "flex flex-col gap-5",
 						children: [
 							/* @__PURE__ */ (0, X.jsxs)("div", {
-								className: be,
+								className: xe,
 								children: [
 									/* @__PURE__ */ (0, X.jsx)(Q, {
 										accent: 0,
-										icon: Le,
+										icon: Re,
 										term: H("manage:taste.watchedInPeach"),
 										figure: Number(A.peach_items || 0).toLocaleString(),
 										detail: un(A.peach_seconds || 0),
@@ -2510,13 +2519,13 @@ function Qa(e) {
 									}),
 									/* @__PURE__ */ (0, X.jsx)(Q, {
 										accent: 1,
-										icon: Ve,
+										icon: He,
 										term: H("manage:shared.like"),
 										figure: Number(A.liked || 0).toLocaleString()
 									}),
 									/* @__PURE__ */ (0, X.jsx)(Q, {
 										accent: 2,
-										icon: qe,
+										icon: Je,
 										term: H("manage:taste.disliked"),
 										figure: Number(A.disliked || 0).toLocaleString()
 									}),
@@ -2524,14 +2533,14 @@ function Qa(e) {
 										accent: 3,
 										icon: Nt,
 										term: H("manage:taste.tagged"),
-										figure: P.toLocaleString(),
+										figure: N.toLocaleString(),
 										onOpen: () => $("taste-peach-viewing")
 									})
 								]
 							}),
 							/* @__PURE__ */ (0, X.jsxs)("section", {
 								id: "taste-peach-viewing",
-								className: et(`${ba} md:flex-row md:gap-6`, Ha),
+								className: R(`${ba} md:flex-row md:gap-6`, Ha),
 								"aria-label": H("manage:taste.peachViewing"),
 								children: [/* @__PURE__ */ (0, X.jsxs)("div", {
 									className: "flex shrink-0 flex-col gap-0.5 pb-5 md:w-72 md:pr-6 md:pb-0",
@@ -2553,12 +2562,12 @@ function Qa(e) {
 									className: "flex min-w-0 grow flex-col",
 									children: [/* @__PURE__ */ (0, X.jsx)($a, {
 										term: H("manage:taste.tagged"),
-										value: P,
-										rest: j.untagged || 0
+										value: N,
+										rest: ie.untagged || 0
 									}), /* @__PURE__ */ (0, X.jsx)($a, {
 										term: H("manage:taste.identified"),
-										value: se,
-										rest: j.unidentified || 0
+										value: ce,
+										rest: ie.unidentified || 0
 									})]
 								})]
 							}),
@@ -2570,7 +2579,7 @@ function Qa(e) {
 										id: "tags",
 										name: H("manage:shared.tags"),
 										props: {
-											rows: M.peach_tags || [],
+											rows: j.peach_tags || [],
 											kind: "tag",
 											visual: "none",
 											empty: Aa
@@ -2580,7 +2589,7 @@ function Qa(e) {
 										id: "creators",
 										name: H("manage:shared.creators"),
 										props: {
-											rows: M.peach_creators || [],
+											rows: j.peach_creators || [],
 											kind: "creator",
 											visual: "creator",
 											empty: ja
@@ -2590,7 +2599,7 @@ function Qa(e) {
 										id: "performers",
 										name: H("manage:shared.actresses"),
 										props: {
-											rows: M.peach_performers || [],
+											rows: j.peach_performers || [],
 											kind: "performer",
 											visual: "entity",
 											empty: Ma
@@ -2615,7 +2624,7 @@ function Qa(e) {
 					browsers: k.browsers || [],
 					window: d,
 					toast: o,
-					emptyActions: le
+					emptyActions: ue
 				})
 			})
 		]
@@ -2634,7 +2643,7 @@ function $a({ term: e, value: t, rest: n }) {
 					children: H("manage:taste.remainingCount", { count: n })
 				})]
 			})]
-		}), /* @__PURE__ */ (0, X.jsx)(he, {
+		}), /* @__PURE__ */ (0, X.jsx)(ge, {
 			meter: !0,
 			label: H("manage:shared.termProgress", {
 				term: e,
@@ -2648,4 +2657,4 @@ function $a({ term: e, value: t, rest: n }) {
 }
 export { La as TASTE_GUIDE_KEY, Qa as TastePage };
 
-//# debugId=ac5e2de4-8e7d-423d-96c6-6e8b2c8c8a1b
+//# debugId=d58ccf7b-2754-4c4a-ba3c-e96296687bbe

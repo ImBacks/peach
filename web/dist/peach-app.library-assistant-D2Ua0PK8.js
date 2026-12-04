@@ -1,7 +1,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "31549f38-e1d5-4ec3-8635-8da417ec91b4", e._sentryDebugIdIdentifier = "sentry-dbid-31549f38-e1d5-4ec3-8635-8da417ec91b4");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "da061de8-bdc7-4e35-99e6-00a9a39a7057", e._sentryDebugIdIdentifier = "sentry-dbid-da061de8-bdc7-4e35-99e6-00a9a39a7057");
 	} catch {}
 })();
 import { $2ec61d1d4f780267$export$a8a3e93435678ff9 as e, $43a3b93638fe5db9$export$b04be29aa201d4f5 as t, $49319ee1285aa241$export$2ce376c2cc3355c8 as n, $49319ee1285aa241$export$4b1545b4f2016d26 as r, $49319ee1285aa241$export$d9b273488cd8ce6f as i, $53e61d82d8b8611d$export$8b251419efc915eb as a, $542a13ca2fa5b484$export$5b6b19405a83ff9d as o, $806e559d0c2c64a0$export$105594979f116971 as s, $806e559d0c2c64a0$export$2c1b491743890dec as c, $806e559d0c2c64a0$export$472062a354075cee as l, $b4f18e3395fe64d7$export$3d96ec278d3efce4 as u, $b4f18e3395fe64d7$export$3e41faf802a29e71 as d, $b4f18e3395fe64d7$export$b2539bed5023c21c as f, $b4f18e3395fe64d7$export$e51a686c67fdaa2d as p, $e28ab3efe3e87743$export$1ff3c3f08ae963c0 as m, $ea3928288112382f$export$439d29a4e110a164 as h, $f2ff30fde7b014be$export$3ddf2d174ce01153 as g, $fe21c36db05242bb$export$a98f0dcb43a68a25 as _, $fe21c36db05242bb$export$d7b12c4107be0d61 as v, ACCOUNT_DASHBOARDS as y, AIProviderLogo as b, AI_ASSET_TASKS as x, AI_CONNECTIONS_KEY as ee, AI_CONNECTIONS_URL as S, ASSISTANT_CHAT_BUBBLE as C, AVATAR_COLORS as w, AVATAR_EXPRESSIONS as T, AVATAR_SHAPES as E, ApiError as D, AssistantAvatar as O, AssistantFooter as te, AssistantMascot as ne, AssistantSuggestInput as re, AssistantWorkspace as ie, BC as ae, Button as k, ButtonLink as oe, CATALOG_ANY_FIELDS as se, CUSTOM_TASKS_URL as ce, CUSTOM_TASK_EDITOR_URL as le, Checkbox as A, Chip as j, CodeBlock as ue, DEFAULT_ASSISTANT_AVATAR as de, DUPLICATES_KEY as fe, DUPLICATES_URL as pe, DURATION_TAGS as M, DeleteIcon as me, Disclosure as he, EffortFlow as N, ErrorText as ge, ExternalLink as P, FieldErrorText as _e, Fl as ve, HN as ye, Help as be, INTERFACE_LANGUAGES as xe, Icon$1 as Se, Input as Ce, ItemEditDialog as we, JZ as Te, LibraryAIPanel as Ee, LibraryLabel as De, LinkButton as Oe, MEDIA_SOURCE_ICONS as ke, MENU_ITEM as Ae, MENU_ITEMS_CONTAINER as je, MENU_ITEM_INTERACTIVE as F, MENU_POPOVER_SURFACE as Me, MENU_POPOVER_WIDTH as Ne, MenuChevron as I, MenuDialog as L, ModalFrame as Pe, NR as Fe, Note as Ie, Ov as Le, P7 as Re, Pf as R, QueryErrorNote as ze, R5 as Be, RB as Ve, RadioDot as He, Rt as Ue, SearchComposer as We, SearchField as Ge, SearchResultSkeleton as Ke, SearchWelcome as qe, SearchWorks as Je, SegmentedControl as Ye, SegmentedControlItem as Xe, Select$1 as Ze, SelectItem$1 as Qe, SettingsCard as $e, SourceMark as et, Switch as tt, TableDateBound as nt, Textarea as rt, UB as it, UploadProgress as at, Wt as ot, Xt as st, Yt as ct, __commonJSMin as lt, __exportAll as ut, __toESM as dt, aiConnectionModelOptions as ft, aiMethodLabel as pt, aiModelLabel as mt, aiProviderId as ht, aiSearchModelsKey as gt, apiGet as _t, apiSend as vt, appSettingsStore as yt, applySavedItem as bt, assistantCopy as z, assistantLanguage as xt, b1 as St, busyProps as Ct, c4 as wt, cardClass as Tt, cc as Et, copyTextToClipboard as Dt, coverUrl as Ot, cx as B, e0 as kt, encodeFile as At, errorMessage as jt, f2 as Mt, fetchItem as Nt, fileDropHandlers as Pt, groupAIProviders as Ft, i2 as It, iE as Lt, interfaceLanguage as Rt, isAIConnectionUnconfigured as zt, isDefaultAssistantAvatar as Bt, itemKey as Vt, l5 as Ht, lc as Ut, mM as Wt, matchesAIModel as Gt, modelIsVisible as Kt, motion as qt, o2 as Jt, onLibraries as Yt, outsideTableDateBound as Xt, p as Zt, preferredAIConnection as Qt, publishedLibraries as $t, pv as en, readAIModelVisibility as tn, readAssistantProfile as nn, require_jsx_runtime as rn, require_react as an, require_react_dom as on, s7 as sn, snapshotSearchResult as cn, t as V, t3 as ln, tagLabel as un, toast as dn, uniqueLibraryWorks as fn, uo as pn, useAIConnectionModels as mn, useAIModelVisibility as hn, useAccountUsage as gn, useAction as _n, useCustomTasks as vn, useQueries as yn, useQuery as bn, useQueryClient as xn, useReducedMotion as Sn, useTemplateCopy as Cn, validRange as wn, visibleAIModels as Tn, workTitle as En, writeColumnFilters as Dn } from "./peach-app.js";
@@ -9809,7 +9809,12 @@ function oh({ task: e, phase: t, run: n, profile: r }) {
 }
 function sh({ task: e }) {
 	return /* @__PURE__ */ (0, U.jsxs)("section", {
-		className: "flex min-w-0 flex-col gap-3 rounded-xl bg-background-primary-default p-3 wrap-anywhere",
+		className: Tt({
+			variant: "raised",
+			radius: "tile",
+			padding: "tile",
+			className: "flex flex-col gap-3 wrap-anywhere"
+		}),
 		children: [/* @__PURE__ */ (0, U.jsx)("h2", {
 			className: "text-body-medium! text-text-primary",
 			"data-copy-key": "catalog.libraryAssistant.demoSource",
@@ -9927,7 +9932,12 @@ function ch({ work: e, preview: t = !1, children: n }) {
 function lh() {
 	let [e, t] = (0, H.useState)(th.translation.title), [n, r] = (0, H.useState)(th.translation.summary), [i, a] = (0, H.useState)(!1);
 	return /* @__PURE__ */ (0, U.jsxs)("div", {
-		className: "flex min-w-0 flex-col gap-3 rounded-xl bg-background-primary-default p-3",
+		className: Tt({
+			variant: "raised",
+			radius: "tile",
+			padding: "tile",
+			className: "flex flex-col gap-3"
+		}),
 		children: [
 			/* @__PURE__ */ (0, U.jsx)(Ce, {
 				label: V("catalog:aiLibrary.translatedTitle"),
@@ -9978,7 +9988,12 @@ function uh({ task: e }) {
 	return /* @__PURE__ */ (0, U.jsxs)("div", {
 		className: "flex min-w-0 flex-col gap-2",
 		children: [a.map((e) => /* @__PURE__ */ (0, U.jsxs)("div", {
-			className: "flex min-w-0 flex-col gap-1 rounded-xl bg-background-primary-default p-3 wrap-anywhere",
+			className: Tt({
+				variant: "raised",
+				radius: "tile",
+				padding: "tile",
+				className: "flex flex-col gap-1 wrap-anywhere"
+			}),
 			children: [
 				/* @__PURE__ */ (0, U.jsx)(A, {
 					isSelected: t.includes(e.id),
@@ -12060,4 +12075,4 @@ function lg({ recent: e, historyEnabled: t, active: n, busy: r, create: i, openR
 }
 export { og as LibraryAssistant };
 
-//# debugId=31549f38-e1d5-4ec3-8635-8da417ec91b4
+//# debugId=da061de8-bdc7-4e35-99e6-00a9a39a7057

@@ -10,11 +10,8 @@
 }
 .peach-react [data-moving-surface="selection"] {
   border-radius: var(--radius-md);
-  background: var(--color-background-primary-default);
+  background: var(--segment-selected);
   box-shadow: var(--shadow-card);
-}
-.dark .peach-react [data-moving-surface="selection"] {
-  background: var(--color-background-primary-hover);
 }
 .peach-react [data-surface-host="selection"][data-surface-ready] :is([data-selected], [aria-selected="true"]) {
   background: transparent;

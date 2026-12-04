@@ -1,3 +1,4 @@
+import { cx } from '@/utils/cx';
 import { useMemo, useState, type ReactNode } from 'react';
 import { RiAddLine } from '@remixicon/react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -397,7 +398,7 @@ function OpenAIMethods({ api, oauth, readOnly, active, saved, refresh }: {
   });
   if (!oauth) return <ProviderForm value={api} active={active} saved={saved} readOnly={readOnly} />;
   return <Tabs selectedKey={method} onSelectionChange={key => setMethod(String(key))}>
-    <SegmentedTabList aria-label={t('settings:aiLibrary.connectionMethod')} className={SEGMENTED_TRACK + ' mt-3'}>
+    <SegmentedTabList aria-label={t('settings:aiLibrary.connectionMethod')} className={cx(SEGMENTED_TRACK, 'mt-3')}>
       <Tab id="key" className={SEGMENT}>API Key</Tab>
       <Tab id="oauth" className={SEGMENT}>
         <span data-copy-key="settings.aiLibrary.oauthTitle">{t('settings:aiLibrary.oauthTitle')}</span>

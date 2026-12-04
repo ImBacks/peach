@@ -1,12 +1,12 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "1449fb87-d639-423e-8fca-84f00717c20b", e._sentryDebugIdIdentifier = "sentry-dbid-1449fb87-d639-423e-8fca-84f00717c20b");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "7cc54f1f-e6bd-4e16-a926-bffbe8355a4b", e._sentryDebugIdIdentifier = "sentry-dbid-7cc54f1f-e6bd-4e16-a926-bffbe8355a4b");
 	} catch {}
 })();
-import { E3 as e, __toESM as t, require_jsx_runtime as n, require_react as r } from "./peach-app.js";
+import { E3 as e, __toESM as t, cx as n, require_jsx_runtime as r, require_react as i } from "./peach-app.js";
 // ../resources/browser-icons/manifest.json
-var i = /* @__PURE__ */ t(r(), 1), a = {
+var a = /* @__PURE__ */ t(i(), 1), o = {
 	version: 1,
 	note: "浏览器品牌标识仅用于识别相应数据源；商标归各自所有者。",
 	icons: [
@@ -815,26 +815,26 @@ var i = /* @__PURE__ */ t(r(), 1), a = {
 			bytes: 29648
 		}
 	]
-}, o = n(), s = (e) => e.normalize("NFKC").toLowerCase().replace(/[\s_-]/g, ""), c = new Map(a.icons.flatMap((e) => e.aliases.map((t) => [s(t), e.id])));
-function l(e) {
-	return c.get(s(e));
+}, s = r(), c = (e) => e.normalize("NFKC").toLowerCase().replace(/[\s_-]/g, ""), l = new Map(o.icons.flatMap((e) => e.aliases.map((t) => [c(t), e.id])));
+function u(e) {
+	return l.get(c(e));
 }
-function u({ name: t, className: n }) {
-	let [r, a] = (0, i.useState)(""), s = l(t);
-	return s && r !== s ? /* @__PURE__ */ (0, o.jsx)("img", {
-		src: `/browser-icon/${s}`,
+function d({ name: t, className: r }) {
+	let [i, o] = (0, a.useState)(""), c = u(t);
+	return c && i !== c ? /* @__PURE__ */ (0, s.jsx)("img", {
+		src: `/browser-icon/${c}`,
 		width: 24,
 		height: 24,
 		alt: "",
 		"aria-hidden": !0,
 		loading: "lazy",
-		className: `${n ?? "size-6 shrink-0"} object-contain`,
-		onError: () => a(s)
-	}) : /* @__PURE__ */ (0, o.jsx)(e, {
+		className: n(r ?? "size-6 shrink-0", "object-contain"),
+		onError: () => o(c)
+	}) : /* @__PURE__ */ (0, s.jsx)(e, {
 		"aria-hidden": !0,
-		className: `${n ?? "size-5 shrink-0"} text-foreground-icon-secondary`
+		className: n(r ?? "size-5 shrink-0", "text-foreground-icon-secondary")
 	});
 }
-export { u as BrowserIcon, l as browserIconId };
+export { d as BrowserIcon, u as browserIconId };
 
-//# debugId=1449fb87-d639-423e-8fca-84f00717c20b
+//# debugId=7cc54f1f-e6bd-4e16-a926-bffbe8355a4b

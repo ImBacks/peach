@@ -96,7 +96,7 @@ describe('设计决定：关注详情、作品详情、播放器与侧栏', () =
         return value;
       });
       assert.deepEqual({ ...shown.tags, odd: unknown }, {
-        ow: '#d675d6', tracer: '#68c76f', kou: '#e36c6c', solo: '#55a7ff', animated: '#f5a24a', odd: muted,
+        ow: '#d675d6', tracer: '#68c76f', kou: '#e36c6c', solo: '#6c9bd6', animated: '#f5a24a', odd: muted,
       });
       assert.deepEqual(opened.problems, []);
     } finally {

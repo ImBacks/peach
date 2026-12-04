@@ -95,9 +95,5 @@
     "src/react/taste/taste-page.tsx": 5,
     "src/react/video-wall/video-wall.tsx": 5,
     "src/react/video-wall/wall-controls.tsx": 5
-  },
-  "no-theme-overrides": {
-    "src/react/avatar-picker/avatar-picker-page.tsx": 1,
-    "src/react/duplicates/duplicates-page.tsx": 1
   }
 }

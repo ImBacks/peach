@@ -1,7 +1,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "401fd2a1-0f1c-4510-8422-100272dcf384", e._sentryDebugIdIdentifier = "sentry-dbid-401fd2a1-0f1c-4510-8422-100272dcf384");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "3a71f281-3b79-48e0-af93-86ee37c141d6", e._sentryDebugIdIdentifier = "sentry-dbid-3a71f281-3b79-48e0-af93-86ee37c141d6");
 	} catch {}
 })();
 import { Button as e, Checkbox as t, DUPLICATES_KEY as n, DeleteIcon as r, EmptyState as i, FilterActionButton as a, FilterGlassRows as o, FilterSearch as s, ImageWithFallback as ee, JZ as c, KEEP_LABELS as l, KEPT_DUPLICATES_KEY as u, LOC as d, MEDIA_SOURCES_KEY as f, MEDIA_SOURCE_ICONS as p, Note as m, OpenDetailsIcon as h, QueryErrorNote as g, SelectAllButton as te, SelectItemsIcon as ne, SelectionDock as re, SortKeys as _, SourceLabel as ie, SourceMark as v, TRASH_KEY as y, __toESM as ae, batchOperate as b, bulkCloudPreferences as oe, busyProps as se, cardClass as x, cloudLocations as ce, confirmModal as le, coverUrl as ue, cx as S, duplicateVictims as de, duplicatesSkeleton as fe, enterPageSelection as pe, errorMessage as me, exitPageSelection as he, fetchDuplicates as ge, fetchKeptDuplicates as _e, fetchMediaSources as ve, fmtDur as C, fmtSize as w, groupKey as T, keepGroup as ye, keepGroups as E, mixedCloudPreferences as be, queryClient as xe, qx as Se, require_jsx_runtime as D, require_react as O, runBulkAction as Ce, spriteGlyph as k, t as A, useMutation as we, usePageSelection as Te, useQuery as j, useQueueSort as Ee, useRectangleSelection as De, useWorkContextMenu as Oe, victimBytes as ke } from "./peach-app.js";
@@ -26,11 +26,11 @@ function F({ value: e, reference: t, onOpen: n }) {
 	});
 }
 // src/react/duplicates/duplicates-page.tsx
-var I = k("play"), Ae = k("file-stack"), je = x({
+var I = k("play"), Ae = k("file-stack"), je = S(x({
 	padding: "none",
 	radius: "surface",
-	className: "mb-6 overflow-hidden dark:bg-background-primary-default"
-}), L = "inline-flex h-6 items-center rounded-sm px-1.5 text-caption-1-regular", R = "rounded-sm px-2 py-0.5 text-caption-1-regular leading-5", z = "font-mono text-caption-1-regular leading-5 text-text-secondary", B = () => {
+	className: "mb-6 overflow-hidden"
+}), "bg-group-surface"), L = "inline-flex h-6 items-center rounded-sm px-1.5 text-caption-1-regular", R = "rounded-sm px-2 py-0.5 text-caption-1-regular", z = "font-mono text-caption-1-regular text-text-secondary", B = () => {
 	xe.invalidateQueries({ queryKey: n }), xe.invalidateQueries({
 		queryKey: y,
 		exact: !0
@@ -94,7 +94,7 @@ var Me = (e) => ({
 });
 function Pe(e) {
 	return e.identical ? /* @__PURE__ */ (0, P.jsx)("span", {
-		className: S(R, "text-(--keep)"),
+		className: S(R, "text-notification-success-foreground"),
 		children: A("cleanup:duplicates.sha1Match")
 	}) : /* @__PURE__ */ (0, P.jsx)("span", {
 		className: S(R, "text-text-secondary"),
@@ -182,7 +182,7 @@ function Fe({ file: n, reference: i, openItem: a, selected: o, onSelect: s, onKe
 									children: A("cleanup:duplicates.largest")
 								}) : null,
 								n.is_longest ? /* @__PURE__ */ (0, P.jsx)("i", {
-									className: S(L, "not-italic bg-(--keep)/22 text-(--keep)"),
+									className: S(L, "not-italic bg-notification-success-background text-notification-success-foreground"),
 									children: A("cleanup:duplicates.longest")
 								}) : null
 							]
@@ -206,7 +206,7 @@ function Fe({ file: n, reference: i, openItem: a, selected: o, onSelect: s, onKe
 				})]
 			}),
 			/* @__PURE__ */ (0, P.jsxs)("span", {
-				className: `${z} flex min-w-0 items-center gap-1.5`,
+				className: S(z, "flex min-w-0 items-center gap-1.5"),
 				children: [/* @__PURE__ */ (0, P.jsx)(v, { mark: p[n.location] || "database" }), /* @__PURE__ */ (0, P.jsx)("span", {
 					title: re,
 					className: "min-w-0 truncate",
@@ -222,7 +222,7 @@ function Fe({ file: n, reference: i, openItem: a, selected: o, onSelect: s, onKe
 				children: C(n.duration)
 			}),
 			/* @__PURE__ */ (0, P.jsx)("span", {
-				className: `${z} col-start-2 -col-end-1 min-w-0 pt-0.5 wrap-anywhere max-duplicate-narrow:col-span-full`,
+				className: S(z, "col-start-2 -col-end-1 min-w-0 pt-0.5 wrap-anywhere max-duplicate-narrow:col-span-full"),
 				children: /* @__PURE__ */ (0, P.jsx)(M, {
 					value: n.path ?? "",
 					reference: i?.path ?? void 0
@@ -548,7 +548,7 @@ function U({ openItem: ee, toast: p, failure: h }) {
 						children: [/* @__PURE__ */ (0, P.jsxs)("div", {
 							"data-duplicate-group-tools": "",
 							"data-rectangle-key": T(n),
-							className: "flex flex-wrap items-center gap-3 bg-background-tertiary-default p-5 max-compact:p-4 dark:bg-background-secondary-default",
+							className: "flex flex-wrap items-center gap-3 bg-group-header p-5 max-compact:p-4",
 							onContextMenu: (e) => v.onContextMenu(e, l()),
 							onKeyDown: (e) => {
 								(e.key === "ContextMenu" || e.shiftKey && e.key === "F10") && v.onKeyDown(e, l());
@@ -565,7 +565,7 @@ function U({ openItem: ee, toast: p, failure: h }) {
 									children: n.code
 								}),
 								/* @__PURE__ */ (0, P.jsx)("span", {
-									className: "font-mono text-caption-1-regular leading-5 text-text-primary",
+									className: "font-mono text-caption-1-regular text-text-primary",
 									children: A("cleanup:duplicates.groupDetail", {
 										count: Number(n.count || 0),
 										size: w(n.reclaimable)
@@ -699,4 +699,4 @@ function U({ openItem: ee, toast: p, failure: h }) {
 }
 export { U as DuplicatesPage };
 
-//# debugId=401fd2a1-0f1c-4510-8422-100272dcf384
+//# debugId=3a71f281-3b79-48e0-af93-86ee37c141d6
