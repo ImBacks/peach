@@ -1,4 +1,4 @@
-<!-- translated-from: docs/zh-CN/dev/TEST_RUNNER.md sha256:264255a60d09 -->
+<!-- translated-from: docs/zh-CN/dev/TEST_RUNNER.md sha256:310b259f8737 -->
 
 # Test runner
 
@@ -182,7 +182,7 @@ This approach still checks the test record, target branch, and integration lock,
 - Local full verification and code integration share `full-suite.lock` in the record directory, held from taking the code and environment snapshot until the record is written. The integration transaction itself is serialized by `integration.lock`.
 - Integration that changes only the two READMEs or Markdown under `docs/` takes only `integration.lock`. It still checks the worktree, verification record, and conflicts, but doesn't wait for unrelated full test runs; Markdown explicitly mapped to runtime acceptance is excluded. Code integration waits for the full-run lock first, then takes the integration lock, so a waiting code task doesn't block docs delivery.
 - When a lock is busy, waiters queue in arrival order: a waiter places a ticket starting with a nanosecond timestamp in `<lock name>.queue/` next to the lock, tries to take the lock only when no live ticket is ahead of it, and withdraws the ticket once it has the lock. The prompt prints the holder and the number of waiters ahead. After a ticket owner's process exits, later arrivals clear its ticket.
-- The test entry point queues indefinitely by default, with no limit; `integrate` waits at most 30 minutes, then withdraws its ticket and exits without merging.
+- The test entry point and `integrate` queue indefinitely by default, with no limit; `integrate --lock-timeout <seconds>` sets a limit, after which it withdraws its ticket and exits without merging.
 - The holder information next to the lock uses a separate file lock to protect reads, writes, and cleanup. The holder deletes the record only after the lock-waiting thread closes the record file, to avoid Windows file sharing conflicts.
 
 ### Machine-wide slots
@@ -212,12 +212,13 @@ Rules:
 
 ### Lock order
 
-The lock order is fixed: full-run lock → same-state verification lock → machine-wide slots.
+A local full run ([ADR-0187](../adr/0187-full-suite-lock-after-slots.md)): slot ownership → wait for backfill borrowers to give slots back → full-run lock → slot use locks → same-state verification lock. Other runs: same-state verification lock → machine-wide slots.
 
-- A full run takes `full-suite.lock` first, then queues for slots.
-- When `integrate` re-verifies, it reuses the full-run lock held by the integration process, and the re-verification run takes 1 more slot.
-- A run that holds slots doesn't wait for other locks, so the two can't deadlock.
-- A run queues for slots only when it actually needs to run tests; reusing a record doesn't wait. Focused debugging without a slot queues for 1 before rerunning failures.
+- A full run gathers its slots first, then queues for `full-suite.lock` holding ownership only, so it doesn't hold back integrations while it queues for slots. While waiting for the lock it holds no use locks and lends nothing to backfills.
+- When `integrate` re-verifies, it reuses the full-run lock held by the integration process. The re-verification doesn't queue: it takes all the free use locks it needs in one go, including slots held by the head of the queue or by a full run waiting for the lock. While it waits for slots, other runs take no new use locks and backfilling pauses.
+- A full run waiting for the lock holds no use locks, a running run waits for no other lock, and the same-state verification lock fails at once when busy, so none of them can deadlock.
+- A resumed run, or `auto` that picks the full suite, checks for a record first and skips the slot queue if it can reuse one. Other runs queue for slots only when they actually need to run tests. Focused debugging without a slot queues for 1 before rerunning failures.
+- Branches not yet rebased onto the new version still take the lock first and then queue for slots. If one of them meets a full run on the new version waiting for the lock, both wait forever; end either one using the holder report.
 
 ## Delivery preflight and PR binding
 
@@ -260,7 +261,7 @@ If the target branch moves forward while a code integration is queued, after `in
 3. Re-verifies with `auto` following the steps of the unified entry point. The integration process dispatches the worktree interpreter directly for re-verification, with `--full-lock-held` to reuse the full-run lock held by the integration process; the runner checks that the lock holder is in its own ancestor chain. If re-verification fails, it doesn't push or merge; the log is in the worktree's `build/integrate-verify.log`.
 4. Pushes the worker branch with `--force-with-lease`, waits for the PR head to catch up with the new commit, and then merges; the receipt's `refreshed` records the commits before and after the rebase.
 
-Locks are held throughout re-verification. Integrations queued behind wait with the 30-minute limit, and the test entry point keeps queuing. Docs integration doesn't hold the full-run lock, but still requires re-verification after rebasing in the worktree when the target moves forward.
+Locks are held throughout re-verification. Integrations and test runs queued behind keep queuing in arrival order. The re-verification takes slots without queuing; see [Lock order](#lock-order). Docs integration doesn't hold the full-run lock, but still requires re-verification after rebasing in the worktree when the target moves forward.
 
 ## Trusted CI test proof
 

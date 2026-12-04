@@ -87,7 +87,6 @@ Peach 按 GNU Affero 通用公共许可证 3.0 或更新版本发布（[LICENSE]
 | react-router | MIT | 浏览器历史与前端导航 | [remix-run/react-router](https://github.com/remix-run/react-router) |
 | recharts | MIT | 统计页与口味页的图表 | [recharts/recharts](https://github.com/recharts/recharts) |
 | remark-gfm | MIT | 帮助文档里的 GitHub 风格 Markdown 表格 | [remarkjs/remark-gfm](https://github.com/remarkjs/remark-gfm) |
-| skullet | MIT | 骨架形状测量 | [lochie/skullet](https://github.com/lochie/skullet) |
 | sonner | MIT | 通知栈 | [emilkowalski/sonner](https://github.com/emilkowalski/sonner) |
 | tailwind-merge | MIT | 合并工具类名 | [dcastil/tailwind-merge](https://github.com/dcastil/tailwind-merge) |
 
@@ -283,6 +282,5 @@ Peach 在固定版本上参考了这些项目的协议、数据模型或算法�
 | `web/vendor/<包名>/<版本>/LICENSE` | Video.js（含 hls.js 与 dash.js 的声明）、Swiper、Inter |
 | `resources/licenses/` | 复制静态文件时使用的 hls.js、dash.js 与 Skullet 许可全文 |
 | `docs/licenses/` | pyahocorasick |
-| `docs/reference-snapshots/upstream/` | 已锁定参考快照的许可全文 |
 | 桌面安装包与对应源码包 | FFmpeg、x264、dav1d、libvpl、AMF 与 NVIDIA 头文件、MinGW-w64 与 GCC 运行库、untrunc、人脸模型、WebView2 SDK、Sparkle、amane 环境 |
 | Python 与 npm 包 | 各包自身发行物里的许可文件（wheel 的 `dist-info`、npm 包目录） |

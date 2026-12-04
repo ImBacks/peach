@@ -11,6 +11,10 @@
 - 队首占住、暂时还用不上的名额可以回填：后面只要 1 个名额的票只拿它的使用锁，前提是自己的预计耗时不超过
   队首最早能凑齐名额还要等的时间（按各持有者的预计耗时与已运行时长估）。估不出耗时的不回填；持有者超时后
   估计归零，不再有新的回填，队首最多晚开跑回填任务超出的那一段。
+
+全量运行先排名额、后拿全量锁（ADR-0187）：凑齐归属、等借用者归还后，只占着归属去排全量锁，拿到锁再取使用锁开跑。
+持全量锁的集成补验（`priority`）不排队，直接取空着的使用锁，包括队首与等锁全量占住的名额；它等名额时，
+别的运行不再新取使用锁、已取了一部分的先放回。全量锁同一时刻只有一个持有者，补验不会互相争。
 """
 from __future__ import annotations
 
@@ -19,7 +23,7 @@ import math
 import os
 import sys
 import time
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
 from filelock import FileLock, Timeout
@@ -130,12 +134,14 @@ def backfill_window(folder: Path, total: int, head_need: int, now: float | None 
     """队首最早还要等多久（秒）才能凑齐名额；估不出时返回 None，不回填。
 
     只看各名额的记录：队首已占住几个，其余名额的持有者预计何时跑完，队首还缺几个就取第几早的那个。
-    有名额没有活记录（刚空出、正在交接、记录写失败）、或该看的持有者没写预计耗时，都算估不出。"""
+    有名额没有活记录（刚空出、正在交接、记录写失败）、有名额被等全量锁的运行占着、或该看的持有者没写预计耗时，
+    都算估不出。"""
     now = time.time() if now is None else now
     reserved, left = 0, []
     for number in range(1, total + 1):
         note = _live(_slot_path(folder, number), now)
-        if note is None:
+        if note is None or note.get("gate"):
+            # 凑齐后在等全量锁的运行何时开跑估不出，借出去会让它拿到锁后还得等借用者。
             return None
         if note.get("waiting"):
             reserved += 1
@@ -162,8 +168,61 @@ def _ticket(path: Path) -> dict | None:
         return None
 
 
+def _priority_path(folder: Path) -> Path:
+    """只用它旁边的记录表示「补验在等名额」，这把锁本身没人拿。"""
+    return folder / "priority.lock"
+
+
+def priority_waiting(folder: Path) -> bool:
+    """持全量锁的集成补验正在等名额。它自己只调 `_prioritized`，看到这份请求的都是别的运行。"""
+    return _live(_priority_path(folder), time.time()) is not None
+
+
+def _prioritized(folder: Path, total: int, need: int, note: dict) -> list[FileLock] | None:
+    """持全量锁的补验一次取齐 `need` 把空着的使用锁；取不齐就全部放回，不占着一部分等别人。"""
+    taken = []
+    for number in range(1, total + 1):
+        lock = FileLock(_use_path(folder, number))
+        try:
+            lock.acquire(timeout=0)
+        except Timeout:
+            continue
+        taken.append(lock)
+        if len(taken) == need:
+            for held_lock in taken:
+                _write(Path(held_lock.lock_file), {**note, "created": time.time(), "priority": True})
+            return taken
+    for lock in reversed(taken):
+        lock.release()
+    return None
+
+
+def _priority(folder: Path, total: int, need: int, wait_seconds: float, report_seconds: float,
+              note: dict) -> list[FileLock]:
+    request = _priority_path(folder)
+    deadline = time.monotonic() + max(wait_seconds, 0)
+    next_report = time.monotonic()
+    try:
+        while True:
+            _write(request, {**note, "created": time.time(), "need": need})
+            taken = _prioritized(folder, total, need, note)
+            if taken is not None:
+                return taken
+            remaining_wait = deadline - time.monotonic()
+            if remaining_wait <= 0:
+                raise SlotTimeout(t("test_slots.timedOut", minutes=f"{wait_seconds / 60:g}"))
+            if time.monotonic() >= next_report:
+                print(describe(folder, total, need, 0, remaining_wait), file=sys.stderr, flush=True)
+                next_report = time.monotonic() + report_seconds
+            time.sleep(min(POLL_SECONDS, remaining_wait))
+    finally:
+        test_evidence.holder_path(request).unlink(missing_ok=True)
+
+
 def _borrow(folder: Path, total: int, ahead: list[Path], estimate: float, note: dict) -> FileLock | None:
     """回填：借队首占住、暂时还用不上的一个名额的使用锁；估不及、前面有更早的可回填票时不借。"""
+    if priority_waiting(folder):
+        return None
     head = _ticket(ahead[0])
     if head is None or not isinstance(head.get("need"), int) or head["need"] < 2:
         return None
@@ -212,7 +271,12 @@ def _take(folder: Path, total: int, need: int, owned: list[FileLock], note: dict
 
 
 def _use(folder: Path, owned: list[FileLock], used: list[FileLock]) -> bool:
-    """凑齐归属后拿各名额的使用锁；借用者还在跑的名额等它跑完。"""
+    """凑齐归属后拿各名额的使用锁；借用者还在跑的名额等它跑完。
+
+    持全量锁的补验在等名额时先让它：已拿到的使用锁放回，不新取，免得两边各拿一部分互相等。"""
+    if priority_waiting(folder):
+        _drop(used)
+        return False
     have = {_number(lock) for lock in used}
     for lock in owned:
         number = _number(lock)
@@ -225,6 +289,12 @@ def _use(folder: Path, owned: list[FileLock], used: list[FileLock]) -> bool:
             continue
         used.append(use)
     return len(used) == len(owned)
+
+
+def _drop(locks: list[FileLock]) -> None:
+    for lock in reversed(locks):
+        lock.release()
+    locks.clear()
 
 
 def holders(folder: Path, total: int, now: float | None = None) -> list[dict]:
@@ -252,7 +322,8 @@ def describe(folder: Path, total: int, need: int, ahead: int, remaining_wait: fl
         fields = {"slot": note["slot"], "scope": note.get("scope") or "?", "pid": note["pid"],
                   "root": note.get("root") or "?", "since": note.get("started_at") or "?",
                   "minutes": max(0, int((now - float(note["created"])) // 60))}
-        key = "reserved" if note.get("waiting") else "borrowed" if note.get("borrowed") else "holder"
+        key = ("gated" if note.get("gate") else "reserved" if note.get("waiting") else "borrowed"
+               if note.get("borrowed") else "priority" if note.get("priority") else "holder")
         line = t(f"test_slots.{key}", **fields)
         left = remaining(note, now)
         if left is not None:
@@ -300,36 +371,53 @@ def _release(owned: list[FileLock], used: list[FileLock], borrowed: list[FileLoc
 @contextmanager
 def held(need: int, *, total: int, scope: str, root: str, folder: Path | None = None,
          wait_seconds: float = WAIT_SECONDS, report_seconds: float = REPORT_SECONDS,
-         estimate: float | None = None):
+         estimate: float | None = None, gate=None, priority: bool = False):
     """按到达先后排队取 `need` 个名额，持有期间把本进程 pid 写进 `HELD_VARIABLE`。
 
-    `estimate` 是本次运行的预计墙钟秒数：写进记录供后面的回填判断，只要 1 个名额时也用来判断自己能否回填。"""
+    `estimate` 是本次运行的预计墙钟秒数：写进记录供后面的回填判断，只要 1 个名额时也用来判断自己能否回填。
+    `gate` 是凑齐名额后、开跑前要拿的锁（全量锁）：等它时只占归属，不占使用锁。
+    `priority` 只给持全量锁的集成补验：不排队，直接取空着的使用锁。"""
     folder = slot_dir() if folder is None else folder
     folder.mkdir(parents=True, exist_ok=True)
     need = max(1, min(need, total))
-    ticket = test_evidence.take_ticket(folder / "slots.lock", scope=scope, root=root, need=need, estimate=estimate)
     owned: list[FileLock] = []
     used: list[FileLock] = []
     borrowed: list[FileLock] = []
     note = {key: value for key, value in _note(scope, root).items() if key != "created"}
     try:
-        try:
-            _wait(folder, total, need, estimate, ticket, wait_seconds, report_seconds, note, owned, used, borrowed)
-        finally:
-            test_evidence.drop_ticket(ticket)
-        # 开始时刻记取到名额的那一刻，等待者看到的「已运行」不含它自己排队的时间。
-        if owned:
-            running = {**_note(scope, root), "estimate": estimate}
-            for lock in owned:
-                _write(Path(lock.lock_file), running)
-        previous = os.environ.get(HELD_VARIABLE)
-        os.environ[HELD_VARIABLE] = str(os.getpid())
-        try:
-            yield sorted(_number(lock) for lock in (borrowed or owned))
-        finally:
-            if previous is None:
-                os.environ.pop(HELD_VARIABLE, None)
+        with ExitStack() as gates:
+            if priority:
+                borrowed.extend(_priority(folder, total, need, wait_seconds, report_seconds, note))
             else:
-                os.environ[HELD_VARIABLE] = previous
+                ticket = test_evidence.take_ticket(folder / "slots.lock", scope=scope, root=root, need=need,
+                                                   estimate=estimate)
+                try:
+                    _wait(folder, total, need, estimate, ticket, wait_seconds, report_seconds, note,
+                          owned, used, borrowed)
+                finally:
+                    test_evidence.drop_ticket(ticket)
+            if gate is not None and owned:
+                # 借用者已归还；放回使用锁再去排全量锁，持锁的集成补验才能用这几个空着的名额。
+                _drop(used)
+                waiting = {**note, "created": time.time(), "waiting": True, "need": need, "gate": True}
+                for lock in owned:
+                    _write(Path(lock.lock_file), waiting)
+                gates.enter_context(gate())
+                while not _use(folder, owned, used):
+                    time.sleep(POLL_SECONDS)
+            # 开始时刻记取到名额的那一刻，等待者看到的「已运行」不含它自己排队的时间。
+            if owned:
+                running = {**_note(scope, root), "estimate": estimate}
+                for lock in owned:
+                    _write(Path(lock.lock_file), running)
+            previous = os.environ.get(HELD_VARIABLE)
+            os.environ[HELD_VARIABLE] = str(os.getpid())
+            try:
+                yield sorted(_number(lock) for lock in (borrowed or owned))
+            finally:
+                if previous is None:
+                    os.environ.pop(HELD_VARIABLE, None)
+                else:
+                    os.environ[HELD_VARIABLE] = previous
     finally:
         _release(owned, used, borrowed)

@@ -1,4 +1,4 @@
-<!-- translated-from: docs/zh-CN/README.md sha256:df348385d90e -->
+<!-- translated-from: docs/zh-CN/README.md sha256:af69ed787adf -->
 
 # Peach documentation
 
@@ -119,4 +119,4 @@ For maintainers: releases, builds, and handling issues. Regular contributors don
 | [Third-party components and licenses](../THIRD_PARTY_NOTICES.md) | Open source components and assets used, and their licenses |
 | [Names and marks](TRADEMARKS.md) | Usage policy for the Peach name and icon |
 | [Changelog](../CHANGELOG.md) | Changes in each version |
-| `reference-snapshots/` | Evidence records for interfaces and protocols and snapshots of upstream originals, registered in `reference-sources.json` |
+| `reference-snapshots/` | Evidence notes for interfaces and protocols; the hash, revision and license of each reference source are registered in `reference-sources.json`, which stores no third-party text |

@@ -1,4 +1,4 @@
-<!-- translated-from: docs/zh-CN/maintain/RELEASING.md sha256:e5f00c8cdecb -->
+<!-- translated-from: docs/zh-CN/maintain/RELEASING.md sha256:7aa79b2c8e9a -->
 
 # Releasing
 
@@ -42,7 +42,7 @@ Start with a read-only review, then decide the update plan, and only then run th
 
 1. Run `scripts/release_review.py` (add `--public-github` to read GitHub metadata anonymously). It covers the three Python manifests and locks, the two npm manifests, Docker images, GitHub Actions, runtime dependencies pinned by SHA, and registered reference sources. The report is written to `build/release-review.json`, with the commit, time, differences, and per-item errors. Network failures are recorded as "not obtained", and the other checks continue. Updates to Docker and GitHub Actions take Dependabot PRs as leads; an empty PR list doesn't prove everything is up to date.
 2. Audit the repository root and `frontend` (`--prefix frontend`) separately with `scripts/npm_audit.py`. A high vulnerability without a verified patch, or any critical vulnerability, blocks the release.
-3. Public reference text the user provides manually can be passed to this check with `--reference-evidence SOURCE=FILE`. The report records the evidence channel, the original URL, and the text's SHA-256; this parameter doesn't modify the source registry, snapshots, or the default checks of later releases. Reviewing and `accept`ing reference sources follows the `peach-reference-evidence` skill, and manual notes aren't overwritten by the web page.
+3. Public reference text the user provides manually can be passed to this check with `--reference-evidence SOURCE=FILE`. The report records the evidence channel, the original URL, and the text's SHA-256; this parameter doesn't modify the source registry or the default checks of later releases; text that matches the registered hash is added to the local cache. Reviewing and `accept`ing reference sources follows the `peach-reference-evidence` skill.
 
 Reviewed temporary npm backport patches are registered in `scripts/npm-backports.json`: the applicable directory, package name and version, advisory, pinned source, tarball path, SHA-512 integrity, and expiry. The audit still outputs the full report, and records `verified_backport` only when every high-severity item traces back to a verified patch package. Unregistered high or critical vulnerabilities, expired records, and missing or mismatched locks and tarballs still block the release. When an upstream fixed version is available, upgrade and remove the corresponding registration.
 

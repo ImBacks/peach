@@ -6,7 +6,7 @@
 
 ## 上游文件
 
-SHA-256 按 GitHub 原始字节（LF）计算。上游原文锁在 `docs/reference-sources.json` 的 `loading-dev-*` 条目，快照在 `docs/reference-snapshots/upstream/`。
+SHA-256 按 GitHub 原始字节（LF）计算。上游原文的哈希与 revision 登记在 `docs/reference-sources.json` 的 `loading-dev-*` 条目，仓库不存原文。
 
 | 上游文件 | revision | SHA-256 |
 | --- | --- | --- |

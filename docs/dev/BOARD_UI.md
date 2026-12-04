@@ -1,4 +1,4 @@
-<!-- translated-from: docs/zh-CN/dev/BOARD_UI.md sha256:e5f7be222750 -->
+<!-- translated-from: docs/zh-CN/dev/BOARD_UI.md sha256:4b922e1e6c78 -->
 
 # BoardUI mapping
 
@@ -33,14 +33,14 @@ This document doesn't contain component choice rules, measured pixels, or upstre
 
 ## Control mapping table
 
-Adoption modes: **As is** = the verbatim-copied BoardUI entry is used directly; **Restyled** = reuses upstream structure or parameters, with appearance or behavior adjusted for Peach; **Peach-written** = there is no upstream source, so Peach implements it from the public appearance. The files linked in the evidence column are all in `docs/reference-snapshots/`.
+Adoption modes: **As is** = the verbatim-copied BoardUI entry is used directly; **Restyled** = reuses upstream structure or parameters, with appearance or behavior adjusted for Peach; **Peach-written** = there is no upstream source, so Peach implements it from the public appearance. The files linked in the evidence column are all in `docs/reference-snapshots/`; "Registered as" names a source id in `docs/reference-sources.json`.
 
 | Peach control | BoardUI entry | Adoption mode | Deliberate differences and reasons | Evidence |
 | --- | --- | --- | --- | --- |
 | `Button`; legacy layer `.primary` | Button | As is (React); restyled (legacy layer) | Wider horizontal padding: Chinese characters are wider than Latin ones, and with equal padding on all sides, the text touches both edges; pressing doesn't follow the upstream scale, since the gradient change already reads as pressed | [Button measurements](../reference-snapshots/boardui-pro-access-card-measured.md) |
 | `IconButton`; filter overlay `FilterIconButton` | Icon Button | As is; the filter overlay uses a wrapper | Icon-only buttons clear the default padding; the favorites entry, Shuffle, and metadata update share the same wrapper | [Registry record](../reference-snapshots/boardui-registry-measured.md) |
 | `LinkButton`, `ButtonLink` | Link Button | As is | External links keep the external-link glyph and blue text; the glyph on buttons with text uses `--icon-inline` instead and scales with font size | [Registry record](../reference-snapshots/boardui-registry-measured.md) |
-| BoardUI `Input`, `HintText` | Input | As is | `errorMessage` associates the validation error with its input | [`upstream/boardui-input.json`](../reference-snapshots/upstream/boardui-input.json) |
+| BoardUI `Input`, `HintText` | Input | As is | `errorMessage` associates the validation error with its input | Registered as `boardui-input` |
 | Numeric settings with units (`NumberSetting`) | Number Field, Switch | As-is components with Peach validation | The unit follows the number field, with range errors below it. Turning off an optional setting hides the field. Turning it back on restores the last valid value | [Number setting](../../frontend/src/react/settings-panel/number-setting.tsx) |
 | BoardUI `Switch`; legacy Toggle | Switch | As is; restyled (legacy layer) | Keeps checkbox and switch semantics | [Registry record](../reference-snapshots/boardui-registry-measured.md) |
 | `SegmentedRadioGroup`; legacy Switch (radio segments) | Segmented Control | Restyled | The dark-theme thumb is one step brighter than the track: Peach's dark pages are deeper, and the upstream value would match the track; uses the compact tier when in the same row as the sort button | [Page comparison](../reference-snapshots/boardui-pages-measured.md), [Settings and tabs](../reference-snapshots/boardui-settings-tabs.md) |
@@ -54,7 +54,7 @@ Adoption modes: **As is** = the verbatim-copied BoardUI entry is used directly; 
 | `ModalFrame` | Modal | Restyled | The backdrop uses Peach's semantic color `--color-scrim`; Portal and instant keyboard close are kept | [Overlay evidence](../reference-snapshots/boardui-overlays-measured.md#modal) |
 | Menu panels (anchored menus, Select, context cards, library menu, search suggestions, notification center menu) | Dropdown (`menu-styles.ts`) | Upstream parameters as is | All dropdowns site-wide share the same open/close motion; panel border and shadow keep the Board layer's style (upstream values not obtained) | [Overlay evidence](../reference-snapshots/boardui-overlays-measured.md#dropdown-菜单开合) |
 | Toast (`frontend/src/react/toaster.tsx`) | Notification surface plus Sonner's stack | Peach-written | No status circle or countdown bar; single-paragraph body, at most one undo; the success state uses the primary color (upstream token not obtained) | [Overlay evidence](../reference-snapshots/boardui-overlays-measured.md#notification-与-toast) |
-| `BoardNotificationCenter` | Notification Center | Restyled | Connected to Peach's notification categories, localization, navigation, and retry on the right | [`upstream/boardui-notification-center.json`](../reference-snapshots/upstream/boardui-notification-center.json) |
+| `BoardNotificationCenter` | Notification Center | Restyled | Connected to Peach's notification categories, localization, navigation, and retry on the right | Registered as `boardui-notification-center` |
 | `Note`, Banner | None (Announcement not obtained) | Peach-written | Persistent feedback stays where it happened, failures carry a retry entry, and they aren't turned into notifications that disappear on their own | [Overlay evidence](../reference-snapshots/boardui-overlays-measured.md#notification-与-toast) |
 | Site-wide tooltips (`frontend/src/board-tooltip.ts`) | Tooltip | Restyled | Positioned with the native Popover; meaning and keyboard focus visibility are kept | [Registry record](../reference-snapshots/boardui-registry-measured.md) |
 | `DataTableFrame`, `DataTable` (driven by TanStack Table) | Table; Data Table read but not copied | As is (Table) plus Peach compositions | Selected rows get a thin blue background; the compact-tier segmented control isn't adopted; rows aren't focusable, and focus lands on controls inside cells | [Tables and checkboxes](../reference-snapshots/boardui-table-measured.md) |
@@ -90,6 +90,6 @@ The following controls have no corresponding source in the BoardUI registry and 
 ## How to update
 
 1. Before aligning with or upgrading an upstream entry, gather evidence according to [`peach-reference-evidence`](../../.claude/skills/peach-reference-evidence/SKILL.md): first obtain live behavior and source, and write "not obtained" for what you can't get.
-2. Write measured values, upstream hashes, and the comparison process into the evidence file on the same topic in `docs/reference-snapshots/` (BoardUI uses `boardui-*`); mutable upstream originals are locked by `docs/reference-sources.json`.
+2. Write measured values, upstream hashes, and the comparison process into the evidence file on the same topic in `docs/reference-snapshots/` (BoardUI uses `boardui-*`); the hash and revision of mutable upstream content are registered in `docs/reference-sources.json`, and the repository stores no original text.
 3. For verbatim-copied entries, recopy them according to `frontend/src/react/boardui/ORIGIN.md` and recompute `UPSTREAM.sha256`.
 4. In this document, update only the row in the mapping table: adoption mode, deliberate differences and reasons, and evidence link. Current interface rules are changed in [Interface component contracts](UI_COMPONENT_CONTRACTS.md).

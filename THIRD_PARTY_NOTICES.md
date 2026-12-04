@@ -1,4 +1,4 @@
-<!-- translated-from: THIRD_PARTY_NOTICES.zh-CN.md sha256:2a5eb96cbc27 -->
+<!-- translated-from: THIRD_PARTY_NOTICES.zh-CN.md sha256:6e1ce2b620af -->
 
 # Third-party notices
 
@@ -284,6 +284,5 @@ Peach consulted these projects for protocols, data models or algorithms at pinne
 | `web/vendor/<package>/<version>/LICENSE` | Video.js (with hls.js and dash.js notices), Swiper, Inter |
 | `resources/licenses/` | hls.js and dash.js license texts used when vendoring |
 | `docs/licenses/` | pyahocorasick |
-| `docs/reference-snapshots/upstream/` | License texts of locked reference snapshots |
 | Desktop packages and corresponding source archives | FFmpeg, x264, dav1d, libvpl, AMF and NVIDIA headers, MinGW-w64 and GCC runtime, untrunc, face models, WebView2 SDK, Sparkle, amane environment |
 | Python and npm packages | The license file inside each package's own distribution (wheel `dist-info`, npm package directory) |

@@ -1,4 +1,4 @@
-<!-- translated-from: docs/zh-CN/adr/README.md sha256:e970ea5c3c7c -->
+<!-- translated-from: docs/zh-CN/adr/README.md sha256:f48d4a9223a8 -->
 
 # Architecture decision records (ADR)
 
@@ -313,9 +313,11 @@ Each ADR belongs to exactly one group. The "Relations" column only lists superse
 | [0111](0111-private-context-and-seed-exports-stay-outside-git.md) | Private context and ledger exports are kept outside the repository | Accepted | Private content such as personal handoffs, runtime state, and ledger exports lives in the data root and doesn't go into the public repository. | Revises 0015, 0073, 0075, 0106; revised by 0117 |
 | [0128](0128-test-selection-contracts-and-verified-mainline.md) | Select regression tests by direct consumers and the verified mainline | Accepted | Regression tests select their scope from direct import relationships and the last verified mainline; unknown impact still runs the full suite. | Revised by 0172 |
 | [0151](0151-trusted-ci-test-proof.md) | Trusted CI test proof for delivering identical content | Accepted | Test proof from trusted CI can serve as the verification record for delivering identical content. | — |
-| [0172](0172-machine-wide-test-slots.md) | The official test entry point queues by machine-wide slots | Accepted | The official test entry point queues by machine-wide slots, 2 at a time by default, with slots taken according to expected load. | Revises 0128; revised by 0185 |
+| [0172](0172-machine-wide-test-slots.md) | The official test entry point queues by machine-wide slots | Accepted | The official test entry point queues by machine-wide slots, 2 at a time by default, with slots taken according to expected load. | Revises 0128; revised by 0185 and 0187 |
 | [0178](0178-one-verification-per-content.md) | Verify the same content only once | Accepted | The same content is verified only once: for ordinary changes, the PR's CI tests are the official proof, and the mainline merge reuses it. | — |
-| [0185](0185-test-slot-reservation-and-backfill.md) | The head of the queue holds machine-wide test slots, and short runs that fit backfill them | Accepted | The head of the queue takes whichever slot frees up and keeps it; a slot it can't use yet is lent only to a 1-slot run expected to finish in time. | Revises 0172 |
+| [0185](0185-test-slot-reservation-and-backfill.md) | The head of the queue holds machine-wide test slots, and short runs that fit backfill them | Accepted | The head of the queue takes whichever slot frees up and keeps it; a slot it can't use yet is lent only to a 1-slot run expected to finish in time. | Revises 0172; revised by 0187 |
+| [0186](0186-reference-sources-keep-no-third-party-text.md) | Reference sources are registered without storing their text, record licenses, and let authors opt out | Accepted | The repository registers only the hash, revision, license, and notes of reference sources, and their text is cached only in the local data directory; sources whose authors opted out are no longer checked and can't be registered again. | — |
+| [0187](0187-full-suite-lock-after-slots.md) | A local full run gathers its slots before queuing for the full-suite lock, and the integration re-check that holds the lock uses slots first | Accepted | A local full run queues for the full-suite lock only once it has its slots, so it doesn't hold back integrations while queuing; the integration re-check that holds the lock skips the queue and uses free slots first; `integrate` waits for the lock with no limit. | Revises 0172 and 0185 |
 
 ### Internationalization
 

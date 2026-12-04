@@ -31,14 +31,14 @@
 
 ## 控件对照表
 
-采用方式：**原样**＝逐字复制的 BoardUI 条目直接使用；**改样式**＝复用上游结构或参数，外观或行为按 Peach 调整；**自写**＝上游没有对应源码，参照公开外观自行实现。证据列链接的文件都在 `docs/reference-snapshots/`。
+采用方式：**原样**＝逐字复制的 BoardUI 条目直接使用；**改样式**＝复用上游结构或参数，外观或行为按 Peach 调整；**自写**＝上游没有对应源码，参照公开外观自行实现。证据列链接的文件都在 `docs/reference-snapshots/`；写「登记」的是 `docs/reference-sources.json` 里的来源 id。
 
 | Peach 控件 | BoardUI 条目 | 采用方式 | 主动差异与理由 | 证据 |
 | --- | --- | --- | --- | --- |
 | `Button`；遗留层 `.primary` | Button | 原样（React）；改样式（遗留层） | 左右内边距加宽：中文字比拉丁字宽，四边等距时两侧字贴边；按下不跟上游的缩放，换渐变已经读得出按下 | [Button 实测](../../reference-snapshots/boardui-pro-access-card-measured.md) |
 | `IconButton`；筛选浮层 `FilterIconButton` | Icon Button | 原样；筛选浮层用包装件 | 纯图标键清除默认内边距；收藏入口、换一批与资料更新共用同一包装件 | [注册表记录](../../reference-snapshots/boardui-registry-measured.md) |
 | `LinkButton`、`ButtonLink` | Link Button | 原样 | 外链保持外链字形与蓝字；带字按钮的字形改取 `--icon-inline`，随字号缩放 | [注册表记录](../../reference-snapshots/boardui-registry-measured.md) |
-| BoardUI `Input`、`HintText` | Input | 原样 | 用 `errorMessage` 将校验错误关联到输入框 | [`upstream/boardui-input.json`](../../reference-snapshots/upstream/boardui-input.json) |
+| BoardUI `Input`、`HintText` | Input | 原样 | 用 `errorMessage` 将校验错误关联到输入框 | 登记 `boardui-input` |
 | 带单位数值设置（`NumberSetting`） | Number Field、Switch | 原样组件加 Peach 校验 | 单位跟在数字框后，范围错误显示在下方。可选设置关闭时隐藏数字框，再打开时恢复上次合法值 | [数值设置](../../../frontend/src/react/settings-panel/number-setting.tsx) |
 | BoardUI `Switch`；遗留 Toggle | Switch | 原样；改样式（遗留层） | 保留 checkbox 与 switch 语义 | [注册表记录](../../reference-snapshots/boardui-registry-measured.md) |
 | `SegmentedRadioGroup`；遗留 Switch（radio 分段） | Segmented Control | 改样式 | 暗色滑块比轨道亮一档：Peach 暗色页面更深，上游取值会与轨道同色；与排序键同行时取紧凑档 | [页面对照](../../reference-snapshots/boardui-pages-measured.md)、[设置与页签](../../reference-snapshots/boardui-settings-tabs.md) |
@@ -52,7 +52,7 @@
 | `ModalFrame` | Modal | 改样式 | 遮罩用 Peach 语义色 `--color-scrim`；保留 Portal 与键盘瞬时关闭 | [浮层取证](../../reference-snapshots/boardui-overlays-measured.md#modal) |
 | 菜单面板（锚定菜单、Select、上下文卡、媒体库菜单、搜索建议、通知中心菜单） | Dropdown（`menu-styles.ts`） | 原样参数 | 全站下拉共用同一份开合动效；面板边框与投影沿用 Board 层写法（上游值未取得） | [浮层取证](../../reference-snapshots/boardui-overlays-measured.md#dropdown-菜单开合) |
 | Toast（`frontend/src/react/toaster.tsx`） | Notification 的面加 Sonner 的栈 | 自写 | 不画状态圆与倒计时条；单段正文、最多一个撤销；成功态用主色（上游 token 未取得） | [浮层取证](../../reference-snapshots/boardui-overlays-measured.md#notification-与-toast) |
-| `BoardNotificationCenter` | Notification Center | 改样式 | 接入 Peach 的通知分类、本地化、导航与右侧重试 | [`upstream/boardui-notification-center.json`](../../reference-snapshots/upstream/boardui-notification-center.json) |
+| `BoardNotificationCenter` | Notification Center | 改样式 | 接入 Peach 的通知分类、本地化、导航与右侧重试 | 登记 `boardui-notification-center` |
 | `Note`、Banner | 无（Announcement 未取得） | 自写 | 持久反馈留在发生位置，失败带重试入口，不改成会自动消失的通知 | [浮层取证](../../reference-snapshots/boardui-overlays-measured.md#notification-与-toast) |
 | 全站提示（`frontend/src/board-tooltip.ts`） | Tooltip | 改样式 | 用原生 Popover 定位；保留含义与键盘焦点可见性 | [注册表记录](../../reference-snapshots/boardui-registry-measured.md) |
 | `DataTableFrame`、`DataTable`（TanStack Table 驱动） | Table；Data Table 只读不抄 | 原样（Table）加自组合 | 选中行铺蓝色薄底；不采用紧凑档分段器；行不可聚焦，焦点落在格内控件 | [表格与勾选框](../../reference-snapshots/boardui-table-measured.md) |
@@ -88,6 +88,6 @@
 ## 怎么更新
 
 1. 对齐或升级某个上游条目前，按 [`peach-reference-evidence`](../../../.claude/skills/peach-reference-evidence/SKILL.md) 取证：先取实时行为与源码，取不到写「未取得」。
-2. 实测数值、上游哈希与对照过程写进 `docs/reference-snapshots/` 的同主题取证文件（BoardUI 用 `boardui-*`），可变上游原文由 `docs/reference-sources.json` 锁定。
+2. 实测数值、上游哈希与对照过程写进 `docs/reference-snapshots/` 的同主题取证文件（BoardUI 用 `boardui-*`），可变上游内容的哈希与 revision 登记在 `docs/reference-sources.json`，仓库不存原文。
 3. 逐字复制的条目按 `frontend/src/react/boardui/ORIGIN.md` 重新复制、重算 `UPSTREAM.sha256`。
 4. 本文件只更新对照表的一行：采用方式、主动差异与理由、证据链接。现行界面规则改在 [界面组件契约](UI_COMPONENT_CONTRACTS.md)。
