@@ -242,7 +242,8 @@ describe('扫描与采集控制', () => {
         assert.equal(await card.locator('[data-processing-controls]').count(), 0);
         assert.equal(await card.getByRole('button', { name: '同步新增文件', exact: true }).locator('svg').count(), 0);
         await card.getByRole('button', { name: '更多同步方式', exact: true }).click();
-        const menu = page.getByRole('menu', { name: '同步方式', exact: true });
+        /* React Aria 的菜单用触发键做 aria-labelledby，读屏名称是「更多同步方式」。 */
+        const menu = page.getByRole('menu', { name: '更多同步方式', exact: true });
         await menu.waitFor();
         assert.equal(await menu.locator('svg').count(), 0);
         assert.equal(await menu.getByRole('menuitem').count(), 9);
