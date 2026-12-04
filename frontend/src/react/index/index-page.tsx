@@ -6,6 +6,7 @@
  *
  * 页头只有标题、读数、版式切换和过滤框；页面级的切换（厂牌／事务所、本地／在线）是页头
  * 下面那排 Tabs。标签页的读数住在浮层下排，页头不再重复一遍。 */
+import { cx } from '@/utils/cx';
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
 import type { SortingState } from '@tanstack/react-table';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -80,7 +81,7 @@ function LayoutSwitch(
   return (
     <RadioGroup aria-label={t('catalog:peopleIndex.layout', { title: INDEX_NOUNS[kind] })} orientation="horizontal" value={layout}
       onChange={(next) => onChange(next as PeopleLayout)} data-index-layout=""
-      className={`flex-none ${SEGMENTED_TRACK}`}>
+      className={cx('flex-none', SEGMENTED_TRACK)}>
       {peopleLayouts(kind).map(([value, label, symbol]) => {
         const Glyph = spriteGlyph(symbol);
         return (
@@ -279,7 +280,7 @@ export function IndexPage(props: IndexProps) {
           {title}
         </h2>
         {isPeople(kind) ? (
-          <span data-index-count="" className="text-caption-1-regular leading-5 whitespace-nowrap text-text-secondary tabular-nums max-board-narrow:order-1 max-board-narrow:basis-full">
+          <span data-index-count="" className="text-caption-1-regular whitespace-nowrap text-text-secondary tabular-nums max-board-narrow:order-1 max-board-narrow:basis-full">
             {/* 没取到就没有读数：「0 项」读起来是「名册是空的」，和报错说的是两件事。 */}
             <AsyncText text={pending ? undefined : result.isError && !nextPageError ? '' : readout} busy={pending}
               placeholder={<span aria-hidden className="skeleton-sheen inline-block h-3.5 w-24 rounded-md" />} />

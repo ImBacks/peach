@@ -54,13 +54,10 @@ import { useWorkContextMenu, type WorkContextOperation } from '../components/wor
 const PLAY = spriteGlyph('play');
 const STACK = spriteGlyph('file-stack');
 
-const GROUP = cardClass({
-  padding: 'none', radius: 'surface',
-  className: 'mb-6 overflow-hidden dark:bg-background-primary-default',
-});
+const GROUP = cx(cardClass({ padding: 'none', radius: 'surface', className: 'mb-6 overflow-hidden' }), 'bg-group-surface');
 const MARK = 'inline-flex h-6 items-center rounded-sm px-1.5 text-caption-1-regular';
-const FLAG = 'rounded-sm px-2 py-0.5 text-caption-1-regular leading-5';
-const MONO = 'font-mono text-caption-1-regular leading-5 text-text-secondary';
+const FLAG = 'rounded-sm px-2 py-0.5 text-caption-1-regular';
+const MONO = 'font-mono text-caption-1-regular text-text-secondary';
 
 /** 改完之后要重读的几份：待处理与已保留两份分组，和数据管理页那张回收站读数。 */
 const refresh = () => {
@@ -121,7 +118,7 @@ const unkeepAction = (label: string): BulkAction<DuplicateGroup> => ({
 interface Disposal { groups: readonly DuplicateGroup[]; keep: KeepRule; key: string }
 
 function evidenceFlag(group: DuplicateGroup) {
-  if (group.identical) return <span className={cx(FLAG, 'text-(--keep)')}>{t('cleanup:duplicates.sha1Match')}</span>;
+  if (group.identical) return <span className={cx(FLAG, 'text-notification-success-foreground')}>{t('cleanup:duplicates.sha1Match')}</span>;
   return <span className={cx(FLAG, 'text-text-secondary')}>
     {group.evidence === 'same_code_short_copy' ? t('cleanup:duplicates.sameCodeShorter') : t('cleanup:duplicates.byDuration')}
   </span>;
@@ -158,15 +155,18 @@ function FileRow({ file, reference, openItem, selected, onSelect, onKeep, onTras
           className="absolute inset-0 size-full object-contain" />
       </button>
       <span className="flex min-w-0 items-start gap-2 max-duplicate-narrow:col-start-2 max-duplicate-narrow:-col-end-1">
-        {onSelect ? <Checkbox slot={null} aria-label={t('cleanup:duplicates.selectFile', { name: file.name })}
-          isSelected={selected} onChange={onSelect} /> : null}
-        <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
+        {/* 勾选框对齐文件名第一行的中线：文件名按钮上下各留 2px，第一行总是 24px（与标记、「保留此文件」同高），标记折到下一行时也一样；勾选框坐在同高的格里居中。 */}
+        {onSelect ? <span className="flex h-6 shrink-0 items-center">
+          <Checkbox slot={null} aria-label={t('cleanup:duplicates.selectFile', { name: file.name })}
+            isSelected={selected} onChange={onSelect} />
+        </span> : null}
+        <span className="flex min-h-6 min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
           <FilenameComparison value={file.name} reference={reference?.name} onOpen={open} />
           {file.is_largest || file.is_longest || file.is_new
             ? <span className="flex max-w-full flex-wrap gap-1">
                 {file.is_new ? <i className={cx(MARK, 'not-italic bg-background-primary-hover text-text-primary')}>{t('cleanup:duplicates.newCopy')}</i> : null}
                 {file.is_largest ? <i className={cx(MARK, 'not-italic bg-background-primary-hover text-text-secondary')}>{t('cleanup:duplicates.largest')}</i> : null}
-                {file.is_longest ? <i className={cx(MARK, 'not-italic bg-(--keep)/22 text-(--keep)')}>{t('cleanup:duplicates.longest')}</i> : null}
+                {file.is_longest ? <i className={cx(MARK, 'not-italic bg-notification-success-background text-notification-success-foreground')}>{t('cleanup:duplicates.longest')}</i> : null}
               </span>
             : null}
           {onKeep ? <Button size="xs" variant="secondary" className="shrink-0" data-duplicate-keep-file="" data-copy-interact=""
@@ -175,14 +175,14 @@ function FileRow({ file, reference, openItem, selected, onSelect, onKeep, onTras
           </Button> : null}
         </span>
       </span>
-      <span className={`${MONO} flex min-w-0 items-center gap-1.5`}>
+      <span className={cx(MONO, 'flex min-w-0 items-center gap-1.5')}>
         <SourceMark mark={MEDIA_SOURCE_ICONS[file.location] || 'database'} />
         <span title={location} className="min-w-0 truncate">{location}</span>
       </span>
       <span className={MONO}>{fmtSize(file.size || 0)}</span>
       <span className={MONO}>{fmtDur(file.duration)}</span>
       {/* 路径整条折行显示：同一组的几份常只在中段不同，截断会让它们看起来一模一样。 */}
-      <span className={`${MONO} col-start-2 -col-end-1 min-w-0 pt-0.5 wrap-anywhere max-duplicate-narrow:col-span-full`}>
+      <span className={cx(MONO, 'col-start-2 -col-end-1 min-w-0 pt-0.5 wrap-anywhere max-duplicate-narrow:col-span-full')}>
         <ComparisonText value={file.path ?? ''} reference={reference?.path ?? undefined} />
       </span>
     </div>
@@ -432,13 +432,13 @@ export function DuplicatesPage({ openItem, toast, failure }: DuplicatesProps) {
             return (
               <section key={groupKey(group)} aria-label={group.code} className={GROUP}
                 data-board-selected={picked.has(groupKey(group)) || undefined}>
-                <div data-duplicate-group-tools="" data-rectangle-key={groupKey(group)} className="flex flex-wrap items-center gap-3 bg-background-tertiary-default p-5 max-compact:p-4 dark:bg-background-secondary-default"
+                <div data-duplicate-group-tools="" data-rectangle-key={groupKey(group)} className="flex flex-wrap items-center gap-3 bg-group-header p-5 max-compact:p-4"
                   onContextMenu={event => menu.onContextMenu(event, context())}
                   onKeyDown={event => { if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) menu.onKeyDown(event, context()) }}>
                   <Checkbox slot={null} aria-label={t('cleanup:duplicates.selectGroup', { code: group.code })}
                     isSelected={picked.has(groupKey(group))} onChange={(on) => toggle(group, on)} />
                   <b className="text-title-2-medium text-text-primary">{group.code}</b>
-                  <span className="font-mono text-caption-1-regular leading-5 text-text-primary">
+                  <span className="font-mono text-caption-1-regular text-text-primary">
                     {t('cleanup:duplicates.groupDetail', { count: Number(group.count || 0), size: fmtSize(group.reclaimable) })}
                   </span>
                   {evidenceFlag(group)}

@@ -2,7 +2,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "1f72275f-2a34-4c66-aa43-034ffdb597d7", e._sentryDebugIdIdentifier = "sentry-dbid-1f72275f-2a34-4c66-aa43-034ffdb597d7");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "b56b595e-7a93-4be3-9cd4-fe15c8e07821", e._sentryDebugIdIdentifier = "sentry-dbid-b56b595e-7a93-4be3-9cd4-fe15c8e07821");
 	} catch {}
 })();
 var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t, n) => () => {
@@ -40984,14 +40984,16 @@ var h0 = "min-w-0", g0 = {
 	default: "rounded-2xl shadow-card",
 	chart: "rounded-2-5xl",
 	surface: "rounded-surface",
-	plain: "rounded-2xl"
+	plain: "rounded-2xl",
+	tile: "rounded-xl"
 }, v0 = {
 	line: "border border-border-button-default",
 	soft: "border border-separator-border",
 	error: "outline-1 -outline-offset-1 outline-border-error-default"
 }, y0 = {
 	none: "",
-	default: "p-5"
+	default: "p-5",
+	tile: "p-3"
 }, b0 = "cursor-pointer outline-none not-data-selected:hover:bg-card-hover focus-visible:ring-2 focus-visible:ring-border-focus-ring focus-visible:ring-offset-3", x0 = "relative data-selected:bg-background-primary-default data-selected:shadow-none data-selected:after:pointer-events-none data-selected:after:absolute data-selected:after:inset-0 data-selected:after:z-1 data-selected:after:rounded-[inherit] data-selected:after:border-2 data-selected:after:border-border-focus-ring";
 function S0(e = {}) {
 	let { variant: t = "filled", padding: n = "default", interactive: r, selectable: i, bordered: a, className: o } = e, s = e.radius ?? (t === "outlined" ? "surface" : "default");
@@ -42638,7 +42640,7 @@ function Vy(e) {
 	let { wide: n, viewBox: r } = kv(e), i = n ? ({ className: t }) => /* @__PURE__ */ (0, K.jsx)("svg", {
 		"aria-hidden": !0,
 		viewBox: r,
-		className: `iconwide shrink-0 fill-current ${t ?? "h-4 w-auto"}`,
+		className: G("iconwide shrink-0 fill-current", t ?? "h-4 w-auto"),
 		children: /* @__PURE__ */ (0, K.jsx)("use", { href: `#i-${e}` })
 	}) : ({ className: t }) => /* @__PURE__ */ (0, K.jsx)("svg", {
 		"aria-hidden": !0,
@@ -42646,7 +42648,7 @@ function Vy(e) {
 		fill: "none",
 		strokeLinecap: "round",
 		strokeLinejoin: "round",
-		className: `shrink-0 stroke-current stroke-2 ${t ?? "size-4"}`,
+		className: G("shrink-0 stroke-current stroke-2", t ?? "size-4"),
 		children: /* @__PURE__ */ (0, K.jsx)("use", { href: `#i-${e}` })
 	});
 	return i.displayName = `SpriteGlyph(${e})`, By.set(e, i), i;
@@ -43988,7 +43990,7 @@ function o3(e) {
 		ref: t
 	});
 }
-var s3 = "inline-flex w-max max-w-full items-center gap-0.5 overflow-x-auto overscroll-x-contain rounded-2lg bg-background-tertiary-default p-1", c3 = "flex min-h-7 flex-none cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1 max-sm:px-2 text-body-medium whitespace-nowrap text-text-secondary outline-none transition-colors hover:text-text-primary focus-visible:ring-2 focus-visible:ring-border-focus-ring data-focus-visible:ring-2 data-focus-visible:ring-border-focus-ring data-selected:bg-background-primary-default data-selected:text-text-primary data-selected:shadow-card dark:data-selected:bg-background-primary-hover";
+var s3 = "inline-flex w-max max-w-full items-center gap-0.5 overflow-x-auto overscroll-x-contain rounded-2lg bg-background-tertiary-default p-1", c3 = "flex min-h-7 flex-none cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1 max-sm:px-2 text-body-medium whitespace-nowrap text-text-secondary outline-none transition-colors hover:text-text-primary focus-visible:ring-2 focus-visible:ring-border-focus-ring data-focus-visible:ring-2 data-focus-visible:ring-border-focus-ring data-selected:bg-segment-selected data-selected:text-text-primary data-selected:shadow-card";
 // src/react/components/configuration-fields.tsx
 function l3({ id: e, label: t, value: n, onChange: r, options: i, isDisabled: a, isInvalid: o, errorMessage: s, children: c }) {
 	let l = `${e}-label`, u = `${e}-error`, d = !!(o && s);
@@ -44367,7 +44369,7 @@ function k3({ prefix: e, renderValue: t, size: n, ...r }) {
 	});
 	let i = n === "sm" ? "me-0.5" : "me-0.75", a = (n) => /* @__PURE__ */ (0, K.jsxs)(K.Fragment, { children: [/* @__PURE__ */ (0, K.jsx)("span", {
 		"aria-hidden": !0,
-		className: `shrink-0 text-text-tertiary ${i}`,
+		className: G("shrink-0 text-text-tertiary", i),
 		children: e
 	}), typeof t == "function" ? t(n) : t ?? n.defaultChildren] });
 	return /* @__PURE__ */ (0, K.jsx)(N2, {
@@ -62378,4 +62380,4 @@ Lt(), LI();
 var zI = document.getElementById("peach-page"), BI = zI ? RI[zI.dataset.page ?? ""] : void 0;
 zI && BI && (0, Kt.createRoot)(zI).render(/* @__PURE__ */ (0, K.jsx)(A6, { children: /* @__PURE__ */ (0, K.jsx)(BI, { data: { ...zI.dataset } }) }));
 
-//# debugId=1f72275f-2a34-4c66-aa43-034ffdb597d7
+//# debugId=b56b595e-7a93-4be3-9cd4-fe15c8e07821

@@ -57,14 +57,14 @@ html>body{padding-left:var(--railW)}
 [data-sidebar-chip]{display:inline-flex;align-items:center;gap:6px;padding:var(--tag-pad-y) var(--tag-pad-x);border:1px solid var(--line);border-radius:var(--tag-radius);background:transparent;cursor:pointer;font-size:var(--fs-xs)}
 [data-sidebar-chip]:hover{color:var(--ink)}
 [data-sidebar-chip][aria-pressed="true"]{background:var(--hover);color:var(--ink)}
-[data-sidebar-group][data-sidebar-kind=artist] [data-sidebar-chip]{color:#D2703F;border-color:#D2703F44}
-[data-sidebar-group][data-sidebar-kind=artist] [data-sidebar-chip][aria-pressed="true"]{background:#D2703F22;border-color:#D2703F}
-[data-sidebar-group][data-sidebar-kind=general] [data-sidebar-chip]{color:#6C9BD6;border-color:#6C9BD644}
-[data-sidebar-group][data-sidebar-kind=general] [data-sidebar-chip][aria-pressed="true"]{background:#6C9BD622;border-color:#6C9BD6}
+[data-sidebar-group][data-sidebar-kind=artist] [data-sidebar-chip]{color:var(--tag-cat-artist);border-color:color-mix(in srgb,var(--tag-cat-artist) 26.67%,transparent)}
+[data-sidebar-group][data-sidebar-kind=artist] [data-sidebar-chip][aria-pressed="true"]{background:color-mix(in srgb,var(--tag-cat-artist) 13.33%,transparent);border-color:var(--tag-cat-artist)}
+[data-sidebar-group][data-sidebar-kind=general] [data-sidebar-chip]{color:var(--tag-cat-general);border-color:color-mix(in srgb,var(--tag-cat-general) 26.67%,transparent)}
+[data-sidebar-group][data-sidebar-kind=general] [data-sidebar-chip][aria-pressed="true"]{background:color-mix(in srgb,var(--tag-cat-general) 13.33%,transparent);border-color:var(--tag-cat-general)}
 [data-sidebar-group][data-sidebar-kind=meta] [data-sidebar-chip]{color:var(--muted);border-color:var(--line)}
 [data-sidebar-group][data-sidebar-kind=meta] [data-sidebar-chip][aria-pressed="true"]{background:var(--hover);border-color:var(--ink-2);color:var(--ink)}
-[data-sidebar-group][data-sidebar-kind=src] [data-sidebar-chip]{color:#7FBF7F;border-color:#7FBF7F44}
-[data-sidebar-group][data-sidebar-kind=src] [data-sidebar-chip][aria-pressed="true"]{background:#7FBF7F22;border-color:#7FBF7F}
+[data-sidebar-group][data-sidebar-kind=src] [data-sidebar-chip]{color:var(--tag-cat-source);border-color:color-mix(in srgb,var(--tag-cat-source) 26.67%,transparent)}
+[data-sidebar-group][data-sidebar-kind=src] [data-sidebar-chip][aria-pressed="true"]{background:color-mix(in srgb,var(--tag-cat-source) 13.33%,transparent);border-color:var(--tag-cat-source)}
 [data-sidebar-chip] [data-sidebar-count]{font-size:var(--fs-xs);color:var(--muted);font-variant-numeric:tabular-nums}
 [data-sidebar-cost]{width:5px;height:5px;border-radius:50%;flex:none}
 [data-sidebar-cost=free]{background:var(--keep)}

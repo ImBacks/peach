@@ -59,7 +59,7 @@ export function BoardNavLinks<V extends string>({ tabs, value, label, hrefFor, o
         const current = tab.value === value;
         return <a key={tab.value} data-tab={tab.value} href={hrefFor(tab.value)} aria-current={current ? 'page' : undefined}
           data-pill-selected={current ? '' : undefined} data-pill-variant="gray"
-          className={TAB + ' no-underline aria-[current=page]:bg-background-tertiary-default aria-[current=page]:text-text-primary'}
+          className={cx(TAB, 'no-underline aria-[current=page]:bg-background-tertiary-default aria-[current=page]:text-text-primary')}
           onClick={event => {
             if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
             event.preventDefault(); if (!current) onChange(tab.value);

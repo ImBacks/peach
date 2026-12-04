@@ -6,6 +6,7 @@ import { Textarea } from '@/components/base/textarea/textarea';
 import { Disclosure } from '../settings/section';
 import { MarkImage, SiteMark } from '../components/site-mark';
 import { spriteGlyph } from '../components/sprite-glyph';
+import { cardClass } from '../components/card';
 import { t } from '../../i18n';
 import { bundledProfileLinkMark } from './entity-hero';
 
@@ -25,7 +26,7 @@ const company = ['legal_name', 'founded', 'launched', 'country', 'location', 'op
 const msg = (key: string) => t(`catalog:profileEditor.${key}`);
 const localLabel = (key: string) => <span data-copy-key={`catalog.profileEditor.${key}`}>{msg(key)}</span>;
 const Trash = spriteGlyph('trash');
-const panel = 'min-w-0 rounded-xl bg-background-secondary-default px-3 py-2.5';
+const panel = cardClass({ radius: 'tile', padding: 'none', className: 'px-3 py-2.5' });
 
 function LinkMark({ url, originalUrl, identity }: { url: string; originalUrl?: string; identity: string }) {
   const bundled = bundledProfileLinkMark(url);

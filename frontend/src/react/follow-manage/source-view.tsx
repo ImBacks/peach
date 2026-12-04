@@ -3,6 +3,7 @@
  * 创作者卡片、表格视图和别名清单读的是同一份，所以这几格摆在这里而不是各画一次：
  * 同一条来源在两种视图里的状态写法一旦分开写，就会出现同一行在卡片里说「未检查」、
  * 在表格里说「正常」。 */
+import { cx } from '@/utils/cx';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { RiExternalLinkLine } from '@remixicon/react';
 
@@ -41,7 +42,7 @@ export function AuthorAvatar({ group, name, small = false }: { group: FollowSour
   if (!current) {
     return (
       <span title={t('follow:sourceView.noAvatar')}
-        className={`inline-grid ${small ? 'size-6' : 'size-8'} shrink-0 place-items-center rounded-full bg-media-placeholder text-caption-1-semibold text-text-secondary`}>
+        className={cx('inline-grid shrink-0 place-items-center rounded-full bg-media-placeholder text-caption-1-semibold text-text-secondary', small ? 'size-6' : 'size-8')}>
         {authorInitial(name)}
       </span>
     );
@@ -49,7 +50,7 @@ export function AuthorAvatar({ group, name, small = false }: { group: FollowSour
   return (
     <img src={current} alt="" width={small ? 24 : 32} height={small ? 24 : 32} loading="lazy" referrerPolicy="no-referrer"
       onError={() => setAt(at + 1)}
-      className={`${small ? 'size-6' : 'size-8'} shrink-0 rounded-full bg-media-placeholder object-cover`} />
+      className={cx(small ? 'size-6' : 'size-8', 'shrink-0 rounded-full bg-media-placeholder object-cover')} />
   );
 }
 
@@ -93,7 +94,7 @@ export function ErrorLine({ text, prefix = '' }: { text: string; prefix?: string
   return (
     <span className="flex min-w-0 max-w-full flex-col items-start gap-0.5">
       <small ref={line} data-error-line=""
-        className={`max-w-full text-caption-1-regular text-text-secondary ${open ? 'whitespace-pre-line wrap-anywhere' : 'block truncate'}`}>
+        className={cx('max-w-full text-caption-1-regular text-text-secondary', open ? 'whitespace-pre-line wrap-anywhere' : 'block truncate')}>
         {prefix}{open ? text : head}
       </small>
       {more ? (
