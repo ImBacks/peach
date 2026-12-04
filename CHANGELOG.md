@@ -43,6 +43,7 @@ Entries are written for users to scan: one sentence each, saying where something
 - **Interface**: Status cards show failures as clickable counts, stats cards open details, and both follow views share one table frame (#989). / **界面**：卡片的失败数可点开查看，读数卡可展开详情，关注列表两种视图共用同一表格外框（#989）。
 - **Interface**: Edition queues show the code and title on one line, with edition and quality badges below (#989). / **界面**：版次队列首行显示番号和标题，下一行分列版次与规格徽章（#989）。
 - **Interface**: Search boxes, number fields, and sliders use the standard controls, with steppers in number fields and the subscription hint as a tooltip (#995). / **界面**：查找框、数字框和滑块改用统一控件，数字框带步进键，订阅说明改为提示气泡（#995）。
+- **Interface**: Glow color families show a color dot before each name, and single-choice filter buttons move with arrow keys (#996). / **界面**：光晕色系名前显示代表色点，单选筛选键可用方向键切换（#996）。
 
 ### Fixed / 修复
 

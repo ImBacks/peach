@@ -372,15 +372,12 @@ function CropStep({ kind, entityId, choice, busy, confirm }: {
         ) : null}
         {/* 底图那一排：封面加九宫格九格。一部作品里哪一格有正脸，只能看着换。 */}
         {bases.length > 1 ? (
-          <div role="radiogroup" aria-label={t('catalog:avatarPicker.baseImage')} className="flex flex-wrap justify-center gap-2">
+          <SegmentedControl aria-label={t('catalog:avatarPicker.baseImage')} className="max-w-full flex-wrap justify-center self-center"
+            selectedKeys={[base]} onSelectionChange={keys => { const next = [...keys][0]; if (typeof next === 'string') pickBase(next) }}>
             {bases.map((ref) => (
-              <button type="button" key={ref} role="radio" aria-checked={ref === base}
-                data-crop-base onClick={() => pickBase(ref)}
-                className="cursor-pointer rounded-lg px-2 py-1 text-caption-1-regular text-text-secondary outline-none hover:text-text-primary focus-visible:ring-2 focus-visible:ring-border-focus-ring aria-checked:bg-background-tertiary-default aria-checked:text-text-primary">
-                {baseLabel(ref)}
-              </button>
+              <SegmentedControlItem key={ref} id={ref} data-crop-base="">{baseLabel(ref)}</SegmentedControlItem>
             ))}
-          </div>
+          </SegmentedControl>
         ) : null}
       </div>
       <footer data-modal-footer="spread">

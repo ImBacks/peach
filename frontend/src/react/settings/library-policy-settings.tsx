@@ -113,13 +113,13 @@ export function LibraryColorPicker({ id, name, value: color, onChange }: {
         containerPadding={12} className={MENU_POPOVER_SURFACE}>
         <Dialog aria-label={t('settings:libraryColor.dialogLabel', { name: name || t('settings:mediaLibraries.untitled') })} className="outline-none">
           <p className="px-1 pb-2 text-body-medium text-text-primary">{t('settings:libraryColor.choose')}</p>
-          <div data-accent-grid="" data-library-colors="" role="group">
-            <button type="button" data-glow-chip="" aria-pressed={!color} title={t('settings:libraryColor.none')} aria-label={t('settings:libraryColor.none')}
+          <div data-accent-grid="" data-library-colors="" role="radiogroup" aria-label={t('settings:libraryColor.choose')}>
+            <button type="button" data-glow-chip="" role="radio" aria-checked={!color} title={t('settings:libraryColor.none')} aria-label={t('settings:libraryColor.none')}
               onClick={() => choose('')}>
               <span data-glow-ball="" data-library-none="" aria-hidden="true" />
             </button>
             {ACCENT_CHOICES.map(([key, choice]) => (
-              <button type="button" key={key} data-glow-chip="" aria-pressed={key === color} title={choice} aria-label={choice}
+              <button type="button" key={key} data-glow-chip="" role="radio" aria-checked={key === color} title={choice} aria-label={choice}
                 onClick={() => choose(key)}>
                 <span data-glow-ball="" aria-hidden="true" data-accent-ball={key} />
               </button>

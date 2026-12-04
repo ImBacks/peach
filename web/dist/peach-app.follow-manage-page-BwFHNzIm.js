@@ -1,6 +1,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "8ee767ea-890b-4509-8657-4d4cb08bdd17", e._sentryDebugIdIdentifier = "sentry-dbid-8ee767ea-890b-4509-8657-4d4cb08bdd17");
 	} catch {}
 })();
@@ -9,6 +10,16 @@ import { Page as Sn } from "./peach-app.page-QAncjzM1.js";
 import { AuthorAvatar as Cn, ErrorLine as wn, FeedPageAlias as Tn, SourceIcon as En, SourceLink as Dn, StatusBadge as On } from "./peach-app.source-view-hXysL1lV.js";
 // src/react/follow-manage/search-results.tsx
 var X = /* @__PURE__ */ Me(zt(), 1), Z = Rt(), kn = tn({ rowSelectionFeature: Ht }), An = Qe(), jn = An.columns([
+========
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "8ad7874d-daa1-4d24-9cb0-685f458ebea8", e._sentryDebugIdIdentifier = "sentry-dbid-8ad7874d-daa1-4d24-9cb0-685f458ebea8");
+	} catch {}
+})();
+import { $76d00c5a4edb230a$export$76ccd210b9029917 as e, $76d00c5a4edb230a$export$816b5d811295e6bc as t, $76d00c5a4edb230a$export$b59bdbef9ce70de2 as n, $76d00c5a4edb230a$export$f6f0c3fe4ec306ea as r, $76d00c5a4edb230a$export$f850895b287ef28e as i, $ea3928288112382f$export$439d29a4e110a164 as a, $l as o, ActionSpinner as s, Button as c, ButtonLink as l, Bx as u, COLUMN_SORT as d, Checkbox as f, ChevronSortDown as p, Chip as m, CollapseChevron as h, CollapseRegion as g, ColumnFilterAvatar as _, ColumnFilterChips as v, Ct as y, DataTableFooter as b, DataTableFrame as x, DataTableSort as S, DeleteIcon as C, EmptyFocusButton as w, EmptyState as ee, ErrorText as te, ExternalLink as T, FEEDS_KEY as ne, FEED_SOURCE_CARD as E, FEED_SOURCE_COLUMNS as re, FEED_SOURCE_COLUMN_LABELS as D, FEED_SOURCE_FOOTER as O, FEED_SOURCE_TABLE as k, FOLLOW_CHECK_KEY as A, FOLLOW_CHECK_TASK as ie, FOLLOW_CREDENTIALS_KEY$1 as j, FOLLOW_MANAGE_KEY as M, FOLLOW_MANAGE_NAV as N, FOLLOW_RESOLVE_KEY as P, FieldLabel as F, FollowSearch as ae, Gg as oe, Help as I, IndexSearch as se, Input as ce, LAYOUTS as le, LEGACY_AVATAR_IMG as L, LinkButton as ue, ModalFrame as de, ModalHeader as fe, Note as R, OV as pe, P7 as z, QueryErrorNote as me, SORT_DEFAULT_DIR as he, SORT_OPTIONS as ge, STAT_STRIP_SIX as B, Select as _e, SelectItem as ve, SelectItemsIcon as V, SelectionDock as ye, SelectionPopover as be, SiteIcon as H, SiteLabel as xe, SortDirectionIcon as U, SortableBoardTabs as W, Switch as Se, Table as Ce, TableColumnControls as we, TableColumnResizer as Te, TableSelectionHeader as Ee, TableToolbar as De, TaskProgress as Oe, Un as ke, Wt as G, Xf as Ae, __toESM as je, activityKind as Me, addAlias as Ne, addSource as Pe, apiGet as Fe, authorGroups as Ie, authorName as Le, avatarInner as Re, busyProps as K, cardClass as ze, checkEvidenceGap as Be, checkFailures as Ve, checkFeeds as He, checkReceipt as Ue, checkSummary as We, checkedText as Ge, clickedBlank as Ke, codedText as qe, columnOrderingFeature as Je, columnVisibilityFeature as Ye, confirmModal as Xe, createColumnHelper as Ze, createPaginatedRowModel as Qe, createSortedRowModel as q, credentialDone as $e, dZ as et, dropSources as tt, du as nt, enterPageSelection as rt, errorHeadline as it, errorMessage as J, exitPageSelection as at, feedIntervalText as ot, feedSourcesSkeleton as st, fetchCheckJob as ct, fetchCredentials as Y, fetchFeeds as lt, fetchFollow as ut, fetchResolveJob as dt, fetchSuggestions as ft, flexRender as pt, followFeedPages as mt, followListSurfaceSkeleton as ht, groupByAuthor as gt, isBroken as _t, isLayout as vt, jobText as yt, joinList as bt, keepSelected as xt, localTime as St, lookupFeedActor as Ct, mapLimit as wt, markAllPending as Tt, pageSizeOf as Et, pageWindow as Dt, patchSource as Ot, queryClient as kt, quoted as At, radioGroupKeys as jt, radioKey as Mt, reloadFollowManage as Nt, removeAlias as Pt, removeFeed as Ft, removeSource as It, renameAliasGroup as Lt, require_jsx_runtime as Rt, require_react as zt, resolveFollowSort as Bt, rowPaginationFeature as Vt, rowSelectionFeature as Ht, rowSelectionOperation as Ut, rowSortingFeature as Wt, runBulkAction as Gt, selectionState as Kt, serverLabel as qt, setFeedEnabled as Jt, setSourceEnabled as Yt, sortLabel as Xt, startCheck as Zt, startResolve as Qt, statusText as $t, suggestFeedActors as en, t as X, tableFeatures as tn, tableRows as nn, th as rn, toggleGroup as an, unmarkItems as on, useAction as sn, useBackgroundJob as cn, useMutation as ln, usePageSelection as un, useQuery as dn, useRectangleSelection as fn, useRememberedPageSize as pn, useRememberedPagination as mn, useRowWorkContext as hn, useTable as gn, useTableFilters as _n, useTablePreferences as vn, useTableSelection as yn, useWorkContextMenu as bn, utcDate as xn } from "./peach-app.js";
+import { Page as Sn } from "./peach-app.page-QAncjzM1.js";
+import { AuthorAvatar as Cn, ErrorLine as wn, FeedPageAlias as Tn, SourceIcon as En, SourceLink as Dn, StatusBadge as On } from "./peach-app.source-view-CqeSCcU2.js";
+// src/react/follow-manage/search-results.tsx
+var Z = /* @__PURE__ */ je(zt(), 1), Q = Rt(), kn = tn({ rowSelectionFeature: Ht }), An = Ze(), jn = An.columns([
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	An.display({
 		id: "select",
 		cell: ({ row: e }) => /* @__PURE__ */ (0, Z.jsx)(f, {
@@ -49,7 +60,11 @@ var X = /* @__PURE__ */ Me(zt(), 1), Z = Rt(), kn = tn({ rowSelectionFeature: Ht
 		header: () => Y("follow:searchResults.source"),
 		cell: ({ row: { original: e } }) => /* @__PURE__ */ (0, Z.jsxs)("span", {
 			className: "inline-flex items-center gap-1.5 whitespace-nowrap",
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			children: [e.provider === "javdb" || e.provider === "dmm" ? /* @__PURE__ */ (0, Z.jsx)(H, { site: e.provider }) : /* @__PURE__ */ (0, Z.jsx)(En, { provider: e.provider }), e.providerLabel]
+========
+			children: [e.provider === "javdb" || e.provider === "dmm" ? /* @__PURE__ */ (0, Q.jsx)(H, { site: e.provider }) : /* @__PURE__ */ (0, Q.jsx)(En, { provider: e.provider }), e.providerLabel]
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		})
 	}),
 	An.display({
@@ -74,7 +89,11 @@ var X = /* @__PURE__ */ Me(zt(), 1), Z = Rt(), kn = tn({ rowSelectionFeature: Ht
 	})
 ]);
 function Mn({ label: a, items: o, onPick: s }) {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	let [c, l] = (0, X.useState)(""), u = c.trim().normalize("NFKC").toLocaleLowerCase(), d = u ? o.filter((e) => [
+========
+	let [c, l] = (0, Z.useState)(""), u = c.trim().normalize("NFKC").toLocaleLowerCase(), d = u ? o.filter((e) => [
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		e.name,
 		e.selectionName,
 		e.providerLabel,
@@ -143,9 +162,15 @@ function Mn({ label: a, items: o, onPick: s }) {
 	});
 }
 // src/react/follow-manage/add-source.tsx
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 var Nn = Y("follow:addCreatorSource.placeholder"), Pn = Y("follow:addCreatorSource.title"), Fn = Y("follow:addCreatorSource.searchingByName"), In = Y("follow:addCreatorSource.recognizing"), Ln = Y("follow:addCreatorSource.noSourceFound"), Rn = "/settings/subscriptions", zn = (e, t) => `${e}:${t.url}`;
 async function Bn(e, t) {
 	let { groups: n } = await mt(e, t);
+========
+var Nn = X("follow:addCreatorSource.placeholder"), Pn = X("follow:addCreatorSource.title"), Fn = X("follow:addCreatorSource.searchingByName"), In = X("follow:addCreatorSource.recognizing"), Ln = X("follow:addCreatorSource.noSourceFound"), Rn = "/settings/subscriptions", zn = (e, t) => `${e}:${t.url}`;
+async function Bn(e, t) {
+	let { groups: n } = await ft(e, t);
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	return n.flatMap((e) => e.items.map((t) => ({
 		value: t.value,
 		matched: qt(t.matched_code ?? "", t.matched || ""),
@@ -155,7 +180,11 @@ async function Bn(e, t) {
 	})));
 }
 function Vn({ credentials: e, hidden: t, onHidden: n }) {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	let r = (e.providers || []).filter((e) => e.followable), i = r.filter((e) => !t.has(e.provider)).length, a = i === r.length ? Y("follow:addCreatorSource.allSources") : Y("follow:addCreatorSource.shownSources", {
+========
+	let r = (e.providers || []).filter((e) => e.followable), i = r.filter((e) => !t.has(e.provider)).length, a = i === r.length ? X("follow:addCreatorSource.allSources") : X("follow:addCreatorSource.shownSources", {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		shown: i,
 		count: r.length
 	});
@@ -169,7 +198,11 @@ function Vn({ credentials: e, hidden: t, onHidden: n }) {
 			selected: !t.has(e.provider),
 			label: /* @__PURE__ */ (0, Z.jsxs)("span", {
 				className: "flex min-w-0 items-center gap-1.5",
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 				children: [/* @__PURE__ */ (0, Z.jsx)(En, { provider: e.provider }), e.provider_label]
+========
+				children: [/* @__PURE__ */ (0, Q.jsx)(En, { provider: e.provider }), e.provider_label]
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			})
 		})),
 		onChange: (e, r) => {
@@ -188,20 +221,32 @@ function Vn({ credentials: e, hidden: t, onHidden: n }) {
 				onPress: () => n(new Set(r.map((e) => e.provider)))
 			},
 			{
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 				label: Y("follow:addCreatorSource.credentialSettings"),
+========
+				label: X("follow:addCreatorSource.credentialSettings"),
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				href: Rn
 			}
 		]
 	});
 }
 function Hn({ row: e, at: t, hidden: n, unpicked: r, onPick: i }) {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	if (e.kind === "error") return /* @__PURE__ */ (0, Z.jsx)(R, {
+========
+	if (e.kind === "error") return /* @__PURE__ */ (0, Q.jsx)(R, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		tone: "error",
 		title: e.line,
 		children: xt(e, "error") || Y("follow:addCreatorSource.searchFailed")
 	});
 	let a = (e.candidates || []).filter((e) => !n.has(e.provider)), o = (e.external_searches || []).filter((e) => !n.has(e.provider)), s = Object.entries(e.failures || {}), c = s.filter(([e]) => !n.has(e) && !o.some((t) => t.provider === e)), l = e.candidates?.length || e.external_searches?.length || s.length, u = (t, n) => qt(e.failure_codes?.[t]?.code ?? "", n, e.failure_codes?.[t]?.params);
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	return /* @__PURE__ */ (0, Z.jsxs)("div", {
+========
+	return /* @__PURE__ */ (0, Q.jsxs)("div", {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		className: "flex min-w-0 flex-col gap-2",
 		children: [
 			/* @__PURE__ */ (0, Z.jsx)("b", {
@@ -209,7 +254,11 @@ function Hn({ row: e, at: t, hidden: n, unpicked: r, onPick: i }) {
 				className: "text-body-medium text-text-primary",
 				children: e.line
 			}),
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			a.length ? /* @__PURE__ */ (0, Z.jsx)(Mn, {
+========
+			a.length ? /* @__PURE__ */ (0, Q.jsx)(Mn, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				label: e.line,
 				items: a.map((e) => {
 					let n = zn(t, e);
@@ -227,7 +276,11 @@ function Hn({ row: e, at: t, hidden: n, unpicked: r, onPick: i }) {
 				}),
 				onPick: i
 			}) : null,
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			!a.length && !o.length && !c.length ? /* @__PURE__ */ (0, Z.jsx)(I, { children: l ? Y("follow:searchResults.hiddenByFilter") : Ln }) : null,
+========
+			!a.length && !o.length && !c.length ? /* @__PURE__ */ (0, Q.jsx)(I, { children: l ? X("follow:searchResults.hiddenByFilter") : Ln }) : null,
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			o.map((t) => {
 				let n = e.failures?.[t.provider];
 				return /* @__PURE__ */ (0, Z.jsxs)("div", {
@@ -249,9 +302,15 @@ function Hn({ row: e, at: t, hidden: n, unpicked: r, onPick: i }) {
 	});
 }
 function Un({ data: e, credentials: t, readOnly: n, toast: r }) {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	let [i, a] = (0, X.useState)(""), [o, s] = (0, X.useState)(""), [l, u] = (0, X.useState)(/* @__PURE__ */ new Set()), [d, f] = (0, X.useState)(/* @__PURE__ */ new Set()), [p, m] = (0, X.useState)(""), [h, g] = (0, X.useState)(0), { job: _, running: v, outcome: y, start: b, dismiss: x } = cn({
 		queryKey: P,
 		queryFn: ({ signal: e }) => pt(e),
+========
+	let [i, a] = (0, Z.useState)(""), [o, s] = (0, Z.useState)(""), [l, u] = (0, Z.useState)(/* @__PURE__ */ new Set()), [d, f] = (0, Z.useState)(/* @__PURE__ */ new Set()), [p, m] = (0, Z.useState)(""), [h, g] = (0, Z.useState)(0), { job: _, running: v, outcome: y, start: b, dismiss: x } = cn({
+		queryKey: P,
+		queryFn: ({ signal: e }) => dt(e),
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		start: (e) => Qt([e]),
 		onStarted: () => f(/* @__PURE__ */ new Set()),
 		onError: (e) => m(J(e)),
@@ -290,6 +349,7 @@ function Un({ data: e, credentials: t, readOnly: n, toast: r }) {
 			};
 		},
 		onSuccess: (e) => {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			Nt(), e.failures.length ? m(St(e.failures)) : (m(""), x(), r(Y("follow:addCreatorSource.sourcesAdded", { count: e.sources.length })));
 		},
 		onError: (e) => m(J(e))
@@ -297,6 +357,15 @@ function Un({ data: e, credentials: t, readOnly: n, toast: r }) {
 	return /* @__PURE__ */ (0, Z.jsxs)("section", {
 		"aria-label": Pn,
 		className: Be({
+========
+			Nt(), e.failures.length ? m(bt(e.failures)) : (m(""), x(), r(X("follow:addCreatorSource.sourcesAdded", { count: e.sources.length })));
+		},
+		onError: (e) => m(J(e))
+	}), te = e.suggestions || [], T = !o.includes("/");
+	return /* @__PURE__ */ (0, Q.jsxs)("section", {
+		"aria-label": Pn,
+		className: ze({
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			padding: "none",
 			className: "flex flex-col gap-4 px-6 py-5 max-sm:px-4"
 		}),
@@ -305,10 +374,17 @@ function Un({ data: e, credentials: t, readOnly: n, toast: r }) {
 				className: "text-title-2-medium text-text-primary",
 				children: Pn
 			}),
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			/* @__PURE__ */ (0, Z.jsx)(ae, {
 				label: Y("follow:addCreatorSource.inputLabel"),
 				placeholder: Nn,
 				suggestionsLabel: Y("follow:addCreatorSource.suggestions"),
+========
+			/* @__PURE__ */ (0, Q.jsx)(ae, {
+				label: X("follow:addCreatorSource.inputLabel"),
+				placeholder: Nn,
+				suggestionsLabel: X("follow:addCreatorSource.suggestions"),
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				value: i,
 				setValue: a,
 				search: S,
@@ -316,7 +392,11 @@ function Un({ data: e, credentials: t, readOnly: n, toast: r }) {
 				suggest: Bn,
 				readOnly: n,
 				busy: v || b.isPending,
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 				actions: /* @__PURE__ */ (0, Z.jsx)(Vn, {
+========
+				actions: /* @__PURE__ */ (0, Q.jsx)(Vn, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 					credentials: t,
 					hidden: l,
 					onHidden: u
@@ -343,8 +423,13 @@ function Un({ data: e, credentials: t, readOnly: n, toast: r }) {
 			C.length ? /* @__PURE__ */ (0, Z.jsxs)("div", {
 				className: "flex flex-col gap-3",
 				children: [
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 					/* @__PURE__ */ (0, Z.jsx)(F, { children: Y("follow:addCreatorSource.results") }),
 					C.map((e, t) => /* @__PURE__ */ (0, Z.jsx)(Hn, {
+========
+					/* @__PURE__ */ (0, Q.jsx)(F, { children: X("follow:addCreatorSource.results") }),
+					C.map((e, t) => /* @__PURE__ */ (0, Q.jsx)(Hn, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 						row: e,
 						at: t,
 						hidden: l,
@@ -404,7 +489,11 @@ function Un({ data: e, credentials: t, readOnly: n, toast: r }) {
 	});
 }
 // src/react/follow-manage/add-feed.tsx
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 var Wn = Y("follow:addJavFeed.placeholder"), Gn = Y("follow:addJavFeed.title");
+========
+var Wn = X("follow:addJavFeed.placeholder"), Gn = X("follow:addJavFeed.title");
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 function Kn(e, t) {
 	let n = /* @__PURE__ */ new Map();
 	for (let { owner: e } of t) e && n.set(e.id, e.name);
@@ -453,12 +542,21 @@ async function Jn(e, t) {
 	}));
 }
 function Yn({ name: e, names: t, record: n, subscription: r }) {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	let i = t.filter((t) => t !== e), a = Y(r === "enabled" ? "follow:addJavFeed.sourceSubscribed" : r === "paused" ? "follow:shared.paused" : "follow:addJavFeed.sourceNotSubscribed");
 	return /* @__PURE__ */ (0, Z.jsxs)("div", {
 		className: "flex flex-wrap items-center gap-x-2 gap-y-1",
 		children: [
 			i.length ? /* @__PURE__ */ (0, Z.jsx)(Tn, { name: St(i) }) : null,
 			n ? /* @__PURE__ */ (0, Z.jsx)(m, {
+========
+	let i = t.filter((t) => t !== e), a = X(r === "enabled" ? "follow:addJavFeed.sourceSubscribed" : r === "paused" ? "follow:shared.paused" : "follow:addJavFeed.sourceNotSubscribed");
+	return /* @__PURE__ */ (0, Q.jsxs)("div", {
+		className: "flex flex-wrap items-center gap-x-2 gap-y-1",
+		children: [
+			i.length ? /* @__PURE__ */ (0, Q.jsx)(Tn, { name: bt(i) }) : null,
+			n ? /* @__PURE__ */ (0, Q.jsx)(m, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				variant: "caption",
 				color: "neutral",
 				children: n
@@ -497,7 +595,11 @@ function Xn(e, t) {
 			portrait: e.portrait ?? void 0,
 			selectable: e.subscription !== "enabled",
 			picked: e.subscription === "enabled" || t.has(o),
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			details: /* @__PURE__ */ (0, Z.jsx)(Yn, {
+========
+			details: /* @__PURE__ */ (0, Q.jsx)(Yn, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				name: s,
 				names: c,
 				record: e.record,
@@ -518,7 +620,11 @@ function Xn(e, t) {
 			providerLabel: e.provider === "dmm" ? "DMM" : "JavDB",
 			selectable: e.subscription !== "enabled",
 			picked: e.subscription === "enabled" || t.has(r),
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			details: /* @__PURE__ */ (0, Z.jsx)(Yn, {
+========
+			details: /* @__PURE__ */ (0, Q.jsx)(Yn, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				name: n.name,
 				names: e.names,
 				subscription: e.subscription
@@ -528,8 +634,13 @@ function Xn(e, t) {
 	return [...i, ...a];
 }
 function Zn({ readOnly: e, toast: t, onAdded: n, initialName: r = "" }) {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	let [i, a] = (0, X.useState)(r), [o, l] = (0, X.useState)(null), [u, d] = (0, X.useState)(/* @__PURE__ */ new Set()), f = sn(), p = (0, X.useRef)(null), m = (0, X.useRef)(""), h = (e) => {
 		l(null), d(/* @__PURE__ */ new Set()), f.run("lookup", (t) => Tt(e, t), (e) => {
+========
+	let [i, a] = (0, Z.useState)(r), [o, l] = (0, Z.useState)(null), [u, d] = (0, Z.useState)(/* @__PURE__ */ new Set()), f = sn(), p = (0, Z.useRef)(null), m = (0, Z.useRef)(""), h = (e) => {
+		l(null), d(/* @__PURE__ */ new Set()), f.run("lookup", (t) => Ct(e, t), (e) => {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			l(e);
 			let t = new Set(e.suggested), n = e.known?.sources.filter((e) => e.provider === "javdb") ?? [];
 			d(new Set(e.candidates.filter((r) => r.subscription !== "enabled" && t.has(r.id) && (!n.length || r.held_by?.id === e.known?.id || n.some((e) => e.url === r.url))).map((e) => `javdb:${e.id}`)));
@@ -547,11 +658,19 @@ function Zn({ readOnly: e, toast: t, onAdded: n, initialName: r = "" }) {
 			t(e.created ? Y("follow:addJavFeed.createdAndSubscribed", { name: e.entity_name }) : Y("follow:addJavFeed.subscribed", { name: e.entity_name })), a(""), g(), n();
 		});
 	}, v = o ? Xn(o, u) : [], y = v.filter((e) => e.selectable && e.picked), b = o && y.length ? Kn(o, y) : null, x = v.some((e) => e.selectable), S = f.busy === "follow";
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	return /* @__PURE__ */ (0, Z.jsxs)("section", {
 		id: "add-jav-subscription",
 		ref: p,
 		"aria-label": Gn,
 		className: Be({
+========
+	return /* @__PURE__ */ (0, Q.jsxs)("section", {
+		id: "add-jav-subscription",
+		ref: p,
+		"aria-label": Gn,
+		className: ze({
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			padding: "none",
 			className: "flex scroll-mt-24 flex-col gap-4 px-6 py-5 max-sm:px-4"
 		}),
@@ -563,10 +682,17 @@ function Zn({ readOnly: e, toast: t, onAdded: n, initialName: r = "" }) {
 					children: Gn
 				})
 			}),
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			/* @__PURE__ */ (0, Z.jsx)(ae, {
 				label: Y("follow:addJavFeed.actressName"),
 				placeholder: Wn,
 				suggestionsLabel: Y("follow:addJavFeed.suggestions"),
+========
+			/* @__PURE__ */ (0, Q.jsx)(ae, {
+				label: X("follow:addJavFeed.actressName"),
+				placeholder: Wn,
+				suggestionsLabel: X("follow:addJavFeed.suggestions"),
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				value: i,
 				setValue: a,
 				search: h,
@@ -591,16 +717,28 @@ function Zn({ readOnly: e, toast: t, onAdded: n, initialName: r = "" }) {
 				children: [
 					o.unavailable ? /* @__PURE__ */ (0, Z.jsx)(R, {
 						tone: "warning",
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 						title: Y("follow:addJavFeed.javdbSearchFailed"),
+========
+						title: X("follow:addJavFeed.javdbSearchFailed"),
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 						children: qt(o.unavailable_code ?? "", o.unavailable, o.unavailable_params)
 					}) : null,
 					o.dmm_unavailable ? /* @__PURE__ */ (0, Z.jsx)(R, {
 						tone: "warning",
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 						title: Y("follow:addJavFeed.dmmSearchFailed"),
 						children: qt(o.dmm_unavailable.error_code ?? "", o.dmm_unavailable.error, o.dmm_unavailable.error_params)
 					}) : null,
 					v.length ? /* @__PURE__ */ (0, Z.jsx)(Z.Fragment, { children: /* @__PURE__ */ (0, Z.jsx)(Mn, {
 						label: Y("follow:addJavFeed.searchResults"),
+========
+						title: X("follow:addJavFeed.dmmSearchFailed"),
+						children: qt(o.dmm_unavailable.error_code ?? "", o.dmm_unavailable.error, o.dmm_unavailable.error_params)
+					}) : null,
+					v.length ? /* @__PURE__ */ (0, Q.jsx)(Q.Fragment, { children: /* @__PURE__ */ (0, Q.jsx)(Mn, {
+						label: X("follow:addJavFeed.searchResults"),
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 						items: S ? v.map((e) => ({
 							...e,
 							selectable: !1
@@ -639,14 +777,23 @@ function Zn({ readOnly: e, toast: t, onAdded: n, initialName: r = "" }) {
 }
 // src/react/follow-manage/alias-rename-dialog.tsx
 function Qn({ group: e, close: t, receipt: n }) {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	return /* @__PURE__ */ (0, Z.jsx)(de, {
+========
+	return /* @__PURE__ */ (0, Q.jsx)(de, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		isOpen: !!e,
 		onOpenChange: (e) => {
 			e || t();
 		},
 		width: "form",
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		label: Y("follow:creatorAliases.rename"),
 		children: e ? /* @__PURE__ */ (0, Z.jsx)($n, {
+========
+		label: X("follow:creatorAliases.rename"),
+		children: e ? /* @__PURE__ */ (0, Q.jsx)($n, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			group: e,
 			close: t,
 			receipt: n
@@ -654,11 +801,19 @@ function Qn({ group: e, close: t, receipt: n }) {
 	});
 }
 function $n({ group: e, close: t, receipt: n }) {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	let [r, i] = (0, X.useState)(e.canonical_name), a = sn();
 	return /* @__PURE__ */ (0, Z.jsxs)("form", {
 		onSubmit: (i) => {
 			i.preventDefault(), r.trim() && r.trim() !== e.canonical_name && a.run("rename", (t) => Lt(e.canonical_key, r.trim(), t), () => {
 				Nt(), n(Y("follow:creatorAliases.renamed", { name: r.trim() })), t();
+========
+	let [r, i] = (0, Z.useState)(e.canonical_name), a = sn();
+	return /* @__PURE__ */ (0, Q.jsxs)("form", {
+		onSubmit: (i) => {
+			i.preventDefault(), r.trim() && r.trim() !== e.canonical_name && a.run("rename", (t) => Lt(e.canonical_key, r.trim(), t), () => {
+				Nt(), n(X("follow:creatorAliases.renamed", { name: r.trim() })), t();
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			});
 		},
 		className: "flex min-h-0 flex-col",
@@ -722,6 +877,7 @@ function $n({ group: e, close: t, receipt: n }) {
 	});
 }
 // src/react/follow-manage/alias-manager.tsx
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 var er = (e) => Y("follow:creatorAliases.removeBody", { alias: e }), tr = tn({
 	rowSelectionFeature: Ht,
 	rowSortingFeature: Wt,
@@ -730,6 +886,16 @@ var er = (e) => Y("follow:creatorAliases.removeBody", { alias: e }), tr = tn({
 	columnOrderingFeature: Ye,
 	sortedRowModel: $e(),
 	paginatedRowModel: q()
+========
+var er = (e) => X("follow:creatorAliases.removeBody", { alias: e }), tr = tn({
+	rowSelectionFeature: Ht,
+	rowSortingFeature: Wt,
+	rowPaginationFeature: Vt,
+	columnVisibilityFeature: Ye,
+	columnOrderingFeature: Je,
+	sortedRowModel: q(),
+	paginatedRowModel: Qe()
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 }), nr = tr, rr = {
 	id: "select",
 	label: Y("follow:shared.select"),
@@ -782,9 +948,15 @@ function cr(e, t, n) {
 	return i ? e.filter((e) => e.author_key === i.author_key) : [];
 }
 function lr({ sources: e, name: t, canonicalKey: n }) {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	return /* @__PURE__ */ (0, Z.jsxs)("span", {
 		className: "flex items-center gap-2",
 		children: [/* @__PURE__ */ (0, Z.jsx)(Cn, {
+========
+	return /* @__PURE__ */ (0, Q.jsxs)("span", {
+		className: "flex items-center gap-2",
+		children: [/* @__PURE__ */ (0, Q.jsx)(Cn, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			group: cr(e, t, n),
 			name: t
 		}), /* @__PURE__ */ (0, Z.jsx)("b", {
@@ -794,16 +966,27 @@ function lr({ sources: e, name: t, canonicalKey: n }) {
 	});
 }
 function ur({ groups: a, suggestions: o, sources: s = [], readOnly: l, toast: u }) {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	let d = vn("alias-suggestions", ar), m = vn("alias-saved", or), [h, g] = (0, X.useState)(null), [_, v] = (0, X.useState)({}), [T, ne] = (0, X.useState)({}), E = un(() => {
+========
+	let d = vn("alias-suggestions", ar), m = vn("alias-saved", or), [h, g] = (0, Z.useState)(null), [_, v] = (0, Z.useState)({}), [T, ne] = (0, Z.useState)({}), E = un(() => {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		v({}), ne({});
 	});
 	(0, X.useEffect)(() => {
 		(Object.values(_).some(Boolean) || Object.values(T).some(Boolean)) && it();
 	}, [_, T]);
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	let re = yn(() => v({})), D = yn(() => ne({})), [O, k] = (0, X.useState)([]), [A, ie] = (0, X.useState)([]), [j, M] = mn("alias-suggestions"), [N, P] = mn("alias-saved"), ae = (0, X.useRef)(null), oe = (0, X.useRef)(null), [I, le] = (0, X.useState)(""), [L, ue] = (0, X.useState)(""), de = I.trim().toLocaleLowerCase(), fe = L.trim().toLocaleLowerCase(), R = _n(de ? o.filter((e) => [e.canonical, e.alias].some((e) => e.toLocaleLowerCase().includes(de))) : o, {
 		canonical: {
 			values: (e) => e.canonical,
 			option: (e) => ({ leading: () => /* @__PURE__ */ (0, Z.jsx)(Cn, {
+========
+	let re = yn(() => v({})), D = yn(() => ne({})), [O, k] = (0, Z.useState)([]), [A, ie] = (0, Z.useState)([]), [j, M] = mn("alias-suggestions"), [N, P] = mn("alias-saved"), ae = (0, Z.useRef)(null), oe = (0, Z.useRef)(null), [I, le] = (0, Z.useState)(""), [L, ue] = (0, Z.useState)(""), de = I.trim().toLocaleLowerCase(), fe = L.trim().toLocaleLowerCase(), R = _n(de ? o.filter((e) => [e.canonical, e.alias].some((e) => e.toLocaleLowerCase().includes(de))) : o, {
+		canonical: {
+			values: (e) => e.canonical,
+			option: (e) => ({ leading: () => /* @__PURE__ */ (0, Q.jsx)(Cn, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				group: cr(s, e),
 				name: e,
 				small: !0
@@ -811,7 +994,11 @@ function ur({ groups: a, suggestions: o, sources: s = [], readOnly: l, toast: u 
 		},
 		alias: {
 			values: (e) => e.alias,
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			option: (e, t) => ({ leading: () => /* @__PURE__ */ (0, Z.jsx)(Cn, {
+========
+			option: (e, t) => ({ leading: () => /* @__PURE__ */ (0, Q.jsx)(Cn, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				group: cr(s, t?.canonical ?? e),
 				name: e,
 				small: !0
@@ -824,7 +1011,11 @@ function ur({ groups: a, suggestions: o, sources: s = [], readOnly: l, toast: u 
 	}))), pe = _n(fe ? a.filter((e) => [e.canonical_name, ...e.aliases.map((e) => e.name)].some((e) => e.toLocaleLowerCase().includes(fe))) : a, {
 		canonical: {
 			values: (e) => e.canonical_name,
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			option: (e, t) => ({ leading: () => /* @__PURE__ */ (0, Z.jsx)(Cn, {
+========
+			option: (e, t) => ({ leading: () => /* @__PURE__ */ (0, Q.jsx)(Cn, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				group: cr(s, e, t?.canonical_key),
 				name: e,
 				small: !0
@@ -832,7 +1023,11 @@ function ur({ groups: a, suggestions: o, sources: s = [], readOnly: l, toast: u 
 		},
 		aliases: {
 			values: (e) => e.aliases.map((e) => e.name),
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			option: (e, t) => ({ leading: () => /* @__PURE__ */ (0, Z.jsx)(Cn, {
+========
+			option: (e, t) => ({ leading: () => /* @__PURE__ */ (0, Q.jsx)(Cn, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				group: cr(s, t?.canonical_name ?? e, t?.canonical_key),
 				name: e,
 				small: !0
@@ -847,14 +1042,22 @@ function ur({ groups: a, suggestions: o, sources: s = [], readOnly: l, toast: u 
 	}, he = {
 		...N,
 		pageIndex: Math.min(N.pageIndex, Math.max(0, Math.ceil(pe.items.length / N.pageSize) - 1))
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	}, [ge, B] = (0, X.useState)(""), [_e, ve] = (0, X.useState)(""), [V, be] = (0, X.useState)(""), H = ln({
+========
+	}, [ge, B] = (0, Z.useState)(""), [_e, ve] = (0, Z.useState)(""), [V, be] = (0, Z.useState)(""), H = ln({
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		mutationFn: async (e) => {
 			let t = 0;
 			for (let n of e) {
 				try {
 					await Pe(n.canonical, n.alias);
 				} catch (n) {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 					throw t && Nt(), Error(Y("follow:creatorAliases.mergePartialError", {
+========
+					throw t && Nt(), Error(X("follow:creatorAliases.mergePartialError", {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 						error: J(n),
 						count: e.length - t
 					}));
@@ -871,9 +1074,15 @@ function ur({ groups: a, suggestions: o, sources: s = [], readOnly: l, toast: u 
 		},
 		onError: (e) => B(J(e))
 	}), xe = ln({
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		mutationFn: (e) => Pe(e.canonical, e.alias),
 		onSuccess: () => {
 			B(""), ve(""), be(""), Nt(), u(Y("follow:creatorAliases.saved"));
+========
+		mutationFn: (e) => Ne(e.canonical, e.alias),
+		onSuccess: () => {
+			B(""), ve(""), be(""), Nt(), u(X("follow:creatorAliases.saved"));
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		},
 		onError: (e) => B(J(e))
 	}), U = ln({
@@ -920,8 +1129,13 @@ function ur({ groups: a, suggestions: o, sources: s = [], readOnly: l, toast: u 
 				await Nt();
 			};
 		},
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		receipt: (e) => Y("follow:creatorAliases.merged", { count: e.length })
 	}), Ce = (e, t) => {
+========
+		receipt: (e) => X("follow:creatorAliases.merged", { count: e.length })
+	}), De = (e, t) => {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		e.length && Gt(Se(t, e.length), e, W).catch(W.failure);
 	}, Oe = {
 		key: "remove",
@@ -934,6 +1148,7 @@ function ur({ groups: a, suggestions: o, sources: s = [], readOnly: l, toast: u 
 			confirmLabel: Y("follow:creatorAliases.removeSelectedConfirm")
 		}),
 		run: async (e) => (await U.mutateAsync(e.map((e) => e.name)), async () => {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			for (let t of e) await Pe(t.canonical, t.name);
 			await Nt();
 		}),
@@ -942,6 +1157,16 @@ function ur({ groups: a, suggestions: o, sources: s = [], readOnly: l, toast: u 
 		title: Y("follow:creatorAliases.removeTitle"),
 		body: er(e),
 		confirmLabel: Y("follow:creatorAliases.removeTitle"),
+========
+			for (let t of e) await Ne(t.canonical, t.name);
+			await Nt();
+		}),
+		receipt: () => X("follow:creatorAliases.removed")
+	}, ke = (e) => void Xe({
+		title: X("follow:creatorAliases.removeTitle"),
+		body: er(e),
+		confirmLabel: X("follow:creatorAliases.removeTitle"),
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		onConfirm: () => U.mutateAsync(e)
 	}), G = (0, X.useRef)({
 		sources: s,
@@ -982,8 +1207,13 @@ function ur({ groups: a, suggestions: o, sources: s = [], readOnly: l, toast: u 
 				})
 			}),
 			e.accessor("canonical", {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 				header: Y("follow:creatorAliases.displayName"),
 				cell: (e) => /* @__PURE__ */ (0, Z.jsx)(lr, {
+========
+				header: X("follow:creatorAliases.displayName"),
+				cell: (e) => /* @__PURE__ */ (0, Q.jsx)(lr, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 					sources: G.current.sources,
 					name: e.getValue()
 				})
@@ -1032,8 +1262,13 @@ function ur({ groups: a, suggestions: o, sources: s = [], readOnly: l, toast: u 
 			}),
 			e.accessor("canonical_name", {
 				id: "canonical",
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 				header: Y("follow:creatorAliases.displayName"),
 				cell: (e) => /* @__PURE__ */ (0, Z.jsx)(lr, {
+========
+				header: X("follow:creatorAliases.displayName"),
+				cell: (e) => /* @__PURE__ */ (0, Q.jsx)(lr, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 					sources: G.current.sources,
 					name: e.getValue(),
 					canonicalKey: e.row.original.canonical_key
@@ -1072,10 +1307,17 @@ function ur({ groups: a, suggestions: o, sources: s = [], readOnly: l, toast: u 
 				})
 			})
 		]);
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	}, []), Ne = gn({
 		features: tr,
 		data: R.items,
 		columns: Ae,
+========
+	}, []), Pe = gn({
+		features: tr,
+		data: R.items,
+		columns: je,
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		getRowId: sr,
 		state: {
 			rowSelection: _,
@@ -1124,15 +1366,26 @@ function ur({ groups: a, suggestions: o, sources: s = [], readOnly: l, toast: u 
 		name: t.name,
 		canonical: e.canonical_name
 	}))), Re = hn((e) => o.find((t) => sr(t) === e), (e) => {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		let t = Ne.getRow(sr(e));
 		return [Ut(t.getIsSelected(), () => t.toggleSelected()), {
 			id: "merge",
 			label: Y("follow:shared.merge"),
+========
+		let t = Pe.getRow(sr(e));
+		return [Ut(t.getIsSelected(), () => t.toggleSelected()), {
+			id: "merge",
+			label: X("follow:shared.merge"),
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			icon: rn,
 			disabled: l || H.isPending,
 			run: () => Ce([e], !1)
 		}];
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	}), ze = hn((e) => a.find((t) => t.canonical_key === e), (e) => {
+========
+	}), Be = hn((e) => a.find((t) => t.canonical_key === e), (e) => {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		let t = Fe.getRow(e.canonical_key), n = e.aliases.map((t) => ({
 			name: t.name,
 			canonical: e.canonical_name
@@ -1498,7 +1751,11 @@ function ur({ groups: a, suggestions: o, sources: s = [], readOnly: l, toast: u 
 					})
 				]
 			}),
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			/* @__PURE__ */ (0, Z.jsx)(Qn, {
+========
+			/* @__PURE__ */ (0, Q.jsx)(Qn, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				group: h,
 				close: () => g(null),
 				receipt: u
@@ -1511,6 +1768,7 @@ var dr = tn({
 	rowPaginationFeature: Vt,
 	rowSelectionFeature: Ht,
 	rowSortingFeature: Wt,
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	columnVisibilityFeature: Xe,
 	columnOrderingFeature: Ye,
 	sortedRowModel: $e(),
@@ -1519,6 +1777,16 @@ var dr = tn({
 	queryKey: ne,
 	exact: !0
 }), Q = (e) => e.name || e.url, pr = (e) => e.kind.startsWith("javdb") ? "javdb" : e.kind.startsWith("dmm") ? "dmm" : mr(e.url);
+========
+	columnVisibilityFeature: Ye,
+	columnOrderingFeature: Je,
+	sortedRowModel: q(),
+	paginatedRowModel: Qe()
+}), fr = () => kt.invalidateQueries({
+	queryKey: ne,
+	exact: !0
+}), $ = (e) => e.name || e.url, pr = (e) => e.kind.startsWith("javdb") ? "javdb" : e.kind.startsWith("dmm") ? "dmm" : mr(e.url);
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 function mr(e) {
 	try {
 		return new URL(e).hostname.replace(/^www\./, "");
@@ -1527,7 +1795,11 @@ function mr(e) {
 	}
 }
 function hr({ source: e }) {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	return e.enabled ? e.last_error ? /* @__PURE__ */ (0, Z.jsx)(m, {
+========
+	return e.enabled ? e.last_error ? /* @__PURE__ */ (0, Q.jsx)(m, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		variant: "caption",
 		color: "rose",
 		children: Y("follow:feedSources.fetchFailed")
@@ -1578,8 +1850,13 @@ function yr(e, t) {
 function br({ readOnly: a, toast: o, selection: s }) {
 	let l = dn({
 		queryKey: ne,
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		queryFn: ({ signal: e }) => dt(e)
 	}), u = sn(), d = vn(k, re), m = l.data, h = (0, X.useMemo)(() => m?.sources ?? [], [m]), [g, v] = (0, X.useState)(/* @__PURE__ */ new Set()), y = s?.ids ?? g, w = s?.onChange ?? v, [ee, T] = (0, X.useState)(1), [A, ie] = pn(k), [j, M] = (0, X.useState)([]), [N, P] = (0, X.useState)(""), F = (0, X.useMemo)(() => {
+========
+		queryFn: ({ signal: e }) => lt(e)
+	}), u = sn(), d = vn(k, re), m = l.data, h = (0, Z.useMemo)(() => m?.sources ?? [], [m]), [g, v] = (0, Z.useState)(/* @__PURE__ */ new Set()), y = s?.ids ?? g, w = s?.onChange ?? v, [ee, T] = (0, Z.useState)(1), [A, ie] = pn(k), [j, M] = (0, Z.useState)([]), [N, P] = (0, Z.useState)(""), F = (0, Z.useMemo)(() => {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		let e = N.toLocaleLowerCase();
 		return e ? h.filter((t) => [
 			Q(t),
@@ -1598,12 +1875,21 @@ function br({ readOnly: a, toast: o, selection: s }) {
 			} }) })
 		},
 		kind: {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			values: (e) => Je(e, "kind_label"),
 			option: (e, t) => ({ leading: t && /* @__PURE__ */ (0, Z.jsx)(H, { site: pr(t) }) })
 		},
 		origin: {
 			values: (e) => mr(e.url),
 			option: (e, t) => ({ leading: /* @__PURE__ */ (0, Z.jsx)(H, { site: t ? pr(t) : e }) })
+========
+			values: (e) => qe(e, "kind_label"),
+			option: (e, t) => ({ leading: t && /* @__PURE__ */ (0, Q.jsx)(H, { site: pr(t) }) })
+		},
+		origin: {
+			values: (e) => mr(e.url),
+			option: (e, t) => ({ leading: /* @__PURE__ */ (0, Q.jsx)(H, { site: t ? pr(t) : e }) })
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		},
 		status: { values: (e) => e.enabled ? e.last_error ? Y("follow:feedSources.fetchFailed") : e.last_fetched_at ? Y("follow:shared.ok") : Y("follow:feedSources.notChecked") : Y("follow:shared.paused") },
 		interval: { values: (e) => st(e.interval_minutes) },
@@ -1626,7 +1912,11 @@ function br({ readOnly: a, toast: o, selection: s }) {
 	}, [h, w]);
 	let ce = ln({
 		mutationFn: async (e) => {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			let t = await Et(e.ids, 4, async (t) => {
+========
+			let t = await wt(e.ids, 4, async (t) => {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				e.action === "remove" ? await Ft(t) : await Jt(t, e.action === "enabled");
 			});
 			return {
@@ -1662,7 +1952,11 @@ function br({ readOnly: a, toast: o, selection: s }) {
 				action: e ? "enabled" : "paused"
 			}), i = n.filter((e, t) => r[t]?.ok);
 			return async () => {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 				await Et(i.map((e) => e.id), 4, (t) => Jt(t, !e)), await fr();
+========
+				await wt(i.map((e) => e.id), 4, (t) => Jt(t, !e)), await fr();
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			};
 		},
 		receipt: (t) => Y(e ? "follow:feedSources.enabledMany" : "follow:feedSources.pausedMany", { count: t.length })
@@ -1684,8 +1978,13 @@ function br({ readOnly: a, toast: o, selection: s }) {
 				action: "remove"
 			});
 		},
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		receipt: (e) => Y("follow:feedSources.removedMany", { count: e.length })
 	}, de = (0, X.useMemo)(() => vr(h), [h]), fe = (0, X.useRef)(null), z = (0, X.useRef)({
+========
+		receipt: (e) => X("follow:feedSources.removedMany", { count: e.length })
+	}, de = (0, Z.useMemo)(() => vr(h), [h]), fe = (0, Z.useRef)(null), z = (0, Z.useRef)({
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		readOnly: a,
 		shared: de,
 		busy: null,
@@ -1698,9 +1997,15 @@ function br({ readOnly: a, toast: o, selection: s }) {
 		shared: de,
 		busy: u.busy,
 		toggle: (e, t) => void u.run(`enabled-${e.id}`, (n) => Jt(e.id, t, n), () => void fr()),
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		fetch: (e) => void u.run(`check-${e.id}`, (t) => Ue(t, [e.id]), () => void fr()),
 		remove: (e) => void yr([e], async () => {
 			await Ft(e.id), o(Y("follow:feedSources.removedOne", { name: Q(e) })), fr();
+========
+		fetch: (e) => void u.run(`check-${e.id}`, (t) => He(t, [e.id]), () => void fr()),
+		remove: (e) => void yr([e], async () => {
+			await Ft(e.id), o(X("follow:feedSources.removedOne", { name: $(e) })), fr();
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		})
 	};
 	let he = (0, X.useMemo)(() => {
@@ -1726,12 +2031,21 @@ function br({ readOnly: a, toast: o, selection: s }) {
 				header: t("name"),
 				cell: (e) => {
 					let t = _r(e.row.original, z.current.shared);
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 					return /* @__PURE__ */ (0, Z.jsxs)("span", {
 						className: "flex items-center gap-2 whitespace-nowrap text-body-medium text-text-primary",
 						children: [
 							/* @__PURE__ */ (0, Z.jsx)(gr, { source: e.row.original }),
 							e.getValue(),
 							t ? /* @__PURE__ */ (0, Z.jsx)(Tn, { name: t }) : null
+========
+					return /* @__PURE__ */ (0, Q.jsxs)("span", {
+						className: "flex items-center gap-2 whitespace-nowrap text-body-medium text-text-primary",
+						children: [
+							/* @__PURE__ */ (0, Q.jsx)(gr, { source: e.row.original }),
+							e.getValue(),
+							t ? /* @__PURE__ */ (0, Q.jsx)(Tn, { name: t }) : null
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 						]
 					});
 				}
@@ -1753,10 +2067,17 @@ function br({ readOnly: a, toast: o, selection: s }) {
 					rel: "noopener noreferrer",
 					title: Y("follow:followDetail.viewOnSite"),
 					className: "max-w-full text-text-primary underline-offset-2 hover:underline",
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 					children: [/* @__PURE__ */ (0, Z.jsx)(xe, {
 						site: pr(e.row.original),
 						label: mr(e.getValue())
 					}), /* @__PURE__ */ (0, Z.jsx)(Ae, {
+========
+					children: [/* @__PURE__ */ (0, Q.jsx)(xe, {
+						site: pr(e.row.original),
+						label: mr(e.getValue())
+					}), /* @__PURE__ */ (0, Q.jsx)(G, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 						"aria-hidden": !0,
 						className: "size-(--icon-inline) shrink-0"
 					})]
@@ -1765,7 +2086,11 @@ function br({ readOnly: a, toast: o, selection: s }) {
 			e.accessor((e) => e.last_error ? Y("follow:feedSources.fetchFailed") : e.enabled ? Y("follow:shared.enabled") : Y("follow:shared.paused"), {
 				id: "status",
 				header: t("status"),
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 				cell: (e) => /* @__PURE__ */ (0, Z.jsx)(hr, { source: e.row.original })
+========
+				cell: (e) => /* @__PURE__ */ (0, Q.jsx)(hr, { source: e.row.original })
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			}),
 			e.accessor((e) => e.interval_minutes, {
 				id: "interval",
@@ -1826,7 +2151,11 @@ function br({ readOnly: a, toast: o, selection: s }) {
 				})
 			})
 		]);
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	}, []), ge = (0, X.useMemo)(() => Object.fromEntries([...y].map((e) => [String(e), !0])), [y]), B = gn({
+========
+	}, []), ge = (0, Z.useMemo)(() => Object.fromEntries([...y].map((e) => [String(e), !0])), [y]), B = gn({
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		features: dr,
 		data: ae.items,
 		columns: he,
@@ -1850,7 +2179,11 @@ function br({ readOnly: a, toast: o, selection: s }) {
 			let t = typeof e == "function" ? e(ge) : e, n = new Set(Object.entries(t).filter(([, e]) => e).map(([e]) => Number(e)));
 			n.size && s?.onActivate(), w(n);
 		}
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	}), _e = () => void u.run("check", (e) => Ue(e), () => void fr()), ve = (e) => {
+========
+	}), _e = () => void u.run("check", (e) => He(e), () => void fr()), ve = (e) => {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		s?.onActivate(), w((t) => {
 			let n = new Set(t);
 			return n.has(e) ? n.delete(e) : n.add(e), n;
@@ -2104,12 +2437,21 @@ var xr = tn({
 	rowPaginationFeature: Vt,
 	rowSelectionFeature: Ht,
 	rowSortingFeature: Wt,
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	columnVisibilityFeature: Xe,
 	columnOrderingFeature: Ye,
 	paginatedRowModel: q()
 }), Sr = Object.fromEntries(Object.entries(d).map(([e, t]) => [t, e])), Cr = 740;
 function wr() {
 	let [e, t] = (0, X.useState)(!1), n = (0, X.useRef)(null), r = (0, X.useCallback)((e) => {
+========
+	columnVisibilityFeature: Ye,
+	columnOrderingFeature: Je,
+	paginatedRowModel: Qe()
+}), Sr = Object.fromEntries(Object.entries(d).map(([e, t]) => [t, e])), Cr = 740;
+function wr() {
+	let [e, t] = (0, Z.useState)(!1), n = (0, Z.useRef)(null), r = (0, Z.useCallback)((e) => {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		if (n.current?.disconnect(), !e) {
 			n.current = null;
 			return;
@@ -2120,6 +2462,7 @@ function wr() {
 	return (0, X.useEffect)(() => () => n.current?.disconnect(), []), [r, e];
 }
 var Tr = {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	select: Y("follow:shared.select"),
 	author: Y("follow:shared.creator"),
 	source: Y("follow:followFeed.filterKindSource"),
@@ -2127,6 +2470,15 @@ var Tr = {
 	status: Y("follow:shared.status"),
 	checked: Y("follow:sourceList.colLastChecked"),
 	actions: Y("follow:shared.actions")
+========
+	select: X("follow:shared.select"),
+	author: X("follow:shared.creator"),
+	source: X("follow:followFeed.filterKindSource"),
+	provider: X("follow:shared.site"),
+	status: X("follow:shared.status"),
+	checked: X("follow:sourceList.colLastChecked"),
+	actions: X("follow:shared.actions")
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 }, Er = Object.entries(Tr).map(([e, t]) => ({
 	id: e,
 	label: t,
@@ -2202,12 +2554,21 @@ function Ar({ source: e, selected: t, onToggle: n, handlers: r }) {
 				children: [/* @__PURE__ */ (0, Z.jsx)("span", {
 					"data-follow-source-site": "",
 					className: "flex shrink-0 items-center text-body-medium",
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 					children: /* @__PURE__ */ (0, Z.jsx)(En, { provider: e.provider })
 				}), /* @__PURE__ */ (0, Z.jsx)(Dn, { source: e })]
 			}),
 			/* @__PURE__ */ (0, Z.jsx)(a, { children: e.provider_label }),
 			/* @__PURE__ */ (0, Z.jsx)(On, { source: e }),
 			e.last_error ? /* @__PURE__ */ (0, Z.jsxs)("span", {
+========
+					children: /* @__PURE__ */ (0, Q.jsx)(En, { provider: e.provider })
+				}), /* @__PURE__ */ (0, Q.jsx)(Dn, { source: e })]
+			}),
+			/* @__PURE__ */ (0, Q.jsx)(a, { children: e.provider_label }),
+			/* @__PURE__ */ (0, Q.jsx)(On, { source: e }),
+			e.last_error ? /* @__PURE__ */ (0, Q.jsxs)("span", {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				"data-follow-source-error": "",
 				className: "flex min-w-0 basis-full gap-3 max-sm:gap-x-2 sm:order-last",
 				children: [/* @__PURE__ */ (0, Z.jsx)("span", {
@@ -2220,7 +2581,11 @@ function Ar({ source: e, selected: t, onToggle: n, handlers: r }) {
 						className: "w-(--icon-inline) shrink-0 text-body-medium"
 					}), /* @__PURE__ */ (0, Z.jsx)("span", {
 						className: "min-w-0 grow",
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 						children: /* @__PURE__ */ (0, Z.jsx)(wn, { text: Je(e, "last_error") })
+========
+						children: /* @__PURE__ */ (0, Q.jsx)(wn, { text: qe(e, "last_error") })
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 					})]
 				})]
 			}) : null,
@@ -2265,10 +2630,17 @@ function Ar({ source: e, selected: t, onToggle: n, handlers: r }) {
 	});
 }
 function jr({ group: e, name: t, open: n, selected: r, handlers: i, onOpen: o, onToggleGroup: s, onToggle: l }) {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	let u = e.map((e) => e.id), d = e.filter((e) => e.enabled).map((e) => e.id), f = e.filter(yt).length, p = St([...new Set(e.map((e) => e.provider_label || e.provider))]), m = `follow-author-${e[0].id}`, _ = Kt(r, u);
 	return /* @__PURE__ */ (0, Z.jsxs)("section", {
 		"aria-label": Y("follow:sourceList.groupLabel", { name: t }),
 		className: Be({
+========
+	let u = e.map((e) => e.id), d = e.filter((e) => e.enabled).map((e) => e.id), f = e.filter(_t).length, p = bt([...new Set(e.map((e) => e.provider_label || e.provider))]), m = `follow-author-${e[0].id}`, _ = Kt(r, u);
+	return /* @__PURE__ */ (0, Q.jsxs)("section", {
+		"aria-label": X("follow:sourceList.groupLabel", { name: t }),
+		className: ze({
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			variant: "raised",
 			padding: "none",
 			className: "flex flex-col overflow-hidden p-2"
@@ -2278,7 +2650,11 @@ function jr({ group: e, name: t, open: n, selected: r, handlers: i, onOpen: o, o
 			"data-open": n || void 0,
 			className: "flex flex-wrap items-center gap-3 px-2 py-2.5",
 			children: [
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 				/* @__PURE__ */ (0, Z.jsx)(Cn, {
+========
+				/* @__PURE__ */ (0, Q.jsx)(Cn, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 					group: e,
 					name: t
 				}),
@@ -2292,12 +2668,20 @@ function jr({ group: e, name: t, open: n, selected: r, handlers: i, onOpen: o, o
 						className: "flex min-w-0 flex-wrap items-center gap-1 text-body-2-regular",
 						title: p,
 						children: [
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 							e.map((e) => /* @__PURE__ */ (0, Z.jsx)(En, { provider: e.provider }, e.id)),
 							/* @__PURE__ */ (0, Z.jsx)(a, { children: Y("follow:sourceList.providers", { providers: p }) }),
 							f ? /* @__PURE__ */ (0, Z.jsx)(Se, {
 								tone: "error",
 								className: "ml-1 shrink-0",
 								children: Y("follow:shared.failedCount", { count: f })
+========
+							e.map((e) => /* @__PURE__ */ (0, Q.jsx)(En, { provider: e.provider }, e.id)),
+							/* @__PURE__ */ (0, Q.jsx)(a, { children: X("follow:sourceList.providers", { providers: p }) }),
+							f ? /* @__PURE__ */ (0, Q.jsx)("span", {
+								className: "ml-1 shrink-0 text-text-error-primary",
+								children: X("follow:shared.failedCount", { count: f })
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 							}) : null
 						]
 					})]
@@ -2320,8 +2704,12 @@ function jr({ group: e, name: t, open: n, selected: r, handlers: i, onOpen: o, o
 							variant: "secondary",
 							size: "small",
 							leadingIcon: V,
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 							"aria-pressed": _.all ? "true" : _.some ? "mixed" : "false",
 							"aria-label": Y(_.all ? "follow:sourceList.deselectGroup" : "follow:sourceList.selectGroup", { name: t }),
+========
+							"aria-label": X(_.all ? "follow:sourceList.deselectGroup" : "follow:sourceList.selectGroup", { name: t }),
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 							onClick: () => s(!_.all),
 							children: _.all ? Y("follow:shared.deselectAll") : Y("follow:shared.selectAll")
 						}), /* @__PURE__ */ (0, Z.jsx)(c, {
@@ -2341,7 +2729,11 @@ function jr({ group: e, name: t, open: n, selected: r, handlers: i, onOpen: o, o
 			id: m,
 			open: n,
 			"data-source-divider": !0,
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			children: e.map((e) => /* @__PURE__ */ (0, Z.jsx)(Ar, {
+========
+			children: e.map((e) => /* @__PURE__ */ (0, Q.jsx)(Ar, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				source: e,
 				handlers: i,
 				selected: r.has(e.id),
@@ -2354,12 +2746,20 @@ function Mr(a) {
 	let { data: o, sort: s, dir: l, page: m, layout: g, pageSize: _, selected: y, readOnly: S, onSort: w, onPage: te, onLayout: T, onPageSize: ne, onSelected: E, toast: re, openFollow: D } = a, O = (e, t) => E(/* @__PURE__ */ new Set([...t ? y : [], ...e.map(Number)])), k = fn(O, {
 		selecting: a.selecting,
 		start: "[data-source-divider]"
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	}), j = o.sources, M = (0, X.useMemo)(() => o.author_aliases || [], [o.author_aliases]), N = o.counts || {}, [P, F] = (0, X.useState)(/* @__PURE__ */ new Set()), ae = (0, X.useRef)(null), [oe, I] = wr(), [ce, L] = (0, X.useState)(""), ue = (0, X.useMemo)(() => Le(j, s, l, M), [
+========
+	}), j = o.sources, M = (0, Z.useMemo)(() => o.author_aliases || [], [o.author_aliases]), N = o.counts || {}, [P, F] = (0, Z.useState)(/* @__PURE__ */ new Set()), ae = (0, Z.useRef)(null), [oe, I] = wr(), [ce, L] = (0, Z.useState)(""), ue = (0, Z.useMemo)(() => Ie(j, s, l, M), [
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		j,
 		s,
 		l,
 		M
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	]), de = (0, X.useMemo)(() => nn(ue, s, l, M), [
+========
+	]), de = (0, Z.useMemo)(() => nn(ue, s, l, M), [
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		ue,
 		s,
 		l,
@@ -2375,7 +2775,11 @@ function Mr(a) {
 	}, [de, fe]), me = _n(z, {
 		author: {
 			values: (e) => e.author,
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			option: (e, t) => ({ leading: t && /* @__PURE__ */ (0, Z.jsx)(Cn, {
+========
+			option: (e, t) => ({ leading: t && /* @__PURE__ */ (0, Q.jsx)(Cn, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				group: t.group,
 				name: e,
 				small: !0
@@ -2383,11 +2787,19 @@ function Mr(a) {
 		},
 		source: {
 			values: (e) => e.source.label,
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			option: (e, t) => ({ leading: t && /* @__PURE__ */ (0, Z.jsx)(En, { provider: t.source.provider }) })
 		},
 		provider: {
 			values: (e) => e.source.provider_label,
 			option: (e, t) => ({ leading: t && /* @__PURE__ */ (0, Z.jsx)(En, { provider: t.source.provider }) })
+========
+			option: (e, t) => ({ leading: t && /* @__PURE__ */ (0, Q.jsx)(En, { provider: t.source.provider }) })
+		},
+		provider: {
+			values: (e) => e.source.provider_label,
+			option: (e, t) => ({ leading: t && /* @__PURE__ */ (0, Q.jsx)(En, { provider: t.source.provider }) })
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		},
 		status: { values: (e) => $t(e.source) },
 		checked: {
@@ -2411,6 +2823,7 @@ function Mr(a) {
 	]), { job: V, running: be, outcome: H, start: xe } = cn({
 		queryKey: A,
 		taskKey: ie,
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		queryFn: ({ signal: e }) => lt(e),
 		start: (e) => Zt(e),
 		onError: (e) => L(J(e)),
@@ -2423,6 +2836,20 @@ function Mr(a) {
 		mutationFn: (e) => It(e),
 		onSuccess: (e, t) => {
 			nt([t]), E(an(y, [t], !1)), re(Y("follow:sourceList.unfollowed"));
+========
+		queryFn: ({ signal: e }) => ct(e),
+		start: (e) => Zt(e),
+		onError: (e) => L(J(e)),
+		onFinish: (e) => {
+			Nt(), re(e.status === "failed" ? yt(e, "error") || X("follow:followCheck.checkFailed") : Ue(e));
+		}
+	}), W = (e) => {
+		be || xe.isPending || (L(""), xe.mutate(e));
+	}, De = (e, t) => E(an(y, [e], t)), G = (e, t) => E(an(y, e, t)), Ae = ln({
+		mutationFn: (e) => It(e),
+		onSuccess: (e, t) => {
+			tt([t]), E(an(y, [t], !1)), re(X("follow:sourceList.unfollowed"));
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		},
 		onError: (e) => L(J(e))
 	}), je = ln({
@@ -2440,7 +2867,11 @@ function Mr(a) {
 		onConfirm: () => Ae.mutateAsync(e.id)
 	}), Pe = ln({
 		mutationFn: async (e) => {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			let t = await Et(e.ids, 4, async (t) => {
+========
+			let t = await wt(e.ids, 4, async (t) => {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				e.action === "remove" ? await It(t) : await Yt(t, e.action === "enabled");
 			});
 			return {
@@ -2450,8 +2881,13 @@ function Mr(a) {
 			};
 		},
 		onSuccess: (e) => {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			if (e.action === "remove") nt(e.done);
 			else for (let t of e.done) At(t, { enabled: e.action === "enabled" });
+========
+			if (e.action === "remove") tt(e.done);
+			else for (let t of e.done) Ot(t, { enabled: e.action === "enabled" });
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			E(an(y, e.done, !1));
 			let t = e.results.filter((e) => !e.ok);
 			t.length ? L(Y("follow:sourceList.bulkPartialFail", {
@@ -2462,9 +2898,15 @@ function Mr(a) {
 		},
 		onError: (e) => L(J(e))
 	}), Fe = ln({
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		mutationFn: Dt,
 		onSuccess: (e) => {
 			Nt(), e.failed ? L(Y("follow:sourceList.bulkMarkFailed", {
+========
+		mutationFn: Tt,
+		onSuccess: (e) => {
+			Nt(), e.failed ? L(X("follow:sourceList.bulkMarkFailed", {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				failed: e.failed,
 				total: e.total,
 				error: J(e.error)
@@ -2488,8 +2930,13 @@ function Mr(a) {
 				action: e ? "enabled" : "paused"
 			});
 			return async () => {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 				await Et(r, 4, (t) => Yt(t, !e));
 				for (let t of r) At(t, { enabled: !e });
+========
+				await wt(r, 4, (t) => Yt(t, !e));
+				for (let t of r) Ot(t, { enabled: !e });
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			};
 		},
 		receipt: (t) => Y(e ? "follow:sourceList.bulkEnabled" : "follow:sourceList.bulkPaused", { count: t.length })
@@ -2548,8 +2995,13 @@ function Mr(a) {
 		busy: be || xe.isPending,
 		readOnly: S
 	};
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	let q = Xe.current, $e = hn((e) => j.find((t) => String(t.id) === e), (e) => kr(e, y.has(e.id), (t) => Se(e.id, t), q)), et = (0, X.useMemo)(() => {
 		let e = Qe(), t = (e) => () => Tr[e] || e;
+========
+	let q = Qe.current, $e = hn((e) => j.find((t) => String(t.id) === e), (e) => kr(e, y.has(e.id), (t) => De(e.id, t), q)), rt = (0, Z.useMemo)(() => {
+		let e = Ze(), t = (e) => () => Tr[e] || e;
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		return e.columns([
 			e.display({
 				id: "select",
@@ -2571,7 +3023,11 @@ function Mr(a) {
 				header: t("author"),
 				cell: (e) => /* @__PURE__ */ (0, Z.jsxs)("span", {
 					className: "flex min-w-0 items-center gap-2",
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 					children: [/* @__PURE__ */ (0, Z.jsx)(Cn, {
+========
+					children: [/* @__PURE__ */ (0, Q.jsx)(Cn, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 						group: e.row.original.group,
 						name: e.row.original.author
 					}), /* @__PURE__ */ (0, Z.jsx)("span", {
@@ -2585,7 +3041,11 @@ function Mr(a) {
 				header: t("source"),
 				cell: (e) => /* @__PURE__ */ (0, Z.jsxs)("span", {
 					className: "flex min-w-0 flex-col gap-0.5",
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 					children: [/* @__PURE__ */ (0, Z.jsx)(Dn, { source: e.row.original.source }), e.row.original.source.last_error ? /* @__PURE__ */ (0, Z.jsx)(wn, { text: Je(e.row.original.source, "last_error") }) : null]
+========
+					children: [/* @__PURE__ */ (0, Q.jsx)(Dn, { source: e.row.original.source }), e.row.original.source.last_error ? /* @__PURE__ */ (0, Q.jsx)(wn, { text: qe(e.row.original.source, "last_error") }) : null]
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				})
 			}),
 			e.accessor((e) => e.source.provider_label, {
@@ -2593,13 +3053,21 @@ function Mr(a) {
 				header: t("provider"),
 				cell: (e) => /* @__PURE__ */ (0, Z.jsxs)("span", {
 					className: "flex items-center gap-1.5",
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 					children: [/* @__PURE__ */ (0, Z.jsx)(En, { provider: e.row.original.source.provider }), e.row.original.source.provider_label]
+========
+					children: [/* @__PURE__ */ (0, Q.jsx)(En, { provider: e.row.original.source.provider }), e.row.original.source.provider_label]
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				})
 			}),
 			e.display({
 				id: "status",
 				header: t("status"),
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 				cell: (e) => /* @__PURE__ */ (0, Z.jsx)(On, { source: e.row.original.source })
+========
+				cell: (e) => /* @__PURE__ */ (0, Q.jsx)(On, { source: e.row.original.source })
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			}),
 			e.accessor((e) => e.source.last_checked_at || "", {
 				id: "checked",
@@ -2641,13 +3109,21 @@ function Mr(a) {
 				})
 			})
 		]);
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	}, [q]), it = (0, X.useMemo)(() => {
+========
+	}, [q]), ot = (0, Z.useMemo)(() => {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		let e = Sr[s];
 		return e ? [{
 			id: e,
 			desc: l === "desc"
 		}] : [];
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	}, [s, l]), st = (0, X.useMemo)(() => Object.fromEntries([...y].map((e) => [String(e), !0])), [y]), ct = g === "table", ut = vn("follow-sources", Er), dt = kt(ct ? me.items.length : B.length, _, m), ft = gn({
+========
+	}, [s, l]), st = (0, Z.useMemo)(() => Object.fromEntries([...y].map((e) => [String(e), !0])), [y]), Y = g === "table", lt = vn("follow-sources", Er), ut = Dt(Y ? me.items.length : B.length, _, m), dt = gn({
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		features: xr,
 		data: me.items,
 		columns: et,
@@ -2682,10 +3158,17 @@ function Mr(a) {
 			}, n = typeof e == "function" ? e(t) : e;
 			n.pageSize === _ ? n.pageIndex !== t.pageIndex && te(n.pageIndex + 1) : ne(n.pageSize);
 		}
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	}), pt = ft.getRowModel().rows, mt = ct ? pt.map((e) => e.original.source.id) : B.slice(dt.start, dt.end).flatMap(({ sources: e }) => e.map((e) => e.id)), gt = Kt(y, mt), _t = [...y], vt = He(H), yt = j.filter((e) => e.enabled && (e.last_status === "error" || e.last_status === "unauthorized")).map((e) => e.id), bt = Ve(H), St = B.length > 0 && B.every(({ key: e }) => P.has(e));
 	return /* @__PURE__ */ (0, Z.jsxs)("div", {
 		"data-table-surface": ct || void 0,
 		className: Be({
+========
+	}), ft = dt.getRowModel().rows, mt = Y ? ft.map((e) => e.original.source.id) : B.slice(ut.start, ut.end).flatMap(({ sources: e }) => e.map((e) => e.id)), ht = Kt(y, mt), gt = [...y], _t = Ve(H), vt = j.filter((e) => e.enabled && (e.last_status === "error" || e.last_status === "unauthorized")).map((e) => e.id), bt = Be(H), xt = B.length > 0 && B.every(({ key: e }) => P.has(e));
+	return /* @__PURE__ */ (0, Q.jsxs)("div", {
+		"data-table-surface": Y || void 0,
+		className: ze({
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			padding: "none",
 			className: "flex flex-col gap-4 px-6 py-5 max-sm:px-4"
 		}),
@@ -2749,21 +3232,36 @@ function Mr(a) {
 								children: [
 									/* @__PURE__ */ (0, Z.jsxs)("span", {
 										"data-button-group": !0,
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 										role: "group",
 										"aria-label": Y("follow:sourceList.layout"),
 										children: [/* @__PURE__ */ (0, Z.jsx)(c, {
+========
+										role: "radiogroup",
+										"aria-label": X("follow:sourceList.layout"),
+										onKeyDown: jt,
+										children: [/* @__PURE__ */ (0, Q.jsx)(c, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 											variant: "ghost",
 											iconOnly: !0,
 											leadingIcon: G,
 											"aria-label": le[0][1],
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 											"aria-pressed": !ct,
+========
+											...Mt(!Y),
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 											onClick: () => T("default")
 										}), /* @__PURE__ */ (0, Z.jsx)(c, {
 											variant: "ghost",
 											iconOnly: !0,
 											leadingIcon: rt,
 											"aria-label": le[1][1],
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 											"aria-pressed": ct,
+========
+											...Mt(Y),
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 											onClick: () => T("table")
 										})]
 									}),
@@ -2907,13 +3405,22 @@ function Mr(a) {
 							...ut.columnProps(e.id),
 							children: ({ sortDirection: t }) => /* @__PURE__ */ (0, Z.jsxs)(Z.Fragment, { children: [e.id === "select" ? r : n ? /* @__PURE__ */ (0, Z.jsxs)("span", {
 								className: "flex items-center gap-0.5",
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 								children: [me.header(e.id, Tr[e.id] || e.id) ?? r, /* @__PURE__ */ (0, Z.jsx)("span", {
+========
+								children: [me.header(e.id, Tr[e.id] || e.id) ?? r, /* @__PURE__ */ (0, Q.jsx)("span", {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 									"data-sort-indicator": !0,
 									"data-direction": t || void 0,
 									children: /* @__PURE__ */ (0, Z.jsx)(p, {})
 								})]
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 							}) : me.header(e.id, Tr[e.id] || e.id) ?? r, /* @__PURE__ */ (0, Z.jsx)(Ee, {
 								preferences: ut,
+========
+							}) : me.header(e.id, Tr[e.id] || e.id) ?? r, /* @__PURE__ */ (0, Q.jsx)(Te, {
+								preferences: lt,
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 								id: e.id
 							})] })
 						}, e.id);
@@ -2957,7 +3464,11 @@ function Mr(a) {
 					"data-rectangle-gutter": B.length ? "" : void 0,
 					className: "flex flex-col gap-3",
 					...k,
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 					children: B.slice(dt.start, dt.end).map(({ key: e, name: t, sources: n }) => /* @__PURE__ */ (0, Z.jsx)(jr, {
+========
+					children: B.slice(ut.start, ut.end).map(({ key: e, name: t, sources: n }) => /* @__PURE__ */ (0, Q.jsx)(jr, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 						group: n,
 						name: t,
 						handlers: q,
@@ -3012,7 +3523,11 @@ function Mr(a) {
 							size: "small",
 							disabled: S,
 							...K(Fe.isPending),
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 							onClick: () => void Gt(t, [Number(N.new) || 0], Ie).catch(Ie.failure),
+========
+							onClick: () => void Gt(t, [Number(N.new) || 0], Re).catch(Re.failure),
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 							children: t.label
 						}, e);
 					})
@@ -3512,17 +4027,29 @@ function wa(e) {
 		duration: ri[r === "pulse" ? "pulse" : "shimmer"][i]
 	};
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 var Ta = 20, Ea = Math.sin(Ta * Math.PI / 180), Da = Math.cos(Ta * Math.PI / 180), Oa = Ea / Da, ka = Da, Aa = `${90 + Ta}deg`, ja = .85, $ = 12, Ma = (e) => (1 - Math.cos(Math.PI * e)) / 2;
 function Na(e) {
 	let t = e * xa, n = (t, n) => `color-mix(in srgb, ${$r} ${(n * 100).toFixed(1)}%, transparent) ${(t * e).toFixed(2)}px`, r = [];
 	for (let e = 0; e <= $; e++) r.push(n(e / $ * ja, Ma(e / $)));
 	for (let e = 1; e <= $; e++) r.push(n(ja + e / $ * (1 - ja), Ma(1 - e / $)));
+========
+var Ta = 20, Ea = Math.sin(Ta * Math.PI / 180), Da = Math.cos(Ta * Math.PI / 180), Oa = Ea / Da, ka = Da, Aa = `${90 + Ta}deg`, ja = .85, Ma = 12, Na = (e) => (1 - Math.cos(Math.PI * e)) / 2;
+function Pa(e) {
+	let t = e * xa, n = (t, n) => `color-mix(in srgb, ${$r} ${(n * 100).toFixed(1)}%, transparent) ${(t * e).toFixed(2)}px`, r = [];
+	for (let e = 0; e <= Ma; e++) r.push(n(e / Ma * ja, Na(e / Ma)));
+	for (let e = 1; e <= Ma; e++) r.push(n(ja + e / Ma * (1 - ja), Na(1 - e / Ma)));
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	return {
 		width: t / Da,
 		image: `repeating-linear-gradient(${Aa}, ${r.join(", ")}, transparent ${t.toFixed(2)}px)`
 	};
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 function Pa(e, t, n = wa(e)) {
+========
+function Fa(e, t, n = wa(e)) {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	for (let t of _a(e)) t.cancel();
 	if (e.style.backgroundImage = "", e.style.backgroundRepeat = "", ha() || typeof e.animate != "function" || n.animation === "none") return;
 	let r = {
@@ -3552,20 +4079,34 @@ function Pa(e, t, n = wa(e)) {
 		left: 0,
 		top: 0,
 		width: document.documentElement.clientWidth || innerWidth
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	}, { width: s, image: c } = Na(Math.min(Math.max(o.width * .4, 80), ba)), l = a - o.left + (i.top - o.top) * Oa, u = n.duration * va / (ya + ba);
+========
+	}, { width: s, image: c } = Pa(Math.min(Math.max(o.width * .4, 80), ba)), l = a - o.left + (i.top - o.top) * Oa, u = n.duration * va / (ya + ba);
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	e.style.backgroundImage = c, e.style.backgroundSize = `${s}px 100%`, e.style.backgroundRepeat = "repeat-x", e.animate([{ backgroundPosition: `${-l}px 0` }, { backgroundPosition: `${s - l}px 0` }], {
 		duration: s * u,
 		iterations: 1 / 0
 	}).startTime = 0;
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 function Fa(e) {
+========
+function Ia(e) {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	if (ha()) return null;
 	let t = wa(e);
 	return t.animation !== "shimmer" && t.animation !== "group-shimmer" ? null : t.duration * va / (ya + ba);
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 var Ia = (e) => e.shadowRoot ?? e.attachShadow({ mode: "open" }), La = (e) => e.shadowRoot ? [...e.shadowRoot.children] : [];
 function Ra(e, t) {
 	let n = Ia(e), r = e.getBoundingClientRect(), i = {
+========
+var La = (e) => e.shadowRoot ?? e.attachShadow({ mode: "open" }), Ra = (e) => e.shadowRoot ? [...e.shadowRoot.children] : [];
+function za(e, t) {
+	let n = La(e), r = e.getBoundingClientRect(), i = {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		left: r.left + scrollX,
 		top: r.top,
 		width: r.width,
@@ -3581,10 +4122,17 @@ function Ra(e, t) {
 			borderRadius: e.radius
 		});
 		let o = `${Math.round(i.left + e.x)}|${Math.round(e.y)}|${Math.round(e.height)}|${Math.round(i.left)}|${Math.round(i.width)}|${Math.round(i.height)}|${document.documentElement.clientWidth}|${a.animation}|${a.duration}`;
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		r.dataset.motion !== o && (r.dataset.motion = o, Pa(r, i, a));
 	}); n.children.length > t.length;) n.lastElementChild.remove();
 }
 var za = 150, Ba = 120, Va = 72, Ha = 3, Ua = 60, Wa = 150, Ga = 400, Ka = 1.5, qa = 1e3, Ja = 1e3, Ya = /* @__PURE__ */ new Set([
+========
+		r.dataset.motion !== o && (r.dataset.motion = o, Fa(r, i, a));
+	}); n.children.length > t.length;) n.lastElementChild.remove();
+}
+var Ba = 150, Va = 120, Ha = 72, Ua = 3, Wa = 60, Ga = 150, Ka = 400, qa = 1.5, Ja = 1e3, Ya = 1e3, Xa = /* @__PURE__ */ new Set([
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	"filter",
 	"transform",
 	"translate",
@@ -3593,30 +4141,53 @@ var za = 150, Ba = 120, Va = 72, Ha = 3, Ua = 60, Wa = 150, Ga = 400, Ka = 1.5, 
 	"clipPath",
 	"easing",
 	"composite"
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 ]), Xa = -1 / 0, Za = !1;
 function Qa() {
 	if (!(Za || typeof addEventListener > "u")) {
 		Za = !0;
+========
+]), Za = -1 / 0, Qa = !1;
+function $a() {
+	if (!(Qa || typeof addEventListener > "u")) {
+		Qa = !0;
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		for (let e of [
 			"wheel",
 			"touchmove",
 			"keydown"
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		]) addEventListener(e, () => Xa = performance.now(), {
+========
+		]) addEventListener(e, () => Za = performance.now(), {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			passive: !0,
 			capture: !0
 		});
 	}
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 var $a = /* @__PURE__ */ new WeakMap();
 function eo(e, { served: t, refetch: n }) {
 	Qa();
 	let r = $a.get(e)?.since ?? performance.now();
 	$a.set(e, {
+========
+var eo = /* @__PURE__ */ new WeakMap();
+function to(e, { served: t, refetch: n }) {
+	$a();
+	let r = eo.get(e)?.since ?? performance.now();
+	eo.set(e, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		since: t ? -1 / 0 : r,
 		refetch: n
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 function to(e) {
+========
+function no(e) {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	let t = [], n = (e) => {
 		for (let r of e.children) {
 			let e = [...r.childNodes].some((e) => e.nodeType === Node.TEXT_NODE && e.textContent?.trim());
@@ -3625,7 +4196,11 @@ function to(e) {
 	};
 	return n(e), t;
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 function no(e, t) {
+========
+function ro(e, t) {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	for (let n = e; n && n !== t; n = n.parentElement) {
 		let e = n.parentElement;
 		if (!e) break;
@@ -3633,11 +4208,19 @@ function no(e, t) {
 	}
 	return e;
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 var ro = (e, t) => {
 	let n = t.left + t.width / 2, r = t.top + t.height / 2;
 	return n >= e.left && n <= e.right && r >= e.top && r <= e.bottom;
 };
 function io(e) {
+========
+var io = (e, t) => {
+	let n = t.left + t.width / 2, r = t.top + t.height / 2;
+	return n >= e.left && n <= e.right && r >= e.top && r <= e.bottom;
+};
+function ao(e) {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	let { left: t, top: n, right: r, bottom: i } = e.getBoundingClientRect();
 	for (let a of e.querySelectorAll(`:scope > [${Hr}]`)) {
 		let e = a.getBoundingClientRect();
@@ -3645,6 +4228,7 @@ function io(e) {
 	}
 	return new DOMRect(t, n, r - t, i - n);
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 var ao = (e, t) => Math.min(Math.max(e, 0), t), oo = -1 / 0;
 function so(e, t, n, r, i) {
 	let a = performance.now();
@@ -3652,6 +4236,15 @@ function so(e, t, n, r, i) {
 	let o = a - oo, s = t.getBoundingClientRect(), c = /* @__PURE__ */ new Map(), l = /* @__PURE__ */ new Map(), u = (e) => parseFloat(getComputedStyle(e).fontSize) || 16;
 	for (let t of to(e)) {
 		let n = no(t, e), r = c.get(n);
+========
+var oo = (e, t) => Math.min(Math.max(e, 0), t), so = -1 / 0;
+function co(e, t, n, r, i) {
+	let a = performance.now();
+	a - so > Ga && (so = a);
+	let o = a - so, s = t.getBoundingClientRect(), c = /* @__PURE__ */ new Map(), l = /* @__PURE__ */ new Map(), u = (e) => parseFloat(getComputedStyle(e).fontSize) || 16;
+	for (let t of no(e)) {
+		let n = ro(t, e), r = c.get(n);
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		r || (r = {
 			rect: n.getBoundingClientRect(),
 			size: 0
@@ -3664,7 +4257,11 @@ function so(e, t, n, r, i) {
 	}
 	let d = (e) => {
 		let t = n(e);
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		return t === null ? null : ao(t, qa) + Math.max(r.delay ?? 0, 0);
+========
+		return t === null ? null : oo(t, Ja) + Math.max(r.delay ?? 0, 0);
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	};
 	return {
 		kind: "sequence",
@@ -3681,7 +4278,11 @@ function so(e, t, n, r, i) {
 			}) : null;
 		},
 		boneDelay: (e) => {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			let t = [...c.values()].find((t) => ro(t.rect, e));
+========
+			let t = [...c.values()].find((t) => io(t.rect, e));
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			return d({
 				rect: e,
 				unit: t?.rect ?? null,
@@ -3692,6 +4293,7 @@ function so(e, t, n, r, i) {
 		}
 	};
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 function co(e, t) {
 	if (!e) return;
 	let n = {};
@@ -3701,6 +4303,17 @@ function co(e, t) {
 function lo(e, t, n, r = () => {}) {
 	let i = $a.get(t);
 	$a.delete(t);
+========
+function lo(e, t) {
+	if (!e) return;
+	let n = {};
+	for (let [r, i] of Object.entries(e)) Xa.has(r) ? n[r] = i : r !== "opacity" && t(r);
+	return n;
+}
+function uo(e, t, n, r = () => {}) {
+	let i = eo.get(t);
+	eo.delete(t);
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	let a = n;
 	for (; a.choose;) {
 		let { choose: n, ...r } = a;
@@ -3710,6 +4323,7 @@ function lo(e, t, n, r = () => {}) {
 				content: e,
 				reveal: t,
 				waited: i ? performance.now() - i.since : 1 / 0,
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 				input: performance.now() - Xa < Ga,
 				refetch: !!i?.refetch,
 				height: e.getBoundingClientRect().height,
@@ -3726,6 +4340,24 @@ function lo(e, t, n, r = () => {}) {
 	if (a.wipe) {
 		let e = io(t);
 		if (e.width * e.height <= innerWidth * innerHeight * Ka) return {
+========
+				input: performance.now() - Za < Ka,
+				refetch: !!i?.refetch,
+				height: e.getBoundingClientRect().height,
+				pieces: no(e).length
+			})
+		};
+	}
+	let o = oo(a.duration ?? 200, Ya);
+	if (a = {
+		...a,
+		delay: Math.min(a.delay ?? 0, Ja)
+	}, !o) return { kind: "instant" };
+	let s = lo(a.enter, r);
+	if (a.wipe) {
+		let e = ao(t);
+		if (e.width * e.height <= innerWidth * innerHeight * qa) return {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			kind: "wipe",
 			wipe: a.wipe,
 			start: performance.now() + (a.delay ?? 0),
@@ -3733,7 +4365,11 @@ function lo(e, t, n, r = () => {}) {
 			reveal: e,
 			enter: s
 		};
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	} else if (typeof a.order == "function") return so(e, t, a.order, {
+========
+	} else if (typeof a.order == "function") return co(e, t, a.order, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		...a,
 		enter: s
 	}, o);
@@ -3744,6 +4380,7 @@ function lo(e, t, n, r = () => {}) {
 		enter: s
 	};
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 var uo = ({ rect: e, reveal: t }) => {
 	let n = (e.top - t.top) / Math.max(t.height, 1), r = (e.left - t.left) / Math.max(t.width, 1);
 	return ao(n * .8 + r * .2, 1) * ei;
@@ -3763,6 +4400,27 @@ var uo = ({ rect: e, reveal: t }) => {
 	"object",
 	"embed"
 ]), Co = /* @__PURE__ */ new Set([
+========
+var fo = ({ rect: e, reveal: t }) => {
+	let n = (e.top - t.top) / Math.max(t.height, 1), r = (e.left - t.left) / Math.max(t.width, 1);
+	return oo(n * .8 + r * .2, 1) * ei;
+}, po = (e) => e.bottom > 0 && e.top < innerHeight, mo = ({ rect: e, unit: t, secondary: n, late: r }) => {
+	if (!t) return po(e) ? 0 : null;
+	if (!po(t)) return null;
+	let i = oo(t.top / innerHeight, 1) * ei;
+	return Math.max(i - r, 0) + (n ? Wa : 0);
+}, ho = { duration: 0 }, go = { order: "together" }, _o = { order: fo }, vo = (e) => e.input || e.waited < Ba ? ho : e.refetch ? {
+	order: "together",
+	duration: Va
+} : null, yo = (e) => e.height < Ha || e.pieces <= Ua ? go : { order: mo }, bo = {
+	hold: Ba,
+	choose: (e) => vo(e) ?? yo(e)
+}, xo = new Set(ai), So = "script, noscript, template, base, meta, link", Co = /* @__PURE__ */ new Set([
+	"iframe",
+	"object",
+	"embed"
+]), wo = /* @__PURE__ */ new Set([
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	"src",
 	"srcset",
 	"sizes",
@@ -3774,9 +4432,15 @@ var uo = ({ rect: e, reveal: t }) => {
 	"value",
 	"alt",
 	Ur
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 ]), wo = (e) => e.replace(/[A-Z]/g, "X").replace(/[a-z]/g, "x").replace(/\d/g, "0");
 function To(e, t) {
 	let n = wo(t.data);
+========
+]), To = (e) => e.replace(/[A-Z]/g, "X").replace(/[a-z]/g, "x").replace(/\d/g, "0");
+function Eo(e, t) {
+	let n = To(t.data);
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	t.data = n;
 	let r = e.parentElement, i = Fi();
 	if (!r || !i || !n.trim()) return;
@@ -3790,30 +4454,49 @@ function To(e, t) {
 	let c = document.createElement("span");
 	c.style.letterSpacing = `${(parseFloat(a.letterSpacing) || 0) + s}px`, t.replaceWith(c), c.append(t);
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 function Eo(e) {
 	for (let t of e.querySelectorAll(xo)) t.remove();
 	for (let t of e.querySelectorAll("*")) if (So.has(t.localName)) {
+========
+function Do(e) {
+	for (let t of e.querySelectorAll(So)) t.remove();
+	for (let t of e.querySelectorAll("*")) if (Co.has(t.localName)) {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		let e = document.createElement("span");
 		e.style.cssText = t.getAttribute("style") ?? "", e.style.display ||= "inline-block", t.replaceWith(e);
 	} else {
 		for (let { name: e, value: n } of [...t.attributes]) {
 			let r = e.toLowerCase();
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			(r.startsWith("on") || Co.has(r) || r.endsWith("href") && /^\s*javascript:/i.test(n)) && t.removeAttribute(e);
+========
+			(r.startsWith("on") || wo.has(r) || r.endsWith("href") && /^\s*javascript:/i.test(n)) && t.removeAttribute(e);
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		}
 		t.localName === "img" && t.setAttribute("alt", "");
 	}
 	for (let t of e.querySelectorAll("video source, picture source")) t.remove();
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 function Do(e, t) {
 	let n = e.cloneNode(!0), r = NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, i = document.createTreeWalker(e, r), a = document.createTreeWalker(n, r), o = [], s = [];
 	for (; i.nextNode() && a.nextNode();) {
 		let e = i.currentNode, n = a.currentNode;
 		e.nodeType === Node.TEXT_NODE ? t && o.push([e, n]) : (bo.has(e.localName) || So.has(e.localName)) && s.push([e, n]);
+========
+function Oo(e, t) {
+	let n = e.cloneNode(!0), r = NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, i = document.createTreeWalker(e, r), a = document.createTreeWalker(n, r), o = [], s = [];
+	for (; i.nextNode() && a.nextNode();) {
+		let e = i.currentNode, n = a.currentNode;
+		e.nodeType === Node.TEXT_NODE ? t && o.push([e, n]) : (xo.has(e.localName) || Co.has(e.localName)) && s.push([e, n]);
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	}
 	for (let [e, t] of s) {
 		let n = e.getBoundingClientRect();
 		t.style.boxSizing = "border-box", t.style.width = `${n.width}px`, n.width && n.height ? (t.style.maxWidth = "100%", t.style.height = "auto", t.style.aspectRatio = `${n.width} / ${n.height}`) : t.style.height = `${n.height}px`;
 	}
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	for (let [e, t] of o) To(e, t);
 	return Eo(n), n.innerHTML;
 }
@@ -3825,10 +4508,24 @@ var ko = (e, t) => [...e.children].map((e) => {
 	let n = [...e.classList].sort().join("."), r = t > 1 && e.firstElementChild ? `(${ko(e, t - 1)})` : "";
 	return `${e.localName}${n ? `.${n}` : ""}${r}`;
 }).join(","), Ao = (e) => {
+========
+	for (let [e, t] of o) Eo(e, t);
+	return Do(n), n.innerHTML;
+}
+function ko(e) {
+	let t = document.createElement("template");
+	return t.innerHTML = e, Do(t.content), t.content;
+}
+var Ao = (e, t) => [...e.children].map((e) => {
+	let n = [...e.classList].sort().join("."), r = t > 1 && e.firstElementChild ? `(${Ao(e, t - 1)})` : "";
+	return `${e.localName}${n ? `.${n}` : ""}${r}`;
+}).join(","), jo = (e) => {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	let t = 5381;
 	for (let n = 0; n < e.length; n++) t = t * 33 ^ e.charCodeAt(n);
 	return (t >>> 0).toString(36);
 };
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 function jo(e) {
 	let t = ko(e, 2);
 	return t ? `${location.pathname}|${Ao(t)}` : null;
@@ -3858,18 +4555,57 @@ function Ko() {
 	try {
 		let e = JSON.parse(localStorage.getItem(Ro) ?? "null");
 		return e?.v === zo ? e.shapes : {};
+========
+function Mo(e) {
+	let t = Ao(e, 2);
+	return t ? `${location.pathname}|${jo(t)}` : null;
+}
+var No = !1;
+try {
+	No = !1;
+} catch {
+	No = !1;
+}
+var Po = No, Fo = /* @__PURE__ */ new Set();
+function Io(e, t) {
+	!Po || Fo.has(e) || (Fo.add(e), console.warn(`[skullet] ${t}`));
+}
+var Lo = /^(https?:|\/|data:|blob:)/;
+function Ro(e) {
+	return typeof e == "string" ? Lo.test(e) ? "" : To(e) : Array.isArray(e) ? e.map(Ro) : e instanceof Date ? e : e && typeof e == "object" ? Object.fromEntries(Object.entries(e).map(([e, t]) => [e, Ro(t)])) : e;
+}
+var zo = "skullet:shapes", Bo = 2, Vo = 50, Ho = 2e4, Uo = /* @__PURE__ */ new Map(), Wo = /* @__PURE__ */ new Map();
+function Go(e, t) {
+	return Wo.has(e) || Wo.set(e, /* @__PURE__ */ new Set()), Wo.get(e).add(t), () => Wo.get(e)?.delete(t);
+}
+function Ko(e) {
+	for (let t of Wo.get(e) ?? []) t();
+}
+function qo() {
+	try {
+		let e = JSON.parse(localStorage.getItem(zo) ?? "null");
+		return e?.v === Bo ? e.shapes : {};
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	} catch {
 		return {};
 	}
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 function qo(e) {
 	try {
 		localStorage.setItem(Ro, JSON.stringify({
 			v: zo,
+========
+function Jo(e) {
+	try {
+		localStorage.setItem(zo, JSON.stringify({
+			v: Bo,
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			shapes: e
 		}));
 	} catch {}
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 function Jo(e, t) {
 	Ho.set(e, Do(t, !1));
 	let n = Do(t, !0);
@@ -3894,16 +4630,51 @@ function $o(e) {
 	return Qo.delete(e), t;
 }
 function es(e, t) {
+========
+function Yo(e, t) {
+	Uo.set(e, Oo(t, !1));
+	let n = Oo(t, !0);
+	if (n.length > Ho) return;
+	let r = qo();
+	delete r[e], r[e] = n;
+	let i = Object.keys(r);
+	for (let e of i.slice(0, i.length - Vo)) delete r[e];
+	Jo(r);
+}
+function Xo(e) {
+	return Uo.get(e) ?? qo()[e] ?? null;
+}
+var Zo = [
+	100,
+	90,
+	60
+].map((e) => `<div ${Kr} style="width:${e}%;height:0.75em;margin:0.5em 0;border-radius:0.25em"></div>`).join(""), Qo = new WeakSet(typeof document > "u" ? [] : document.querySelectorAll(`[${Fr}]`)), $o = /* @__PURE__ */ new WeakMap();
+function es(e) {
+	if (!e) return;
+	let t = $o.get(e);
+	return $o.delete(e), t;
+}
+function ts(e, t) {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	for (let n of e.children) if (n.hasAttribute(t)) return n;
 	let n = document.createElement("div");
 	return n.setAttribute(t, ""), e.append(n), n;
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 var ts = (e) => !!e.firstElementChild || !!e.textContent?.trim(), ns = class {
 	constructor(e, t = {}) {
 		this.root = e, this.options = t, di(), e[qr] = !0, e.setAttribute(Fr, ""), e.setAttribute("aria-hidden", "true"), e.inert = !0, this.ghost = es(e, Ir), this.snapshot = es(e, Lr), this.layer = es(e, Rr), this.hadContent = ts(this.ghost);
 		let n = e.closest(`[${Nr}]`);
 		n && eo(n, {
 			served: Zo.has(e),
+========
+var ns = (e) => !!e.firstElementChild || !!e.textContent?.trim(), rs = class {
+	constructor(e, t = {}) {
+		this.root = e, this.options = t, di(), e[qr] = !0, e.setAttribute(Fr, ""), e.setAttribute("aria-hidden", "true"), e.inert = !0, this.ghost = ts(e, Ir), this.snapshot = ts(e, Lr), this.layer = ts(e, Rr), this.hadContent = ns(this.ghost);
+		let n = e.closest(`[${Nr}]`);
+		n && to(n, {
+			served: Qo.has(e),
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			refetch: !!t.refetch && this.hadContent
 		}), this.choose(), this.measure(), e[Jr]?.(), this.mutations = new MutationObserver(this.schedule), this.mutations.observe(this.ghost, {
 			childList: !0,
@@ -3924,11 +4695,16 @@ var ts = (e) => !!e.firstElementChild || !!e.textContent?.trim(), ns = class {
 	resize;
 	schedule = () => {
 		this.root.closest(`[${Hr}]`) || (cancelAnimationFrame(this.frame), this.frame = requestAnimationFrame(() => {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			let e = ts(this.ghost);
+========
+			let e = ns(this.ghost);
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			e !== this.hadContent && (this.hadContent = e, this.choose()), this.measure();
 		}));
 	};
 	choose() {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		let e = "fallback", t = null, n = this.options.exact || Zo.has(this.root), r = !!this.ghost.querySelector(`[${Wr}]`);
 		if ((n || r) && this.hadContent) e = "ghost";
 		else {
@@ -3942,6 +4718,21 @@ var ts = (e) => !!e.firstElementChild || !!e.textContent?.trim(), ns = class {
 		Ra(this.layer, fa(e, this.layer));
 		let t = this.root.closest(`[${Nr}]`);
 		t && Qo.set(t, {
+========
+		let e = "fallback", t = null, n = this.options.exact || Qo.has(this.root), r = !!this.ghost.querySelector(`[${Wr}]`);
+		if ((n || r) && this.hadContent) e = "ghost";
+		else {
+			let n = this.options.id ?? Mo(this.ghost);
+			n && (Ko(n), t = Xo(n)), t ? e = "recall" : this.hadContent && (e = "ghost");
+		}
+		e !== this.source && (e === "recall" && t ? this.snapshot.replaceChildren(ko(t)) : e === "fallback" ? (this.snapshot.innerHTML = Zo, Io(`fallback:${this.options.id}`, `Nothing to draw a skeleton from${this.options.id ? ` for "${this.options.id}"` : ""}. Pass \`sample\` data, or an \`id\` so its shape is remembered after the first load. For a lone placeholder box, use \`SkeletonBox\`.`)) : this.snapshot.replaceChildren()), this.ghost.toggleAttribute(Vr, e !== "ghost"), this.snapshot.toggleAttribute(Vr, e === "ghost"), this.source = e, Ei(this.root.closest(`[${Nr}]`), e === "recall" ? "remembered shape" : e === "fallback" ? "fallback" : this.options.exact ? "data" : Qo.has(this.root) ? "server render" : "sample");
+	}
+	measure() {
+		let e = this.source === "ghost" ? this.ghost : this.snapshot;
+		za(this.layer, fa(e, this.layer));
+		let t = this.root.closest(`[${Nr}]`);
+		t && $o.set(t, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			width: this.root.offsetWidth,
 			height: this.root.offsetHeight,
 			guessed: !(this.options.exact && this.source === "ghost"),
@@ -3951,9 +4742,15 @@ var ts = (e) => !!e.firstElementChild || !!e.textContent?.trim(), ns = class {
 	destroy() {
 		cancelAnimationFrame(this.frame), this.mutations.disconnect(), this.resize?.disconnect(), this.root.removeEventListener("load", this.schedule, !0), removeEventListener("resize", this.schedule), fi();
 	}
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 }, rs = 250, is = class {
 	constructor(e, t = {}) {
 		this.element = e, this.options = t, this.key = t.id ?? jo(e), this.untrack = this.key ? Wo(this.key, () => this.save()) : () => {}, (No || wi(e)) && this.check(), this.save(), this.mutations = new MutationObserver(this.schedule), this.mutations.observe(e, {
+========
+}, is = 250, as = class {
+	constructor(e, t = {}) {
+		this.element = e, this.options = t, this.key = t.id ?? Mo(e), this.untrack = this.key ? Go(this.key, () => this.save()) : () => {}, (Po || wi(e)) && this.check(), this.save(), this.mutations = new MutationObserver(this.schedule), this.mutations.observe(e, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			childList: !0,
 			subtree: !0,
 			characterData: !0
@@ -3967,6 +4764,7 @@ var ts = (e) => !!e.firstElementChild || !!e.textContent?.trim(), ns = class {
 	resize;
 	untrack;
 	schedule = () => {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		clearTimeout(this.timer), this.timer = setTimeout(() => this.save(), rs);
 	};
 	save() {
@@ -3977,6 +4775,18 @@ var ts = (e) => !!e.firstElementChild || !!e.textContent?.trim(), ns = class {
 		if (!o) return;
 		o.guessed && n && !r && e != null && Fo(`sample:${this.key}`, `${i} has no \`sample\`, so a first load guesses its shape${t ? "" : " and it can't be remembered"}. Pass this to make it exact:
   sample={${JSON.stringify(Lo(e))}}`);
+========
+		clearTimeout(this.timer), this.timer = setTimeout(() => this.save(), is);
+	};
+	save() {
+		clearTimeout(this.timer), this.key && this.element.isConnected && this.element.offsetHeight && Yo(this.key, this.element);
+	}
+	check() {
+		let { data: e, id: t, rendered: n, sample: r } = this.options, i = t ? `<Skeleton id="${t}">` : "<Skeleton>", a = this.element.closest(`[${Nr}]`), o = es(a);
+		if (!o) return;
+		o.guessed && n && !r && e != null && Io(`sample:${this.key}`, `${i} has no \`sample\`, so a first load guesses its shape${t ? "" : " and it can't be remembered"}. Pass this to make it exact:
+  sample={${JSON.stringify(Ro(e))}}`);
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		let s = [...this.element.querySelectorAll("img")].filter((e) => !e.complete);
 		Promise.all(s.map((e) => new Promise((t) => {
 			e.addEventListener("load", t, { once: !0 }), e.addEventListener("error", t, { once: !0 });
@@ -3988,12 +4798,17 @@ var ts = (e) => !!e.firstElementChild || !!e.textContent?.trim(), ns = class {
 				height: t - o.height
 			}), Math.abs(e - o.width) <= 1 && Math.abs(t - o.height) <= 1) return;
 			let r = [...this.element.querySelectorAll("img")].filter((e, t) => (o.images[t] ?? 0) < 1 && e.getBoundingClientRect().height >= 1).map((e) => e.currentSrc.split("/").pop() || "an image");
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			r.length ? Fo(`unsized:${this.key}`, `${i}'s skeleton had no room for ${r.length === 1 ? "an image" : `${r.length} images`} (${r.slice(0, 3).join(", ")}${r.length > 3 ? ", …" : ""}), so the layout jumped when they loaded. Give each \`width\` and \`height\` attributes, or an \`aspect-ratio\`, so its space is known before it loads.`) : Fo(`jump:${this.key}`, o.guessed ? `${i}'s skeleton was ${o.width}\xD7${o.height}px but its content is ${e}\xD7${t}px, so the layout jumped on reveal. ${n ? "Pass `sample` data shaped like the real thing" : "Pass an `id` so its shape is remembered"}, and give images a size.` : `${i}'s skeleton was drawn from the data on screen (${o.width}\xD7${o.height}px), but the new data is ${e}\xD7${t}px, so the layout jumped on reveal. When new data adds to what's shown \u2014 another page of a list \u2014 give the addition a reveal of its own.`);
+========
+			r.length ? Io(`unsized:${this.key}`, `${i}'s skeleton had no room for ${r.length === 1 ? "an image" : `${r.length} images`} (${r.slice(0, 3).join(", ")}${r.length > 3 ? ", …" : ""}), so the layout jumped when they loaded. Give each \`width\` and \`height\` attributes, or an \`aspect-ratio\`, so its space is known before it loads.`) : Io(`jump:${this.key}`, o.guessed ? `${i}'s skeleton was ${o.width}\xD7${o.height}px but its content is ${e}\xD7${t}px, so the layout jumped on reveal. ${n ? "Pass `sample` data shaped like the real thing" : "Pass an `id` so its shape is remembered"}, and give images a size.` : `${i}'s skeleton was drawn from the data on screen (${o.width}\xD7${o.height}px), but the new data is ${e}\xD7${t}px, so the layout jumped on reveal. When new data adds to what's shown \u2014 another page of a list \u2014 give the addition a reveal of its own.`);
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		});
 	}
 	destroy() {
 		this.save(), clearTimeout(this.timer), this.mutations.disconnect(), this.resize?.disconnect(), this.element.removeEventListener("load", this.schedule, !0), this.untrack();
 	}
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 }, as = () => {}, os = (e) => {
 	if (e.loading !== "lazy") return !1;
 	let t = e.getBoundingClientRect();
@@ -4006,10 +4821,25 @@ function cs(e) {
 	return Promise.race([t.then(() => e.decode?.()).then(as, as), new Promise((e) => setTimeout(e, ni))]);
 }
 var ls = 360, us = 2, ds = 600, fs = 40, ps = fs / ka, ms = 320, hs = 120, gs = .45, _s = (e) => e.left + e.top * Oa, vs = (e) => e.width + e.height * Oa, ys = (e, t) => _s(t) - ps + (vs(t) + 2 * ps) * e, bs = {
+========
+}, os = () => {}, ss = (e) => {
+	if (e.loading !== "lazy") return !1;
+	let t = e.getBoundingClientRect();
+	return t.bottom < -innerHeight || t.top > innerHeight * 2;
+}, cs = (e) => [...e.querySelectorAll("img")].filter((e) => !e.complete && !ss(e));
+function ls(e) {
+	let t = e.complete ? Promise.resolve() : new Promise((t) => {
+		e.addEventListener("load", () => t(), { once: !0 }), e.addEventListener("error", () => t(), { once: !0 });
+	});
+	return Promise.race([t.then(() => e.decode?.()).then(os, os), new Promise((e) => setTimeout(e, ni))]);
+}
+var us = 360, ds = 2, fs = 600, ps = 40, ms = ps / ka, hs = 320, gs = 120, _s = .45, vs = (e) => e.left + e.top * Oa, ys = (e) => e.width + e.height * Oa, bs = (e, t) => vs(t) - ms + (ys(t) + 2 * ms) * e, xs = {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	start: -1 / 0,
 	origin: 0,
 	speed: 1
 };
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 function xs(e) {
 	let t = e.querySelector(`:scope > [${Hr}] [${Rr}]`), n = t && Fa(t);
 	if (!n) return null;
@@ -4049,10 +4879,52 @@ var Ds = (e, t) => {
 		let i = _s(t), a = vs(t), o = ms / 2 / ka, s = () => ys(r(), n) - i - hs / ka;
 		if (s() - o > a) return;
 		let c = 2 * o + t.height * Oa, l = c / 2, u = t.height / 2, d = ms / 2 * ka, f = ms / 2 * Oa * ka, p = document.createElement("canvas");
+========
+function Ss(e) {
+	let t = e.querySelector(`:scope > [${Hr}] [${Rr}]`), n = t && Ia(t);
+	if (!n) return null;
+	let r = ao(e);
+	if (r.width * r.height > innerWidth * innerHeight * qa) return null;
+	let i = vs(r), a = i + ys(r), o = performance.now(), s = o - xs.start;
+	s <= Ga && (i - xs.origin) / xs.speed >= s && (a - xs.origin) / xs.speed - s <= fs || (xs = {
+		start: o,
+		origin: i,
+		speed: Math.max(ds / n, (a - i) / us)
+	});
+	let { start: c, origin: l, speed: u } = xs;
+	return {
+		delay: (i - ms - l) / u - (o - c),
+		duration: (a - i + 2 * ms) / u
+	};
+}
+var Cs = (e) => (t, { rect: n, reveal: r }) => {
+	let i = (bs(t, r) - vs(n)) * ka;
+	return `linear-gradient(${Aa}, ${Array.from({ length: Ma + 1 }, (t, n) => {
+		let r = e ? 1 - Na(n / Ma) : Na(n / Ma), a = -ps + 2 * ps * n / Ma;
+		return `rgb(0 0 0 / ${r.toFixed(3)}) ${(i + a).toFixed(2)}px`;
+	}).join(", ")})`;
+}, ws = "http://www.w3.org/2000/svg", Ts = null, Es = 0;
+function Ds() {
+	return Ts?.isConnected || (Ts = document.createElementNS(ws, "svg"), Ts.setAttribute("aria-hidden", "true"), Ts.style.cssText = "position:absolute;width:0;height:0;overflow:hidden", document.body.append(Ts)), Ts;
+}
+var Os = (e, t) => {
+	let n = document.createElementNS(ws, e);
+	for (let [e, r] of Object.entries(t)) n.setAttribute(e, String(r));
+	return n;
+}, ks = {
+	mask: Cs(!0),
+	out: Cs(!1),
+	effect: (e, { rect: t, reveal: n, progress: r }) => {
+		if (ga()) return;
+		let i = vs(t), a = ys(t), o = hs / 2 / ka, s = () => bs(r(), n) - i - gs / ka;
+		if (s() - o > a) return;
+		let c = 2 * o + t.height * Oa, l = c / 2, u = t.height / 2, d = hs / 2 * ka, f = hs / 2 * Oa * ka, p = document.createElement("canvas");
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		p.width = Math.ceil(c), p.height = Math.ceil(t.height);
 		let m = p.getContext("2d");
 		if (!m) return;
 		let h = m.createLinearGradient(l - d, u - f, l + d, u + f);
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		for (let e = 0; e <= $; e++) {
 			let t = e / $;
 			h.addColorStop(t, `rgb(255 255 255 / ${Ma(1 - Math.abs(t * 2 - 1)).toFixed(3)})`);
@@ -4063,6 +4935,18 @@ var Ds = (e, t) => {
 			"color-interpolation-filters": "sRGB",
 			primitiveUnits: "objectBoundingBox"
 		}), v = Ds("feComponentTransfer", {
+========
+		for (let e = 0; e <= Ma; e++) {
+			let t = e / Ma;
+			h.addColorStop(t, `rgb(255 255 255 / ${Na(1 - Math.abs(t * 2 - 1)).toFixed(3)})`);
+		}
+		m.fillStyle = h, m.fillRect(0, 0, p.width, p.height);
+		let g = `skullet-gloss-${++Es}`, _ = Os("filter", {
+			id: g,
+			"color-interpolation-filters": "sRGB",
+			primitiveUnits: "objectBoundingBox"
+		}), v = Os("feComponentTransfer", {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			in: "SourceGraphic",
 			result: "lit"
 		});
@@ -4070,12 +4954,21 @@ var Ds = (e, t) => {
 			"R",
 			"G",
 			"B"
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		]) v.append(Ds(`feFunc${e}`, {
 			type: "linear",
 			slope: 1 - gs,
 			intercept: gs
 		}));
 		let y = Ds("feImage", {
+========
+		]) v.append(Os(`feFunc${e}`, {
+			type: "linear",
+			slope: 1 - _s,
+			intercept: _s
+		}));
+		let y = Os("feImage", {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			href: p.toDataURL(),
 			y: 0,
 			width: c / t.width,
@@ -4083,22 +4976,35 @@ var Ds = (e, t) => {
 			preserveAspectRatio: "none",
 			result: "band"
 		});
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		_.append(v, y, Ds("feComposite", {
+========
+		_.append(v, y, Os("feComposite", {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			in: "lit",
 			in2: "band",
 			operator: "in",
 			result: "shine"
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		}), Ds("feComposite", {
 			in: "shine",
 			in2: "SourceGraphic",
 			operator: "over"
 		})), Es().append(_), e.style.filter = `url(#${g})`;
+========
+		}), Os("feComposite", {
+			in: "shine",
+			in2: "SourceGraphic",
+			operator: "over"
+		})), Ds().append(_), e.style.filter = `url(#${g})`;
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		let b = () => {
 			let n = s();
 			n - o > a || !e.isConnected ? (e.style.filter.includes(g) && (e.style.filter = ""), _.remove()) : (y.setAttribute("x", ((n - l - u * Oa) / t.width).toFixed(4)), requestAnimationFrame(b));
 		};
 		b();
 	}
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 }, ks = {
 	together: ho,
 	sequence: go,
@@ -4118,6 +5024,27 @@ var Ds = (e, t) => {
 }, As = (e = "smart") => typeof e == "string" ? ks[e] : e, js = () => {}, Ms = (e) => e.finished.then(js, js), Ns = /* @__PURE__ */ new WeakMap();
 function Ps(e, t = 0, n = 200, r = 0, i) {
 	return ha() ? Promise.resolve() : Ms(e.animate([{
+========
+}, As = {
+	together: go,
+	sequence: _o,
+	smart: bo,
+	sweep: {
+		hold: Ba,
+		choose: (e) => {
+			let t = vo(e);
+			if (t) return t;
+			let n = Ss(e.reveal);
+			return n ? {
+				wipe: ks,
+				...n
+			} : yo(e);
+		}
+	}
+}, js = (e = "smart") => typeof e == "string" ? As[e] : e, Ms = () => {}, Ns = (e) => e.finished.then(Ms, Ms), Ps = /* @__PURE__ */ new WeakMap();
+function Fs(e, t = 0, n = 200, r = 0, i) {
+	return ha() ? Promise.resolve() : Ns(e.animate([{
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		...i,
 		opacity: r
 	}, { opacity: 1 }], {
@@ -4127,6 +5054,7 @@ function Ps(e, t = 0, n = 200, r = 0, i) {
 		fill: "backwards"
 	}));
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 var Fs = (e) => !!e.querySelector(`[${Rr}], [${Ir}], :scope > [${Wr}]`), Is = (e, t) => Math.abs(e.left - t.left) < 2 && Math.abs(e.top - t.top) < 2 && Math.abs(e.width - t.width) < 2 && Math.abs(e.height - t.height) < 2, Ls = /* @__PURE__ */ new WeakMap();
 function Rs(e) {
 	for (let t of Ls.get(e) ?? []) t.remove();
@@ -4134,14 +5062,30 @@ function Rs(e) {
 }
 function zs(e, t) {
 	let n = ss(e), r = [...t.children].some((t) => t !== e && t.hasAttribute("skullet-pane") && Fs(t));
+========
+var Is = (e) => !!e.querySelector(`[${Rr}], [${Ir}], :scope > [${Wr}]`), Ls = (e, t) => Math.abs(e.left - t.left) < 2 && Math.abs(e.top - t.top) < 2 && Math.abs(e.width - t.width) < 2 && Math.abs(e.height - t.height) < 2, Rs = /* @__PURE__ */ new WeakMap();
+function zs(e) {
+	for (let t of Rs.get(e) ?? []) t.remove();
+	Rs.delete(e);
+}
+function Bs(e, t) {
+	let n = cs(e), r = [...t.children].some((t) => t !== e && t.hasAttribute("skullet-pane") && Is(t));
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	if (n.length && r) {
 		for (let e of n) e.style.opacity = "0";
 		queueMicrotask(() => {
 			if (!e.isConnected) return;
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			let r = t.getBoundingClientRect(), i = [...t.querySelectorAll(`:scope > [${Hr}] [${Rr}]`)].flatMap(La), a = Ls.get(t) ?? /* @__PURE__ */ new Set();
 			Ls.set(t, a);
 			for (let e of n) {
 				let n = e.getBoundingClientRect(), o = i.find((e) => Is(e.getBoundingClientRect(), n)), s = o?.getBoundingClientRect() ?? n, c = document.createElement("div");
+========
+			let r = t.getBoundingClientRect(), i = [...t.querySelectorAll(`:scope > [${Hr}] [${Rr}]`)].flatMap(Ra), a = Rs.get(t) ?? /* @__PURE__ */ new Set();
+			Rs.set(t, a);
+			for (let e of n) {
+				let n = e.getBoundingClientRect(), o = i.find((e) => Ls(e.getBoundingClientRect(), n)), s = o?.getBoundingClientRect() ?? n, c = document.createElement("div");
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 				c.setAttribute(zr, ""), Object.assign(c.style, {
 					position: "absolute",
 					left: `${s.left - r.left - t.clientLeft}px`,
@@ -4152,10 +5096,17 @@ function zs(e, t) {
 					backgroundColor: Qr,
 					backgroundRepeat: "no-repeat",
 					pointerEvents: "none"
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 				}), t.append(c), a.add(c), o && (o.style.visibility = "hidden"), Pa(c), cs(e).then(() => {
 					if (a.has(c)) {
 						if (a.delete(c), e.style.opacity = "", Ps(e), ha()) return c.remove();
 						Ms(c.animate([{ opacity: 1 }, { opacity: 0 }], {
+========
+				}), t.append(c), a.add(c), o && (o.style.visibility = "hidden"), Fa(c), ls(e).then(() => {
+					if (a.has(c)) {
+						if (a.delete(c), e.style.opacity = "", Fs(e), ha()) return c.remove();
+						Ns(c.animate([{ opacity: 1 }, { opacity: 0 }], {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 							duration: 200,
 							easing: "ease",
 							fill: "forwards"
@@ -4166,6 +5117,7 @@ function zs(e, t) {
 		});
 	}
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 function Bs(e, t) {
 	return ha() ? Promise.resolve() : Promise.all(to(e).map((e) => {
 		let n = t.pieceDelay(e);
@@ -4173,20 +5125,36 @@ function Bs(e, t) {
 	})).then(js);
 }
 function Vs(e) {
+========
+function Vs(e, t) {
+	return ha() ? Promise.resolve() : Promise.all(no(e).map((e) => {
+		let n = t.pieceDelay(e);
+		if (n !== null) return Fs(e, n, t.duration, 0, t.enter);
+	})).then(Ms);
+}
+function Hs(e) {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	for (let t of e.querySelectorAll(`:scope > [${Hr}]`)) {
 		for (let e of _a(t)) e.finish();
 		t.style.opacity = "0";
 	}
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 function Hs(e) {
 	let t = 0;
 	for (let n of e.querySelectorAll(`:scope > [${Hr}]`)) if (!Fs(n)) {
+========
+function Us(e) {
+	let t = 0;
+	for (let n of e.querySelectorAll(`:scope > [${Hr}]`)) if (!Is(n)) {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		t = Math.max(t, parseFloat(getComputedStyle(n).opacity) || 0);
 		for (let e of _a(n)) e.finish();
 		n.style.opacity = "0";
 	}
 	return t;
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 function Us(e, t = "smart", { initial: n = !1 } = {}) {
 	let r = Ws.get(e);
 	return r || (r = Gs(e, t, n), Ws.set(e, r)), r;
@@ -4217,6 +5185,38 @@ function Gs(e, t, n) {
 	return Ns.set(r, o), o.kind === "instant" ? (Vs(r), Promise.resolve()) : o.kind === "sequence" ? Bs(e, o) : o.kind === "wipe" ? ic(e, o, !0) : Ps(e, o.delay, o.duration, 0, o.enter);
 }
 function Ks(e) {
+========
+function Ws(e, t = "smart", { initial: n = !1 } = {}) {
+	let r = Gs.get(e);
+	return r || (r = Ks(e, t, n), Gs.set(e, r)), r;
+}
+var Gs = /* @__PURE__ */ new WeakMap();
+function Ks(e, t, n) {
+	let r = e.parentElement, i = js(t);
+	if (Is(e)) {
+		r && zs(r);
+		let t = Math.max(i.hold ?? 0, 0);
+		return t ? (r && Ps.set(r, {
+			kind: "skeleton",
+			hold: t
+		}), n ? Promise.resolve() : Fs(e, t)) : (r && Ps.delete(r), n ? Promise.resolve() : Fs(e));
+	}
+	if (n || !r) return Promise.resolve();
+	let a = Us(r);
+	if (a > .01) {
+		let t = 200 * (1 - a);
+		return Ps.set(r, {
+			kind: "together",
+			delay: 0,
+			duration: t
+		}), Fs(e, 0, t, a);
+	}
+	Bs(e, r);
+	let o = uo(e, r, i, (e) => Io(`enter:${e}`, `\`enter\` can't set \`${e}\`: only properties that change nothing's layout animate, so the reveal never moves the page.`));
+	return Ps.set(r, o), o.kind === "instant" ? (Hs(r), Promise.resolve()) : o.kind === "sequence" ? Vs(e, o) : o.kind === "wipe" ? ac(e, o, !0) : Fs(e, o.delay, o.duration, 0, o.enter);
+}
+function qs(e) {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	let t = e.getBoundingClientRect(), n = e.offsetParent ?? document.documentElement, r = n.getBoundingClientRect();
 	return {
 		top: t.top - r.top - n.clientTop,
@@ -4225,7 +5225,11 @@ function Ks(e) {
 		height: t.height
 	};
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 function qs(e, t = Ks(e)) {
+========
+function Js(e, t = qs(e)) {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	return Object.assign(e.style, {
 		position: "absolute",
 		top: `${t.top}px`,
@@ -4237,6 +5241,7 @@ function qs(e, t = Ks(e)) {
 		pointerEvents: "none"
 	}), e.inert = !0, e.setAttribute(Hr, ""), t;
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 var Js = /* @__PURE__ */ new WeakMap();
 function Ys(e, t) {
 	let n = e.querySelector(`:scope > [${Pr}]:not([${Hr}])`);
@@ -4246,6 +5251,17 @@ function Ys(e, t) {
 	let a = e.getBoundingClientRect().height, o = r ? i : a - n.getBoundingClientRect().height + t.height;
 	if (Math.abs(o - a) < .5) {
 		r && Xs(e, r);
+========
+var Ys = /* @__PURE__ */ new WeakMap();
+function Xs(e, t) {
+	let n = e.querySelector(`:scope > [${Pr}]:not([${Hr}])`);
+	if (!n) return;
+	let r = Ys.get(e), i = e.getBoundingClientRect().height;
+	r?.animation.cancel();
+	let a = e.getBoundingClientRect().height, o = r ? i : a - n.getBoundingClientRect().height + t.height;
+	if (Math.abs(o - a) < .5) {
+		r && Zs(e, r);
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		return;
 	}
 	let { overflow: s, boxSizing: c } = r ?? e.style;
@@ -4261,16 +5277,26 @@ function Ys(e, t) {
 		overflow: s,
 		boxSizing: c
 	};
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	Js.set(e, u), Ms(l).then(() => {
 		Js.get(e) === u && Xs(e, u);
 	});
 }
 function Xs(e, { overflow: t, boxSizing: n }) {
 	Js.delete(e), Object.assign(e.style, {
+========
+	Ys.set(e, u), Ns(l).then(() => {
+		Ys.get(e) === u && Zs(e, u);
+	});
+}
+function Zs(e, { overflow: t, boxSizing: n }) {
+	Ys.delete(e), Object.assign(e.style, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		overflow: t,
 		boxSizing: n
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 function Zs(e, t) {
 	let n = parseFloat(getComputedStyle(e).opacity), r = Number.isNaN(n) ? 1 : n;
 	for (let t of _a(e)) t.cancel();
@@ -4278,12 +5304,22 @@ function Zs(e, t) {
 	let i = e.parentElement;
 	i && !Fs(e) && Rs(i);
 	let a = qs(e, t), o = (t, n) => ma() ? Ms(e.animate([{ opacity: r }, { opacity: 0 }], {
+========
+function Qs(e, t) {
+	let n = parseFloat(getComputedStyle(e).opacity), r = Number.isNaN(n) ? 1 : n;
+	for (let t of _a(e)) t.cancel();
+	ic(e), e.style.filter = "";
+	let i = e.parentElement;
+	i && !Is(e) && zs(i);
+	let a = Js(e, t), o = (t, n) => ma() ? Ns(e.animate([{ opacity: r }, { opacity: 0 }], {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		duration: n * r,
 		delay: t,
 		easing: "ease",
 		fill: "forwards"
 	})) : (e.style.opacity = "0", Promise.resolve());
 	return Promise.resolve().then(() => {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		let t = i && Ns.get(i), n = ha() || t?.kind === "instant";
 		if (i && !n && Ys(i, a), t?.kind === "skeleton") return o(t.hold, 200);
 		if (n) e.style.opacity = "0";
@@ -4297,6 +5333,21 @@ function Qs(e, t) {
 	let r = [...[...e.querySelectorAll(`[${Rr}]`)].flatMap(La), ...n];
 	return Promise.all(r.map((e) => {
 		let n = e.getBoundingClientRect(), r = (n) => Ms(e.animate([{ opacity: 1 }, { opacity: 0 }], {
+========
+		let t = i && Ps.get(i), n = ha() || t?.kind === "instant";
+		if (i && !n && Xs(i, a), t?.kind === "skeleton") return o(t.hold, 200);
+		if (n) e.style.opacity = "0";
+		else return t?.kind === "sequence" && Is(e) ? $s(e, t) : t?.kind === "wipe" && Is(e) ? ac(e, t, !1) : t?.kind === "together" ? o(t.delay, t.duration) : o(0, 200);
+	});
+}
+function $s(e, t) {
+	for (let t of e.querySelectorAll(`[${Ir}], [${Lr}]`)) t.style.visibility = "hidden";
+	let n = [...e.querySelectorAll(`[${Ir}] [${Wr}]`)].filter((e) => !e.parentElement?.closest(`[${Wr}]`));
+	for (let e of n) e.style.visibility = "visible";
+	let r = [...[...e.querySelectorAll(`[${Rr}]`)].flatMap(Ra), ...n];
+	return Promise.all(r.map((e) => {
+		let n = e.getBoundingClientRect(), r = (n) => Ns(e.animate([{ opacity: 1 }, { opacity: 0 }], {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			duration: t.duration,
 			delay: n,
 			easing: "ease",
@@ -4304,6 +5355,7 @@ function Qs(e, t) {
 		})), i = t.boneDelay(n);
 		if (i === null) e.style.opacity = "0";
 		else return r(i);
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	})).then(js);
 }
 var $s = 100, ec = /* @__PURE__ */ new WeakMap();
@@ -4315,6 +5367,19 @@ function nc(e, t) {
 }
 function rc(e) {
 	ec.get(e)?.();
+========
+	})).then(Ms);
+}
+var ec = 100, tc = /* @__PURE__ */ new WeakMap();
+function nc(e, t) {
+	e.style.setProperty("mask-image", t), e.style.setProperty("-webkit-mask-image", t);
+}
+function rc(e, t) {
+	nc(e, `linear-gradient(#000 0 0), ${t}`), e.style.setProperty("-webkit-mask-composite", "xor"), e.style.setProperty("mask-composite", "exclude");
+}
+function ic(e) {
+	tc.get(e)?.();
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	for (let t of [
 		"mask-image",
 		"-webkit-mask-image",
@@ -4322,12 +5387,20 @@ function rc(e) {
 		"-webkit-mask-composite"
 	]) e.style.removeProperty(t);
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 function ic(e, t, n) {
+========
+function ac(e, t, n) {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	let r = {
 		rect: e.getBoundingClientRect(),
 		reveal: t.reveal
 	}, { mask: i, out: a } = t.wipe, o = (t) => {
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		n ? tc(e, i(t, r)) : a ? tc(e, a(t, r)) : nc(e, i(t, r));
+========
+		n ? nc(e, i(t, r)) : a ? nc(e, a(t, r)) : rc(e, i(t, r));
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	}, s = () => (performance.now() - t.start) / t.duration;
 	return s() >= 1 ? (n || (e.style.opacity = "0"), Promise.resolve()) : (n && (t.wipe.effect?.(e, {
 		...r,
@@ -4340,6 +5413,7 @@ function ic(e, t, n) {
 	})), new Promise((n) => {
 		let r = 0, i = performance.now(), a = 0, c = () => {
 			let e = performance.now();
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			if (e - i > $s && (t.stalled = !0), i = e, t.stalled) return l(a);
 			a = Math.min(Math.max(s(), 0), 1), o(a), a < 1 ? r = requestAnimationFrame(c) : l(null);
 		}, l = (t = null) => {
@@ -4348,11 +5422,25 @@ function ic(e, t, n) {
 		ec.set(e, l), c();
 	}).then((t) => {
 		if (rc(e), t === null) {
+========
+			if (e - i > ec && (t.stalled = !0), i = e, t.stalled) return l(a);
+			a = Math.min(Math.max(s(), 0), 1), o(a), a < 1 ? r = requestAnimationFrame(c) : l(null);
+		}, l = (t = null) => {
+			cancelAnimationFrame(r), clearTimeout(u), tc.delete(e), n(t);
+		}, u = setTimeout(() => l(null), Math.max(t.start + t.duration - performance.now(), 0) + ec);
+		tc.set(e, l), c();
+	}).then((t) => {
+		if (ic(e), t === null) {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			n || (e.style.opacity = "0");
 			return;
 		}
 		let r = 200 * (1 - t);
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		return n ? Ps(e, 0, r, t) : Ms(e.animate([{ opacity: 1 - t }, { opacity: 0 }], {
+========
+		return n ? Fs(e, 0, r, t) : Ns(e.animate([{ opacity: 1 - t }, { opacity: 0 }], {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			duration: r,
 			easing: "ease",
 			fill: "forwards"
@@ -4362,18 +5450,32 @@ function ic(e, t, n) {
 	}));
 }
 // node_modules/skullet/dist/react/index.mjs
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 var ac = X.createContext({}), oc = X.createContext(null), sc = () => X.useContext(ac), cc = () => X.useContext(oc), lc = () => sc().reveal;
 function uc({ children: e, ...t }) {
+========
+var oc = Z.createContext({}), sc = Z.createContext(null), cc = () => Z.useContext(oc), lc = () => Z.useContext(sc), uc = () => cc().reveal;
+function dc({ children: e, ...t }) {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	let { debug: n, theme: r, mode: i, text: a, nonce: o } = t, s = _i({
 		theme: r,
 		mode: i,
 		text: a
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	}), [c] = X.useState(() => ({ sent: !1 }));
 	return X.useEffect(() => {
 		n !== void 0 && Ti(n);
 	}, [n]), (0, Z.jsx)(ac.Provider, {
 		value: t,
 		children: (0, Z.jsxs)(oc.Provider, {
+========
+	}), [c] = Z.useState(() => ({ sent: !1 }));
+	return Z.useEffect(() => {
+		n !== void 0 && Ti(n);
+	}, [n]), (0, Q.jsx)(oc.Provider, {
+		value: t,
+		children: (0, Q.jsxs)(sc.Provider, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			value: c,
 			children: [s && (0, Z.jsx)("style", {
 				nonce: o,
@@ -4382,14 +5484,21 @@ function uc({ children: e, ...t }) {
 		})
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 var dc = typeof window > "u" ? X.useEffect : X.useLayoutEffect, fc = () => X.useInsertionEffect(() => (di(), fi), []), pc = Number("19.3.1".split(".")[0]) >= 19, mc = () => {
 	let { nonce: e } = sc();
 	return pc ? (0, Z.jsx)("style", {
+========
+var fc = typeof window > "u" ? Z.useEffect : Z.useLayoutEffect, pc = () => Z.useInsertionEffect(() => (di(), fi), []), mc = Number("19.3.1".split(".")[0]) >= 19, hc = () => {
+	let { nonce: e } = cc();
+	return mc ? (0, Q.jsx)("style", {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		href: "skullet",
 		precedence: "medium",
 		nonce: e,
 		children: si
 	}) : null;
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 }, hc = pc ? { inert: !0 } : { inert: "" }, gc = (e) => X.Children.map(e, (e) => {
 	if (!X.isValidElement(e)) return e;
 	let t = e.type.Skeleton;
@@ -4402,6 +5511,20 @@ var dc = typeof window > "u" ? X.useEffect : X.useLayoutEffect, fc = () => X.use
 	return c && s && (s.sent && (l = "(s=>{let k=Symbol.for(\"skullet.boot\"),b=self[k];typeof b==\"function\"?b(s):(self[k]=b||[]).push(s)})(document.currentScript)"), s.sent = !0), dc(() => {
 		if (!a.current) return;
 		let e = new ns(a.current, {
+========
+}, gc = mc ? { inert: !0 } : { inert: "" }, _c = (e) => Z.Children.map(e, (e) => {
+	if (!Z.isValidElement(e)) return e;
+	let t = e.type.Skeleton;
+	return t ? (0, Q.jsx)("span", {
+		[Wr]: "",
+		children: (0, Q.jsx)(t, { ...e.props })
+	}) : e.props.children && typeof e.props.children != "function" ? Z.cloneElement(e, void 0, _c(e.props.children)) : e;
+}), vc = () => () => {}, yc = () => Z.useSyncExternalStore(vc, () => !1, () => !0), bc = ({ children: e, id: t, exact: n, refetch: r, label: i }) => {
+	let a = Z.useRef(null), { nonce: o } = cc(), s = lc(), c = yc(), l = pi;
+	return c && s && (s.sent && (l = "(s=>{let k=Symbol.for(\"skullet.boot\"),b=self[k];typeof b==\"function\"?b(s):(self[k]=b||[]).push(s)})(document.currentScript)"), s.sent = !0), fc(() => {
+		if (!a.current) return;
+		let e = new rs(a.current, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			id: t,
 			exact: n,
 			refetch: r
@@ -4420,6 +5543,7 @@ var dc = typeof window > "u" ? X.useEffect : X.useLayoutEffect, fc = () => X.use
 			ref: a,
 			[Fr]: "",
 			"aria-hidden": !0,
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			...hc,
 			children: [
 				(0, Z.jsx)("div", {
@@ -4428,6 +5552,16 @@ var dc = typeof window > "u" ? X.useEffect : X.useLayoutEffect, fc = () => X.use
 				}),
 				(0, Z.jsx)("div", { [Lr]: "" }),
 				(0, Z.jsx)("div", { [Rr]: "" })
+========
+			...gc,
+			children: [
+				(0, Q.jsx)("div", {
+					[Ir]: "",
+					children: _c(e)
+				}),
+				(0, Q.jsx)("div", { [Lr]: "" }),
+				(0, Q.jsx)("div", { [Rr]: "" })
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			]
 		}),
 		c && (0, Z.jsx)("script", {
@@ -4436,30 +5570,53 @@ var dc = typeof window > "u" ? X.useEffect : X.useLayoutEffect, fc = () => X.use
 			dangerouslySetInnerHTML: { __html: l }
 		})
 	] });
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 }, bc = ({ children: e, id: t, registry: n, enter: r, exiting: i, onExited: a, memory: o, onEntered: s }) => {
 	let c = X.useRef(null), l = lc();
 	return dc(() => {
+========
+}, xc = ({ children: e, id: t, registry: n, enter: r, exiting: i, onExited: a, memory: o, onEntered: s }) => {
+	let c = Z.useRef(null), l = uc();
+	return fc(() => {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		if (!c.current) return;
 		let e = {
 			element: c.current,
 			memory: null
 		};
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		return n.set(t, e), Us(c.current, l, { initial: !r }).then(s), o && (e.memory = new is(c.current, o)), () => {
 			e.memory?.destroy(), n.delete(t);
 		};
 	}, []), dc(() => {
 		!i || !c.current || Zs(c.current, n.get(t)?.box).then(a);
 	}, [i]), (0, Z.jsx)("div", {
+========
+		return n.set(t, e), Ws(c.current, l, { initial: !r }).then(s), o && (e.memory = new as(c.current, o)), () => {
+			e.memory?.destroy(), n.delete(t);
+		};
+	}, []), fc(() => {
+		!i || !c.current || Qs(c.current, n.get(t)?.box).then(a);
+	}, [i]), (0, Q.jsx)("div", {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		ref: c,
 		[Pr]: "",
 		children: e
 	});
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 }, xc = class extends X.Component {
+========
+}, Sc = class extends Z.Component {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	getSnapshotBeforeUpdate(e) {
 		for (let t of this.props.exiting) {
 			if (e.exiting.includes(t)) continue;
 			let n = this.props.registry.get(t);
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			n && (n.memory?.save(), n.box = Ks(n.element));
+========
+			n && (n.memory?.save(), n.box = qs(n.element));
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		}
 		return null;
 	}
@@ -4468,11 +5625,19 @@ var dc = typeof window > "u" ? X.useEffect : X.useLayoutEffect, fc = () => X.use
 		return this.props.children;
 	}
 };
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 function Sc(e) {
 	let { id: t, label: n, skeleton: r, empty: i, emptyMessage: a, error: o, className: s, style: c } = e;
 	fc();
 	let l = typeof e.children == "function" ? e.children : null, u = l ? e.data : void 0, d = l ? e.sample : void 0, f = l ? null : e.children, p = X.useRef(null);
 	dc(() => {
+========
+function Cc(e) {
+	let { id: t, label: n, skeleton: r, empty: i, emptyMessage: a, error: o, className: s, style: c } = e;
+	pc();
+	let l = typeof e.children == "function" ? e.children : null, u = l ? e.data : void 0, d = l ? e.sample : void 0, f = l ? null : e.children, p = Z.useRef(null);
+	fc(() => {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		u != null && (p.current = {
 			id: t,
 			data: u
@@ -4481,11 +5646,19 @@ function Sc(e) {
 	let m = (e) => l ? e == null ? null : l(e) : f, h = !!e.loading || !!l && u == null && !o && !i, g, _, v;
 	if (h) {
 		let e = p.current, i = u ?? (e && e.id === t ? e.data : null);
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		g = "skeleton", _ = r ? (0, Z.jsx)("div", {
 			[Wr]: "",
 			"aria-hidden": !0,
 			children: r
 		}) : (0, Z.jsx)(yc, {
+========
+		g = "skeleton", _ = r ? (0, Q.jsx)("div", {
+			[Wr]: "",
+			"aria-hidden": !0,
+			children: r
+		}) : (0, Q.jsx)(bc, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			id: t,
 			exact: i != null,
 			refetch: u != null,
@@ -4501,8 +5674,13 @@ function Sc(e) {
 	let [y, b] = X.useState({
 		id: 0,
 		key: g
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	}), [x, S] = X.useState([]), C = X.useRef(/* @__PURE__ */ new Map()).current, w = X.useRef(_);
 	if (dc(() => {
+========
+	}), [x, S] = Z.useState([]), C = Z.useRef(/* @__PURE__ */ new Map()).current, w = Z.useRef(_);
+	if (fc(() => {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		w.current = _;
 	}), y.key !== g) {
 		let e = {
@@ -4515,18 +5693,30 @@ function Sc(e) {
 			from: y.key
 		});
 	}
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	let ee = X.useRef(e.onReveal);
 	dc(() => {
 		ee.current = e.onReveal;
 	});
 	let te = y.key === "content" && y.from === "skeleton" ? () => ee.current?.() : void 0, T = (e) => S((t) => t.filter((t) => t.id !== e)), ne = [...x.map((e) => (0, Z.jsx)(bc, {
+========
+	let ee = Z.useRef(e.onReveal);
+	fc(() => {
+		ee.current = e.onReveal;
+	});
+	let te = y.key === "content" && y.from === "skeleton" ? () => ee.current?.() : void 0, T = (e) => S((t) => t.filter((t) => t.id !== e)), ne = [...x.map((e) => (0, Q.jsx)(xc, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		id: e.id,
 		registry: C,
 		enter: !1,
 		exiting: !0,
 		onExited: () => T(e.id),
 		children: e.node
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	}, e.id)), (0, Z.jsx)(bc, {
+========
+	}, e.id)), (0, Q.jsx)(xc, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		id: y.id,
 		registry: C,
 		enter: y.id > 0,
@@ -4536,12 +5726,20 @@ function Sc(e) {
 		onEntered: te,
 		children: _
 	}, y.id)];
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	return (0, Z.jsxs)("div", {
+========
+	return (0, Q.jsxs)("div", {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		[Nr]: "",
 		"aria-busy": g === "skeleton" || void 0,
 		className: s,
 		style: c,
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		children: [(0, Z.jsx)(mc, {}), (0, Z.jsx)(xc, {
+========
+		children: [(0, Q.jsx)(hc, {}), (0, Q.jsx)(Sc, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			exiting: x.map((e) => e.id),
 			registry: C,
 			children: ne
@@ -4549,6 +5747,7 @@ function Sc(e) {
 	});
 }
 // src/react/follow-manage/measured-reading.tsx
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 var Cc = {
 	creators: [Y("follow:followOverview.creators"), Y("follow:followOverview.creatorUnit")],
 	enabled: [Y("follow:followOverview.enabledSources"), ""],
@@ -4566,6 +5765,25 @@ function Ec() {
 }
 function Dc({ figure: e, unit: t }) {
 	return /* @__PURE__ */ (0, Z.jsxs)("b", {
+========
+var wc = {
+	creators: [X("follow:followOverview.creators"), X("follow:followOverview.creatorUnit")],
+	enabled: [X("follow:followOverview.enabledSources"), ""],
+	failed: [X("follow:followCheck.checkFailed"), X("follow:followOverview.sourceUnit")],
+	updates: [X("follow:followOverview.unwatchedUpdates"), X("follow:followOverview.itemUnit")],
+	subscriptions: [X("follow:feedSources.footerLabel"), X("follow:followOverview.actressUnit")],
+	releases: [X("follow:followOverview.unwatchedReleases"), X("follow:followOverview.itemUnit")]
+}, Tc = {
+	duration: 0,
+	delay: 0,
+	hold: 150
+}, Ec;
+function Dc() {
+	return Ec || (Ec = new CSSStyleSheet(), Ec.replaceSync("\n      @keyframes peach-skeleton-sweep { to { transform: translateX(-50%); } }\n      [skullet-rect] { overflow: hidden; }\n      [skullet-rect]::after {\n        content: ''; position: absolute; inset: 0; right: -200%; border-radius: inherit;\n        background: linear-gradient(to right, var(--skullet-base), var(--skullet-highlight) 50%, var(--skullet-base));\n        background-size: 50% 100%; animation: peach-skeleton-sweep 1.5s ease-in-out infinite reverse;\n      }\n      @media (prefers-reduced-motion: reduce) { [skullet-rect]::after { animation: none; } }\n    ")), Ec;
+}
+function Oc({ figure: e, unit: t }) {
+	return /* @__PURE__ */ (0, Q.jsxs)("b", {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		"data-follow-reading": "",
 		className: `flex min-w-0 flex-wrap items-baseline gap-x-1 tabular-nums text-text-primary ${e >= 1e6 ? "text-headline-medium" : e >= 1e5 ? "text-title-3-medium" : "text-title-1-medium"}`,
 		children: [/* @__PURE__ */ (0, Z.jsx)("span", { children: e.toLocaleString() }), /* @__PURE__ */ (0, Z.jsx)("small", {
@@ -4574,12 +5792,21 @@ function Dc({ figure: e, unit: t }) {
 		})]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 function Oc({ field: e, figure: t, total: n, failed: r = !1 }) {
 	let [i, a] = Cc[e], o = (0, X.useRef)(null);
 	return (0, X.useLayoutEffect)(() => {
 		let e = [...o.current.querySelectorAll("[skullet-layer]")].map((e) => e.shadowRoot).filter((e) => !!e);
 		if (!e.length) return;
 		let t = Ec();
+========
+function kc({ field: e, figure: t, total: n, failed: r = !1 }) {
+	let [i, a] = wc[e], o = (0, Z.useRef)(null);
+	return (0, Z.useLayoutEffect)(() => {
+		let e = [...o.current.querySelectorAll("[skullet-layer]")].map((e) => e.shadowRoot).filter((e) => !!e);
+		if (!e.length) return;
+		let t = Dc();
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		for (let n of e) n.adoptedStyleSheets = [...n.adoptedStyleSheets, t];
 		return () => {
 			for (let n of e) n.adoptedStyleSheets = n.adoptedStyleSheets.filter((e) => e !== t);
@@ -4597,6 +5824,7 @@ function Oc({ field: e, figure: t, total: n, failed: r = !1 }) {
 		}), t === void 0 && r ? /* @__PURE__ */ (0, Z.jsx)("b", {
 			"data-follow-reading": "",
 			className: "text-title-1-medium text-text-primary",
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 			children: Y("follow:shared.notFound")
 		}) : /* @__PURE__ */ (0, Z.jsx)(uc, {
 			reveal: wc,
@@ -4606,6 +5834,17 @@ function Oc({ field: e, figure: t, total: n, failed: r = !1 }) {
 				sample: 12345,
 				label: Y("follow:followOverview.loading", { term: i }),
 				children: (t) => /* @__PURE__ */ (0, Z.jsx)(Dc, {
+========
+			children: X("follow:shared.notFound")
+		}) : /* @__PURE__ */ (0, Q.jsx)(dc, {
+			reveal: Tc,
+			children: /* @__PURE__ */ (0, Q.jsx)(Cc, {
+				id: `peach:follow-reading:v1:${e}`,
+				data: t,
+				sample: 12345,
+				label: X("follow:followOverview.loading", { term: i }),
+				children: (t) => /* @__PURE__ */ (0, Q.jsx)(Oc, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 					figure: t,
 					unit: e === "enabled" ? `/ ${n ?? 0}` : a
 				})
@@ -4614,9 +5853,15 @@ function Oc({ field: e, figure: t, total: n, failed: r = !1 }) {
 	});
 }
 // src/react/follow-manage/follow-manage-page.tsx
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 var kc = (e) => N.some(([t]) => t === e);
 function Ac(e) {
 	let { route: t, savePreference: n, toast: r, openFollow: i, readOnly: a, readOnlyMessage: o, writerUrl: s } = e, [d, f] = (0, X.useState)(kc(e.tab) ? e.tab : "list"), [p, m] = (0, X.useState)(Math.max(1, Math.floor(e.page) || 1)), [h, g] = (0, X.useState)(() => Bt(e.sort, e.dir).sort), [_, v] = (0, X.useState)(() => Bt(e.sort, e.dir).dir), [y, b] = (0, X.useState)(bt(e.layout) ? e.layout : "default"), [x, S] = (0, X.useState)(Ot(e.pageSize)), [C, w] = (0, X.useState)(/* @__PURE__ */ new Set()), [te, E] = (0, X.useState)(/* @__PURE__ */ new Set()), re = un(() => {
+========
+var Ac = (e) => N.some(([t]) => t === e);
+function jc(e) {
+	let { route: t, savePreference: n, toast: r, openFollow: i, readOnly: a, readOnlyMessage: o, writerUrl: s } = e, [d, f] = (0, Z.useState)(Ac(e.tab) ? e.tab : "list"), [p, m] = (0, Z.useState)(Math.max(1, Math.floor(e.page) || 1)), [h, g] = (0, Z.useState)(() => Bt(e.sort, e.dir).sort), [_, v] = (0, Z.useState)(() => Bt(e.sort, e.dir).dir), [y, b] = (0, Z.useState)(vt(e.layout) ? e.layout : "default"), [x, S] = (0, Z.useState)(Et(e.pageSize)), [C, w] = (0, Z.useState)(/* @__PURE__ */ new Set()), [te, E] = (0, Z.useState)(/* @__PURE__ */ new Set()), re = un(() => {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 		w(/* @__PURE__ */ new Set()), E(/* @__PURE__ */ new Set());
 	});
 	(0, X.useEffect)(() => {
@@ -4624,10 +5869,17 @@ function Ac(e) {
 	}, [C, te]);
 	let D = dn({
 		queryKey: M,
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 		queryFn: ({ signal: e }) => ft(e)
 	}), O = dn({
 		queryKey: j,
 		queryFn: ({ signal: e }) => ut(e)
+========
+		queryFn: ({ signal: e }) => ut(e)
+	}), O = dn({
+		queryKey: j,
+		queryFn: ({ signal: e }) => Y(e)
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 	}), k = dn({
 		queryKey: ne,
 		queryFn: ({ signal: e }) => dt(e)
@@ -4649,9 +5901,15 @@ function Ac(e) {
 			sort: n === "checked" ? "" : n,
 			dir: r === he[n] ? "" : r
 		});
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 	}, ae = vt(P), oe = P.filter(yt).length, I = P.filter((e) => e.enabled).length, se = (ie.providers || []).filter((e) => e.requirement === "required" && !et(e)).length, ce = new Set((k.data?.sources || []).map((e) => e.entity_id ?? `source-${e.id}`)).size, le = !(!D.data || !k.data || P.length || ce);
 	return /* @__PURE__ */ (0, Z.jsxs)(Sn, { children: [
 		a ? /* @__PURE__ */ (0, Z.jsx)(R, {
+========
+	}, ae = gt(P), oe = P.filter(_t).length, I = P.filter((e) => e.enabled).length, se = (ie.providers || []).filter((e) => e.requirement === "required" && !$e(e)).length, ce = new Set((k.data?.sources || []).map((e) => e.entity_id ?? `source-${e.id}`)).size, le = !(!D.data || !k.data || P.length || ce);
+	return /* @__PURE__ */ (0, Q.jsxs)(Sn, { children: [
+		a ? /* @__PURE__ */ (0, Q.jsx)(R, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 			tone: "warning",
 			title: Y("follow:followManagePage.readOnly"),
 			extra: s ? /* @__PURE__ */ (0, Z.jsx)("p", {
@@ -4667,33 +5925,57 @@ function Ac(e) {
 			className: B,
 			"aria-label": Y("follow:followManagePage.overview"),
 			children: [
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 				/* @__PURE__ */ (0, Z.jsx)(Oc, {
+========
+				/* @__PURE__ */ (0, Q.jsx)(kc, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 					field: "creators",
 					figure: D.data ? ae.length : void 0,
 					failed: D.isError
 				}),
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 				/* @__PURE__ */ (0, Z.jsx)(Oc, {
+========
+				/* @__PURE__ */ (0, Q.jsx)(kc, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 					field: "enabled",
 					figure: D.data ? I : void 0,
 					total: P.length,
 					failed: D.isError
 				}),
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 				/* @__PURE__ */ (0, Z.jsx)(Oc, {
+========
+				/* @__PURE__ */ (0, Q.jsx)(kc, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 					field: "failed",
 					figure: D.data ? oe : void 0,
 					failed: D.isError
 				}),
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 				/* @__PURE__ */ (0, Z.jsx)(Oc, {
+========
+				/* @__PURE__ */ (0, Q.jsx)(kc, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 					field: "updates",
 					figure: D.data ? A.counts?.new || 0 : void 0,
 					failed: D.isError
 				}),
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 				/* @__PURE__ */ (0, Z.jsx)(Oc, {
+========
+				/* @__PURE__ */ (0, Q.jsx)(kc, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 					field: "subscriptions",
 					figure: k.data ? ce : void 0,
 					failed: k.isError
 				}),
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 				/* @__PURE__ */ (0, Z.jsx)(Oc, {
+========
+				/* @__PURE__ */ (0, Q.jsx)(kc, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 					field: "releases",
 					figure: k.data ? k.data.unread || 0 : void 0,
 					failed: k.isError
@@ -4741,7 +6023,11 @@ function Ac(e) {
 							}),
 							children: Y("follow:followManagePage.emptyBody")
 						}) : null,
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 						!le && (ce > 0 || k.isError) ? /* @__PURE__ */ (0, Z.jsx)(br, {
+========
+						!le && (ce > 0 || k.isError) ? /* @__PURE__ */ (0, Q.jsx)(br, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 							readOnly: a,
 							toast: r,
 							selection: {
@@ -4750,7 +6036,11 @@ function Ac(e) {
 								onActivate: () => w(/* @__PURE__ */ new Set())
 							}
 						}) : null,
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 						D.data ? P.length > 0 && /* @__PURE__ */ (0, Z.jsx)(Mr, {
+========
+						D.data ? P.length > 0 && /* @__PURE__ */ (0, Q.jsx)(Mr, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 							data: A,
 							sort: h,
 							dir: _,
@@ -4814,7 +6104,11 @@ function Ac(e) {
 					"aria-labelledby": "follow-tab-add",
 					className: "flex flex-col gap-8",
 					children: [
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 						O.data && D.data ? /* @__PURE__ */ (0, Z.jsx)(Un, {
+========
+						O.data && D.data ? /* @__PURE__ */ (0, Q.jsx)(Un, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 							data: A,
 							credentials: ie,
 							readOnly: a,
@@ -4845,7 +6139,11 @@ function Ac(e) {
 							"data-skeleton": "",
 							className: "skeleton-sheen h-32 rounded-lg"
 						}),
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 						/* @__PURE__ */ (0, Z.jsx)(Zn, {
+========
+						/* @__PURE__ */ (0, Q.jsx)(Zn, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 							readOnly: a,
 							toast: r,
 							initialName: new URLSearchParams(location.search).get("performer") || "",
@@ -4853,7 +6151,11 @@ function Ac(e) {
 								k.refetch(), f("list"), F({ tab: "list" });
 							}
 						}),
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 						D.data ? /* @__PURE__ */ (0, Z.jsx)(ur, {
+========
+						D.data ? /* @__PURE__ */ (0, Q.jsx)(ur, {
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js
 							groups: A.author_aliases || [],
 							readOnly: a,
 							toast: r,
@@ -4871,6 +6173,12 @@ function Ac(e) {
 		}) })
 	] });
 }
+<<<<<<<< HEAD:web/dist/peach-app.follow-manage-page-BwFHNzIm.js
 export { Ac as FollowManagePage };
 
 //# debugId=8ee767ea-890b-4509-8657-4d4cb08bdd17
+========
+export { jc as FollowManagePage };
+
+//# debugId=8ad7874d-daa1-4d24-9cb0-685f458ebea8
+>>>>>>>> origin/agent/claude/boardui-choice-settings-rows:web/dist/peach-app.follow-manage-page-CKuTJpQp.js

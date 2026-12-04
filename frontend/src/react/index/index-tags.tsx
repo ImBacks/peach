@@ -251,7 +251,7 @@ export function TagFilters(
               </Radio>
             );
           })}
-        </GlassSegmentGroup>} fields={<FilterDropdown id="index-tag-category" label={t('catalog:tagFilters.tagType')}
+        </GlassSegmentGroup>} fields={<FilterDropdown single id="index-tag-category" label={t('catalog:tagFilters.tagType')}
           active={category !== 'all'} searchable={false}
           choices={categories.map(([id, label]) => ({ id, label, selected: category === id,
             leading: <span className="flex shrink-0 items-center" data-tag-cat={id === 'all' ? 'all' : tagColorKey(online, id)}><Dot /></span> }))}

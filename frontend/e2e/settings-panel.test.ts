@@ -315,12 +315,12 @@ describe('设置面板', () => {
       await openPanel(page);
       const grid = page.locator('#homeGlowControls [data-glow-grid]');
       await grid.waitFor({ state: 'visible', timeout: 10_000 });
-      const target = grid.locator('[data-glow-preset][aria-pressed="false"]').first();
+      const target = grid.locator('[data-glow-preset][aria-checked="false"]').first();
       const key = await target.getAttribute('data-glow-preset');
       const label = await target.getAttribute('aria-label');
       await target.click();
       await page.waitForFunction((preset) => document.querySelector(
-        `#homeGlowControls [data-glow-preset="${preset}"]`)?.getAttribute('aria-pressed') === 'true', key);
+        `#homeGlowControls [data-glow-preset="${preset}"]`)?.getAttribute('aria-checked') === 'true', key);
       assert.equal(await page.locator('#homeGlowControls [data-glow-preset-name]').textContent(), label);
       assert.equal((await stored(page)).homeGlow.preset, key);
 

@@ -103,7 +103,7 @@ describe('JAV 推荐与加载结构', () => {
       assert.equal(await page.locator('[data-filter-tag-strip]').getByRole('button', { name: /规范标签/ }).count(), 1);
       await page.locator('[data-table-column-filter="online-tags"]').click();
       const tags = page.getByRole('dialog', { name: '标签' });
-      await tags.getByRole('button', { name: /规范标签.*来源别名/ }).waitFor();
+      await tags.getByRole('checkbox', { name: /规范标签.*来源别名/ }).waitFor();
       assert.deepEqual(await tags.locator('[data-filter-option]').evaluateAll(options =>
         options.map(option => option.getAttribute('data-filter-option'))), ['5016', '5017']);
       await page.keyboard.press('Escape');
@@ -299,7 +299,7 @@ describe('JAV 推荐与加载结构', () => {
       assert.deepEqual(await bottom.locator('[data-table-column-filter]').evaluateAll(nodes =>
         nodes.map(node => node.getAttribute('data-table-column-filter'))),
       ['jav-discover-performers', 'jav-discover-studios', 'jav-discover-tags']);
-      await top.getByRole('button', { name: '馆藏探索', exact: true }).click();
+      await top.getByRole('radio', { name: '馆藏探索', exact: true }).click();
       await page.getByRole('button', { name: '按发行日期排序', exact: true }).click();
       await page.locator('[data-sort-direction-menu] [data-filter-option="desc"]').click();
       await section.locator('[data-table-column-filter="jav-discover-tags"]').click();
@@ -352,9 +352,9 @@ describe('JAV 推荐与加载结构', () => {
         await page.waitForFunction(() => location.pathname === '/jav' && !document.querySelector('#stage[open]'));
         assert.equal(await drawer(), drawerOpen, `${exit} 关闭详情时侧栏不能跟着收起`);
         assert.equal(await search.inputValue(), 'PCH');
-        assert.equal(await section.locator('[data-catalog-view="library"]').getAttribute('aria-pressed'), 'true');
+        assert.equal(await section.locator('[data-catalog-view="library"]').getAttribute('aria-checked'), 'true');
         await section.locator('[data-table-column-filter="jav-discover-tags"]').click();
-        assert.equal(await page.locator('[data-filter-option="恋足"]').getAttribute('aria-pressed'), 'true');
+        assert.equal(await page.locator('[data-filter-option="恋足"]').getAttribute('aria-checked'), 'true');
         await page.keyboard.press('Escape');
         assert.equal(await section.locator('[data-entity-sort="release_date"]').getAttribute('data-sort-current'), 'true');
         assert.equal(await section.getAttribute('data-return-probe'), 'kept');

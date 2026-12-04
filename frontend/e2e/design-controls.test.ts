@@ -102,10 +102,10 @@ describe('设计决定：控件、状态与首页顶部', () => {
         assert.equal(sameRow, !viewport.mobile, '足宽同排、窄屏换排');
         const divider = await filter.locator('[data-entity-sep]').evaluate(element => getComputedStyle(element).visibility);
         assert.equal(divider, viewport.mobile ? 'hidden' : 'visible');
-        await filter.getByRole('button', { name: /^已忽略/ }).click();
+        await filter.getByRole('radio', { name: /^已忽略/ }).click();
         await settle(opened.page);
         const geometry = await filter.evaluate(element => {
-          const button = element.querySelector('[data-entity-state][aria-pressed="true"]')!;
+          const button = element.querySelector('[data-entity-state][aria-checked="true"]')!;
           const pane = element.querySelector<HTMLElement>('[data-view-glide]')!;
           const active = button.getBoundingClientRect(), glass = pane.getBoundingClientRect();
           return { visible: !pane.hidden, delta: Math.abs(active.left - glass.left),
@@ -115,7 +115,7 @@ describe('设计决定：控件、状态与首页顶部', () => {
         assert.equal(geometry.visible, true);
         assert.ok(geometry.delta < 1 && geometry.widthDelta < 1, JSON.stringify(geometry));
         assert.equal(geometry.overflow, false);
-        assert.equal(await filter.getByRole('button', { name: /^待处理/ }).count(), 1);
+        assert.equal(await filter.getByRole('radio', { name: /^待处理/ }).count(), 1);
       } finally {
         await opened.close();
       }

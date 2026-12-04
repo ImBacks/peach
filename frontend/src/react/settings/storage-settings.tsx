@@ -23,6 +23,8 @@ import { bodyFieldErrors, codedText, serverLabel, serverText } from '../../core/
 import type { StorageCategory, StorageRelocation, StorageState } from '../bundle';
 import { AnimatedNumber } from '../components/animated-number';
 import { cardClass } from '../components/card';
+import { SETTINGS_ROW } from '../components/settings-row';
+import { cx } from '@/utils/cx';
 import { ActivityStatus } from '../components/activity-motion';
 import { PathLine } from '../components/path-line';
 import { pickServerFolder, type FolderReply } from '../components/server-path-dialog';
@@ -100,8 +102,7 @@ function CategoryRow(
     ? category.reclaimable > 0 ? t('settings:storageSpace.afterCleanup', { effect: category.note }) : t('settings:storageSpace.nothingToClean')
     : managedElsewhere ? category.note : t('settings:storageSpace.cannotClean', { reason: category.note });
   return (
-    <div data-category={category.key} tabIndex={-1}
-      className="flex min-h-13 w-full scroll-mt-20 items-start gap-3 border-b border-separator-border py-2.5 pr-3 outline-none last:border-b-0">
+    <div data-category={category.key} tabIndex={-1} className={cx(SETTINGS_ROW, 'items-start justify-start gap-3 scroll-mt-20 outline-none')}>
       {category.cleanable
         ? <Checkbox aria-label={t('settings:storageSpace.cleanCategory', { category: category.label })} isSelected={selected} isDisabled={!able || disabled}
             onChange={onToggle} className="mt-0.5" />

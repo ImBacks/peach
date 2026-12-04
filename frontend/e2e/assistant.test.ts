@@ -335,7 +335,11 @@ describe('AI 助手和模型设置', () => {
       const resetAvatar = drawer.getByRole('button', { name: '恢复默认头像', exact: true });
       assert.equal(await resetAvatar.count(), 0);
       const profileRows = drawer.locator('[data-ai-profile-fields]');
-      assert.equal(await profileRows.locator('[data-ai-profile-row="name"]').evaluate(row => getComputedStyle(row, '::after').insetInlineEnd), '0px');
+      /* 分隔线是设置行自己的下边线：左边在卡片内缩 12px 处起，右边通到卡片边缘。 */
+      assert.deepEqual(await profileRows.locator('[data-ai-profile-row="name"]').evaluate(row => {
+        const card = row.parentElement!.getBoundingClientRect(), box = row.getBoundingClientRect();
+        return [getComputedStyle(row).borderBottomWidth, Math.round(box.left - card.left), Math.round(card.right - box.right)];
+      }), ['1px', 12, 0]);
       await drawer.getByRole('textbox', { name: '名称', exact: true }).fill('Preview assistant');
       const calmSelector = '[data-ai-avatar-expression]:has(input[aria-label="平静"])';
       const calm = drawer.locator(calmSelector);

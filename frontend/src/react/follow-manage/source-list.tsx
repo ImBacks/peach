@@ -54,6 +54,7 @@ import { runBulkAction, type BulkAction, type Receipt } from '../components/bulk
 import { exitPageSelection } from '../components/page-selection';
 import { SelectionDock } from '../components/selection-dock';
 import { busyProps } from '../settings/use-action';
+import { radioGroupKeys, radioKey } from '../components/radio-keys';
 import {
   authorGroups, authorName, checkedText, checkEvidenceGap, checkFailures, checkReceipt, checkSummary,
   COLUMN_SORT, dropSources, errorHeadline, fetchCheckJob, FOLLOW_CHECK_KEY, isBroken,
@@ -645,12 +646,12 @@ export function SourceList(props: SourceListProps) {
           aria-label={t('follow:sourceList.checkAll')} iconOnly={compact}
           {...busyProps(rowHandlers.busy)} onClick={() => startChecking([])}>{t('follow:sourceList.checkAll')}</Button>
         <span data-follow-toolbar-controls="" className="contents">
-          <span data-button-group role="group" aria-label={t('follow:sourceList.layout')}>
+          <span data-button-group role="radiogroup" aria-label={t('follow:sourceList.layout')} onKeyDown={radioGroupKeys}>
             <Button variant="ghost" iconOnly
-              leadingIcon={RiLayoutGridLine} aria-label={LAYOUTS[0][1]} aria-pressed={!asTable}
+              leadingIcon={RiLayoutGridLine} aria-label={LAYOUTS[0][1]} {...radioKey(!asTable)}
               onClick={() => switchLayout('default')} />
             <Button variant="ghost" iconOnly
-              leadingIcon={RiTableLine} aria-label={LAYOUTS[1][1]} aria-pressed={asTable}
+              leadingIcon={RiTableLine} aria-label={LAYOUTS[1][1]} {...radioKey(asTable)}
               onClick={() => switchLayout('table')} />
           </span>
           {asTable ? <TableColumnControls preferences={preferences} label={t('follow:sourceList.tableLabel')} /> : null}
