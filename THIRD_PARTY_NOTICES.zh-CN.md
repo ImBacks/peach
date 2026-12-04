@@ -280,7 +280,7 @@ Peach 在固定版本上参考了这些项目的协议、数据模型或算法�
 | [LICENSE](LICENSE) | Peach（AGPL-3.0-or-later） |
 | `web/vendor/*-LICENSE.txt` | BoardUI、EvilCharts、loading.dev、d3-sankey、Lucide、Health Icons、Phosphor、Remix Icon |
 | `web/vendor/<包名>/<版本>/LICENSE` | Video.js（含 hls.js 与 dash.js 的声明）、Swiper、Inter |
-| `resources/licenses/` | 复制静态文件时使用的 hls.js、dash.js 与 Skullet 许可全文 |
+| `resources/licenses/` | 复制静态文件时使用的 hls.js 与 dash.js 许可全文 |
 | `docs/licenses/` | pyahocorasick |
 | 桌面安装包与对应源码包 | FFmpeg、x264、dav1d、libvpl、AMF 与 NVIDIA 头文件、MinGW-w64 与 GCC 运行库、untrunc、人脸模型、WebView2 SDK、Sparkle、amane 环境 |
 | Python 与 npm 包 | 各包自身发行物里的许可文件（wheel 的 `dist-info`、npm 包目录） |
