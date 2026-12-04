@@ -9,6 +9,7 @@ POSIX 形态那条平台无关，哪台机器上都跑。Windows 形态那条只
 """
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import os
@@ -175,7 +176,9 @@ class PosixShapeTests(_ScanCase):
         ingested = scan.ingest_path(self.db, 'local', 'R:\\media\\landed.mp4', **options)
         self.assertEqual(queue.first()[0], str(ingested.asset_id))
 
-    def test_scan_isolates_known_ad_copies_before_probing(self):
+    def test_scan_queues_named_promo_copies_without_reference_hashes(self):
+        from peach import junk
+        from peach.repository import LedgerDatabase
         folder = self.media / 'ABC-123'
         folder.mkdir()
         ads = {
@@ -190,13 +193,51 @@ class PosixShapeTests(_ScanCase):
             with (folder / name).open('wb') as file:
                 file.truncate(size)
         options = dict(declared_roots={'local': (r'R:\media',)}, mounts={'local': (self.media,)}, windows=False)
-        first, _ = self._scan(r'R:\media', **options)
-        second, _ = self._scan(r'R:\media', **options)
-        self.assertEqual((first.junk_isolated, second.junk_isolated), (len(ads), 0))
-        with closing(sqlite3.connect(self.db)) as db:
-            trashed = set(db.execute("SELECT name,duration FROM asset WHERE disposal_reason='junk'"))
-        self.assertEqual(trashed, {(name, None) for name in ads})
+        with patch.object(junk, '_file_digest', side_effect=AssertionError('no reference hash')):
+            first, _ = self._scan(r'R:\media', **options)
+        self.assertEqual(first.junk_isolated, 0)
+        rows, _ = junk.scored_candidates(LedgerDatabase(self.db))
+        matched = {row['name']: row['score'] for row in rows if any(
+            reason.get('code') == 'labels.junk.promoCopyCandidate' for reason in row['why_parts'])}
+        self.assertEqual(set(matched), set(ads))
+        self.assertLess(max(matched.values()), junk.AUTO_TRASH_SCORE)
         self.assertTrue(all((folder / name).is_file() for name in ads | other))
+
+    def test_rescan_isolates_only_a_verified_copy_and_preserves_personal_records(self):
+        from peach import junk
+        payload = b'verified fixture'
+        copies = {'Clip(1).mp4': payload, 'Clip(2).mp4': payload[::-1], 'Clip(3).mp4': payload,
+                  'Clip(4).mp4': payload, 'unrelated.mp4': payload, 'Clip(5).mp4': payload + b'?'}
+        for name, data in copies.items():
+            (self.media / name).write_bytes(data)
+        options = dict(declared_roots={'local': (r'R:\media',)}, mounts={'local': (self.media,)}, windows=False)
+        first, _ = self._scan(r'R:\media', **options)
+        self.assertEqual(first.junk_isolated, 0)
+        with closing(sqlite3.connect(self.db)) as db, db:
+            db.execute("UPDATE asset SET feedback='like' WHERE name='Clip(3).mp4'")
+            db.execute("INSERT INTO review_decision(category,item_key,status,updated_at) "
+                       "SELECT 'junk_file', CAST(id AS TEXT), 'rejected', 'now' FROM asset WHERE name='Clip(4).mp4'")
+        lexicon = self.root / 'copies.json'
+        lexicon.write_text(json.dumps({'rules': [], 'known_copies': [
+            {'name': 'clip.mp4', 'bytes': [len(payload)], 'sha256': [hashlib.sha256(payload).hexdigest()]}]}),
+            encoding='utf-8')
+        with patch.object(junk, 'PROMO_NAMES_FILE', lexicon), patch.object(
+                junk, '_file_digest', wraps=junk._file_digest) as digest:
+            with patch.object(junk, 'cost_for', return_value='metered'):
+                protected, _ = self._scan(r'R:\media', **options)
+            self.assertEqual(protected.junk_isolated, 0)
+            digest.assert_not_called()
+            second, _ = self._scan(r'R:\media', **options)
+            self.assertEqual({call.args[0].name for call in digest.call_args_list},
+                             {'Clip(1).mp4', 'Clip(2).mp4'})
+            digest.side_effect = OSError('unavailable fixture')
+            with self.assertLogs('peach.junk', level='WARNING'):
+                again, _ = self._scan(r'R:\media', **options)
+        self.assertEqual((second.junk_isolated, again.junk_isolated), (1, 0))
+        with closing(sqlite3.connect(self.db)) as db:
+            self.assertEqual(db.execute("SELECT name,duration FROM asset WHERE disposal_reason='junk'").fetchall(),
+                             [('Clip(1).mp4', None)])
+        self.assertEqual((self.media / 'Clip(1).mp4').read_bytes(), payload)
 
     def test_webm_is_registered_as_video_and_full_scan_repairs_existing_rows(self):
         options = dict(declared_roots={'local': ('R:\\media',)}, mounts={'local': (self.media,)}, windows=False)

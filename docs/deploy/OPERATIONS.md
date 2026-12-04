@@ -1,4 +1,4 @@
-<!-- translated-from: docs/zh-CN/deploy/OPERATIONS.md sha256:22de32fa6a9f -->
+<!-- translated-from: docs/zh-CN/deploy/OPERATIONS.md sha256:8ec5c689e5a8 -->
 
 # Daily use and maintenance
 
@@ -345,7 +345,9 @@ After you reorganize directories in CloudDrive2 or a file manager, reconcile onc
 
 Text recognition on images runs locally: Windows uses the installed Chinese system OCR, macOS uses the system Vision framework, and Linux uses RapidOCR in a separate Python environment (preinstalled in Docker; source deployments prepare it on first use, see [Media tools](INSTALL_SOURCE.md#media-tools)). Files where recognition fails are kept for retry.
 
-The junk check doesn't read media just for itself: frame extraction skips online sources, STRM, ISO, and directories with data usage protection on. Free cloud drive directories are handled like local ones. When you select **Fill in previews** for a single video on its card, Peach asks you to confirm for data-protected directories first, then reads only that one video. Full processing skips frame extraction when video previews are turned off.
+Scans flag files for review when both their normalized name and exact size match a listed promotional attachment. If the list includes a verified SHA-256, Peach reads the candidate in directories that allow automatic reads and moves the copy to the trash only if the digest matches. Directories with data usage protection use only the name and size checks. A full scan also checks files already in the library.
+
+Frame extraction skips online sources, STRM, ISO, and directories with data usage protection on. Free cloud drive directories are handled like local ones. When you select **Fill in previews** for a single video on its card, Peach asks you to confirm for data-protected directories first, then reads only that one video. Full processing skips frame extraction when video previews are turned off.
 
 ## Disk usage and moving the data directory
 
