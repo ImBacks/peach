@@ -386,7 +386,7 @@ export function wireOverlayScrollbars(root:ParentNode=document,subtree=true):voi
   const gesture=(el:HTMLElement)=>el.hasAttribute('data-horizontal-scroll')
     ||(horizontalControls.has(el)&&horizontalControls.get(el).options.fade!==false);
   // 样式读取与轨道挂载分两段，避免每插入一条轨道就重新计算后面所有节点的样式。
-  const candidates=nodes.flatMap<{el:HTMLElement;axes:readonly ('x'|'y')[]}>(el=>{
+  const candidates=nodes.flatMap<{el:HTMLElement;axes:readonly ('x'|'y')[];position?:string}>(el=>{
     if(!(el instanceof HTMLElement)||el===document.body||el===document.documentElement
       ||el.closest('.ovtrack,.ui-ov-edges'))return [];
     if(el.closest('[data-skeleton],[data-skeleton-tier]')){detachOverlayScrollbar(el);return []}
@@ -395,10 +395,10 @@ export function wireOverlayScrollbars(root:ParentNode=document,subtree=true):voi
     if(el.dataset.overlayScrollbar&&el.dataset.overlayAxes===axes.join(''))return [];
     const style=getComputedStyle(el);
     const vertical=/^(auto|scroll)$/.test(style.overflowY);
-    if(vertical||(!horizontalGesture&&/^(auto|scroll)$/.test(style.overflowX)))return [{el,axes}];
+    if(vertical||(!horizontalGesture&&/^(auto|scroll)$/.test(style.overflowX)))return [{el,axes,position:style.position}];
     return horizontalGesture&&el.dataset.overlayScrollbar?[{el,axes:[] as const}]:[];
   });
-  candidates.forEach(({el,axes})=>axes.length?attachOverlayScrollbar(el,{axes}):detachOverlayScrollbar(el));
+  candidates.forEach(({el,axes,position})=>axes.length?attachOverlayScrollbar(el,{axes,position}):detachOverlayScrollbar(el));
 }
 
 /** 按新增子树及样式变化增量接管滚动区；响应式布局改变时刷新整棵树。 */

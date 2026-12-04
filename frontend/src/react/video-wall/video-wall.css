@@ -150,7 +150,7 @@ body[data-wall-open] :is(body>header,[data-network-banner],#drawer,#main,#catalo
   }
 }
 .peach-react [data-wall-playing-label] {
-  align-self:flex-start; background:var(--hover); color:var(--ink); border-radius:4px; padding:4px 8px;
+  justify-self:start; background:var(--hover); color:var(--ink); border-radius:4px; padding:4px 8px;
   font-size:11px; font-weight:600;
 }
 .peach-react [data-wall-no-art] { position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); font-size:var(--fs-sm); }
@@ -303,7 +303,7 @@ body[data-wall-open] :is(body>header,[data-network-banner],#drawer,#main,#catalo
 .peach-react [data-wall-pager] {
   display:flex; align-items:center; padding-inline-end:12px;
   color:var(--muted); background:#faf4ecdf; border:1px solid var(--line-soft); border-radius:999px;
-  font:500 11px ui-monospace,monospace; font-variant-numeric:tabular-nums;
+  font-size:11px; font-weight:500; font-variant-numeric:tabular-nums;
 }
 .peach-react [data-wall-details-content] { min-height:0; overflow:auto; overscroll-behavior:contain; }
 .peach-react [data-wall-focus-head] {
@@ -320,15 +320,18 @@ body[data-wall-open] :is(body>header,[data-network-banner],#drawer,#main,#catalo
 }
 .peach-react [data-video-wall] [data-wall-detail-wash] [data-media-art] > img { object-fit:cover; }
 .peach-react [data-wall-detail-heading] { display:grid; gap:7px; }
-.peach-react [data-wall-focus-head] b {
-  --wall-code-size:14px; max-width:100%; font:600 var(--wall-code-fit,var(--wall-code-size)) ui-monospace,monospace;
+.peach-react [data-wall-code] {
+  --wall-code-size:13px; max-width:100%; font-size:var(--wall-code-fit,var(--wall-code-size)); font-weight:500;
+  color:var(--muted); font-variant-numeric:tabular-nums;
   line-height:1.25; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
 }
 .peach-react [data-wall-focus-head] h2 {
   margin:0; font:600 20px/1.26 Georgia,"Yu Mincho","Noto Serif CJK SC",serif;
   color:#572d38; text-wrap:pretty; overflow-wrap:anywhere;
 }
-.peach-react [data-wall-focus-head] p { margin:0; color:var(--muted); font-size:13px; line-height:1.45; overflow-wrap:anywhere; }
+.peach-react [data-wall-credits] { display:flex; flex-wrap:wrap; gap:5px 10px; }
+.peach-react [data-wall-credit] { display:inline-flex; align-items:center; gap:6px; min-width:0; max-width:100%; font-size:13px; line-height:1.4; overflow-wrap:anywhere; }
+.peach-react [data-wall-credit] [data-media-avatar] { width:24px; height:24px; margin:0; cursor:inherit; }
 .peach-react [data-wall-detail-cover] {
   position:relative; aspect-ratio:1.15; transform:translateY(38px) rotate(5deg);
   filter:drop-shadow(4px 8px 7px #39302c77); pointer-events:none;
@@ -339,7 +342,7 @@ body[data-wall-open] :is(body>header,[data-network-banner],#drawer,#main,#catalo
   display:grid; grid-template-columns:repeat(auto-fit,minmax(min(94px,100%),1fr)); gap:8px; margin:0; font-size:13px;
 }
 .peach-react [data-wall-detail-facts] div { display:grid; gap:5px; border:1px solid var(--line-soft); padding:10px 11px; align-content:start; }
-.peach-react [data-wall-detail-facts] dt { color:var(--muted); font:500 11px/1.35 ui-monospace,monospace; }
+.peach-react [data-wall-detail-facts] dt { color:var(--muted); font-size:12px; line-height:1.35; }
 .peach-react :is([data-wall-detail-facts],[data-wall-detail-spec]) dd { margin:0; overflow-wrap:anywhere; }
 .peach-react [data-wall-detail-spec] {
   display:flex; justify-content:space-between; gap:12px; border-top:1px solid var(--line-soft);
@@ -400,7 +403,7 @@ body[data-wall-open] :is(body>header,[data-network-banner],#drawer,#main,#catalo
 .peach-react button[data-wall-focus-close]:hover { background:#faf4ec; }
 .peach-react [data-wall-pager] button { width:29px; height:30px; border-radius:50%; }
 .peach-react :is([data-wall-focus-actions] button,[data-wall-focus-close],[data-wall-pager] button):focus-visible { outline:2px solid var(--ink); outline-offset:-2px; }
-.peach-react :is([data-wall-focus-actions] button,[data-wall-focus-close],[data-wall-pager] button) svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.peach-react :is([data-wall-focus-actions] button,[data-wall-pager] button) svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
 .peach-react [data-wall-pause] svg { fill:currentColor; stroke:none; }
 .peach-react :is([data-wall-focus-actions] button:disabled,[data-wall-pager] button[aria-disabled="true"]) { opacity:.5; cursor:default; }
 .peach-react [data-wall-footer] button { background:rgba(40,40,40,.78); color:var(--ink); border-color:var(--line-soft); }

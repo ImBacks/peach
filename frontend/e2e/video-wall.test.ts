@@ -301,6 +301,9 @@ describe('播放墙的浏览与详情', () => {
       await page.waitForFunction(() => !document.querySelector('[data-wall-play][aria-busy="true"]'));
       const pager = focus.locator('[data-wall-pager]');
       assert.equal(await pager.locator('span').textContent(), '2 / 3');
+      assert.ok(await focus.locator('[data-wall-credit] [data-media-avatar]').count() > 0);
+      const closeStroke = await focus.locator('[data-wall-focus-close] svg').evaluate(node => getComputedStyle(node).stroke);
+      assert.equal(closeStroke, 'none', '关闭叉使用图标自身的轮廓');
       const playRequests: string[] = [];
       page.on('request', request => {
         if (new URL(request.url()).pathname === '/api/item') playRequests.push(request.url());
@@ -600,6 +603,19 @@ describe('播放墙的浏览与详情', () => {
         const video = document.querySelector<HTMLVideoElement>('[data-wall-player] video');
         return !!video && video.readyState >= 2 && !video.paused && video.currentTime > 0;
       }, undefined, { timeout: 30_000 });
+      const video = page.locator('[data-wall-player] video.vjs-tech');
+      await video.click({ button:'right' });
+      const menu = page.locator('#playerMenu:popover-open');
+      const loop = menu.getByRole('menuitemcheckbox');
+      await loop.waitFor({ timeout:5_000 });
+      assert.equal(await loop.evaluate(button => document.activeElement === button), true);
+      const wasLooping = await video.evaluate(node => (node as HTMLVideoElement).loop);
+      await loop.click();
+      assert.equal(await video.evaluate(node => (node as HTMLVideoElement).loop), !wasLooping);
+      await video.click({ button:'right' });
+      await menu.waitFor({ timeout:5_000 });
+      await page.keyboard.press('Escape');
+      await menu.waitFor({ state:'hidden' });
       const playingStyle = await page.locator('[data-wall-focus]').evaluate(root => {
         return { art:getComputedStyle(root.querySelector('[data-wall-scene]')!).visibility,
           controlsInDetails:!!root.querySelector('[data-wall-details-panel] [data-wall-focus-actions]'),
