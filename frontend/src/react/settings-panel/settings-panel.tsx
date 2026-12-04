@@ -352,6 +352,9 @@ function SettingsPanel({ host: current, view: shown }: { host: SettingsPanelHost
   useSyncExternalStore(current.store.subscribe, current.store.version);
   const settings = current.store.value;
   const panel = useRef<HTMLElement | null>(null);
+  /* 只有按下与松开都落在遮罩上才算点遮罩。React Aria 的菜单在按下时就打开，并把菜单外整片设为 inert：
+   * 随后的 click 越过 inert 的触发键落到面板本身，按「点遮罩」处理会把面板连同刚开的菜单一起关掉。 */
+  const pressedBackdrop = useRef(false);
   const card = useRef<HTMLDivElement | null>(null);
   const head = useRef<HTMLDivElement | null>(null);
   const scroll = useRef<HTMLDivElement | null>(null);
@@ -405,7 +408,12 @@ function SettingsPanel({ host: current, view: shown }: { host: SettingsPanelHost
   return (
     <section data-settings-panel="" data-copy-choice-host="" id="settingsPanel" hidden={!shown.open} aria-modal="true" role="dialog"
       aria-labelledby="settingsTitle" data-closing={shown.closing ? '' : undefined} ref={panel} onKeyDown={trapTab}
-      onClick={(event) => { if (event.target === event.currentTarget) close() }}>
+      onPointerDown={(event) => { pressedBackdrop.current = event.target === event.currentTarget }}
+      onClick={(event) => {
+        const backdrop = pressedBackdrop.current && event.target === event.currentTarget;
+        pressedBackdrop.current = false;
+        if (backdrop) close();
+      }}>
       <UNSAFE_PortalProvider getContainer={() => overlayHost(panel.current)}>
       <div data-settings-card="" ref={card}>
         <div data-settings-head="" data-modal-header="" ref={head}>
