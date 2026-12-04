@@ -42,6 +42,7 @@ Entries are written for users to scan: one sentence each, saying where something
 - **Interface**: Error messages, loading indicators, progress bars, and status labels look the same on every page, and field errors appear under their field (#984). / **界面**：各页面的错误提示、加载转圈、进度条和状态标签样式统一，字段错误显示在对应字段下方（#984）。
 - **Interface**: Status cards show failures as clickable counts, stats cards open details, and both follow views share one table frame (#989). / **界面**：卡片的失败数可点开查看，读数卡可展开详情，关注列表两种视图共用同一表格外框（#989）。
 - **Interface**: Edition queues show the code and title on one line, with edition and quality badges below (#989). / **界面**：版次队列首行显示番号和标题，下一行分列版次与规格徽章（#989）。
+- **Interface**: Search boxes, number fields, and sliders use the standard controls, with steppers in number fields and the subscription hint as a tooltip (#995). / **界面**：查找框、数字框和滑块改用统一控件，数字框带步进键，订阅说明改为提示气泡（#995）。
 
 ### Fixed / 修复
 

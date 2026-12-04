@@ -72,30 +72,6 @@ export function spinnerHtml(label=t('shell:spinner.loading')):string{
 }
 
 /**
- * Geist Search Input: search icon as a prefix, swapped in place for a Spinner
- * while the query runs, and the input geometry never changes. Read-only queries
- * carry no submit button, so the accessible name lives in `aria-label` — a
- * placeholder is not a label, it disappears the moment there is text to read.
- */
-export function searchInputHtml({label,id='',name='',value='',placeholder='',attrs=''}:{
-  label?: string; id?: string; name?: string; value?: unknown; placeholder?: string; attrs?: string;
-}={}):string{
-  const parts=[
-    'type="search" enterkeyhint="search"',
-    id?`id="${esc(id)}"`:'',
-    name?`name="${esc(name)}"`:'',
-    placeholder?`placeholder="${esc(placeholder)}"`:'',
-    `value="${esc(value)}"`,
-    `aria-label="${esc(label)}"`,
-    'spellcheck="false" autocomplete="off"',
-    attrs,
-  ].filter(Boolean).join(' ');
-  return `<div class="geist-search" data-search-input>
-    <span class="geist-search-prefix" data-search-prefix>${icon('search')}</span>
-    <input ${parts}></div>`;
-}
-
-/**
  * 列表续页时那一句：目录哨兵、垃圾文件队列等无限滚动列表共用，配传输动画（`activityStatusHtml('linear-dots', …)`）。
  * 动画已经在动，字不带省略号。
  */

@@ -7,7 +7,7 @@ export { closeAnchoredMenu, dismissMenu, presentMenu, scrollMovesAnchor, wireAnc
 export { MEDIA_SOURCE_ICONS } from './media-source-icons';
 export {
   badgeHtml, boardTabsHtml, checkboxHtml, collectionHeaderHtml, LOAD_MORE_STATUS, noteHtml,
-  searchInputHtml, spinnerHtml,
+  spinnerHtml,
 } from './markup';
 export { activityMotionHtml, activityStatusHtml, type ActivityKind, type ActivitySize } from './activity-motion';
 export { dissolveValue, iconSwapHtml, popBadges, popCount, revealTexts, rollPlaceholder, setIconSwap, swapText } from './motion';
@@ -20,9 +20,6 @@ export {
   afterGlide, cancelGlide, glideEase, moveGlidePane, rubberBand, scrollerHtml, stopAutoScroll, wireAutoScroll, wireHorizontalScroller,
   observeScrollRegions, wireOverlayScrollbars, wireScrollers,
 } from './scroll';
-export {
-  dialSliderHtml, iconSwitchHtml, setActionBusy, wireBusyActions, wireContextCard, wireDialSlider,
-  wireIconSwitch,
-} from './controls';
+export { iconSwitchHtml, setActionBusy, wireBusyActions, wireContextCard } from './controls';
 export { confirmModal, formModal } from './modal';
 export { attachHoldToConfirm } from './hold-to-confirm';

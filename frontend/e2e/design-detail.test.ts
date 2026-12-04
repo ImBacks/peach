@@ -965,7 +965,7 @@ describe('设计决定：关注详情、作品详情、播放器与侧栏', () =
     }
   });
 
-  it('时长筛选保留 accent 渐变，两端数字框常显且不越出侧栏，活动滑块在上层', { timeout: 60_000 }, async () => {
+  it('时长筛选用 Board 双滑块，已选段是 accent 渐变，两端数字框常显且不越出侧栏', { timeout: 60_000 }, async () => {
     const opened = await openSidebar(DESKTOP);
     try {
       const { page } = opened;
@@ -975,7 +975,8 @@ describe('设计决定：关注详情、作品详情、播放器与侧栏', () =
         const range = document.querySelector('#durationRange')!;
         const bounds = document.querySelector('#drawer')!.getBoundingClientRect();
         return {
-          fill: getComputedStyle(range.querySelector('[data-sidebar-range-fill]')!).backgroundImage,
+          // Board RangeSlider 的已选段按两端百分比写在行内样式上；两端都是 0% 时浏览器把它并成 `inset-inline`。
+          fill: getComputedStyle(range.querySelector('[style*="inset-inline"]')!).backgroundImage,
           fields: [...document.querySelectorAll<HTMLInputElement>('[data-sidebar-duration-numbers] input')].map(input => {
             const box = input.getBoundingClientRect();
             return {
@@ -984,25 +985,21 @@ describe('设计决定：关注详情、作品详情、播放器与侧栏', () =
               inside: box.left >= bounds.left - 1 && box.right <= bounds.right + 1,
             };
           }),
-          layers: [...range.querySelectorAll('input')].map(input => getComputedStyle(input).zIndex),
         };
       });
       const resting = await read();
-      const accent = await tokenColor(page, '#drawer', '--color-accent-400');
-      assert.ok(resting.fill.startsWith('linear-gradient(90deg') && resting.fill.includes(accent),
-        `已选段不是从 accent-400 起的横向渐变：${resting.fill}`);
+      const accent = await tokenColor(page, '#durationRange', '--color-accent-500');
+      assert.ok(resting.fill.startsWith('linear-gradient(to right') && resting.fill.includes(accent),
+        `已选段不是从 accent-500 起的横向渐变：${resting.fill}`);
       assert.deepEqual(resting.fields, [
         { value: '0', placeholder: '不限', visible: true, inside: true },
         { value: '', placeholder: '不限', visible: true, inside: true },
       ], '两个数字框须完整可见，空上限显示不限');
-      assert.deepEqual(resting.layers, ['1', '2']);
 
-      await page.locator('#durMin').focus();
+      await page.locator('#durationRange input[type="range"]').first().focus();
       await page.keyboard.press('ArrowRight');
       await page.waitForFunction(() => (document.querySelector('#durMinNumber') as HTMLInputElement)?.value === '1',
         undefined, { timeout: 5_000 });
-      const moved = await read();
-      assert.deepEqual(moved.layers, ['2', '1'], '刚动过的滑块须在上层');
       assert.deepEqual(opened.problems, []);
     } finally {
       await opened.close();

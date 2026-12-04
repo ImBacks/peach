@@ -1,6 +1,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "63a885b4-eb16-4320-9708-b904d978ad96", e._sentryDebugIdIdentifier = "sentry-dbid-63a885b4-eb16-4320-9708-b904d978ad96");
 	} catch {}
@@ -18,9 +19,12 @@ var Ra = {};
 Ra = {
 ========
 		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "02a785d2-c422-4c24-9a3a-917d552da050", e._sentryDebugIdIdentifier = "sentry-dbid-02a785d2-c422-4c24-9a3a-917d552da050");
+========
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "f1f262b7-0ca5-4b29-9ff9-3643b8fbb1cf", e._sentryDebugIdIdentifier = "sentry-dbid-f1f262b7-0ca5-4b29-9ff9-3643b8fbb1cf");
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	} catch {}
 })();
-import { $03e8ab2d84d7657a$export$4338b53315abf666 as e, $0c4a58759813079a$export$4e328f61c538687f as t, $121970af65029459$export$f8aeda7b10753fa1 as n, $12a3c853105e5a70$export$ad991b66133851cf as r, $191c9b6d48a0a4e2$export$294aa081a6c6f55d as i, $1dfb119a85e764e5$export$cc77c4ff7e8673c5 as a, $1f3c3b1a70cec653$export$ff05c3ac10437e03 as o, $23f2114a1b82827e$export$4282f70798064fe0 as s, $23f2114a1b82827e$export$cd4e5573fbe2b576 as c, $23f2114a1b82827e$export$e58f029f0fbfdb29 as l, $2aaf608024c21ca1$export$680ea196effce5f as u, $2aaf608024c21ca1$export$99faa760c7908e4f as d, $2add3ce32c6007eb$export$fedb369cb70207f1 as f, $2c9edc598a03d523$export$420e68273165f4ec as p, $2eb8e6d23f3d0cb0$export$43bb16f9c6d9e3f7 as m, $2ec61d1d4f780267$export$a8a3e93435678ff9 as h, $3274bf1495747a7b$export$5add1d006293d136 as g, $3578607fe3d4b096$export$cfa2225e87938781 as _, $390e54f620492c70$export$f680877a34711e37 as v, $3a442827418ebe87$export$eb2fcfdbd7ba97d4 as y, $3a442827418ebe87$export$f9c6924e160136d1 as b, $3e6197669829fe11$export$40bfa8c7b0832715 as x, $41fb335299a4a39e$export$37fb8590cf2c088c as S, $41fb335299a4a39e$export$f5b8910cec6cf069 as C, $43a3b93638fe5db9$export$75b6ee27786ba447 as w, $51a3e22a5186a962$export$c826860796309d1b as T, $535772f9d2c1f38d$export$2d6ec8fc375ceafa as E, $535772f9d2c1f38d$export$c5251b9e124bf29 as D, $542a13ca2fa5b484$export$5b6b19405a83ff9d as O, $58246871e4652552$export$c9698ec7f05a07e1 as k, $600b3cf69ae46262$export$90fc3a17d93f704c as ee, $60f33508b4cd9d3b$export$85fd5fdf27bacc79 as te, $7230ffa83bc0c2cf$export$2881499e37b75b9a as ne, $7230ffa83bc0c2cf$export$29f1550f4b0d4415 as re, $7230ffa83bc0c2cf$export$4d86445c2cf5e3 as ie, $7230ffa83bc0c2cf$export$9d4c57ee4c6ffdd8 as ae, $7230ffa83bc0c2cf$export$df3a06d6289f983e as oe, $7230ffa83bc0c2cf$export$ef03459518577ad4 as se, $7230ffa83bc0c2cf$export$fabf2dc03a41866e as ce, $72abaeab4d80592f$export$78efe591171d7d45 as le, $757ec6630f26125c$export$e908e06f4b8e3402 as ue, $8296dad1a4c5e0dc$export$8f71654801c2f7cd as de, $84102b64e5ca022f$export$dd0bbc9b26defe37 as fe, $860f7da480e22816$export$b8473d3665f3a75a as pe, $8e9d2fae0ecb9001$export$457c3d6518dd4c6f as me, $93635573935797de$export$80ee6245ec4f29ec as he, $a747a10fe70a57da$export$c17fa47878dc55b6 as ge, $ad063034c8620db8$export$461939dd4422153 as _e, $ad063034c8620db8$export$aa8b41735afcabd2 as ve, $ad063034c8620db8$export$d0bdf45af03a6ea3 as ye, $ad063034c8620db8$export$dbc69fd56b53d5e as be, $b27c684a33948c64$export$2f817fcdc4b89ae0 as xe, $bbaa08b3cd72f041$export$9d1611c77c2fe928 as Se, $c4867b2f328c2698$export$e5c5a5f917a5871c as Ce, $cdaed739b1139372$export$c24727297075ec6a as we, $cf2482eff2eeeec2$export$87b761675e8eaa10 as Te, $cf2482eff2eeeec2$export$f12b703ca79dfbb1 as Ee, $d07e34cce18680fd$export$84c95a83c799e074 as De, $d07e34cce18680fd$export$93522d1a439f3617 as Oe, $d07e34cce18680fd$export$b21e0b124e224484 as ke, $d07e34cce18680fd$export$b4a036af3fc0b032 as Ae, $d07e34cce18680fd$export$d33f79e3ffc3dc83 as je, $d27d541f9569d26d$export$45712eceda6fad21 as Me, $e8ac3c3f5d4bae7f$export$d6875122194c7b44 as Ne, $e969f22b6713ca4a$export$ae780daf29e6d456 as Pe, $ea3928288112382f$export$439d29a4e110a164 as Fe, $eb76cf4feb040f77$export$cd11ab140839f11d as Ie, $ef182bb9912241d8$export$3274cf84b703fff as Le, $efe09c6d1c304b50$export$9afb8bc826b033ea as Re, $f2ff30fde7b014be$export$3ddf2d174ce01153 as ze, $fd2148440a13ec26$export$fc1a364ae1f3ff10 as Be, $fe21c36db05242bb$export$a98f0dcb43a68a25 as Ve, $fe21c36db05242bb$export$d7b12c4107be0d61 as He, ACCENTS as Ue, AILibrarySettings as We, ActionSpinner as Ge, ActivityStatus as Ke, AnimatedItems as qe, AnimatedNumber as Je, ApiError as Ye, Button as A, ButtonLink as Xe, CLOUD_LOCATIONS as Ze, CLOUD_PROXY_HELP as Qe, CONFIGURATION_KEY as $e, CONFIGURATION_SECTIONS as et, CONFIGURATION_URL as tt, CREDENTIAL_STATE as nt, Cell as rt, ChartBackground as it, ChartContainer as at, ChartLegend as ot, ChartLegendContent as st, ChartTip as ct, ChartTooltip as lt, ChartTooltipContent as ut, Checkbox as dt, Chip as ft, CodeBlock as pt, CommandBlock as mt, CommandSteps as ht, Curve as gt, DATA_ITEM_GRAPHICAL_ITEM_ID_ATTRIBUTE_NAME as _t, DATA_ITEM_INDEX_ATTRIBUTE_NAME as vt, DataLabelColorsContextProvider as yt, DataLabelThemeContextProvider as bt, DefaultZIndexes as xt, DeleteIcon as St, Disclosure as Ct, EDITION_TONE as wt, ENTRY_LINKS_HELP as Tt, ENTRY_LINKS_HINT as Et, EmptyState as Dt, ErrorText as j, Eu as Ot, EvilBarChart as kt, ExternalLink as At, FOLLOW_CREDENTIALS_KEY as jt, FOLLOW_CREDENTIALS_KEY$1 as Mt, FOLLOW_INITIAL_RANGE_OPTIONS as Nt, Fact as M, FactList as Pt, FieldLabel as Ft, FillObjectDefinition as It, Footer as N, Help as P, HintText as Lt, Input as F, L1 as Rt, LIBRARY_FOLDER_HELP as zt, LIBRARY_PROCESSING_KEY as Bt, Label as Vt, LabelList as Ht, LabelListFromLabelProp as Ut, Layer as Wt, LinkButton as Gt, LoadingIndicator as Kt, MEDIA_PROCESSING_KEY as qt, MEDIA_PROCESSING_URL as Jt, MEDIA_SOURCE_ICONS as Yt, MENU_POPOVER_SURFACE as Xt, NavigationOrderRows as Zt, Note as I, PICK_FOLDER_URL as Qt, POLICY_COLUMNS as $t, POLICY_COVER_NOTE as en, POLICY_MATRIX as tn, POLICY_SUMMARY as nn, PathLine as rn, PolarLabelContextProvider as an, PolarLabelListContextProvider as on, ProcessingMode as sn, Progress as cn, QueryErrorNote as ln, RELEASE_NOTICE_EVENT as un, REPAIR_CENTER_PATH as dn, RegisterGraphicalItemId as fn, Rows as L, SCHEDULES as pn, SCRAPING_KEY as mn, SCRAPING_SETTINGS_URL as hn, SEGMENT as gn, SEGMENTED_TRACK as _n, SETTINGS_KEY as vn, SETTINGS_URL as yn, Section as R, SectionSkeleton as bn, SectionToc as xn, Sector as Sn, SegmentedControl as Cn, SegmentedControlItem as wn, SegmentedRadioGroup as Tn, Select as En, Select$1 as Dn, SelectItem as On, SelectItem$1 as kn, SetPolarGraphicalItem as An, SetPolarLegendPayload as jn, SetTooltipEntrySettings as Mn, SettingsCard as Nn, SettingsRow as z, Shape as Pn, SiteLabel as Fn, SortableBoardTabs as In, SourceLabel as Ln, SourceMark as Rn, Stack as B, StatusLabel as zn, Switch as V, THUMBNAIL_JOBS_KEY as Bn, TIP_SWATCH as Vn, TaskCenterLink as Hn, TaskProgress as Un, Text as Wn, Textarea as Gn, Uz as Kn, ZIndexLayer as qn, __toESM as Jn, _p as Yn, activityKind as Xn, adaptEventsOfChild as Zn, apiGet as H, apiSend as U, appSettingsStore as Qn, applyLabelTheme as $n, arrayTooltipSearcher as er, bodyFieldErrors as tr, boundedPreference as nr, busyProps as W, cardClass as rr, checkClientUpdates as ir, cloudProxySkeleton as ar, clsx as or, cn$1 as sr, codedText as G, configurationDescriptionKey as cr, confirmModal as lr, createSelector as ur, credentialDone as dr, credentialsSkeleton as fr, cx as pr, d6 as mr, devicesSkeleton as hr, editionName as gr, errorMessage as K, fetchConfiguration as _r, fetchCredentials as vr, fetchLibraryProcessing as yr, fetchMediaProcessing as br, fetchSettings as xr, fetchSources as Sr, fetchThumbnailJobs as Cr, filledShapeLabelColors as wr, findAllByType as Tr, fmtSize as Er, gB as Dr, get as Or, getActiveStyleOverrides as kr, getClassNameFromUnknown as Ar, getColorGraphicalItems as jr, getColorsCount as Mr, getEntryFillId as Nr, getFillUrl as Pr, getIndexedEntryFillObject as Fr, getMaxRadius as Ir, getOwnStyles as Lr, getPercentValue as Rr, getTooltipNameProp as zr, getValueByDataKey as Br, h8 as Vr, hasOwnColors as Hr, i2 as Ur, indexersSkeleton as Wr, inputFieldClassName as Gr, interfaceLanguage as Kr, interpolate as qr, isDataAttribute as Jr, isNumber as Yr, isSvgElementPropKey as Xr, javBrowserSkeleton as Zr, jobText as Qr, joinList as $r, l1 as ei, ledgerBackupsSkeleton as ti, localizedFact as ni, matchAppend as ri, mathSign as ii, momentText as ai, motion as oi, overlayHost as si, peachHistory$1 as ci, pickServerFolder as li, polarToCartesian as ui, pollUntil as di, previewLibraryColor as fi, processingActive as pi, providerIcon as mi, queryClient as hi, randomId as gi, readEntryFill as _i, rememberShape as vi, repositoryDocument as yi, require_jsx_runtime as bi, require_react as xi, resolveDefaultProps as Si, restartEffectText as Ci, saveCredential as wi, schedulePollInterval as Ti, sectionTitle as Ei, selectActiveTooltipDataKey as Di, selectActiveTooltipGraphicalItemId as Oi, selectActiveTooltipIndex as ki, selectChartDataAndAlwaysIgnoreIndexes as Ai, selectChartOffsetInternal as ji, serverLabel as q, serverLabelList as Mi, serverText as Ni, settingsPath as Pi, shellNavigate as Fi, sourceDefaultCost as Ii, spinnerHtml as Li, splitFill as Ri, stageText as zi, svgPropertiesNoEvents as Bi, svgPropertiesNoEventsFromUnknown as Vi, t as J, t3 as Hi, tone as Ui, translateWithNodes as Wi, useAction as Y, useAnimationCallbacks as Gi, useAppSelector as Ki, useBackwardsCompatibleTheme as qi, useClientUpdates as Ji, useDataLabelThemeResolver as Yi, useIndexedLabelThemeResolver as Xi, useLibraryTints as Zi, useMouseClickItemDispatch as Qi, useMouseEnterItemDispatch as $i, useMouseLeaveItemDispatch as ea, useMutation as ta, useOrderedLibraries as na, usePolarChartLayout as ra, useQuery as X, useQueryClient as ia, useRunSchedule as aa, useSaveSchedule as oa, useSaveSettings as sa, useSaveThumbnailMode as ca, useThemeFillObjects as la, we as ua, withoutColors as da, writeClipboardText as fa, z3 as pa } from "./peach-app.js";
+import { $03e8ab2d84d7657a$export$4338b53315abf666 as e, $0c4a58759813079a$export$4e328f61c538687f as t, $121970af65029459$export$f8aeda7b10753fa1 as n, $12a3c853105e5a70$export$ad991b66133851cf as r, $191c9b6d48a0a4e2$export$294aa081a6c6f55d as i, $1dfb119a85e764e5$export$cc77c4ff7e8673c5 as a, $1f3c3b1a70cec653$export$ff05c3ac10437e03 as o, $23f2114a1b82827e$export$4282f70798064fe0 as s, $23f2114a1b82827e$export$cd4e5573fbe2b576 as c, $23f2114a1b82827e$export$e58f029f0fbfdb29 as l, $2aaf608024c21ca1$export$680ea196effce5f as u, $2aaf608024c21ca1$export$99faa760c7908e4f as d, $2add3ce32c6007eb$export$fedb369cb70207f1 as f, $2c9edc598a03d523$export$420e68273165f4ec as p, $2eb8e6d23f3d0cb0$export$43bb16f9c6d9e3f7 as m, $2ec61d1d4f780267$export$a8a3e93435678ff9 as h, $3274bf1495747a7b$export$5add1d006293d136 as g, $3578607fe3d4b096$export$cfa2225e87938781 as _, $390e54f620492c70$export$f680877a34711e37 as v, $3a442827418ebe87$export$eb2fcfdbd7ba97d4 as y, $3a442827418ebe87$export$f9c6924e160136d1 as b, $3e6197669829fe11$export$40bfa8c7b0832715 as x, $41fb335299a4a39e$export$37fb8590cf2c088c as S, $41fb335299a4a39e$export$f5b8910cec6cf069 as C, $43a3b93638fe5db9$export$75b6ee27786ba447 as w, $51a3e22a5186a962$export$c826860796309d1b as T, $535772f9d2c1f38d$export$2d6ec8fc375ceafa as E, $535772f9d2c1f38d$export$c5251b9e124bf29 as D, $542a13ca2fa5b484$export$5b6b19405a83ff9d as O, $58246871e4652552$export$c9698ec7f05a07e1 as k, $600b3cf69ae46262$export$90fc3a17d93f704c as ee, $60f33508b4cd9d3b$export$85fd5fdf27bacc79 as te, $7230ffa83bc0c2cf$export$2881499e37b75b9a as ne, $7230ffa83bc0c2cf$export$29f1550f4b0d4415 as re, $7230ffa83bc0c2cf$export$4d86445c2cf5e3 as ie, $7230ffa83bc0c2cf$export$9d4c57ee4c6ffdd8 as ae, $7230ffa83bc0c2cf$export$df3a06d6289f983e as oe, $7230ffa83bc0c2cf$export$ef03459518577ad4 as se, $7230ffa83bc0c2cf$export$fabf2dc03a41866e as ce, $72abaeab4d80592f$export$78efe591171d7d45 as le, $757ec6630f26125c$export$e908e06f4b8e3402 as ue, $8296dad1a4c5e0dc$export$8f71654801c2f7cd as de, $84102b64e5ca022f$export$dd0bbc9b26defe37 as fe, $860f7da480e22816$export$b8473d3665f3a75a as pe, $8e9d2fae0ecb9001$export$457c3d6518dd4c6f as me, $93635573935797de$export$80ee6245ec4f29ec as he, $a747a10fe70a57da$export$c17fa47878dc55b6 as ge, $ad063034c8620db8$export$461939dd4422153 as _e, $ad063034c8620db8$export$aa8b41735afcabd2 as ve, $ad063034c8620db8$export$d0bdf45af03a6ea3 as ye, $ad063034c8620db8$export$dbc69fd56b53d5e as be, $b27c684a33948c64$export$2f817fcdc4b89ae0 as xe, $bbaa08b3cd72f041$export$9d1611c77c2fe928 as Se, $c4867b2f328c2698$export$e5c5a5f917a5871c as Ce, $cdaed739b1139372$export$c24727297075ec6a as we, $cf2482eff2eeeec2$export$87b761675e8eaa10 as Te, $cf2482eff2eeeec2$export$f12b703ca79dfbb1 as Ee, $d07e34cce18680fd$export$84c95a83c799e074 as De, $d07e34cce18680fd$export$93522d1a439f3617 as Oe, $d07e34cce18680fd$export$b21e0b124e224484 as ke, $d07e34cce18680fd$export$b4a036af3fc0b032 as Ae, $d07e34cce18680fd$export$d33f79e3ffc3dc83 as je, $d27d541f9569d26d$export$45712eceda6fad21 as Me, $e8ac3c3f5d4bae7f$export$d6875122194c7b44 as Ne, $e969f22b6713ca4a$export$ae780daf29e6d456 as Pe, $ea3928288112382f$export$439d29a4e110a164 as Fe, $eb76cf4feb040f77$export$cd11ab140839f11d as Ie, $ef182bb9912241d8$export$3274cf84b703fff as Le, $efe09c6d1c304b50$export$9afb8bc826b033ea as Re, $f2ff30fde7b014be$export$3ddf2d174ce01153 as ze, $fd2148440a13ec26$export$fc1a364ae1f3ff10 as Be, $fe21c36db05242bb$export$a98f0dcb43a68a25 as Ve, $fe21c36db05242bb$export$d7b12c4107be0d61 as He, ACCENTS as Ue, AILibrarySettings as We, ActivityStatus as Ge, AnimatedItems as Ke, AnimatedNumber as qe, ApiError as Je, Button as A, ButtonLink as Ye, CLOUD_LOCATIONS as Xe, CLOUD_PROXY_HELP as Ze, CONFIGURATION_KEY as Qe, CONFIGURATION_SECTIONS as $e, CONFIGURATION_URL as et, CREDENTIAL_STATE as tt, Cell as nt, ChartBackground as rt, ChartContainer as it, ChartLegend as at, ChartLegendContent as ot, ChartTip as st, ChartTooltip as ct, ChartTooltipContent as lt, Checkbox as ut, Chip as dt, CodeBlock as ft, CommandBlock as pt, CommandSteps as mt, Curve as ht, DATA_ITEM_GRAPHICAL_ITEM_ID_ATTRIBUTE_NAME as gt, DATA_ITEM_INDEX_ATTRIBUTE_NAME as _t, DataLabelColorsContextProvider as vt, DataLabelThemeContextProvider as yt, DefaultZIndexes as bt, DeleteIcon as xt, Disclosure as j, EDITION_TONE as St, ENTRY_LINKS_HELP as Ct, ENTRY_LINKS_HINT as wt, EmptyState as Tt, ErrorText as M, Eu as Et, EvilBarChart as Dt, ExternalLink as Ot, FOLLOW_CREDENTIALS_KEY as kt, FOLLOW_CREDENTIALS_KEY$1 as At, FOLLOW_INITIAL_RANGE_OPTIONS as jt, Fact as N, FactList as Mt, FieldLabel as Nt, FillObjectDefinition as Pt, Footer as P, Help as F, HintText as Ft, Input as I, L1 as It, LIBRARY_FOLDER_HELP as Lt, LIBRARY_PROCESSING_KEY as Rt, Label as zt, LabelList as Bt, LabelListFromLabelProp as Vt, Layer as Ht, LinkButton as Ut, LoadingIndicator as Wt, MEDIA_PROCESSING_KEY as Gt, MEDIA_PROCESSING_URL as Kt, MEDIA_SOURCE_ICONS as qt, MENU_POPOVER_SURFACE as Jt, NavigationOrderRows as Yt, Note as L, NumberField as Xt, NumberSetting as Zt, PICK_FOLDER_URL as Qt, POLICY_COLUMNS as $t, POLICY_COVER_NOTE as en, POLICY_MATRIX as tn, POLICY_SUMMARY as nn, PathLine as rn, PolarLabelContextProvider as an, PolarLabelListContextProvider as on, ProcessingMode as sn, Progress as cn, QueryErrorNote as ln, RELEASE_NOTICE_EVENT as un, REPAIR_CENTER_PATH as dn, RegisterGraphicalItemId as fn, Rows as R, SCHEDULES as pn, SCRAPING_KEY as mn, SCRAPING_SETTINGS_URL as hn, SEGMENT as gn, SEGMENTED_TRACK as _n, SETTINGS_KEY as vn, SETTINGS_URL as yn, Section as z, SectionSkeleton as bn, SectionToc as xn, Sector as Sn, SegmentedControl as Cn, SegmentedControlItem as wn, SegmentedRadioGroup as Tn, Select as En, Select$1 as Dn, SelectItem as On, SelectItem$1 as kn, SetPolarGraphicalItem as An, SetPolarLegendPayload as jn, SetTooltipEntrySettings as Mn, SettingsCard as Nn, SettingsRow as B, Shape as Pn, SiteLabel as Fn, SortableBoardTabs as In, SourceLabel as Ln, SourceMark as Rn, Stack as V, StatusLabel as zn, Switch as Bn, THUMBNAIL_JOBS_KEY as Vn, TIP_SWATCH as Hn, TaskCenterLink as Un, TaskProgress as Wn, Text as Gn, Textarea as Kn, Uz as qn, ZIndexLayer as Jn, __toESM as Yn, _p as Xn, activityKind as Zn, adaptEventsOfChild as Qn, apiGet as H, apiSend as U, appSettingsStore as $n, applyLabelTheme as er, arrayTooltipSearcher as tr, bodyFieldErrors as nr, busyProps as W, cardClass as rr, checkClientUpdates as ir, cloudProxySkeleton as ar, clsx as or, cn$1 as sr, codedText as G, configurationDescriptionKey as cr, confirmModal as lr, createSelector as ur, credentialDone as dr, credentialsSkeleton as fr, cx as pr, d6 as mr, devicesSkeleton as hr, editionName as gr, errorMessage as K, fetchConfiguration as _r, fetchCredentials as vr, fetchLibraryProcessing as yr, fetchMediaProcessing as br, fetchSettings as xr, fetchSources as Sr, fetchThumbnailJobs as Cr, filledShapeLabelColors as wr, findAllByType as Tr, fmtSize as Er, gB as Dr, get as Or, getActiveStyleOverrides as kr, getClassNameFromUnknown as Ar, getColorGraphicalItems as jr, getColorsCount as Mr, getEntryFillId as Nr, getFillUrl as Pr, getIndexedEntryFillObject as Fr, getMaxRadius as Ir, getOwnStyles as Lr, getPercentValue as Rr, getTooltipNameProp as zr, getValueByDataKey as Br, h8 as Vr, hasOwnColors as Hr, i2 as Ur, indexersSkeleton as Wr, inputFieldClassName as Gr, interfaceLanguage as Kr, interpolate as qr, isDataAttribute as Jr, isNumber as Yr, isSvgElementPropKey as Xr, javBrowserSkeleton as Zr, jobText as Qr, joinList as $r, l1 as ei, ledgerBackupsSkeleton as ti, localizedFact as ni, matchAppend as ri, mathSign as ii, momentText as ai, motion as oi, overlayHost as si, peachHistory$1 as ci, pickServerFolder as li, polarToCartesian as ui, pollUntil as di, previewLibraryColor as fi, processingActive as pi, providerIcon as mi, queryClient as hi, randomId as gi, readEntryFill as _i, rememberShape as vi, repositoryDocument as yi, require_jsx_runtime as bi, require_react as xi, resolveDefaultProps as Si, restartEffectText as Ci, saveCredential as wi, schedulePollInterval as Ti, sectionTitle as Ei, selectActiveTooltipDataKey as Di, selectActiveTooltipGraphicalItemId as Oi, selectActiveTooltipIndex as ki, selectChartDataAndAlwaysIgnoreIndexes as Ai, selectChartOffsetInternal as ji, serverLabel as q, serverLabelList as Mi, serverText as Ni, settingsPath as Pi, shellNavigate as Fi, sourceDefaultCost as Ii, spinnerHtml as Li, splitFill as Ri, stageText as zi, svgPropertiesNoEvents as Bi, svgPropertiesNoEventsFromUnknown as Vi, t as J, t3 as Hi, tone as Ui, translateWithNodes as Wi, useAction as Y, useAnimationCallbacks as Gi, useAppSelector as Ki, useBackwardsCompatibleTheme as qi, useClientUpdates as Ji, useDataLabelThemeResolver as Yi, useIndexedLabelThemeResolver as Xi, useLibraryTints as Zi, useMouseClickItemDispatch as Qi, useMouseEnterItemDispatch as $i, useMouseLeaveItemDispatch as ea, useMutation as ta, useOrderedLibraries as na, usePolarChartLayout as ra, useQuery as X, useQueryClient as ia, useRunSchedule as aa, useSaveSchedule as oa, useSaveSettings as sa, useSaveThumbnailMode as ca, useThemeFillObjects as la, we as ua, withoutColors as da, writeClipboardText as fa, z3 as pa } from "./peach-app.js";
 import { useCheckReceipt as ma } from "./peach-app.use-check-receipt-CVw_ZYdx.js";
 import { ConnectionStatus as ha } from "./peach-app.connection-status-C8hVIgjG.js";
 import { PolarChart as ga, defaultPolarChartProps as _a, selectUnfilteredPolarItems as va } from "./peach-app.PolarChart-CeCYLBHr.js";
@@ -956,9 +960,14 @@ vo = {
 	"zh-TW": _o
 };
 // node_modules/react-aria/dist/private/datepicker/useDatePickerGroup.mjs
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var Z = /* @__PURE__ */ Jn(xi(), 1);
 function yo(e, t, n) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var Z = /* @__PURE__ */ Yn(xi(), 1);
+function vo(e, t, n) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let { direction: r } = m(), i = (0, Z.useMemo)(() => D(t), [t]), { keyboardProps: a } = de({
 		shortcuts: {
 			"Alt+ArrowDown": () => {
@@ -3547,8 +3556,13 @@ function yc(e, t, n, r) {
 		fill: i.fill
 	})) });
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function bc(e) {
 	var t = (0, Z.useMemo)(() => Or(e.children, rt), [e.children]), n = da(), r = Ji((n) => tc(n, e.id, t));
+========
+function vc(e) {
+	var t = (0, Z.useMemo)(() => Tr(e.children, nt), [e.children]), n = la(), r = Ki((n) => $s(n, e.id, t));
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	if (r == null) return null;
 	var i = r.map((r, i) => {
 		var a, o = Q(Q({}, r.payload), t == null || (a = t[i]) == null ? void 0 : a.props), s = Rr(o, i, e.pieFillObject, n, Gr(e.explicitStyleProps)), c = _c(o, i, e.graphicalItems, e.explicitStyleProps);
@@ -3651,9 +3665,14 @@ var xc = /*#__PURE__*/ Z.memo((e) => {
 	if (typeof e == "function") return e(t);
 	var n = lr("recharts-pie-label-line", typeof e == "boolean" ? "" : e.className);
 	t.key;
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 	var r = cc(t, rc);
 	return /*#__PURE__*/ Z.createElement(vt, sc({}, r, {
+========
+	var r = oc(t, tc);
+	return /*#__PURE__*/ Z.createElement(ht, ac({}, r, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		type: "linear",
 		className: n
 	}));
@@ -3674,8 +3693,12 @@ var xc = /*#__PURE__*/ Z.memo((e) => {
 	var i = n;
 	if (typeof e == "function" && (i = e(t), /*#__PURE__*/ Z.isValidElement(i))) return i;
 	var a = or("recharts-pie-label-text", Ar(e));
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	return /*#__PURE__*/ Z.createElement(Wn, oc({}, t, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+	return /*#__PURE__*/ Z.createElement(Gn, ac({}, t, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		alignmentBaseline: "middle",
 		className: a,
 		background: r
@@ -3704,6 +3727,7 @@ function kc(e) {
 			stroke: "none"
 		}, l), {}, {
 			index: t,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			textAnchor: Cc(r.x, e.cx)
 		}, r), h = nr(i?.(t), {
@@ -3711,6 +3735,10 @@ function kc(e) {
 			textAnchor: Sc(r.x, e.cx)
 		}, r), h = $n(i?.(t), {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			textAnchor: xc(r.x, e.cx)
+		}, r), h = er(i?.(t), {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			fill: u?.fill,
 			style: u?.style ?? m.style,
 			background: u?.background
@@ -3722,6 +3750,7 @@ function kc(e) {
 			points: [pi(e.cx, e.cy, e.outerRadius, n), r],
 			key: "line"
 		});
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		return /*#__PURE__*/ Z.createElement(Xn, {
 			zIndex: Ct.label,
 			key: `label-${e.startAngle}-${e.endAngle}-${e.midAngle}-${t}`
@@ -3732,16 +3761,28 @@ function kc(e) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	});
 	return /*#__PURE__*/ Z.createElement(qt, { className: "recharts-pie-labels" }, p);
+========
+		return /*#__PURE__*/ Z.createElement(Jn, {
+			zIndex: bt.label,
+			key: `label-${e.startAngle}-${e.endAngle}-${e.midAngle}-${t}`
+		}, /*#__PURE__*/ Z.createElement(Ht, null, o && Tc(o, _), Ec(a, g, Br(e.payload, s, e.value), h.background)));
+	});
+	return /*#__PURE__*/ Z.createElement(Ht, { className: "recharts-pie-labels" }, p);
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 }
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function jc(e) {
 	var t = e.sectors, n = e.props, r = e.showLabels, i = n.label;
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	return typeof i == "object" && i && "position" in i ? /*#__PURE__*/ Z.createElement(Kt, { label: i }) : /*#__PURE__*/ Z.createElement(Ac, {
 ========
 function Ac(e) {
 	var t = e.sectors, n = e.props, r = e.showLabels, i = n.label;
 	return typeof i == "object" && i && "position" in i ? /*#__PURE__*/ Z.createElement(Ut, { label: i }) : /*#__PURE__*/ Z.createElement(kc, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+	return typeof i == "object" && i && "position" in i ? /*#__PURE__*/ Z.createElement(Vt, { label: i }) : /*#__PURE__*/ Z.createElement(Oc, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		sectors: t,
 		props: n,
 		showLabels: r
@@ -3767,6 +3808,7 @@ function jc(e) {
 			animationElapsedTime: s,
 			isAnimating: c,
 			isEntrance: l,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			[bt]: m,
 			[yt]: o
@@ -3782,6 +3824,16 @@ function jc(e) {
 			tabIndex: -1,
 			className: "recharts-pie-sector"
 		}, er(_, e, m), {
+========
+			[_t]: m,
+			[gt]: o
+		}), T = g && !C ? kr(S === mc || S, u[m % u.length], e.payload) : void 0, E = T == null ? w : Q(Q({}, w), T);
+		return /*#__PURE__*/ Z.createElement(Ht, ac({
+			key: `sector-${e?.startAngle}-${e?.endAngle}-${e.midAngle}-${m}`,
+			tabIndex: -1,
+			className: "recharts-pie-sector"
+		}, Qn(_, e, m), {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			onMouseEnter: v(e, m),
 			onMouseLeave: y(e, m),
 			onClick: b(e, m)
@@ -3924,11 +3976,15 @@ function Ic(e) {
 	var t = e.props, n = e.previousSectorsRef, r = e.id, i = e.graphicalItems, a = e.indexedActiveStyles, o = t.sectors, s = t.activeShape, c = t.inactiveShape, l = t.animationInterpolateFn, u = Xi(i), d = Gi(t.onAnimationStart, t.onAnimationEnd), f = d.isAnimating, p = d.handleAnimationStart, m = d.handleAnimationEnd, h = ra();
 	if (h == null) return null;
 	var g = o[0];
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	return /*#__PURE__*/ Z.createElement(bt, { value: u }, /*#__PURE__*/ Z.createElement(yt, { value: wr }, /*#__PURE__*/ Z.createElement(Pc, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+	return /*#__PURE__*/ Z.createElement(yt, { value: u }, /*#__PURE__*/ Z.createElement(vt, { value: wr }, /*#__PURE__*/ Z.createElement(Nc, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		showLabels: !f,
 		sectors: o
-	}, /*#__PURE__*/ Z.createElement(qe, {
+	}, /*#__PURE__*/ Z.createElement(Ke, {
 		animationInput: t,
 		animationIdPrefix: "recharts-pie-",
 		items: o,
@@ -3942,11 +3998,15 @@ function Ic(e) {
 		animationInterpolateFn: l,
 		animationMatchBy: t.animationMatchBy,
 		layout: h
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 	}, (e, n, i) => /*#__PURE__*/ Z.createElement(qt, null, /*#__PURE__*/ Z.createElement(Mc, {
 ========
 	}, (e, n, i) => /*#__PURE__*/ Z.createElement(Wt, null, /*#__PURE__*/ Z.createElement(jc, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+	}, (e, n, i) => /*#__PURE__*/ Z.createElement(Ht, null, /*#__PURE__*/ Z.createElement(Ac, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		sectors: e,
 		activeShape: s,
 		inactiveShape: c,
@@ -4013,6 +4073,7 @@ var Lc = {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	startAngle: 0,
 	stroke: "#fff",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	zIndex: Ct.area
 };
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
@@ -4034,6 +4095,18 @@ function Rc(e) {
 	var g = p.map((e, t) => vc(e, t, n, r)), _ = g.map((e, t) => Fr(e.payload, t, i, l, d)), v = _.map((e, n) => e == null ? void 0 : Pr(Nr(t, n))), y = n.length > 0;
 	return /*#__PURE__*/ Z.createElement(qn, { zIndex: e.zIndex }, /*#__PURE__*/ Z.createElement(xc, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+	zIndex: bt.area
+};
+function Lc(e) {
+	var t = e.id, n = e.graphicalItems, r = e.explicitStyleProps, i = e.pieFillObject, a = oc(e, rc), o = e.hide, s = e.className, c = e.rootTabIndex, l = la(), u = (0, Z.useMemo)(() => Tr(e.children, nt), [e.children]), d = Hr(r), f = (0, Z.useMemo)(() => n.map((e) => d ? da(e.active) : e.active), [n, d]), p = Ki((e) => ec(e, t, u)), m = (0, Z.useRef)(null), h = or("recharts-pie", s);
+	if (o || p == null) return m.current = null, /*#__PURE__*/ Z.createElement(Ht, {
+		tabIndex: c,
+		className: h
+	});
+	var g = p.map((e, t) => _c(e, t, n, r)), _ = g.map((e, t) => Fr(e.payload, t, i, l, d)), v = _.map((e, n) => e == null ? void 0 : Pr(Nr(t, n))), y = n.length > 0;
+	return /*#__PURE__*/ Z.createElement(Jn, { zIndex: e.zIndex }, /*#__PURE__*/ Z.createElement(bc, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		dataKey: e.dataKey,
 		nameKey: e.nameKey,
 		sectors: g,
@@ -4046,10 +4119,17 @@ function Rc(e) {
 		formatter: e.formatter,
 		id: t,
 		activeShape: e.activeShape
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	}), /*#__PURE__*/ Z.createElement(qt, {
 		tabIndex: c,
 		className: h
 	}, _.some((e) => e != null) && /*#__PURE__*/ Z.createElement("defs", null, _.map((e, n) => e == null ? null : /*#__PURE__*/ Z.createElement(zt, {
+========
+	}), /*#__PURE__*/ Z.createElement(Ht, {
+		tabIndex: c,
+		className: h
+	}, _.some((e) => e != null) && /*#__PURE__*/ Z.createElement("defs", null, _.map((e, n) => e == null ? null : /*#__PURE__*/ Z.createElement(Pt, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		key: n,
 		id: Ir(t, n),
 		fillObject: e,
@@ -4237,14 +4317,98 @@ var Kc = ["item"], qc = Hc(Hc({}, _a), {}, {
 	return /*#__PURE__*/ Z.createElement(ga, {
 		chartName: "PieChart",
 		defaultTooltipEventType: "item",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		validateTooltipEventTypes: Kc,
 		tooltipPayloadSearcher: er,
+========
+		validateTooltipEventTypes: Gc,
+		tooltipPayloadSearcher: tr,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		categoricalChartProps: n,
 		ref: t
 	});
 }), $ = bi();
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function Yc({ entries: e }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function Jc({ id: e, label: t, value: n, onChange: r, options: i, isDisabled: a, isInvalid: o, children: s }) {
+	let c = `${e}-label`;
+	return /* @__PURE__ */ (0, $.jsxs)("div", {
+		className: "flex flex-col gap-1.5",
+		children: [
+			/* @__PURE__ */ (0, $.jsx)(zt, {
+				id: c,
+				elementType: "span",
+				children: t
+			}),
+			/* @__PURE__ */ (0, $.jsx)(Tn, {
+				id: e,
+				"aria-labelledby": c,
+				orientation: "horizontal",
+				className: _n,
+				value: n,
+				onChange: r,
+				isDisabled: a,
+				isInvalid: o,
+				children: i.map((e) => /* @__PURE__ */ (0, $.jsx)(He, {
+					value: e.value,
+					className: gn,
+					children: e.label
+				}, e.value))
+			}),
+			s
+		]
+	});
+}
+function Yc({ prefix: e, suffix: t, unit: n, fieldClassName: r, ...i }) {
+	let a = () => /* @__PURE__ */ (0, $.jsx)("span", {
+		"aria-hidden": n ? !0 : void 0,
+		className: pr("shrink-0 text-body-regular text-text-secondary", n ? "w-10" : "pr-1"),
+		children: n ? /* @__PURE__ */ (0, $.jsx)("span", {
+			className: "absolute inset-y-0 right-0 flex items-center border-l border-border-button-default px-2",
+			children: n
+		}) : t
+	});
+	return /* @__PURE__ */ (0, $.jsx)(I, {
+		...i,
+		fieldClassName: r,
+		leadingAddon: e ? /* @__PURE__ */ (0, $.jsx)("span", {
+			className: "shrink-0 pl-1 text-body-regular text-text-secondary",
+			children: e
+		}) : void 0,
+		trailingIcon: n || t ? a : void 0
+	});
+}
+var Xc = {
+	useGrouping: !1,
+	numberingSystem: "latn",
+	maximumFractionDigits: 0
+};
+function Zc({ value: e, onChange: t, unit: n, className: r, ...i }) {
+	return /* @__PURE__ */ (0, $.jsxs)("div", {
+		className: pr("flex items-center gap-2", r),
+		onInput: (e) => {
+			e.target instanceof HTMLInputElement && t(e.target.value);
+		},
+		children: [/* @__PURE__ */ (0, $.jsx)(Xt, {
+			...i,
+			className: "min-w-0 flex-1",
+			value: e.trim() === "" ? NaN : Number(e),
+			formatOptions: Xc,
+			commitBehavior: "validate",
+			isWheelDisabled: !0,
+			onChange: (e) => t(Number.isNaN(e) ? "" : String(e))
+		}), n ? /* @__PURE__ */ (0, $.jsx)("span", {
+			"aria-hidden": !0,
+			className: "shrink-0 text-body-regular text-text-secondary",
+			children: n
+		}) : null]
+	});
+}
+// src/react/settings/configuration-contents.tsx
+function Qc({ entries: e }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let t = e.filter((e) => !!e);
 	return t.length ? /* @__PURE__ */ (0, $.jsx)(wn, {
 		inline: !0,
@@ -4258,11 +4422,15 @@ function Yc({ entries: e }) {
 	}) : null;
 }
 // src/react/settings/userscript-probe.ts
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Zc() {
 ========
 function Xc() {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function $c() {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let e = (0, Z.useRef)(null), [t, n] = (0, Z.useState)(0), [r, i] = (0, Z.useState)("checking");
 	return (0, Z.useEffect)(() => {
 		let t = yi(), n = !1, r = e.current, a, o = () => {
@@ -4293,15 +4461,20 @@ function Xc() {
 	};
 }
 // src/react/settings/userscript-status.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Qc(e, t) {
 ========
 function Zc(e, t) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function el(e, t) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let n = e.split(".").map(Number), r = t.split(".").map(Number);
 	for (let e = 0; e < 3; e++) if (n[e] !== r[e]) return n[e] > r[e];
 	return !0;
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function $c({ enabled: e, release: t }) {
 	let { frame: n, attempt: r, status: i, retry: a } = Zc(), { checked: o } = ga(), s = (0, Z.useRef)(0), c = typeof i == "object", l = c && !Qc(i.version, t.minimum_version), u = c && !Qc(i.version, t.version), d = i === "checking" ? "progress" : i === "missing" ? "neutral" : l || u || !i.paired ? "warning" : "success", f = i === "checking" ? J("settings:userscriptStatus.checking") : i === "missing" ? J("settings:mediaLibraries.dependencyMissing") : l ? J("settings:userscriptStatus.updateRequired") : u ? J("settings:userscriptStatus.updateAvailable") : i.paired ? J("settings:userscriptStatus.connected") : J("settings:userscriptStatus.unpaired");
@@ -4309,6 +4482,10 @@ function $c({ enabled: e, release: t }) {
 function Qc({ enabled: e, release: t }) {
 	let { frame: n, attempt: r, status: i, retry: a } = Xc(), { checked: o } = ma(), s = (0, Z.useRef)(0), c = typeof i == "object", l = c && !Zc(i.version, t.minimum_version), u = c && !Zc(i.version, t.version), d = i === "checking" ? "progress" : i === "missing" ? "neutral" : l || u || !i.paired ? "warning" : "success", f = i === "checking" ? J("settings:userscriptStatus.checking") : i === "missing" ? J("settings:mediaLibraries.dependencyMissing") : l ? J("settings:userscriptStatus.updateRequired") : u ? J("settings:userscriptStatus.updateAvailable") : i.paired ? J("settings:userscriptStatus.connected") : J("settings:userscriptStatus.unpaired");
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function tl({ enabled: e, release: t }) {
+	let { frame: n, attempt: r, status: i, retry: a } = $c(), { checked: o } = ma(), s = (0, Z.useRef)(0), c = typeof i == "object", l = c && !el(i.version, t.minimum_version), u = c && !el(i.version, t.version), d = i === "checking" ? "progress" : i === "missing" ? "neutral" : l || u || !i.paired ? "warning" : "success", f = i === "checking" ? J("settings:userscriptStatus.checking") : i === "missing" ? J("settings:mediaLibraries.dependencyMissing") : l ? J("settings:userscriptStatus.updateRequired") : u ? J("settings:userscriptStatus.updateAvailable") : i.paired ? J("settings:userscriptStatus.connected") : J("settings:userscriptStatus.unpaired");
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	(0, Z.useEffect)(() => {
 		i !== "checking" && s.current !== r && (s.current = r, o(J("settings:userscriptStatus.checkResult", { result: f })));
 	}, [
@@ -4371,14 +4548,22 @@ function Qc({ enabled: e, release: t }) {
 			/* @__PURE__ */ (0, $.jsxs)("div", {
 				className: "flex flex-wrap items-center gap-2",
 				children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					i === "missing" || l || u ? /* @__PURE__ */ (0, $.jsx)(Mt, {
+========
+					i === "missing" || l || u ? /* @__PURE__ */ (0, $.jsx)(Ot, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						href: t.install_url,
 						children: /* @__PURE__ */ (0, $.jsx)("span", {
 							"data-copy-key": `userscript.${i === "missing" ? "install" : "update"}.action`,
 							children: J(l || u ? "settings:userscriptStatus.update" : "settings:userscriptStatus.install")
 						})
 					}) : null,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					i === "missing" ? /* @__PURE__ */ (0, $.jsx)(Mt, {
+========
+					i === "missing" ? /* @__PURE__ */ (0, $.jsx)(Ot, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						href: "https://www.tampermonkey.net/faq.php#Q209",
 						children: J("settings:userscriptStatus.permissionGuide")
 					}) : null,
@@ -4395,6 +4580,7 @@ function Qc({ enabled: e, release: t }) {
 	})] });
 }
 // src/react/settings/jav-browser-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 var el = "/api/configuration/jav-browser";
 function tl({ receipt: e, refreshKey: t }) {
@@ -4408,6 +4594,13 @@ function el({ receipt: e, refreshKey: t }) {
 		queryKey: ["jav-browser-settings", t],
 		queryFn: ({ signal: e }) => H($c, e),
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var nl = "/api/configuration/jav-browser";
+function rl({ receipt: e, refreshKey: t }) {
+	let n = X({
+		queryKey: ["jav-browser-settings", t],
+		queryFn: ({ signal: e }) => H(nl, e),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		refetchOnMount: "always",
 		refetchOnWindowFocus: "always"
 	});
@@ -4420,20 +4613,28 @@ function el({ receipt: e, refreshKey: t }) {
 	}) : n.data ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [n.error ? /* @__PURE__ */ (0, $.jsx)(fn, {
 		titleKey: "settings:browserAdd.loadFailed",
 		query: n
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 	}) : null, /* @__PURE__ */ (0, $.jsx)(nl, {
 ========
 	}) : null, /* @__PURE__ */ (0, $.jsx)(tl, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+	}) : null, /* @__PURE__ */ (0, $.jsx)(il, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		initial: n.data,
 		receipt: e
 	})] }) : null;
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function nl({ initial: e, receipt: t }) {
 ========
 function tl({ initial: e, receipt: t }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function il({ initial: e, receipt: t }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let [n, r] = (0, Z.useState)(e), [i, a] = (0, Z.useState)(e.provider), [o, s] = (0, Z.useState)(""), c = Y();
 	(0, Z.useEffect)(() => {
 		xi("javBrowser", {
@@ -4442,11 +4643,15 @@ function tl({ initial: e, receipt: t }) {
 		}), r(e), a((t) => e.providers.some((e) => e.key === t) ? t : e.provider), e.enabled || s("");
 	}, [e]);
 	let l = (e) => {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		c.run(e, (t) => U(el, {
 ========
 		c.run(e, (t) => U($c, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+		c.run(e, (t) => U(nl, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			action: e,
 			provider: i
 		}, "POST", t), (n) => {
@@ -4464,23 +4669,31 @@ function tl({ initial: e, receipt: t }) {
 			})), c.setError(K(t));
 		}));
 	}, d = n.providers.some((e) => e.key === i && e.configured && e.target);
-	return /* @__PURE__ */ (0, $.jsxs)(R, {
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
 		guide: "browser",
 		title: J("settings:javBrowser.title"),
-		children: [/* @__PURE__ */ (0, $.jsxs)(B, { children: [/* @__PURE__ */ (0, $.jsxs)("div", {
+		children: [/* @__PURE__ */ (0, $.jsxs)(V, { children: [/* @__PURE__ */ (0, $.jsxs)("div", {
 			className: "flex min-w-0 flex-col gap-4",
 			children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 				/* @__PURE__ */ (0, $.jsx)($c, {
 ========
 				/* @__PURE__ */ (0, $.jsx)(Qc, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+				/* @__PURE__ */ (0, $.jsx)(tl, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					enabled: n.enabled,
 					release: n.userscript
 				}),
 				/* @__PURE__ */ (0, $.jsxs)("div", {
 					className: "flex flex-col gap-1",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					children: [/* @__PURE__ */ (0, $.jsx)(Rt, { children: J("settings:browserAdd.channel") }), /* @__PURE__ */ (0, $.jsx)(An, {
+========
+					children: [/* @__PURE__ */ (0, $.jsx)(Nt, { children: J("settings:browserAdd.channel") }), /* @__PURE__ */ (0, $.jsx)(Dn, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						"aria-label": J("settings:browserAdd.channel"),
 						selectedKey: i || null,
 						placeholder: J("settings:browserAdd.noChannels"),
@@ -4500,7 +4713,7 @@ function tl({ initial: e, receipt: t }) {
 				}),
 				d ? null : /* @__PURE__ */ (0, $.jsxs)("div", {
 					className: "flex flex-wrap items-center gap-2",
-					children: [/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:browserAdd.needsCloudDrive") }), /* @__PURE__ */ (0, $.jsx)(Xe, {
+					children: [/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:browserAdd.needsCloudDrive") }), /* @__PURE__ */ (0, $.jsx)(Ye, {
 						href: "/settings/downloads",
 						variant: "secondary",
 						size: "small",
@@ -4510,26 +4723,26 @@ function tl({ initial: e, receipt: t }) {
 						})
 					})]
 				}),
-				n.problems?.map((e) => /* @__PURE__ */ (0, $.jsx)(P, { children: e }, e)),
-				n.enabled && n.active_provider && !n.providers.some((e) => e.key === n.active_provider) ? /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:browserAdd.channelUnavailable") }) : null,
-				/* @__PURE__ */ (0, $.jsx)("div", { children: /* @__PURE__ */ (0, $.jsx)(z, {
+				n.problems?.map((e) => /* @__PURE__ */ (0, $.jsx)(F, { children: e }, e)),
+				n.enabled && n.active_provider && !n.providers.some((e) => e.key === n.active_provider) ? /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:browserAdd.channelUnavailable") }) : null,
+				/* @__PURE__ */ (0, $.jsx)("div", { children: /* @__PURE__ */ (0, $.jsx)(B, {
 					label: J("settings:browserAdd.wantOnNoMatch"),
 					description: J("settings:browserAdd.wantOnNoMatchHelp"),
-					children: /* @__PURE__ */ (0, $.jsx)(V, {
+					children: /* @__PURE__ */ (0, $.jsx)(Bn, {
 						"aria-label": J("settings:browserAdd.wantOnNoMatch"),
 						isSelected: n.want_on_no_match,
 						isDisabled: !!c.busy || !n.enabled,
 						onChange: u
 					})
 				}) }),
-				/* @__PURE__ */ (0, $.jsx)(F, {
+				/* @__PURE__ */ (0, $.jsx)(I, {
 					label: J("settings:browserAdd.peachUrl"),
 					value: window.location.origin,
 					isReadOnly: !0,
 					autoComplete: "off"
 				}),
 				o ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
-					/* @__PURE__ */ (0, $.jsx)(F, {
+					/* @__PURE__ */ (0, $.jsx)(I, {
 						label: J("settings:browserAdd.token"),
 						type: "password",
 						value: o,
@@ -4549,10 +4762,10 @@ function tl({ initial: e, receipt: t }) {
 						...W(c.busy === "copy"),
 						children: J("settings:browserAdd.copyPairing")
 					}) }),
-					/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:browserAdd.pairingHelp") })
+					/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:browserAdd.pairingHelp") })
 				] }) : null
 			]
-		}), c.error ? /* @__PURE__ */ (0, $.jsx)(j, { children: c.error }) : null] }), /* @__PURE__ */ (0, $.jsxs)(N, { children: [n.enabled ? /* @__PURE__ */ (0, $.jsx)(A, {
+		}), c.error ? /* @__PURE__ */ (0, $.jsx)(M, { children: c.error }) : null] }), /* @__PURE__ */ (0, $.jsxs)(P, { children: [n.enabled ? /* @__PURE__ */ (0, $.jsx)(A, {
 			variant: "secondary",
 			type: "button",
 			disabled: !!c.busy,
@@ -4568,6 +4781,7 @@ function tl({ initial: e, receipt: t }) {
 	});
 }
 // src/react/settings/field-validation.ts
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 var rl = "input:not([type=\"hidden\"]), textarea, button[aria-haspopup=\"listbox\"]";
 function il() {
@@ -4575,6 +4789,10 @@ function il() {
 var nl = "input:not([type=\"hidden\"]), textarea, button[aria-haspopup=\"listbox\"]";
 function rl() {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var al = "input:not([type=\"hidden\"]), textarea, button[aria-haspopup=\"listbox\"]";
+function ol() {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let [e, t] = (0, Z.useState)({});
 	return {
 		errors: e,
@@ -4591,11 +4809,15 @@ function rl() {
 			t(n);
 			let r = Object.keys(n).filter((e) => n[e]);
 			return !r.length || (requestAnimationFrame(() => {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 				let t = [...e?.querySelectorAll("[data-settings-field]") ?? []].filter((e) => r.includes(e.dataset.settingsField ?? "")).map((e) => e.querySelector(rl)).filter((e) => !(!e || e.matches(":disabled")));
 ========
 				let t = [...e?.querySelectorAll("[data-settings-field]") ?? []].filter((e) => r.includes(e.dataset.settingsField ?? "")).map((e) => e.querySelector(nl)).filter((e) => !(!e || e.matches(":disabled")));
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+				let t = [...e?.querySelectorAll("[data-settings-field]") ?? []].filter((e) => r.includes(e.dataset.settingsField ?? "")).map((e) => e.querySelector(al)).filter((e) => !(!e || e.matches(":disabled")));
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				t[0]?.focus();
 				let n = t.map((e) => e.closest("[data-input-size]>div") ?? e).filter((e) => getComputedStyle(e).animationName === "field-shake");
 				for (let e of n) e.style.animationName = "none";
@@ -4605,6 +4827,7 @@ function rl() {
 		}
 	};
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 var al = (e) => e.trim().replace(/\/+$/, "");
 function ol(e) {
@@ -4614,6 +4837,11 @@ var il = (e) => e.trim().replace(/\/+$/, "");
 function al(e) {
 	let t = il(e);
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var sl = (e) => e.trim().replace(/\/+$/, "");
+function cl(e) {
+	let t = sl(e);
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	if (!t) return "";
 	let n = t.includes("://") ? t : `http://${t}`, r = Array.from(t).some((e) => e.charCodeAt(0) < 32);
 	if (!/^https?:\/\/[^/?#@\\\s]+\/?$/i.test(n) || r) return "errors.downloads.addressFormat";
@@ -4626,6 +4854,7 @@ function al(e) {
 	}
 	return "";
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function sl(e) {
 	return "/" + e.trim().replaceAll("\\", "/").split("/").filter(Boolean).join("/");
@@ -4669,6 +4898,28 @@ var cl = "/api/configuration/downloads/qbittorrent/check", ll = (e) => {
 	return r?.code ? q(r.code, t, r.params) : t;
 });
 function pl({ state: e, settle: t, receipt: n }) {
+========
+function ll(e) {
+	return "/" + e.trim().replaceAll("\\", "/").split("/").filter(Boolean).join("/");
+}
+function ul(e) {
+	if (!e.trim()) return !1;
+	let t = ll(e);
+	return t === "/" || t.split("/").some((e) => e === "." || e === "..");
+}
+// src/react/settings/local-download-settings.tsx
+var dl = "/api/configuration/downloads/qbittorrent/check", fl = (e) => {
+	let t = cl(e);
+	return t ? q(t, "", { label: "qBittorrent" }) : "";
+}, pl = (e) => ul(e) ? q("errors.downloads.localTargetInvalid", "") : "", ml = (e) => (e.problems ?? []).map((t, n) => {
+	let r = e.problem_codes?.[n];
+	return r?.code ? q(r.code, t, r.params) : t;
+}).filter((e) => e.includes("qBittorrent")), hl = (e) => e.problems.map((t, n) => {
+	let r = e.problem_codes?.[n];
+	return r?.code ? q(r.code, t, r.params) : t;
+});
+function gl({ state: e, settle: t, receipt: n }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let { checked: r, checkFailed: i } = ma(), a = J("settings:connectionCheck.action", { service: "qBittorrent" }), o = e.qbittorrent ?? {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		address: "",
@@ -4676,11 +4927,15 @@ function pl({ state: e, settle: t, receipt: n }) {
 		media_root: "",
 		username: "",
 		password_set: !1
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 	}, s = e.local_roots ?? [], [c, l] = (0, Z.useState)(o.address), [u, d] = (0, Z.useState)(o.save_path), f = (0, Z.useRef)(0), [p, m] = (0, Z.useState)(o.media_root), [h, g] = (0, Z.useState)(o.username), [_, v] = (0, Z.useState)(""), [y, b] = (0, Z.useState)(!1), [x, S] = (0, Z.useState)(null), [C, w] = (0, Z.useState)(""), T = Y(), E = il(), { errors: D } = E, O = (0, Z.useId)();
 ========
 	}, s = e.local_roots ?? [], [c, l] = (0, Z.useState)(o.address), [u, d] = (0, Z.useState)(o.save_path), f = (0, Z.useRef)(0), [p, m] = (0, Z.useState)(o.media_root), [h, g] = (0, Z.useState)(o.username), [_, v] = (0, Z.useState)(""), [y, b] = (0, Z.useState)(!1), [x, S] = (0, Z.useState)(null), [C, w] = (0, Z.useState)(""), T = Y(), E = rl(), { errors: D } = E, O = (0, Z.useId)();
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+	}, s = e.local_roots ?? [], [c, l] = (0, Z.useState)(o.address), [u, d] = (0, Z.useState)(o.save_path), f = (0, Z.useRef)(0), [p, m] = (0, Z.useState)(o.media_root), [h, g] = (0, Z.useState)(o.username), [_, v] = (0, Z.useState)(""), [y, b] = (0, Z.useState)(!1), [x, S] = (0, Z.useState)(null), [C, w] = (0, Z.useState)(""), T = Y(), E = ol(), { errors: D } = E, O = (0, Z.useId)();
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	(0, Z.useEffect)(() => {
 		l(o.address), f.current++, d(o.save_path), m(o.media_root), g(o.username);
 	}, [
@@ -4698,6 +4953,7 @@ function pl({ state: e, settle: t, receipt: n }) {
 		qbittorrent_password: _,
 		clear_qbittorrent_password: y
 	}, ee = (e, t) => {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		let n = !!al(c), r = !t && !n && (!!o.address || y), i = {
 			address: !r && !n ? q("labels.downloadsQbittorrent.addressMissing", "") : ul(c),
@@ -4707,6 +4963,11 @@ function pl({ state: e, settle: t, receipt: n }) {
 			address: !r && !n ? q("labels.downloadsQbittorrent.addressMissing", "") : ll(c),
 			savePath: ul(u),
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+		let n = !!sl(c), r = !t && !n && (!!o.address || y), i = {
+			address: !r && !n ? q("labels.downloadsQbittorrent.addressMissing", "") : fl(c),
+			savePath: pl(u),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			mediaRoot: !r && !p ? q("labels.downloadsQbittorrent.mediaRootMissing", "") : p && !s.some((e) => e.root.toLowerCase() === p.toLowerCase()) ? q("errors.downloads.notLocalRoot", "", {
 				root: p,
 				known: s.map((e) => e.root)
@@ -4717,6 +4978,7 @@ function pl({ state: e, settle: t, receipt: n }) {
 		let t = e.currentTarget.form;
 		if (!ee(t, !0)) return;
 		let n = f.current;
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		T.run("check", (e) => U(ll, k, "POST", e), (e) => {
 			S(e), n === f.current && !u.trim() && e.save_path && d(e.save_path), w(""), e.ok ? r(J("settings:connectionCheck.passed", { service: "qBittorrent" })) : i(a, pl(e)[0] || J("settings:connectionCheck.details"));
@@ -4724,6 +4986,10 @@ function pl({ state: e, settle: t, receipt: n }) {
 		T.run("check", (e) => U(cl, k, "POST", e), (e) => {
 			S(e), n === f.current && !u.trim() && e.save_path && d(e.save_path), w(""), e.ok ? r(J("settings:connectionCheck.passed", { service: "qBittorrent" })) : i(a, fl(e)[0] || J("settings:connectionCheck.details"));
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+		T.run("check", (e) => U(dl, k, "POST", e), (e) => {
+			S(e), n === f.current && !u.trim() && e.save_path && d(e.save_path), w(""), e.ok ? r(J("settings:connectionCheck.passed", { service: "qBittorrent" })) : i(a, hl(e)[0] || J("settings:connectionCheck.details"));
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		}, (e) => {
 			let t = K(e);
 			w(t), i(a, t);
@@ -4733,23 +4999,28 @@ function pl({ state: e, settle: t, receipt: n }) {
 			let { report: r, qbittorrent_report: i, ...a } = e;
 			t(a), v(""), b(!1), S(i || null), w(""), n(J("settings:localDownload.saved"));
 		}, (e) => w(K(e)));
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 	}, re = fl(e);
 ========
 	}, re = dl(e);
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	return /* @__PURE__ */ (0, $.jsxs)(R, {
+========
+	}, re = ml(e);
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		title: J("settings:localDownload.title"),
 		onSubmit: ne,
 		children: [
-			re.length ? /* @__PURE__ */ (0, $.jsx)(B, { children: /* @__PURE__ */ (0, $.jsx)(I, {
+			re.length ? /* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsx)(L, {
 				tone: "error",
 				title: J("settings:localDownload.needsAttention"),
 				children: re.join("\n")
 			}) }) : null,
-			/* @__PURE__ */ (0, $.jsxs)(B, { children: [
-				/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:localDownload.help") }),
-				/* @__PURE__ */ (0, $.jsx)(F, {
+			/* @__PURE__ */ (0, $.jsxs)(V, { children: [
+				/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:localDownload.help") }),
+				/* @__PURE__ */ (0, $.jsx)(I, {
 					label: J("settings:localDownload.address"),
 					placeholder: J("settings:localDownload.addressPlaceholder"),
 					autoComplete: "off",
@@ -4761,17 +5032,21 @@ function pl({ state: e, settle: t, receipt: n }) {
 					isInvalid: !!D.address,
 					hint: D.address,
 					onBlur: () => {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 						c.trim() && E.update("address", ul(c));
 ========
 						c.trim() && E.update("address", ll(c));
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+						c.trim() && E.update("address", fl(c));
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					},
 					onChange: (e) => {
 						l(e), E.update("address");
 					}
 				}),
-				/* @__PURE__ */ (0, $.jsx)(F, {
+				/* @__PURE__ */ (0, $.jsx)(I, {
 					label: J("settings:localDownload.username"),
 					autoComplete: "username",
 					maxLength: 200,
@@ -4779,7 +5054,7 @@ function pl({ state: e, settle: t, receipt: n }) {
 					isDisabled: !e.available,
 					onChange: g
 				}),
-				/* @__PURE__ */ (0, $.jsx)(F, {
+				/* @__PURE__ */ (0, $.jsx)(I, {
 					label: J("settings:localDownload.password"),
 					type: "password",
 					autoComplete: "current-password",
@@ -4789,13 +5064,13 @@ function pl({ state: e, settle: t, receipt: n }) {
 					isDisabled: !e.available,
 					onChange: v
 				}),
-				o.password_set ? /* @__PURE__ */ (0, $.jsx)(dt, {
+				o.password_set ? /* @__PURE__ */ (0, $.jsx)(ut, {
 					isSelected: y,
 					isDisabled: !e.available,
 					onChange: b,
 					children: J("settings:localDownload.clearPassword")
 				}) : null,
-				/* @__PURE__ */ (0, $.jsx)(F, {
+				/* @__PURE__ */ (0, $.jsx)(I, {
 					label: J("settings:localDownload.savePath"),
 					placeholder: J("settings:localDownload.savePathPlaceholder"),
 					autoComplete: "off",
@@ -4806,11 +5081,15 @@ function pl({ state: e, settle: t, receipt: n }) {
 					validationBehavior: "aria",
 					isInvalid: !!D.savePath,
 					hint: D.savePath || J("settings:localDownload.savePathHint"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 					onBlur: () => E.update("savePath", dl(u)),
 ========
 					onBlur: () => E.update("savePath", ul(u)),
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+					onBlur: () => E.update("savePath", pl(u)),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					onChange: (e) => {
 						f.current++, d(e), E.update("savePath");
 					}
@@ -4818,8 +5097,13 @@ function pl({ state: e, settle: t, receipt: n }) {
 				/* @__PURE__ */ (0, $.jsxs)("div", {
 					className: "flex flex-col gap-1",
 					children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 						/* @__PURE__ */ (0, $.jsx)(Rt, { children: J("settings:localDownload.mediaRoot") }),
 						s.length ? /* @__PURE__ */ (0, $.jsx)(kn, {
+========
+						/* @__PURE__ */ (0, $.jsx)(Nt, { children: J("settings:localDownload.mediaRoot") }),
+						s.length ? /* @__PURE__ */ (0, $.jsx)(En, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							"aria-label": J("settings:localDownload.mediaRoot"),
 							selectedKey: p || null,
 							"aria-describedby": D.mediaRoot ? O : void 0,
@@ -4844,18 +5128,23 @@ function pl({ state: e, settle: t, receipt: n }) {
 									e.root
 								]
 							}, e.root))
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 						}) : D.mediaRoot ? /* @__PURE__ */ (0, $.jsx)(j, { children: J("settings:localDownload.noLocalRoots", { section: J("navigation:configurationSections.library") }) }) : /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:localDownload.noLocalRoots", { section: J("navigation:configurationSections.library") }) }),
 						D.mediaRoot && s.length ? /* @__PURE__ */ (0, $.jsx)(Lt, {
+========
+						}) : D.mediaRoot ? /* @__PURE__ */ (0, $.jsx)(M, { children: J("settings:localDownload.noLocalRoots", { section: J("navigation:configurationSections.library") }) }) : /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:localDownload.noLocalRoots", { section: J("navigation:configurationSections.library") }) }),
+						D.mediaRoot && s.length ? /* @__PURE__ */ (0, $.jsx)(M, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							id: O,
 							role: "alert",
 							children: D.mediaRoot
 						}) : null,
-						/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:localDownload.mediaRootHelp") })
+						/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:localDownload.mediaRootHelp") })
 					]
 				}),
-				C ? /* @__PURE__ */ (0, $.jsx)(j, { children: C }) : null
+				C ? /* @__PURE__ */ (0, $.jsx)(M, { children: C }) : null
 			] }),
-			x ? /* @__PURE__ */ (0, $.jsxs)(B, {
+			x ? /* @__PURE__ */ (0, $.jsxs)(V, {
 				divided: !0,
 				children: [
 					/* @__PURE__ */ (0, $.jsx)("h4", {
@@ -4863,36 +5152,45 @@ function pl({ state: e, settle: t, receipt: n }) {
 						"data-copy-key": "settings.connectionCheck.results",
 						children: J("settings:connectionCheck.results")
 					}),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					/* @__PURE__ */ (0, $.jsxs)(It, { children: [
 						/* @__PURE__ */ (0, $.jsx)(M, {
+========
+					/* @__PURE__ */ (0, $.jsxs)(Mt, { children: [
+						/* @__PURE__ */ (0, $.jsx)(N, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							term: J("settings:localDownload.version"),
 							children: x.version || J("settings:shared.notFound")
 						}),
-						/* @__PURE__ */ (0, $.jsx)(M, {
+						/* @__PURE__ */ (0, $.jsx)(N, {
 							term: "WebAPI",
 							children: x.webapi_version || J("settings:shared.notFound")
 						}),
-						/* @__PURE__ */ (0, $.jsx)(M, {
+						/* @__PURE__ */ (0, $.jsx)(N, {
 							term: J("settings:localDownload.savePath"),
 							children: x.save_path || J("settings:shared.notSet")
 						}),
-						/* @__PURE__ */ (0, $.jsx)(M, {
+						/* @__PURE__ */ (0, $.jsx)(N, {
 							term: J("settings:localDownload.mediaRoot"),
 							children: x.media_root || J("settings:shared.notSet")
 						})
 					] }),
-					x.problems.length ? /* @__PURE__ */ (0, $.jsx)(I, {
+					x.problems.length ? /* @__PURE__ */ (0, $.jsx)(L, {
 						tone: "error",
 						title: J("settings:localDownload.checkFailed"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 						children: pl(x).join("\n")
 ========
 						children: fl(x).join("\n")
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+						children: hl(x).join("\n")
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					}) : null
 				]
 			}) : null,
-			/* @__PURE__ */ (0, $.jsxs)(N, {
+			/* @__PURE__ */ (0, $.jsxs)(P, {
 				status: e.available ? void 0 : J("settings:cloudDownload.primaryOnly"),
 				children: [/* @__PURE__ */ (0, $.jsx)(A, {
 					type: "button",
@@ -4914,6 +5212,7 @@ function pl({ state: e, settle: t, receipt: n }) {
 	});
 }
 // src/react/settings/download-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 var hl = "/api/configuration/downloads", gl = "/api/configuration/downloads/check", _l = "/api/configuration/downloads/folder", vl = "/api/configuration/downloads/pikpak/login", yl = "/api/configuration/downloads/pikpak/logout", bl = "/api/configuration/downloads/pikpak/browser-login", xl = 2e3, Sl = 9e5, Cl = _i("pikpak"), wl = (e) => (e.problems ?? []).map((t, n) => {
 	let r = e.problem_codes?.[n];
@@ -4929,16 +5228,28 @@ var ml = "/api/configuration/downloads", hl = "/api/configuration/downloads/chec
 function Tl({ initial: e, receipt: t, active: n, issues: r }) {
 	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [r, e ? /* @__PURE__ */ (0, $.jsx)(El, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var _l = "/api/configuration/downloads", vl = "/api/configuration/downloads/check", yl = "/api/configuration/downloads/folder", bl = "/api/configuration/downloads/pikpak/login", xl = "/api/configuration/downloads/pikpak/logout", Sl = "/api/configuration/downloads/pikpak/browser-login", Cl = 2e3, wl = 9e5, Tl = mi("pikpak"), El = (e) => (e.problems ?? []).map((t, n) => {
+	let r = e.problem_codes?.[n];
+	return r?.code ? q(r.code, t, r.params) : t;
+}), Dl = (e) => e.missing.map((t, n) => q(e.missing_codes?.[n] ?? "", t));
+function Ol({ initial: e, receipt: t, active: n, issues: r }) {
+	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [r, e ? /* @__PURE__ */ (0, $.jsx)(kl, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		initial: e,
 		receipt: t,
 		active: n
 	}) : null] });
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Dl({ initial: e, receipt: t, active: n = !0 }) {
 ========
 function El({ initial: e, receipt: t, active: n = !0 }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function kl({ initial: e, receipt: t, active: n = !0 }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let [r, i] = (0, Z.useState)(e), [a, o] = (0, Z.useState)("");
 	(0, Z.useEffect)(() => {
 		i((t) => ({
@@ -4947,6 +5258,7 @@ function El({ initial: e, receipt: t, active: n = !0 }) {
 			pikpak_roots: e.pikpak_roots
 		}));
 	}, [e.media_sources, e.pikpak_roots]);
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	let s = r.media_sources ?? [], c = s.includes("pikpak"), l = s.some((e) => Ze.includes(e)), u = c && (r.pikpak.logged_in || !!a.trim());
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 	return /* @__PURE__ */ (0, $.jsx)(Xc, { entries: [
@@ -4961,6 +5273,14 @@ function El({ initial: e, receipt: t, active: n = !0 }) {
 			label: J("settings:pikpakAccount.title"),
 			content: /* @__PURE__ */ (0, $.jsx)(Ml, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+	let s = r.media_sources ?? [], c = s.includes("pikpak"), l = s.some((e) => Xe.includes(e)), u = c && (r.pikpak.logged_in || !!a.trim());
+	return /* @__PURE__ */ (0, $.jsx)(Qc, { entries: [
+		c && {
+			id: "downloads-pikpak",
+			label: J("settings:pikpakAccount.title"),
+			content: /* @__PURE__ */ (0, $.jsx)(Fl, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				state: r,
 				settle: i,
 				receipt: t,
@@ -4971,11 +5291,15 @@ function El({ initial: e, receipt: t, active: n = !0 }) {
 		l && {
 			id: "downloads-cloud",
 			label: J("settings:cloudDownload.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			content: /* @__PURE__ */ (0, $.jsx)(Ol, {
 ========
 			content: /* @__PURE__ */ (0, $.jsx)(Dl, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			content: /* @__PURE__ */ (0, $.jsx)(Al, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				state: r,
 				settle: i,
 				receipt: t,
@@ -4986,11 +5310,15 @@ function El({ initial: e, receipt: t, active: n = !0 }) {
 		{
 			id: "downloads-local",
 			label: J("settings:localDownload.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			content: /* @__PURE__ */ (0, $.jsx)(ml, {
 ========
 			content: /* @__PURE__ */ (0, $.jsx)(pl, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			content: /* @__PURE__ */ (0, $.jsx)(gl, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				state: r,
 				settle: i,
 				receipt: t
@@ -4999,11 +5327,15 @@ function El({ initial: e, receipt: t, active: n = !0 }) {
 		{
 			id: "downloads-browser",
 			label: J("settings:javBrowser.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			content: /* @__PURE__ */ (0, $.jsx)(tl, {
 ========
 			content: /* @__PURE__ */ (0, $.jsx)(el, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			content: /* @__PURE__ */ (0, $.jsx)(rl, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				receipt: t,
 				refreshKey: JSON.stringify([
 					r.media_sources,
@@ -5017,6 +5349,7 @@ function El({ initial: e, receipt: t, active: n = !0 }) {
 		}
 	] });
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Ol({ state: e, settle: t, receipt: n, pikpakAccount: r, active: i }) {
 	let { checked: a, checkFailed: o } = ga(), s = J("settings:connectionCheck.action", { service: "CloudDrive2" }), [c, l] = (0, Z.useState)(e.config), [u, d] = (0, Z.useState)(""), [f, p] = (0, Z.useState)(String(e.config.wait_hours)), [m, h] = (0, Z.useState)(null), [g, _] = (0, Z.useState)(""), [v, y] = (0, Z.useState)(jl), [b, x] = (0, Z.useState)(""), S = Y(), C = il(), { errors: w } = C, T = (0, Z.useRef)(!1), E = e.media_sources ?? [], D = E.includes("115"), O = E.includes("pikpak"), k = (e) => c.targets[e] ?? "", ee = (e, t) => l({
@@ -5024,6 +5357,10 @@ function Ol({ state: e, settle: t, receipt: n, pikpakAccount: r, active: i }) {
 function Dl({ state: e, settle: t, receipt: n, pikpakAccount: r, active: i }) {
 	let { checked: a, checkFailed: o } = ma(), s = J("settings:connectionCheck.action", { service: "CloudDrive2" }), [c, l] = (0, Z.useState)(e.config), [u, d] = (0, Z.useState)(""), [f, p] = (0, Z.useState)(String(e.config.wait_hours)), [m, h] = (0, Z.useState)(null), [g, _] = (0, Z.useState)(""), [v, y] = (0, Z.useState)(Al), [b, x] = (0, Z.useState)(""), S = Y(), C = rl(), { errors: w } = C, T = (0, Z.useRef)(!1), E = e.media_sources ?? [], D = E.includes("115"), O = E.includes("pikpak"), k = (e) => c.targets[e] ?? "", ee = (e, t) => l({
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function Al({ state: e, settle: t, receipt: n, pikpakAccount: r, active: i }) {
+	let { checked: a, checkFailed: o } = ma(), s = J("settings:connectionCheck.action", { service: "CloudDrive2" }), [c, l] = (0, Z.useState)(e.config), [u, d] = (0, Z.useState)(""), [f, p] = (0, Z.useState)(String(e.config.wait_hours)), [m, h] = (0, Z.useState)(null), [g, _] = (0, Z.useState)(""), [v, y] = (0, Z.useState)(Nl), [b, x] = (0, Z.useState)(""), S = Y(), C = ol(), { errors: w } = C, T = (0, Z.useRef)(!1), E = e.media_sources ?? [], D = E.includes("115"), O = E.includes("pikpak"), k = (e) => c.targets[e] ?? "", ee = (e, t) => l({
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		...c,
 		targets: {
 			...c.targets,
@@ -5045,6 +5382,7 @@ function Dl({ state: e, settle: t, receipt: n, pikpakAccount: r, active: i }) {
 			saved: i
 		}), x("");
 	}, re = (e) => {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		let t = ol(e);
 		return t ? q(t, "", { label: "CloudDrive2" }) : "";
@@ -5054,6 +5392,11 @@ function Dl({ state: e, settle: t, receipt: n, pikpakAccount: r, active: i }) {
 		return t ? q(t, "", { label: "CloudDrive2" }) : "";
 	}, ie = (e) => sl(e) ? q("errors.downloads.targetIsRoot", "") : "", ae = () => f.trim() ? /^[+-]?\d+$/.test(f.trim()) ? Number(f) < 1 || Number(f) > e.max_wait_hours ? q("errors.downloads.waitHoursOutOfRange", "", { max: e.max_wait_hours }) : "" : q("errors.downloads.waitHoursNotNumber", "") : "";
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+		let t = cl(e);
+		return t ? q(t, "", { label: "CloudDrive2" }) : "";
+	}, ie = (e) => ul(e) ? q("errors.downloads.targetIsRoot", "") : "", ae = () => f.trim() ? /^[+-]?\d+$/.test(f.trim()) ? Number(f) < 1 || Number(f) > e.max_wait_hours ? q("errors.downloads.waitHoursOutOfRange", "", { max: e.max_wait_hours }) : "" : q("errors.downloads.waitHoursNotNumber", "") : "";
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	return (0, Z.useEffect)(() => {
 		if (!i || T.current || (T.current = !0, !e.available || !e.config.clouddrive_address || !e.token_set)) return;
 		let t = {
@@ -5061,12 +5404,17 @@ function Dl({ state: e, settle: t, receipt: n, pikpakAccount: r, active: i }) {
 			target: !e.config.targets[115],
 			root: !e.config.pikpak_root
 		};
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		S.run("auto", (e) => H(gl, e), (e) => ne(e, t), (e) => x(K(e)));
 ========
 		S.run("auto", (e) => H(hl, e), (e) => ne(e, t), (e) => x(K(e)));
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	}, [i]), /* @__PURE__ */ (0, $.jsxs)(R, {
+========
+		S.run("auto", (e) => H(vl, e), (e) => ne(e, t), (e) => x(K(e)));
+	}, [i]), /* @__PURE__ */ (0, $.jsxs)(z, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		guide: "download",
 		title: J("settings:cloudDownload.title"),
 		onSubmit: (e) => {
@@ -5082,35 +5430,47 @@ function Dl({ state: e, settle: t, receipt: n, pikpakAccount: r, active: i }) {
 				token: u,
 				pikpak_account: r
 			};
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			S.run("save", (e) => U(hl, a, "POST", e), (e) => {
 ========
 			S.run("save", (e) => U(ml, a, "POST", e), (e) => {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			S.run("save", (e) => U(_l, a, "POST", e), (e) => {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				let { report: r, ...a } = e;
 				t(a), l(a.config), p(String(a.config.wait_hours)), d(""), r ? ne(r, {
 					address: !a.config.clouddrive_address,
 					target: i,
 					root: !a.config.pikpak_root
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 				}, a.config.targets[115] ?? "") : (h(null), _(""), y(jl), x("")), n(J("settings:shared.settingsSaved"));
 ========
 				}, a.config.targets[115] ?? "") : (h(null), _(""), y(Al), x("")), n(J("settings:shared.settingsSaved"));
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+				}, a.config.targets[115] ?? "") : (h(null), _(""), y(Nl), x("")), n(J("settings:shared.settingsSaved"));
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			}, (e) => x(K(e)));
 		},
 		children: [
-			e.problems?.length ? /* @__PURE__ */ (0, $.jsx)(B, { children: /* @__PURE__ */ (0, $.jsx)(I, {
+			e.problems?.length ? /* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsx)(L, {
 				tone: "error",
 				title: J("settings:cloudDownload.needsAttention"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 				children: wl(e).join("\n")
 ========
 				children: Cl(e).join("\n")
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+				children: El(e).join("\n")
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			}) }) : null,
-			/* @__PURE__ */ (0, $.jsxs)(B, { children: [
-				/* @__PURE__ */ (0, $.jsx)(F, {
+			/* @__PURE__ */ (0, $.jsxs)(V, { children: [
+				/* @__PURE__ */ (0, $.jsx)(I, {
 					label: J("settings:cloudDownload.cloudDriveUrl"),
 					placeholder: J("settings:cloudDownload.addressPlaceholder"),
 					autoComplete: "off",
@@ -5129,7 +5489,7 @@ function Dl({ state: e, settle: t, receipt: n, pikpakAccount: r, active: i }) {
 						}), C.update("address");
 					}
 				}),
-				/* @__PURE__ */ (0, $.jsx)(F, {
+				/* @__PURE__ */ (0, $.jsx)(I, {
 					label: J("settings:cloudDownload.apiToken"),
 					type: "password",
 					autoComplete: "off",
@@ -5145,8 +5505,13 @@ function Dl({ state: e, settle: t, receipt: n, pikpakAccount: r, active: i }) {
 						d(e), C.update("token");
 					}
 				}),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				D ? /* @__PURE__ */ (0, $.jsx)(F, {
 					label: /* @__PURE__ */ (0, $.jsx)(Bn, {
+========
+				D ? /* @__PURE__ */ (0, $.jsx)(I, {
+					label: /* @__PURE__ */ (0, $.jsx)(Ln, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						source: "115",
 						label: J("settings:cloudDownload.target115")
 					}),
@@ -5164,8 +5529,13 @@ function Dl({ state: e, settle: t, receipt: n, pikpakAccount: r, active: i }) {
 						ee("115", e), C.update("target115");
 					}
 				}) : null,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				O ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(F, {
 					label: /* @__PURE__ */ (0, $.jsx)(Bn, {
+========
+				O ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(I, {
+					label: /* @__PURE__ */ (0, $.jsx)(Ln, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						source: "pikpak",
 						label: J("settings:cloudDownload.targetPikpak")
 					}),
@@ -5184,7 +5554,11 @@ function Dl({ state: e, settle: t, receipt: n, pikpakAccount: r, active: i }) {
 					}
 				}), /* @__PURE__ */ (0, $.jsxs)("div", {
 					className: "flex flex-col gap-1",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					children: [/* @__PURE__ */ (0, $.jsx)(Rt, { children: /* @__PURE__ */ (0, $.jsx)(Bn, {
+========
+					children: [/* @__PURE__ */ (0, $.jsx)(Nt, { children: /* @__PURE__ */ (0, $.jsx)(Ln, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						source: "pikpak",
 						label: J("settings:cloudDownload.pikpakRootDirectory")
 					}) }), e.pikpak_roots.length ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(kn, {
@@ -5201,12 +5575,12 @@ function Dl({ state: e, settle: t, receipt: n, pikpakAccount: r, active: i }) {
 							glyph: "folder-open",
 							children: e
 						}, e))
-					}), /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:cloudDownload.pikpakRootDirectoryHelp") })] }) : /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:cloudDownload.addPikpakMount") })]
+					}), /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:cloudDownload.pikpakRootDirectoryHelp") })] }) : /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:cloudDownload.addPikpakMount") })]
 				})] }) : null,
-				/* @__PURE__ */ (0, $.jsx)(F, {
+				/* @__PURE__ */ (0, $.jsx)(Zc, {
 					label: J("settings:cloudDownload.maxWait"),
-					inputMode: "numeric",
-					autoComplete: "off",
+					minValue: 1,
+					maxValue: e.max_wait_hours,
 					"data-settings-field": "hours",
 					validationBehavior: "aria",
 					isInvalid: !!w.hours,
@@ -5218,11 +5592,15 @@ function Dl({ state: e, settle: t, receipt: n, pikpakAccount: r, active: i }) {
 						p(e), C.update("hours");
 					}
 				}),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 				/* @__PURE__ */ (0, $.jsx)(Al, {
 ========
 				/* @__PURE__ */ (0, $.jsx)(kl, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+				/* @__PURE__ */ (0, $.jsx)(Ml, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					values: c.edition_preferences ?? [],
 					disabled: !e.available,
 					onChange: (e) => l((t) => ({
@@ -5231,18 +5609,22 @@ function Dl({ state: e, settle: t, receipt: n, pikpakAccount: r, active: i }) {
 					}))
 				})
 			] }),
-			S.busy === "auto" ? /* @__PURE__ */ (0, $.jsx)(B, {
+			S.busy === "auto" ? /* @__PURE__ */ (0, $.jsx)(V, {
 				divided: !0,
-				children: /* @__PURE__ */ (0, $.jsx)(Ke, {
+				children: /* @__PURE__ */ (0, $.jsx)(Ge, {
 					kind: "radar",
 					label: J("settings:cloudDownload.checking")
 				})
 			}) : null,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			m ? /* @__PURE__ */ (0, $.jsx)(Ml, {
 ========
 			m ? /* @__PURE__ */ (0, $.jsx)(jl, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			m ? /* @__PURE__ */ (0, $.jsx)(Pl, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				report: m,
 				detected: g,
 				suggested: v,
@@ -5254,11 +5636,15 @@ function Dl({ state: e, settle: t, receipt: n, pikpakAccount: r, active: i }) {
 						pikpak_root: c.pikpak_root,
 						pikpak_account: r
 					};
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 					S.run("folder", (e) => U(_l, t, "POST", e), (t) => {
 ========
 					S.run("folder", (e) => U(gl, t, "POST", e), (t) => {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+					S.run("folder", (e) => U(yl, t, "POST", e), (t) => {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						h(t), y((t) => ({
 							...t,
 							target: {
@@ -5270,33 +5656,41 @@ function Dl({ state: e, settle: t, receipt: n, pikpakAccount: r, active: i }) {
 				} : void 0,
 				creating: S.busy === "folder"
 			}) : null,
-			b || S.error ? /* @__PURE__ */ (0, $.jsx)(B, {
+			b || S.error ? /* @__PURE__ */ (0, $.jsx)(V, {
 				divided: !0,
-				children: /* @__PURE__ */ (0, $.jsx)(j, { children: b || S.error })
+				children: /* @__PURE__ */ (0, $.jsx)(M, { children: b || S.error })
 			}) : null,
-			/* @__PURE__ */ (0, $.jsxs)(N, {
+			/* @__PURE__ */ (0, $.jsxs)(P, {
 				status: e.available ? void 0 : J("settings:cloudDownload.primaryOnly"),
 				children: [/* @__PURE__ */ (0, $.jsx)(A, {
 					variant: "secondary",
 					onClick: (t) => {
 						if (x(""), !C.check(t.currentTarget.form, {
 							address: re(c.clouddrive_address),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 							token: al(c.clouddrive_address) && !e.token_set && !u.trim() ? q("errors.downloadsClouddrive.tokenMissing", "") : "",
 ========
 							token: il(c.clouddrive_address) && !e.token_set && !u.trim() ? q("errors.downloadsClouddrive.tokenMissing", "") : "",
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+							token: sl(c.clouddrive_address) && !e.token_set && !u.trim() ? q("errors.downloadsClouddrive.tokenMissing", "") : "",
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							target115: D ? ie(k("115")) : ""
 						})) {
 							h(null);
 							return;
 						}
 						let n = {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 							address: !al(c.clouddrive_address),
 ========
 							address: !il(c.clouddrive_address),
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+							address: !sl(c.clouddrive_address),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							target: !k("115").trim(),
 							root: !c.pikpak_root
 						}, i = {
@@ -5306,6 +5700,7 @@ function Dl({ state: e, settle: t, receipt: n, pikpakAccount: r, active: i }) {
 							pikpak_root: c.pikpak_root,
 							pikpak_account: r
 						};
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 						S.run("check", (e) => U(gl, i, "POST", e), (e) => {
 							ne(e, n), e.ok ? a(J("settings:connectionCheck.passed", { service: "CloudDrive2" })) : o(s, wl(e)[0] || J("settings:connectionCheck.details"));
@@ -5313,6 +5708,10 @@ function Dl({ state: e, settle: t, receipt: n, pikpakAccount: r, active: i }) {
 						S.run("check", (e) => U(hl, i, "POST", e), (e) => {
 							ne(e, n), e.ok ? a(J("settings:connectionCheck.passed", { service: "CloudDrive2" })) : o(s, Cl(e)[0] || J("settings:connectionCheck.details"));
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+						S.run("check", (e) => U(vl, i, "POST", e), (e) => {
+							ne(e, n), e.ok ? a(J("settings:connectionCheck.passed", { service: "CloudDrive2" })) : o(s, El(e)[0] || J("settings:connectionCheck.details"));
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						}, (e) => {
 							let t = K(e);
 							x(t), o(s, t);
@@ -5331,6 +5730,7 @@ function Dl({ state: e, settle: t, receipt: n, pikpakAccount: r, active: i }) {
 		]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 var kl = Object.keys(Et);
 function Al({ values: e, disabled: t, onChange: n }) {
@@ -5346,6 +5746,14 @@ function kl({ values: e, disabled: t, onChange: n }) {
 		keys: i,
 		defaults: Ol,
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var jl = Object.keys(St);
+function Ml({ values: e, disabled: t, onChange: n }) {
+	let r = J("settings:cloudDownload.editionPreferences"), i = [...e, ...jl.filter((t) => !e.includes(t))], a = Object.fromEntries(jl.map((e) => [e, gr(e)])), o = {
+		label: r,
+		keys: i,
+		defaults: jl,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		commit: n
 	};
 	return /* @__PURE__ */ (0, $.jsxs)("div", {
@@ -5355,15 +5763,25 @@ function kl({ values: e, disabled: t, onChange: n }) {
 		children: [
 			/* @__PURE__ */ (0, $.jsxs)("div", {
 				className: "flex flex-col gap-1",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				children: [/* @__PURE__ */ (0, $.jsx)(Rt, { children: r }), /* @__PURE__ */ (0, $.jsx)(P, { children: J(e.length ? "settings:cloudDownload.editionPreferencesHelp" : "settings:cloudDownload.editionPreferencesDefault") })]
 			}),
 			/* @__PURE__ */ (0, $.jsx)(en, {
+========
+				children: [/* @__PURE__ */ (0, $.jsx)(Nt, { children: r }), /* @__PURE__ */ (0, $.jsx)(F, { children: J(e.length ? "settings:cloudDownload.editionPreferencesHelp" : "settings:cloudDownload.editionPreferencesDefault") })]
+			}),
+			/* @__PURE__ */ (0, $.jsx)(Yt, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				order: o,
 				labels: a,
 				fixed: t ? i : [],
 				reset: !1,
 				render: (e) => /* @__PURE__ */ (0, $.jsx)("small", {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					className: `javedition ${Et[e]}`,
+========
+					className: `javedition ${St[e]}`,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					children: a[e]
 				})
 			}),
@@ -5379,22 +5797,30 @@ function kl({ values: e, disabled: t, onChange: n }) {
 		]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 var jl = {
 ========
 var Al = {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var Nl = {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	target: null,
 	root: "",
 	saved: !1
 };
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Ml({ report: e, detected: t, suggested: n, create: r, creating: i }) {
 ========
 function jl({ report: e, detected: t, suggested: n, create: r, creating: i }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function Pl({ report: e, detected: t, suggested: n, create: r, creating: i }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let a = n.target, o = !!(t || a || n.root || e.permissions.length || e.folder || e.quota);
-	return !o && !e.problems.length ? null : /* @__PURE__ */ (0, $.jsxs)(B, {
+	return !o && !e.problems.length ? null : /* @__PURE__ */ (0, $.jsxs)(V, {
 		divided: !0,
 		children: [
 			/* @__PURE__ */ (0, $.jsx)("h4", {
@@ -5402,6 +5828,7 @@ function jl({ report: e, detected: t, suggested: n, create: r, creating: i }) {
 				"data-copy-key": "settings.connectionCheck.results",
 				children: J("settings:connectionCheck.results")
 			}),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			o ? /* @__PURE__ */ (0, $.jsxs)(It, { children: [
 				t ? /* @__PURE__ */ (0, $.jsx)(M, {
 					term: J("settings:cloudDownload.cloudDriveUrl"),
@@ -5409,13 +5836,27 @@ function jl({ report: e, detected: t, suggested: n, create: r, creating: i }) {
 				}) : null,
 				a?.exists ? /* @__PURE__ */ (0, $.jsx)(M, {
 					term: /* @__PURE__ */ (0, $.jsx)(Bn, {
+========
+			o ? /* @__PURE__ */ (0, $.jsxs)(Mt, { children: [
+				t ? /* @__PURE__ */ (0, $.jsx)(N, {
+					term: J("settings:cloudDownload.cloudDriveUrl"),
+					children: J("settings:cloudDownload.detectedAddress", { address: t })
+				}) : null,
+				a?.exists ? /* @__PURE__ */ (0, $.jsx)(N, {
+					term: /* @__PURE__ */ (0, $.jsx)(Ln, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						source: "115",
 						label: J("settings:cloudDownload.target115")
 					}),
 					children: n.saved ? J("settings:cloudDownload.filledSaved", { path: a.path }) : J("settings:cloudDownload.filledPending", { path: a.path })
 				}) : null,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				a && !a.exists ? /* @__PURE__ */ (0, $.jsxs)(M, {
 					term: /* @__PURE__ */ (0, $.jsx)(Bn, {
+========
+				a && !a.exists ? /* @__PURE__ */ (0, $.jsxs)(N, {
+					term: /* @__PURE__ */ (0, $.jsx)(Ln, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						source: "115",
 						label: J("settings:cloudDownload.target115")
 					}),
@@ -5427,35 +5868,49 @@ function jl({ report: e, detected: t, suggested: n, create: r, creating: i }) {
 						children: J("settings:cloudDownload.createDirectory")
 					}) : null]
 				}) : null,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				n.root ? /* @__PURE__ */ (0, $.jsx)(M, {
 					term: /* @__PURE__ */ (0, $.jsx)(Bn, {
+========
+				n.root ? /* @__PURE__ */ (0, $.jsx)(N, {
+					term: /* @__PURE__ */ (0, $.jsx)(Ln, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						source: "pikpak",
 						label: J("settings:cloudDownload.pikpakRoot")
 					}),
 					children: J("settings:cloudDownload.filledPending", { path: n.root })
 				}) : null,
-				e.permissions.length ? /* @__PURE__ */ (0, $.jsx)(M, {
+				e.permissions.length ? /* @__PURE__ */ (0, $.jsx)(N, {
 					term: J("settings:cloudDownload.offlinePermissions"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 					children: e.missing.length ? Tl(e).map((e) => /* @__PURE__ */ (0, $.jsx)(ft, {
 ========
 					children: e.missing.length ? wl(e).map((e) => /* @__PURE__ */ (0, $.jsx)(ft, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+					children: e.missing.length ? Dl(e).map((e) => /* @__PURE__ */ (0, $.jsx)(dt, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						variant: "caption",
 						color: "yellow",
 						children: J("settings:cloudDownload.missingPermission", { permission: e })
-					}, e)) : /* @__PURE__ */ (0, $.jsx)(ft, {
+					}, e)) : /* @__PURE__ */ (0, $.jsx)(dt, {
 						variant: "caption",
 						color: "lime",
 						children: J("settings:cloudDownload.permissionsComplete")
 					})
 				}) : null,
-				e.folder ? /* @__PURE__ */ (0, $.jsx)(M, {
+				e.folder ? /* @__PURE__ */ (0, $.jsx)(N, {
 					term: J("settings:cloudDownload.targetDirectory"),
 					children: e.folder.can_offline ? J("settings:cloudDownload.offlineSupported", { path: e.folder.path }) : J("settings:cloudDownload.offlineUnsupported", { path: e.folder.path })
 				}) : null,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				e.quota ? /* @__PURE__ */ (0, $.jsx)(M, {
 					term: /* @__PURE__ */ (0, $.jsx)(Bn, {
+========
+				e.quota ? /* @__PURE__ */ (0, $.jsx)(N, {
+					term: /* @__PURE__ */ (0, $.jsx)(Ln, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						source: "115",
 						label: J("settings:cloudDownload.quota115")
 					}),
@@ -5465,6 +5920,7 @@ function jl({ report: e, detected: t, suggested: n, create: r, creating: i }) {
 					})
 				}) : null
 			] }) : null,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			wl(e).map((e) => /* @__PURE__ */ (0, $.jsx)(j, { children: e }, e))
 		]
@@ -5480,11 +5936,20 @@ function Nl({ state: e, settle: t, receipt: n, username: r, setUsername: i }) {
 function Ml({ state: e, settle: t, receipt: n, username: r, setUsername: i }) {
 	let [a, o] = (0, Z.useState)(""), s = rl(), [c, l] = (0, Z.useState)(!1), [u, d] = (0, Z.useState)(""), [f, p] = (0, Z.useState)(""), [m, h] = (0, Z.useState)(""), g = Y(), _ = e.pikpak, v = e.pikpak_browser, y = v.state === "waiting";
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			El(e).map((e) => /* @__PURE__ */ (0, $.jsx)(M, { children: e }, e))
+		]
+	});
+}
+function Fl({ state: e, settle: t, receipt: n, username: r, setUsername: i }) {
+	let [a, o] = (0, Z.useState)(""), s = ol(), [c, l] = (0, Z.useState)(!1), [u, d] = (0, Z.useState)(""), [f, p] = (0, Z.useState)(""), [m, h] = (0, Z.useState)(""), g = Y(), _ = e.pikpak, v = e.pikpak_browser, y = v.state === "waiting";
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	(0, Z.useEffect)(() => {
 		if (!y) return;
 		let e = new AbortController();
 		return mi({
 			signal: e.signal,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			everyMs: xl,
 			limitMs: Sl,
@@ -5494,6 +5959,11 @@ function Ml({ state: e, settle: t, receipt: n, username: r, setUsername: i }) {
 			limitMs: xl,
 			read: (e) => H(yl, e),
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			everyMs: Cl,
+			limitMs: wl,
+			read: (e) => H(Sl, e),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			apply: (e) => {
 				t(e), e.pikpak_browser.state === "done" ? n(J("settings:pikpakAccount.signedInReceipt")) : e.pikpak_browser.state !== "waiting" && h(ti(e.pikpak_browser));
 			},
@@ -5502,6 +5972,7 @@ function Ml({ state: e, settle: t, receipt: n, username: r, setUsername: i }) {
 		}), () => e.abort();
 	}, [y]);
 	let b = () => {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		h(""), g.run("browser", (e) => U(bl, {}, "POST", e), (e) => {
 			t(e), p("");
@@ -5515,6 +5986,13 @@ function Ml({ state: e, settle: t, receipt: n, username: r, setUsername: i }) {
 		}, (e) => p(K(e)));
 	}, x = () => {
 		g.run("cancel", (e) => U(`${yl}/cancel`, {}, "POST", e), (e) => {
+========
+		h(""), g.run("browser", (e) => U(Sl, {}, "POST", e), (e) => {
+			t(e), p("");
+		}, (e) => p(K(e)));
+	}, x = () => {
+		g.run("cancel", (e) => U(`${Sl}/cancel`, {}, "POST", e), (e) => {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			t(e), p(""), h(Qr(e.pikpak_browser));
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		}, (e) => p(K(e)));
@@ -5528,6 +6006,7 @@ function Ml({ state: e, settle: t, receipt: n, username: r, setUsername: i }) {
 			password: a,
 			remember: c
 		};
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		g.run("login", (e) => U(vl, i, "POST", e), (e) => {
 			t(e.settings), p(""), e.ok ? (d(""), o(""), n(J("settings:pikpakAccount.signedInReceipt"))) : d(e.captcha_url ?? "");
@@ -5541,10 +6020,17 @@ function Ml({ state: e, settle: t, receipt: n, username: r, setUsername: i }) {
 	}, C = () => {
 		g.run("logout", (e) => U(vl, {}, "POST", e), (e) => {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+		g.run("login", (e) => U(bl, i, "POST", e), (e) => {
+			t(e.settings), p(""), e.ok ? (d(""), o(""), n(J("settings:pikpakAccount.signedInReceipt"))) : d(e.captcha_url ?? "");
+		}, (e) => p(K(e)));
+	}, C = () => {
+		g.run("logout", (e) => U(xl, {}, "POST", e), (e) => {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			t(e), p(""), n(J("settings:pikpakAccount.signedOutReceipt"));
 		}, (e) => p(K(e)));
 	}, w = /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
-		/* @__PURE__ */ (0, $.jsx)(F, {
+		/* @__PURE__ */ (0, $.jsx)(I, {
 			label: J("settings:shared.account"),
 			placeholder: J("settings:pikpakAccount.usernamePlaceholder"),
 			autoComplete: "username",
@@ -5559,7 +6045,7 @@ function Ml({ state: e, settle: t, receipt: n, username: r, setUsername: i }) {
 				i(e), s.update("username");
 			}
 		}),
-		/* @__PURE__ */ (0, $.jsx)(F, {
+		/* @__PURE__ */ (0, $.jsx)(I, {
 			label: J("settings:shared.password"),
 			type: "password",
 			autoComplete: "current-password",
@@ -5574,18 +6060,22 @@ function Ml({ state: e, settle: t, receipt: n, username: r, setUsername: i }) {
 				o(e), s.update("password");
 			}
 		}),
-		/* @__PURE__ */ (0, $.jsx)(dt, {
+		/* @__PURE__ */ (0, $.jsx)(ut, {
 			isSelected: c,
 			isDisabled: !e.available,
 			onChange: l,
 			children: J("settings:pikpakAccount.rememberPassword")
 		}),
-		u ? /* @__PURE__ */ (0, $.jsx)(I, {
+		u ? /* @__PURE__ */ (0, $.jsx)(L, {
 			tone: "warning",
 			title: J("settings:pikpakAccount.captchaTitle"),
 			extra: /* @__PURE__ */ (0, $.jsx)("div", {
 				className: "pt-2",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				children: /* @__PURE__ */ (0, $.jsx)(Mt, {
+========
+				children: /* @__PURE__ */ (0, $.jsx)(Ot, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					href: u,
 					children: J("settings:pikpakAccount.openCaptcha")
 				})
@@ -5599,39 +6089,47 @@ function Ml({ state: e, settle: t, receipt: n, username: r, setUsername: i }) {
 		...W(g.busy === "login"),
 		children: J("settings:shared.signIn")
 	}), E = v.state === "timeout" || v.state === "failed";
-	return /* @__PURE__ */ (0, $.jsxs)(R, {
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
 		guide: "pikpak",
 		title: J("settings:pikpakAccount.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		icon: /* @__PURE__ */ (0, $.jsx)(Cl, {}),
 ========
 		icon: /* @__PURE__ */ (0, $.jsx)(Sl, {}),
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+		icon: /* @__PURE__ */ (0, $.jsx)(Tl, {}),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		onSubmit: S,
 		aside: /* @__PURE__ */ (0, $.jsx)(Hn, {
 			tone: _.logged_in ? "success" : y ? "progress" : E ? "error" : "neutral",
 			children: _.logged_in ? J("settings:pikpakAccount.signedIn") : J(y ? "settings:pikpakAccount.waiting" : E ? "settings:pikpakAccount.incomplete" : "settings:pikpakAccount.notSignedIn")
 		}),
 		children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			_.logged_in ? /* @__PURE__ */ (0, $.jsxs)(It, { children: [/* @__PURE__ */ (0, $.jsx)(M, {
+========
+			_.logged_in ? /* @__PURE__ */ (0, $.jsxs)(Mt, { children: [/* @__PURE__ */ (0, $.jsx)(N, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				term: J("settings:shared.account"),
 				children: _.username || J("settings:pikpakAccount.signedIn")
-			}), _.method === "browser" ? /* @__PURE__ */ (0, $.jsx)(M, {
+			}), _.method === "browser" ? /* @__PURE__ */ (0, $.jsx)(N, {
 				term: J("settings:pikpakAccount.method"),
 				children: J("settings:pikpakAccount.browserMethod")
-			}) : /* @__PURE__ */ (0, $.jsx)(M, {
+			}) : /* @__PURE__ */ (0, $.jsx)(N, {
 				term: J("settings:shared.password"),
 				children: _.remember ? J("settings:pikpakAccount.passwordSaved") : J("settings:pikpakAccount.passwordNotSaved")
-			})] }) : /* @__PURE__ */ (0, $.jsxs)(B, { children: [m ? E ? /* @__PURE__ */ (0, $.jsx)(j, { children: m }) : /* @__PURE__ */ (0, $.jsx)(P, {
+			})] }) : /* @__PURE__ */ (0, $.jsxs)(V, { children: [m ? E ? /* @__PURE__ */ (0, $.jsx)(M, { children: m }) : /* @__PURE__ */ (0, $.jsx)(F, {
 				role: "status",
 				children: m
 			}) : null, w] }),
-			f || g.error ? /* @__PURE__ */ (0, $.jsx)(B, {
+			f || g.error ? /* @__PURE__ */ (0, $.jsx)(V, {
 				divided: !0,
-				children: /* @__PURE__ */ (0, $.jsx)(j, { children: f || g.error })
+				children: /* @__PURE__ */ (0, $.jsx)(M, { children: f || g.error })
 			}) : null,
-			/* @__PURE__ */ (0, $.jsx)(N, {
-				status: !_.logged_in && y ? /* @__PURE__ */ (0, $.jsx)(Ke, {
+			/* @__PURE__ */ (0, $.jsx)(P, {
+				status: !_.logged_in && y ? /* @__PURE__ */ (0, $.jsx)(Ge, {
 					kind: "clock",
 					label: ti(v) || J("settings:pikpakAccount.waitingBrowser")
 				}) : null,
@@ -5660,6 +6158,7 @@ function Ml({ state: e, settle: t, receipt: n, username: r, setUsername: i }) {
 	});
 }
 // src/react/settings/general-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 var Pl = "/api/configuration/startup";
 function Fl({ active: e, initial: t, receipt: n }) {
@@ -5681,12 +6180,23 @@ function Pl({ active: e, initial: t, receipt: n }) {
 	});
 	return r.data ? /* @__PURE__ */ (0, $.jsx)(Fl, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var Il = "/api/configuration/startup";
+function Ll({ active: e, initial: t, receipt: n }) {
+	let r = X({
+		queryKey: ["configuration", "startup"],
+		queryFn: ({ signal: e }) => H(Il, e),
+		enabled: e,
+		initialData: t
+	});
+	return r.data ? /* @__PURE__ */ (0, $.jsx)(Rl, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		startup: r.data,
 		receipt: n
-	}) : e ? /* @__PURE__ */ (0, $.jsx)(R, {
+	}) : e ? /* @__PURE__ */ (0, $.jsx)(z, {
 		guide: "startup",
 		title: J("settings:startup.title"),
-		children: r.isError ? /* @__PURE__ */ (0, $.jsx)(I, {
+		children: r.isError ? /* @__PURE__ */ (0, $.jsx)(L, {
 			tone: "error",
 			action: /* @__PURE__ */ (0, $.jsx)(A, {
 				variant: "secondary",
@@ -5704,52 +6214,60 @@ function Pl({ active: e, initial: t, receipt: n }) {
 		})
 	}) : null;
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Il({ startup: e, receipt: t }) {
 ========
 function Fl({ startup: e, receipt: t }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function Rl({ startup: e, receipt: t }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let [n, r] = (0, Z.useState)(e.enabled), [i, a] = (0, Z.useState)(e.silent), [o, s] = (0, Z.useState)(e.desktop), c = Y(), l = e.available && !e.desktop_message, u = G(e, "desktop_message"), d = G(e, "message");
-	return e.available ? /* @__PURE__ */ (0, $.jsxs)(R, {
+	return e.available ? /* @__PURE__ */ (0, $.jsxs)(z, {
 		guide: "startup",
 		title: J("settings:startup.title"),
 		onSubmit: (r) => {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			r.preventDefault(), e.available && c.run("save", (e) => U(Pl, {
 ========
 			r.preventDefault(), e.available && c.run("save", (e) => U(Nl, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			r.preventDefault(), e.available && c.run("save", (e) => U(Il, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				enabled: n,
 				silent: i,
 				desktop: o
 			}, "POST", e), () => t(J("settings:shared.settingsSaved")));
 		},
 		children: [
-			/* @__PURE__ */ (0, $.jsxs)(L, { children: [
-				/* @__PURE__ */ (0, $.jsx)(z, {
+			/* @__PURE__ */ (0, $.jsxs)(R, { children: [
+				/* @__PURE__ */ (0, $.jsx)(B, {
 					label: J("settings:startup.launchAtStartup"),
 					description: J("settings:startup.launchAtStartupHelp"),
-					children: /* @__PURE__ */ (0, $.jsx)(V, {
+					children: /* @__PURE__ */ (0, $.jsx)(Bn, {
 						"aria-label": J("settings:startup.launchAtStartup"),
 						isSelected: n,
 						isDisabled: !e.available,
 						onChange: r
 					})
 				}),
-				/* @__PURE__ */ (0, $.jsx)(z, {
+				/* @__PURE__ */ (0, $.jsx)(B, {
 					label: J("settings:startup.trayOnly"),
 					description: J("settings:startup.trayOnlyHelp"),
-					children: /* @__PURE__ */ (0, $.jsx)(V, {
+					children: /* @__PURE__ */ (0, $.jsx)(Bn, {
 						"aria-label": J("settings:startup.trayOnly"),
 						isSelected: i,
 						isDisabled: !e.available || !n,
 						onChange: a
 					})
 				}),
-				e.desktop_message_code === "labels.desktopStartup.noDesktop" ? null : /* @__PURE__ */ (0, $.jsx)(z, {
+				e.desktop_message_code === "labels.desktopStartup.noDesktop" ? null : /* @__PURE__ */ (0, $.jsx)(B, {
 					label: J("settings:startup.desktopShortcut"),
 					description: u || void 0,
-					children: /* @__PURE__ */ (0, $.jsx)(V, {
+					children: /* @__PURE__ */ (0, $.jsx)(Bn, {
 						"aria-label": J("settings:startup.desktopShortcut"),
 						isSelected: o,
 						isDisabled: !l,
@@ -5757,24 +6275,25 @@ function Fl({ startup: e, receipt: t }) {
 					})
 				})
 			] }),
-			d || c.error ? /* @__PURE__ */ (0, $.jsxs)(B, {
+			d || c.error ? /* @__PURE__ */ (0, $.jsxs)(V, {
 				divided: !0,
-				children: [d ? /* @__PURE__ */ (0, $.jsx)(P, { children: d }) : null, c.error ? /* @__PURE__ */ (0, $.jsx)(j, { children: c.error }) : null]
+				children: [d ? /* @__PURE__ */ (0, $.jsx)(F, { children: d }) : null, c.error ? /* @__PURE__ */ (0, $.jsx)(M, { children: c.error }) : null]
 			}) : null,
-			/* @__PURE__ */ (0, $.jsx)(N, { children: /* @__PURE__ */ (0, $.jsx)(A, {
+			/* @__PURE__ */ (0, $.jsx)(P, { children: /* @__PURE__ */ (0, $.jsx)(A, {
 				type: "submit",
 				disabled: !e.available,
 				...W(c.busy === "save"),
 				children: J("settings:shared.saveSettings")
 			}) })
 		]
-	}) : /* @__PURE__ */ (0, $.jsx)(R, {
+	}) : /* @__PURE__ */ (0, $.jsx)(z, {
 		guide: "startup",
 		title: J("settings:startup.title"),
-		children: /* @__PURE__ */ (0, $.jsx)(B, { children: /* @__PURE__ */ (0, $.jsx)(P, { children: d }) })
+		children: /* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsx)(F, { children: d }) })
 	});
 }
 // src/react/settings/ledger-backup-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 var Ll = "/api/configuration/ledger-backups", Rl = 1500, zl = 36e5, Bl = (e) => (/* @__PURE__ */ new Date(e.modified_at * 1e3)).toLocaleString(Yr);
 function Vl(e) {
@@ -5805,17 +6324,41 @@ function Ul({ receipt: e }) {
 ========
 function Hl({ receipt: e }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var zl = "/api/configuration/ledger-backups", Bl = 1500, Vl = 36e5, Hl = (e) => (/* @__PURE__ */ new Date(e.modified_at * 1e3)).toLocaleString(Kr);
+function Ul(e) {
+	return [e.source === "manual" ? J("settings:databaseBackups.manual") : J("settings:databaseBackups.automatic", { purpose: q(`ledgerBackup.purpose.${e.purpose_code}`, e.purpose) }), Er(e.bytes)].join(" · ");
+}
+function Wl({ job: e, task: t, label: n }) {
+	return /* @__PURE__ */ (0, $.jsxs)("div", {
+		"aria-live": "polite",
+		className: "flex flex-col gap-2",
+		children: [/* @__PURE__ */ (0, $.jsx)(Wn, {
+			embedded: !0,
+			kind: Zn(t, e.stage_code),
+			label: [n, zi(e)].filter(Boolean).join(" · "),
+			value: e.done || 0,
+			total: e.total
+		}), /* @__PURE__ */ (0, $.jsx)(Un, {})]
+	});
+}
+function Gl({ receipt: e }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let [t, n] = (0, Z.useState)(null), [r, i] = (0, Z.useState)(""), a = Y(), o = t?.backup.status === "running", s = t?.restore.status === "running", c = o || s, l = (0, Z.useRef)({
 		backup: !1,
 		restore: !1
 	});
 	if ((0, Z.useEffect)(() => {
 		let e = new AbortController();
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		return H(Ll, e.signal).then(n, (t) => {
 ========
 		return H(Il, e.signal).then(n, (t) => {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+		return H(zl, e.signal).then(n, (t) => {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			e.signal.aborted || i(String(t?.message || t));
 		}), () => e.abort();
 	}, []), (0, Z.useEffect)(() => {
@@ -5823,6 +6366,7 @@ function Hl({ receipt: e }) {
 		let e = new AbortController();
 		return mi({
 			signal: e.signal,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			everyMs: Rl,
 			limitMs: zl,
@@ -5832,6 +6376,11 @@ function Hl({ receipt: e }) {
 			limitMs: Rl,
 			read: (e) => H(Il, e),
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			everyMs: Bl,
+			limitMs: Vl,
+			read: (e) => H(zl, e),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			apply: n,
 			done: (e) => e.backup.status !== "running" && e.restore.status !== "running"
 		}), () => e.abort();
@@ -5844,12 +6393,13 @@ function Hl({ receipt: e }) {
 		label: J("settings:databaseBackups.loading"),
 		html: ii
 	});
-	if (!t) return /* @__PURE__ */ (0, $.jsx)(R, {
+	if (!t) return /* @__PURE__ */ (0, $.jsx)(z, {
 		id: "ledgerBackups",
 		guide: "ledger-backups",
 		title: J("settings:databaseBackups.title"),
-		children: /* @__PURE__ */ (0, $.jsx)(B, { children: /* @__PURE__ */ (0, $.jsx)(j, { children: r }) })
+		children: /* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsx)(M, { children: r }) })
 	});
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 	let u = () => void a.run("backup", (e) => U(`${Ll}/backup`, {}, "POST", e), n), d = (e) => void fr({
 		title: J("settings:databaseBackups.restoreTitle"),
@@ -5873,16 +6423,29 @@ function Hl({ receipt: e }) {
 		onConfirm: async () => {
 			l.current.restore = !0, n(await U(`${Il}/restore`, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+	let u = () => void a.run("backup", (e) => U(`${zl}/backup`, {}, "POST", e), n), d = (e) => void lr({
+		title: J("settings:databaseBackups.restoreTitle"),
+		danger: !0,
+		body: J("settings:databaseBackups.restoreBody", {
+			time: Hl(e),
+			details: Ul(e)
+		}),
+		confirmLabel: J("settings:databaseBackups.replaceCurrent"),
+		onConfirm: async () => {
+			l.current.restore = !0, n(await U(`${zl}/restore`, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				id: e.id,
 				confirm: !0
 			}));
 		}
 	}), f = [t.backup, t.restore].find((e) => e.status === "failed"), p = t.last_restore, m = o ? J("settings:databaseBackups.backingUp") : s ? J("settings:databaseBackups.restoring") : t.backups.length ? J("settings:databaseBackups.count", { count: t.backups.length }) : J("settings:databaseBackups.empty");
-	return /* @__PURE__ */ (0, $.jsxs)(R, {
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
 		id: "ledgerBackups",
 		guide: "ledger-backups",
 		title: J("settings:databaseBackups.title"),
 		children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			/* @__PURE__ */ (0, $.jsxs)(B, { children: [
 				/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:databaseBackups.help") }),
 				t.writer ? null : /* @__PURE__ */ (0, $.jsxs)(P, { children: [J("settings:databaseBackups.notPrimary"), G(t, "writer_reason")] }),
@@ -5891,26 +6454,43 @@ function Hl({ receipt: e }) {
 ========
 				o ? /* @__PURE__ */ (0, $.jsx)(Vl, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			/* @__PURE__ */ (0, $.jsxs)(V, { children: [
+				/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:databaseBackups.help") }),
+				t.writer ? null : /* @__PURE__ */ (0, $.jsxs)(F, { children: [J("settings:databaseBackups.notPrimary"), G(t, "writer_reason")] }),
+				o ? /* @__PURE__ */ (0, $.jsx)(Wl, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					job: t.backup,
 					task: "ledger-backup",
 					label: J("settings:databaseBackups.backupProgress")
 				}) : null,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 				s ? /* @__PURE__ */ (0, $.jsx)(Hl, {
 ========
 				s ? /* @__PURE__ */ (0, $.jsx)(Vl, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+				s ? /* @__PURE__ */ (0, $.jsx)(Wl, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					job: t.restore,
 					task: "ledger-restore",
 					label: J("settings:databaseBackups.restoreProgress")
 				}) : null,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				f ? /* @__PURE__ */ (0, $.jsx)(j, { children: ti(f, "error") || J("settings:databaseBackups.jobIncomplete") }) : null,
 				p ? p.outcome === "kept" || p.outcome === "completed" ? /* @__PURE__ */ (0, $.jsx)(P, { children: G(p, "message") }) : /* @__PURE__ */ (0, $.jsx)(j, { children: G(p, "message") }) : null,
 				a.error ? /* @__PURE__ */ (0, $.jsx)(j, { children: a.error }) : null
+========
+				f ? /* @__PURE__ */ (0, $.jsx)(M, { children: Qr(f, "error") || J("settings:databaseBackups.jobIncomplete") }) : null,
+				p ? p.outcome === "kept" || p.outcome === "completed" ? /* @__PURE__ */ (0, $.jsx)(F, { children: G(p, "message") }) : /* @__PURE__ */ (0, $.jsx)(M, { children: G(p, "message") }) : null,
+				a.error ? /* @__PURE__ */ (0, $.jsx)(M, { children: a.error }) : null
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			] }),
 			t.backups.length ? /* @__PURE__ */ (0, $.jsx)("div", {
 				className: "border-t border-separator-border",
 				"data-ledger-backups": "",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				children: /* @__PURE__ */ (0, $.jsx)(L, { children: t.backups.map((e) => /* @__PURE__ */ (0, $.jsx)(z, {
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 					label: Bl(e),
@@ -5919,6 +6499,11 @@ function Hl({ receipt: e }) {
 					label: zl(e),
 					description: Bl(e),
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+				children: /* @__PURE__ */ (0, $.jsx)(R, { children: t.backups.map((e) => /* @__PURE__ */ (0, $.jsx)(B, {
+					label: Hl(e),
+					description: Ul(e),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					children: /* @__PURE__ */ (0, $.jsx)(A, {
 						variant: "secondary",
 						disabled: !t.writer || c,
@@ -5927,7 +6512,7 @@ function Hl({ receipt: e }) {
 					})
 				}, e.id)) })
 			}) : null,
-			/* @__PURE__ */ (0, $.jsx)(N, {
+			/* @__PURE__ */ (0, $.jsx)(P, {
 				status: /* @__PURE__ */ (0, $.jsx)("p", { children: m }),
 				children: /* @__PURE__ */ (0, $.jsx)(A, {
 					disabled: c,
@@ -5940,6 +6525,7 @@ function Hl({ receipt: e }) {
 	});
 }
 // src/react/boardui/components/base/time-field/time-field.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 var Wl = "rounded-md px-0.5 text-body-regular text-text-primary tabular-nums caret-transparent outline-none transition-colors duration-100 ease-out data-[placeholder]:text-text-tertiary data-[type=literal]:px-0 data-[type=literal]:text-text-tertiary data-[focused]:bg-accent-500 data-[focused]:text-white data-[disabled]:text-input-disabled-text";
 function Gl({ label: e, hint: t, tooltip: n, size: r = "medium", icon: i = Ar, className: a, fieldClassName: o, ...s }) {
@@ -5949,10 +6535,19 @@ var Ul = "rounded-md px-0.5 text-body-regular text-text-primary tabular-nums car
 function Wl({ label: e, hint: t, tooltip: n, size: r = "medium", icon: i = Dr, className: a, fieldClassName: o, ...s }) {
 	return /* @__PURE__ */ (0, $.jsx)(Bs, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var Kl = "rounded-md px-0.5 text-body-regular text-text-primary tabular-nums caret-transparent outline-none transition-colors duration-100 ease-out data-[placeholder]:text-text-tertiary data-[type=literal]:px-0 data-[type=literal]:text-text-tertiary data-[focused]:bg-accent-500 data-[focused]:text-white data-[disabled]:text-input-disabled-text";
+function ql({ label: e, hint: t, tooltip: n, size: r = "medium", icon: i = Dr, className: a, fieldClassName: o, ...s }) {
+	return /* @__PURE__ */ (0, $.jsx)(zs, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		...s,
 		className: gr("group flex w-full flex-col items-start gap-1", a),
 		children: ({ isInvalid: a }) => /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			e ? /* @__PURE__ */ (0, $.jsx)(Wt, {
+========
+			e ? /* @__PURE__ */ (0, $.jsx)(zt, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				isRequired: s.isRequired,
 				isInvalid: a,
 				tooltip: n,
@@ -5965,6 +6560,7 @@ function Wl({ label: e, hint: t, tooltip: n, size: r = "medium", icon: i = Dr, c
 					className: (e) => gr(Jr(e, r), "peer block cursor-text whitespace-nowrap text-body-regular", i ? "ps-[34px]" : "ps-3", o),
 					children: (e) => /* @__PURE__ */ (0, $.jsx)(Gs, {
 						segment: e,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 						className: Wl
 ========
 				children: [/* @__PURE__ */ (0, $.jsx)(Vs, {
@@ -5973,13 +6569,20 @@ function Wl({ label: e, hint: t, tooltip: n, size: r = "medium", icon: i = Dr, c
 						segment: e,
 						className: Ul
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+						className: Kl
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					})
 				}), i ? /* @__PURE__ */ (0, $.jsx)(i, {
 					"aria-hidden": !0,
 					className: gr("pointer-events-none absolute start-2 top-1/2 size-5 -translate-y-1/2 text-foreground-icon-tertiary", "peer-data-[invalid]:text-foreground-icon-error peer-data-[disabled]:text-input-disabled-foreground")
 				}) : null]
 			}),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			t ? /* @__PURE__ */ (0, $.jsx)(Bt, {
+========
+			t ? /* @__PURE__ */ (0, $.jsx)(Ft, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				isInvalid: a,
 				children: t
 			}) : null
@@ -5987,17 +6590,22 @@ function Wl({ label: e, hint: t, tooltip: n, size: r = "medium", icon: i = Dr, c
 	});
 }
 // src/react/settings/background-work-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 var Kl = "/api/configuration/background-work", ql = ["background-work-settings"], Jl = {
 ========
 var Gl = "/api/configuration/background-work", Kl = ["background-work-settings"], ql = {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var Jl = "/api/configuration/background-work", Yl = ["background-work-settings"], Xl = {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	loudness_idle: "loudness",
 	previews_idle: "previews",
 	timeline_idle: "timeline",
 	images_idle: "images",
 	precompute_idle: "idlePages",
 	precompute: "precompute"
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 }, Yl = (e) => J("settings:backgroundWork." + e);
 function Xl({ name: e, control: t = !1 }) {
@@ -6019,17 +6627,32 @@ function Yl({ name: e, control: t = !1 }) {
 }
 function Xl({ saved: e, ready: t, disabled: n, save: r }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+}, Zl = (e) => J("settings:backgroundWork." + e);
+function Ql({ name: e, control: t = !1 }) {
+	return /* @__PURE__ */ (0, $.jsx)("span", {
+		"data-copy-key": "settings.backgroundWork." + e,
+		"data-copy-interact": t ? "" : void 0,
+		children: Zl(e)
+	});
+}
+function $l({ saved: e, ready: t, disabled: n, save: r }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let [i, a] = (0, Z.useState)(!!e), [o, s] = (0, Z.useState)(() => k(e?.start ?? "01:00")), [c, l] = (0, Z.useState)(() => k(e?.end ?? "06:00"));
 	(0, Z.useEffect)(() => {
 		a(!!e), s(k(e?.start ?? "01:00")), l(k(e?.end ?? "06:00"));
 	}, [e?.start, e?.end]);
 	let u = o?.toString().slice(0, 5), d = c?.toString().slice(0, 5), f = !!u && u === d, p = (0, Z.useId)(), m = i && (!u || !d || f), h = i ? u !== e?.start || d !== e?.end : e !== null;
 	return /* @__PURE__ */ (0, $.jsxs)("form", {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		"aria-label": Yl("windowLabel"),
 ========
 		"aria-label": Jl("windowLabel"),
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+		"aria-label": Zl("windowLabel"),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		noValidate: !0,
 		className: "border-b border-separator-border",
 		onSubmit: (e) => {
@@ -6039,12 +6662,13 @@ function Xl({ saved: e, ready: t, disabled: n, save: r }) {
 			}) : r(null));
 		},
 		children: [
-			/* @__PURE__ */ (0, $.jsx)(B, { children: /* @__PURE__ */ (0, $.jsxs)("div", {
+			/* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsxs)("div", {
 				className: "flex flex-wrap items-start justify-between gap-3",
 				children: [/* @__PURE__ */ (0, $.jsxs)("div", {
 					className: "min-w-40 flex-1",
 					children: [/* @__PURE__ */ (0, $.jsx)("p", {
 						className: "text-body-regular text-text-primary",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 						children: /* @__PURE__ */ (0, $.jsx)(Xl, { name: "windowLabel" })
 					}), /* @__PURE__ */ (0, $.jsx)("p", {
@@ -6062,12 +6686,22 @@ function Xl({ saved: e, ready: t, disabled: n, save: r }) {
 				}), /* @__PURE__ */ (0, $.jsxs)(Cn, {
 					"aria-label": Jl("windowLabel"),
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+						children: /* @__PURE__ */ (0, $.jsx)(Ql, { name: "windowLabel" })
+					}), /* @__PURE__ */ (0, $.jsx)("p", {
+						className: "text-body-2-regular text-text-secondary",
+						children: /* @__PURE__ */ (0, $.jsx)(Ql, { name: "windowHelp" })
+					})]
+				}), /* @__PURE__ */ (0, $.jsxs)(Cn, {
+					"aria-label": Zl("windowLabel"),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					selectedKeys: [i ? "range" : "all"],
 					isDisabled: !t || n,
 					onSelectionChange: (e) => a(e.has("range")),
 					children: [/* @__PURE__ */ (0, $.jsx)(Dn, {
 						id: "all",
 						"data-copy-interact": "",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 						children: /* @__PURE__ */ (0, $.jsx)(Xl, { name: "allHours" })
 					}), /* @__PURE__ */ (0, $.jsx)(Dn, {
@@ -6081,13 +6715,21 @@ function Xl({ saved: e, ready: t, disabled: n, save: r }) {
 						"data-copy-interact": "",
 						children: /* @__PURE__ */ (0, $.jsx)(Yl, { name: "setHours" })
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+						children: /* @__PURE__ */ (0, $.jsx)(Ql, { name: "allHours" })
+					}), /* @__PURE__ */ (0, $.jsx)(wn, {
+						id: "range",
+						"data-copy-interact": "",
+						children: /* @__PURE__ */ (0, $.jsx)(Ql, { name: "setHours" })
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					})]
 				})]
 			}) }),
-			i ? /* @__PURE__ */ (0, $.jsxs)(B, {
+			i ? /* @__PURE__ */ (0, $.jsxs)(V, {
 				divided: !0,
 				children: [/* @__PURE__ */ (0, $.jsxs)("div", {
 					className: "flex max-w-xs gap-3",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 					children: [/* @__PURE__ */ (0, $.jsx)(Gl, {
 						className: "min-w-0 flex-1",
@@ -6097,12 +6739,18 @@ function Xl({ saved: e, ready: t, disabled: n, save: r }) {
 						className: "min-w-0 flex-1",
 						label: /* @__PURE__ */ (0, $.jsx)(Yl, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+					children: [/* @__PURE__ */ (0, $.jsx)(ql, {
+						className: "min-w-0 flex-1",
+						label: /* @__PURE__ */ (0, $.jsx)(Ql, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							name: "startTime",
 							control: !0
 						}),
 						hourCycle: 24,
 						value: o,
 						onChange: s,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 						isDisabled: n,
 						validationBehavior: "aria",
@@ -6117,6 +6765,12 @@ function Xl({ saved: e, ready: t, disabled: n, save: r }) {
 						className: "min-w-0 flex-1",
 						label: /* @__PURE__ */ (0, $.jsx)(Yl, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+						isDisabled: n
+					}), /* @__PURE__ */ (0, $.jsx)(ql, {
+						className: "min-w-0 flex-1",
+						label: /* @__PURE__ */ (0, $.jsx)(Ql, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							name: "endTime",
 							control: !0
 						}),
@@ -6128,6 +6782,7 @@ function Xl({ saved: e, ready: t, disabled: n, save: r }) {
 						isInvalid: f,
 						"aria-describedby": f ? p : void 0
 					})]
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 				}), f ? /* @__PURE__ */ (0, $.jsx)(Lt, {
 					id: p,
@@ -6139,6 +6794,11 @@ function Xl({ saved: e, ready: t, disabled: n, save: r }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			}) : null,
 			h ? /* @__PURE__ */ (0, $.jsx)(N, {
+========
+				}), u && u === d ? /* @__PURE__ */ (0, $.jsx)(M, { children: Zl("differentTimes") }) : null]
+			}) : null,
+			p ? /* @__PURE__ */ (0, $.jsx)(P, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				className: "rounded-b-none",
 				children: /* @__PURE__ */ (0, $.jsx)(A, {
 					type: "submit",
@@ -6148,8 +6808,12 @@ function Xl({ saved: e, ready: t, disabled: n, save: r }) {
 					children: /* @__PURE__ */ (0, $.jsx)(Xl, {
 ========
 					disabled: !t || n || f,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					children: /* @__PURE__ */ (0, $.jsx)(Yl, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+					children: /* @__PURE__ */ (0, $.jsx)(Ql, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						name: "saveWindow",
 						control: !0
 					})
@@ -6158,6 +6822,7 @@ function Xl({ saved: e, ready: t, disabled: n, save: r }) {
 		]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Ql({ receipt: e }) {
 	let t = X({
@@ -6165,9 +6830,18 @@ function Ql({ receipt: e }) {
 		queryFn: ({ signal: e }) => H(Kl, e)
 	}), n = Y(), r = (t) => void n.run("save", (e) => U(Kl, t, "POST", e), (t) => {
 		vi.setQueryData(ql, t), e(J("settings:shared.settingsSaved"));
+========
+function eu({ receipt: e }) {
+	let t = X({
+		queryKey: Yl,
+		queryFn: ({ signal: e }) => H(Jl, e)
+	}), n = Y(), r = (t) => void n.run("save", (e) => U(Jl, t, "POST", e), (t) => {
+		hi.setQueryData(Yl, t), e(J("settings:shared.settingsSaved"));
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	});
-	return /* @__PURE__ */ (0, $.jsxs)(R, {
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
 		id: "backgroundWork",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		title: Yl("title"),
 		children: [
 			/* @__PURE__ */ (0, $.jsx)(Zl, {
@@ -6185,21 +6859,31 @@ function Zl({ receipt: e }) {
 		children: [
 			/* @__PURE__ */ (0, $.jsx)(Xl, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+		title: Zl("title"),
+		children: [
+			/* @__PURE__ */ (0, $.jsx)($l, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				saved: t.data?.window ?? null,
 				ready: !!t.data,
 				disabled: !!n.busy,
 				save: (e) => r({ window: e })
 			}),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			/* @__PURE__ */ (0, $.jsx)(L, { children: Object.keys(Jl).map((e) => /* @__PURE__ */ (0, $.jsxs)("div", {
 ========
 			/* @__PURE__ */ (0, $.jsx)(L, { children: Object.keys(ql).map((e) => /* @__PURE__ */ (0, $.jsxs)("div", {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			/* @__PURE__ */ (0, $.jsx)(R, { children: Object.keys(Xl).map((e) => /* @__PURE__ */ (0, $.jsxs)("div", {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				className: "flex min-h-13 w-full items-center justify-between gap-4 border-b border-separator-border py-2.5 pr-2.5 last:border-b-0",
 				children: [/* @__PURE__ */ (0, $.jsxs)("div", {
 					className: "flex min-w-0 flex-col",
 					children: [/* @__PURE__ */ (0, $.jsx)("p", {
 						className: "text-body-regular text-text-primary",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 						children: /* @__PURE__ */ (0, $.jsx)(Xl, {
 							name: Jl[e],
@@ -6207,10 +6891,15 @@ function Zl({ receipt: e }) {
 						children: /* @__PURE__ */ (0, $.jsx)(Yl, {
 							name: ql[e],
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+						children: /* @__PURE__ */ (0, $.jsx)(Ql, {
+							name: Xl[e],
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							control: !0
 						})
 					}), /* @__PURE__ */ (0, $.jsx)("p", {
 						className: "text-body-2-regular text-text-secondary",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 						children: /* @__PURE__ */ (0, $.jsx)(Xl, { name: Jl[e] + "Help" })
 					})]
@@ -6222,26 +6911,33 @@ function Zl({ receipt: e }) {
 				}), /* @__PURE__ */ (0, $.jsx)(V, {
 					"aria-label": Jl(ql[e]),
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+						children: /* @__PURE__ */ (0, $.jsx)(Ql, { name: Xl[e] + "Help" })
+					})]
+				}), /* @__PURE__ */ (0, $.jsx)(Bn, {
+					"aria-label": Zl(Xl[e]),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					isSelected: t.data?.[e] ?? !1,
 					isDisabled: !t.data || !!n.busy,
 					onChange: (t) => r({ [e]: t })
 				})]
 			}, e)) }),
-			t.error ? /* @__PURE__ */ (0, $.jsx)(B, {
+			t.error ? /* @__PURE__ */ (0, $.jsx)(V, {
 				divided: !0,
 				children: /* @__PURE__ */ (0, $.jsx)(fn, {
 					titleKey: "settings:backgroundWork.loadFailed",
 					query: t
 				})
 			}) : null,
-			n.error ? /* @__PURE__ */ (0, $.jsx)(B, {
+			n.error ? /* @__PURE__ */ (0, $.jsx)(V, {
 				divided: !0,
-				children: /* @__PURE__ */ (0, $.jsx)(j, { children: n.error })
+				children: /* @__PURE__ */ (0, $.jsx)(M, { children: n.error })
 			}) : null
 		]
 	});
 }
 // src/react/settings/docker-update.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 var $l = 3e3, eu = 9e5;
 async function tu(e, t, n) {
@@ -6249,6 +6945,10 @@ async function tu(e, t, n) {
 var Ql = 3e3, $l = 9e5;
 async function eu(e, t, n) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var tu = 3e3, nu = 9e5;
+async function ru(e, t, n) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let r = "";
 	return await mi({
 		read: n.read || ((e) => H("/api/client-updates", e)),
@@ -6258,11 +6958,15 @@ async function eu(e, t, n) {
 		},
 		done: () => !!r,
 		signal: t,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		everyMs: $l,
 ========
 		everyMs: Ql,
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+		everyMs: tu,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		limitMs: Math.max(1, n.limitMs),
 		pause: n.pause
 	}), t.aborted ? null : r ? {
@@ -6270,20 +6974,28 @@ async function eu(e, t, n) {
 		version: r
 	} : { state: "timeout" };
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function nu(e) {
 ========
 function tu(e) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function iu(e) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let [t, n] = (0, Z.useState)({ state: "idle" }), r = Y(), i = (0, Z.useRef)(0), [a, o] = (0, Z.useState)("");
 	return (0, Z.useEffect)(() => {
 		if (t.state !== "updating") return;
 		let r = new AbortController();
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		return tu(e, r.signal, { limitMs: eu - (Date.now() - i.current) }).then((e) => {
 ========
 		return eu(e, r.signal, { limitMs: $l - (Date.now() - i.current) }).then((e) => {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+		return ru(e, r.signal, { limitMs: nu - (Date.now() - i.current) }).then((e) => {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			e && n(e);
 		}), () => r.abort();
 	}, [t.state, e]), {
@@ -6291,7 +7003,7 @@ function tu(e) {
 		run: () => r.run("docker-update", (e) => (o(""), U("/api/configuration/docker-update", {}, "POST", e)), () => {
 			i.current = Date.now(), n({ state: "updating" });
 		}, (e) => {
-			let t = e instanceof Ye ? e.body : null;
+			let t = e instanceof Je ? e.body : null;
 			t?.message_code === "errors.dockerUpdate.tokenMismatch" && t.message_params?.command ? (o(t.message_params.command), r.setError(J("settings:dockerUpdate.tokenRecovery"))) : r.setError(K(e));
 		}),
 		busy: r.busy === "docker-update",
@@ -6299,6 +7011,7 @@ function tu(e) {
 		recoveryCommand: a
 	};
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function ru({ job: e }) {
 	return e.state === "updating" ? /* @__PURE__ */ (0, $.jsx)(Kn, {
@@ -6306,18 +7019,29 @@ function ru({ job: e }) {
 function nu({ job: e }) {
 	return e.state === "updating" ? /* @__PURE__ */ (0, $.jsx)(Un, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function au({ job: e }) {
+	return e.state === "updating" ? /* @__PURE__ */ (0, $.jsx)(Wn, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		embedded: !0,
 		kind: "clock",
 		label: J("settings:dockerUpdate.updating")
-	}) : e.state === "done" ? /* @__PURE__ */ (0, $.jsx)(P, {
+	}) : e.state === "done" ? /* @__PURE__ */ (0, $.jsx)(F, {
 		role: "status",
 		children: J("settings:dockerUpdate.done", { version: e.version })
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	}) : e.state === "timeout" ? /* @__PURE__ */ (0, $.jsxs)(B, { children: [
 		/* @__PURE__ */ (0, $.jsx)(j, { children: J("settings:dockerUpdate.timeout") }),
 		/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:dockerUpdate.panelLogs") }),
 		/* @__PURE__ */ (0, $.jsx)(Tt, {
+========
+	}) : e.state === "timeout" ? /* @__PURE__ */ (0, $.jsxs)(V, { children: [
+		/* @__PURE__ */ (0, $.jsx)(M, { children: J("settings:dockerUpdate.timeout") }),
+		/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:dockerUpdate.panelLogs") }),
+		/* @__PURE__ */ (0, $.jsx)(j, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			summary: J("settings:dockerUpdate.logsLabel"),
-			children: /* @__PURE__ */ (0, $.jsx)(ht, {
+			children: /* @__PURE__ */ (0, $.jsx)(mt, {
 				label: J("settings:dockerUpdate.logsLabel"),
 				steps: [{
 					text: J("settings:dockerUpdate.watchtowerLog"),
@@ -6331,17 +7055,22 @@ function nu({ job: e }) {
 	] }) : null;
 }
 // src/react/settings/release-updates.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 var iu = /* @__PURE__ */ new Set([
 ========
 var ru = /* @__PURE__ */ new Set([
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var ou = /* @__PURE__ */ new Set([
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	"downloading",
 	"verifying",
 	"extracting",
 	"preparing",
 	"restarting",
 	"installing"
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 ]), au = [
 	65,
@@ -6375,12 +7104,30 @@ function lu({ text: e }) {
 	}, t) : e.split(su).map((e, n) => n % 2 ? /* @__PURE__ */ (0, $.jsx)("a", {
 		href: cu(e),
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+]), su = [
+	65,
+	75,
+	90
+], cu = 7, lu = "https://github.com/peach-mitao/peach/releases", uu = /((?:[\w.-]+\/[\w.-]+)?#\d+)/;
+function du(e) {
+	let [t, n] = e.split("#");
+	return `https://github.com/${t || "peach-mitao/peach"}/issues/${n}`;
+}
+function fu({ text: e }) {
+	return /* @__PURE__ */ (0, $.jsx)($.Fragment, { children: e.split("`").map((e, t) => t % 2 ? /* @__PURE__ */ (0, $.jsx)("code", {
+		className: "wrap-anywhere rounded-sm bg-background-tertiary-default px-1 font-mono",
+		children: e
+	}, t) : e.split(uu).map((e, n) => n % 2 ? /* @__PURE__ */ (0, $.jsx)("a", {
+		href: du(e),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		target: "_blank",
 		rel: "noopener noreferrer",
 		className: "text-accent-600 hover:underline",
 		children: e
 	}, `${t}-${n}`) : e)) });
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function du({ notes: e }) {
 	let t = Yr === "zh-CN" ? "zh-CN" : "en";
@@ -6388,8 +7135,11 @@ function du({ notes: e }) {
 		summary: J("settings:releaseUpdates.changelogTitle", { versions: ni(e.map((e) => e.version)) }),
 ========
 function uu({ notes: e }) {
+========
+function pu({ notes: e }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let t = Kr === "zh-CN" ? "zh-CN" : "en";
-	return /* @__PURE__ */ (0, $.jsx)(Ct, {
+	return /* @__PURE__ */ (0, $.jsx)(j, {
 		summary: J("settings:releaseUpdates.changelogTitle", { versions: $r(e.map((e) => e.version)) }),
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		children: /* @__PURE__ */ (0, $.jsx)("div", {
@@ -6401,7 +7151,11 @@ function uu({ notes: e }) {
 					children: [/* @__PURE__ */ (0, $.jsx)("h3", {
 						className: "text-body-2-medium text-text-primary",
 						children: e.version
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					}), /* @__PURE__ */ (0, $.jsx)(Mt, {
+========
+					}), /* @__PURE__ */ (0, $.jsx)(Ot, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						href: e.url,
 						children: J("settings:releaseUpdates.releasePage")
 					})]
@@ -6410,16 +7164,21 @@ function uu({ notes: e }) {
 					children: e[t].map((e, t) => /* @__PURE__ */ (0, $.jsxs)("li", { children: [e.title ? /* @__PURE__ */ (0, $.jsx)("span", {
 						className: "text-body-2-medium",
 						children: J("settings:releaseUpdates.highlightTitle", { title: e.title })
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 					}) : null, /* @__PURE__ */ (0, $.jsx)(uu, { text: e.text })] }, t))
 ========
 					}) : null, /* @__PURE__ */ (0, $.jsx)(lu, { text: e.text })] }, t))
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+					}) : null, /* @__PURE__ */ (0, $.jsx)(fu, { text: e.text })] }, t))
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				})]
 			}, e.version))
 		})
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function fu({ initial: e, initialJob: t }) {
 	let [n, r] = (0, Z.useState)(e), [i, a] = (0, Z.useState)(t || {
@@ -6433,6 +7192,13 @@ function du({ initial: e, initialJob: t }) {
 		progress: 0
 	}), { snapshot: o, failures: s } = Ji(), c = (0, Z.useRef)(o), l = Y(), { checked: u, checkFailed: d } = ma(), f = (0, Z.useRef)(!1), p = (0, Z.useRef)(!0), m = ru.has(i.state), h = tu(e.current_version), g = n.state === "available" && !!n.one_click?.available, _ = h.job.state === "updating", v = n.installation_code === "standalone", y = () => void lr({
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function mu({ initial: e, initialJob: t }) {
+	let [n, r] = (0, Z.useState)(e), [i, a] = (0, Z.useState)(t || {
+		state: "idle",
+		progress: 0
+	}), { snapshot: o, failures: s } = Ji(), c = (0, Z.useRef)(o), l = Y(), { checked: u, checkFailed: d } = ma(), f = (0, Z.useRef)(!1), p = (0, Z.useRef)(!0), m = ou.has(i.state), h = iu(e.current_version), g = n.state === "available" && !!n.one_click?.available, _ = h.job.state === "updating", v = n.installation_code === "standalone", y = () => void lr({
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		title: J("settings:releaseUpdates.oneClickUpdate"),
 		body: J("settings:releaseUpdates.dockerUpdateBody", { version: n.latest_version || "" }),
 		confirmLabel: J("settings:releaseUpdates.startUpdate"),
@@ -6478,12 +7244,17 @@ function du({ initial: e, initialJob: t }) {
 			...e,
 			state: "error"
 		}), l.setError(n), d(J("settings:releaseUpdates.check"), n);
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 	}), w = s >= ou ? J("settings:releaseUpdates.connectionLost") : "", T = l.error || w || h.error, E = Ii(n), D = n.installation_code === "standalone" && (n.state === "available" || i.state !== "idle") ? n.package_kind : void 0, O = D === "update" ? J("settings:releaseUpdates.updatePackageHelp") : D === "full" ? J("settings:releaseUpdates.includesMediaTools") : D === "installer" ? J("settings:releaseUpdates.installerHelp") : "", k = i.state === "downloading" && i.total ? `${((i.downloaded || 0) / 1048576).toFixed(1)} / ${(i.total / 1048576).toFixed(1)} MB` : `${i.progress}%`;
 ========
 	}), w = s >= au ? J("settings:releaseUpdates.connectionLost") : "", T = l.error || w || h.error, E = Ni(n), D = n.installation_code === "standalone" && (n.state === "available" || i.state !== "idle") ? n.package_kind : void 0, O = D === "update" ? J("settings:releaseUpdates.updatePackageHelp") : D === "full" ? J("settings:releaseUpdates.includesMediaTools") : D === "installer" ? J("settings:releaseUpdates.installerHelp") : "", k = i.state === "downloading" && i.total ? `${((i.downloaded || 0) / 1048576).toFixed(1)} / ${(i.total / 1048576).toFixed(1)} MB` : `${i.progress}%`;
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	return /* @__PURE__ */ (0, $.jsxs)(R, {
+========
+	}), w = s >= cu ? J("settings:releaseUpdates.connectionLost") : "", T = l.error || w || h.error, E = Ni(n), D = n.installation_code === "standalone" && (n.state === "available" || i.state !== "idle") ? n.package_kind : void 0, O = D === "update" ? J("settings:releaseUpdates.updatePackageHelp") : D === "full" ? J("settings:releaseUpdates.includesMediaTools") : D === "installer" ? J("settings:releaseUpdates.installerHelp") : "", k = i.state === "downloading" && i.total ? `${((i.downloaded || 0) / 1048576).toFixed(1)} / ${(i.total / 1048576).toFixed(1)} MB` : `${i.progress}%`;
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		id: "releaseUpdates",
 		guide: "updates",
 		title: J("settings:releaseUpdates.check"),
@@ -6492,32 +7263,38 @@ function du({ initial: e, initialJob: t }) {
 			children: T || n.state === "error" || i.state === "error" ? J("settings:releaseUpdates.checkIncomplete") : h.job.state === "timeout" ? J("settings:releaseUpdates.updateIncomplete") : m ? J("settings:releaseUpdates.preparing") : _ ? J("settings:releaseUpdates.updating") : h.job.state === "done" ? J("settings:releaseUpdates.updated") : i.state === "ready" ? J("settings:releaseUpdates.readyToInstall") : n.state === "available" ? J("settings:releaseUpdates.updateAvailable") : n.state === "unchecked" ? J("settings:releaseUpdates.notChecked") : J("settings:releaseUpdates.checkDone")
 		}),
 		children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			/* @__PURE__ */ (0, $.jsxs)(It, { children: [
 				/* @__PURE__ */ (0, $.jsx)(M, {
+========
+			/* @__PURE__ */ (0, $.jsxs)(Mt, { children: [
+				/* @__PURE__ */ (0, $.jsx)(N, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					term: J("settings:releaseUpdates.currentVersion"),
 					children: h.job.state === "done" ? h.job.version : n.current_version
 				}),
-				/* @__PURE__ */ (0, $.jsx)(M, {
+				/* @__PURE__ */ (0, $.jsx)(N, {
 					term: J("settings:releaseUpdates.installation"),
 					children: q(`release.installation.${n.installation_code}`, n.installation)
 				}),
-				/* @__PURE__ */ (0, $.jsx)(M, {
+				/* @__PURE__ */ (0, $.jsx)(N, {
 					term: J("settings:releaseUpdates.channel"),
 					children: q(`release.channel.${n.channel_code}`, n.channel)
 				}),
-				/* @__PURE__ */ (0, $.jsx)(M, {
+				/* @__PURE__ */ (0, $.jsx)(N, {
 					term: J("settings:releaseUpdates.latestVersion"),
 					children: n.latest_version || J("settings:shared.notFound")
 				}),
-				D ? /* @__PURE__ */ (0, $.jsxs)(M, {
+				D ? /* @__PURE__ */ (0, $.jsxs)(N, {
 					term: J("settings:releaseUpdates.package"),
 					children: [J(D === "update" ? "settings:releaseUpdates.appUpdatePackage" : D === "installer" ? "settings:releaseUpdates.macosDiskImage" : "settings:releaseUpdates.appAndTools"), n.asset_size ? ` · ${(n.asset_size / 1048576).toFixed(1)} MB` : ""]
 				}) : null
 			] }),
-			O ? /* @__PURE__ */ (0, $.jsx)(B, { children: /* @__PURE__ */ (0, $.jsx)(P, { children: O }) }) : null,
-			n.state === "unchecked" && !n.checked_at && !T && i.state === "idle" ? null : /* @__PURE__ */ (0, $.jsxs)(B, {
+			O ? /* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsx)(F, { children: O }) }) : null,
+			n.state === "unchecked" && !n.checked_at && !T && i.state === "idle" ? null : /* @__PURE__ */ (0, $.jsxs)(V, {
 				divided: !0,
 				children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					n.checked_at ? /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:releaseUpdates.checkedAt", { time: (/* @__PURE__ */ new Date(n.checked_at * 1e3)).toLocaleString(Yr) }) }) : null,
 					h.job.state === "done" ? null : n.state === "available" && !T ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(I, {
 						tone: "info",
@@ -6528,14 +7305,27 @@ function du({ initial: e, initialJob: t }) {
 ========
 					}), n.notes?.length ? /* @__PURE__ */ (0, $.jsx)(uu, { notes: n.notes }) : null] }) : T || n.state === "error" ? /* @__PURE__ */ (0, $.jsx)(j, { children: T || E }) : n.state === "unchecked" ? null : /* @__PURE__ */ (0, $.jsx)(P, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+					n.checked_at ? /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:releaseUpdates.checkedAt", { time: (/* @__PURE__ */ new Date(n.checked_at * 1e3)).toLocaleString(Kr) }) }) : null,
+					h.job.state === "done" ? null : n.state === "available" && !T ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(L, {
+						tone: "info",
+						title: J("settings:releaseUpdates.updateAvailable"),
+						children: E
+					}), n.notes?.length ? /* @__PURE__ */ (0, $.jsx)(pu, { notes: n.notes }) : null] }) : T || n.state === "error" ? /* @__PURE__ */ (0, $.jsx)(M, { children: T || E }) : n.state === "unchecked" ? null : /* @__PURE__ */ (0, $.jsx)(F, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						role: "status",
 						children: E
 					}),
 					n.state === "available" && !T && !g && h.job.state === "idle" && n.steps?.length ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 						/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:releaseUpdates.containerPanel") }),
 						/* @__PURE__ */ (0, $.jsx)(Tt, {
+========
+						/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:releaseUpdates.containerPanel") }),
+						/* @__PURE__ */ (0, $.jsx)(j, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							summary: J("settings:releaseUpdates.updateOnHost"),
-							children: /* @__PURE__ */ (0, $.jsx)(ht, {
+							children: /* @__PURE__ */ (0, $.jsx)(mt, {
 								label: J("settings:releaseUpdates.updateOnHost"),
 								steps: n.steps.map((e) => ({
 									...e,
@@ -6543,12 +7333,17 @@ function du({ initial: e, initialJob: t }) {
 								}))
 							})
 						}),
-						/* @__PURE__ */ (0, $.jsx)(P, { children: (n.one_click?.reason ? G(n.one_click, "reason") : "") || J("settings:releaseUpdates.watchtowerHint") })
+						/* @__PURE__ */ (0, $.jsx)(F, { children: (n.one_click?.reason ? G(n.one_click, "reason") : "") || J("settings:releaseUpdates.watchtowerHint") })
 					] }) : null,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					h.recoveryCommand && T === h.error ? /* @__PURE__ */ (0, $.jsx)(Tt, {
+========
+					h.recoveryCommand && T === h.error ? /* @__PURE__ */ (0, $.jsx)(j, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						summary: J("settings:releaseUpdates.updateOnHost"),
-						children: /* @__PURE__ */ (0, $.jsx)(mt, { command: h.recoveryCommand })
+						children: /* @__PURE__ */ (0, $.jsx)(pt, { command: h.recoveryCommand })
 					}) : null,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 					/* @__PURE__ */ (0, $.jsx)(ru, { job: h.job }),
 					i.state === "error" ? /* @__PURE__ */ (0, $.jsx)(j, { children: ti(i) }) : null,
@@ -6556,6 +7351,10 @@ function du({ initial: e, initialJob: t }) {
 					/* @__PURE__ */ (0, $.jsx)(nu, { job: h.job }),
 					i.state === "error" ? /* @__PURE__ */ (0, $.jsx)(j, { children: Qr(i) }) : null,
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+					/* @__PURE__ */ (0, $.jsx)(au, { job: h.job }),
+					i.state === "error" ? /* @__PURE__ */ (0, $.jsx)(M, { children: Qr(i) }) : null,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					i.state !== "idle" && i.state !== "error" ? /* @__PURE__ */ (0, $.jsxs)("div", {
 						"aria-live": "polite",
 						className: "flex flex-col gap-2",
@@ -6563,26 +7362,31 @@ function du({ initial: e, initialJob: t }) {
 							/* @__PURE__ */ (0, $.jsx)(dn, {
 								label: J("settings:releaseUpdates.progressLabel"),
 								value: i.progress,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 								stops: au
 ========
 								stops: iu
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+								stops: su
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							}),
-							/* @__PURE__ */ (0, $.jsxs)(P, { children: [
+							/* @__PURE__ */ (0, $.jsxs)(F, { children: [
 								J("settings:releaseUpdates.progressSteps"),
 								" ",
 								ti(i)
 							] }),
-							/* @__PURE__ */ (0, $.jsx)(P, { children: /* @__PURE__ */ (0, $.jsx)(Je, { value: k }) })
+							/* @__PURE__ */ (0, $.jsx)(F, { children: /* @__PURE__ */ (0, $.jsx)(qe, { value: k }) })
 						]
 					}) : null
 				]
 			}),
-			/* @__PURE__ */ (0, $.jsxs)(N, {
+			/* @__PURE__ */ (0, $.jsxs)(P, {
 				status: /* @__PURE__ */ (0, $.jsxs)("div", {
 					className: "flex flex-wrap items-center gap-3",
 					children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 						/* @__PURE__ */ (0, $.jsx)(Mt, {
 							href: "https://peach.video/#download",
 							children: J("settings:shared.officialSite")
@@ -6598,6 +7402,18 @@ function du({ initial: e, initialJob: t }) {
 						/* @__PURE__ */ (0, $.jsx)(At, {
 							href: n.release_url || ou,
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+						/* @__PURE__ */ (0, $.jsx)(Ot, {
+							href: "https://peach.video/#download",
+							children: J("settings:shared.officialSite")
+						}),
+						/* @__PURE__ */ (0, $.jsx)(Ot, {
+							href: "https://github.com/peach-mitao/peach",
+							children: "GitHub"
+						}),
+						/* @__PURE__ */ (0, $.jsx)(Ot, {
+							href: n.release_url || lu,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							children: J("settings:releaseUpdates.releasePage")
 						})
 					]
@@ -6630,7 +7446,7 @@ function du({ initial: e, initialJob: t }) {
 						onClick: S,
 						...W(m || l.busy === "download"),
 						children: J("settings:releaseUpdates.downloadAndInstall")
-					}) : n.state === "available" && v && n.asset_url ? /* @__PURE__ */ (0, $.jsx)(Xe, {
+					}) : n.state === "available" && v && n.asset_url ? /* @__PURE__ */ (0, $.jsx)(Ye, {
 						variant: "primary",
 						href: n.asset_url,
 						children: J("settings:releaseUpdates.downloadNewVersion")
@@ -6646,24 +7462,33 @@ function du({ initial: e, initialJob: t }) {
 	});
 }
 // src/react/settings/retention-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 var pu = "/api/configuration/retention", mu = ["retention-settings"], hu = [
 ========
 var fu = "/api/configuration/retention", pu = ["retention-settings"], mu = [
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var hu = "/api/configuration/retention", gu = ["retention-settings"], _u = [
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	2,
 	5,
 	10,
 	20
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 ], gu = [
 ========
 ], hu = [
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+], vu = [
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	30,
 	90,
 	183,
 	365
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 ], _u = (e) => e === 183 ? J("settings:retention.halfYear") : e === 365 ? J("settings:retention.oneYear") : J("settings:retention.days", { count: e });
 function vu({ receipt: e }) {
@@ -6681,11 +7506,20 @@ function _u({ receipt: e }) {
 	}), n = Y(), r = !t.data || !!n.busy, i = (t) => void n.run("save", (e) => U(fu, t, "POST", e), (t) => {
 		hi.setQueryData(pu, t), e(J("settings:shared.settingsSaved"));
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+], yu = (e) => e === 183 ? J("settings:retention.halfYear") : e === 365 ? J("settings:retention.oneYear") : J("settings:retention.days", { count: e });
+function bu({ receipt: e }) {
+	let t = X({
+		queryKey: gu,
+		queryFn: ({ signal: e }) => H(hu, e)
+	}), n = Y(), r = !t.data || !!n.busy, i = (t) => void n.run("save", (e) => U(hu, t, "POST", e), (t) => {
+		hi.setQueryData(gu, t), e(J("settings:shared.settingsSaved"));
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	});
-	return /* @__PURE__ */ (0, $.jsxs)(R, {
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
 		title: J("settings:retention.title"),
 		children: [
-			/* @__PURE__ */ (0, $.jsxs)(L, { children: [/* @__PURE__ */ (0, $.jsx)(z, {
+			/* @__PURE__ */ (0, $.jsxs)(R, { children: [/* @__PURE__ */ (0, $.jsx)(B, {
 				label: J("settings:retention.backups"),
 				description: J("settings:retention.backupsHelp"),
 				children: /* @__PURE__ */ (0, $.jsx)("div", {
@@ -6698,17 +7532,21 @@ function _u({ receipt: e }) {
 						onSelectionChange: (e) => {
 							e !== null && i({ backup_keep: Number(e) });
 						},
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 						children: hu.map((e) => /* @__PURE__ */ (0, $.jsx)(Mn, {
 ========
 						children: mu.map((e) => /* @__PURE__ */ (0, $.jsx)(kn, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+						children: _u.map((e) => /* @__PURE__ */ (0, $.jsx)(kn, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							id: String(e),
 							children: J("settings:retention.copies", { count: e })
 						}, e))
 					})
 				})
-			}), /* @__PURE__ */ (0, $.jsx)(z, {
+			}), /* @__PURE__ */ (0, $.jsx)(B, {
 				label: J("settings:retention.logs"),
 				description: J("settings:retention.logsHelp"),
 				children: /* @__PURE__ */ (0, $.jsx)("div", {
@@ -6721,6 +7559,7 @@ function _u({ receipt: e }) {
 						onSelectionChange: (e) => {
 							e !== null && i({ log_days: Number(e) });
 						},
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 						children: gu.map((e) => /* @__PURE__ */ (0, $.jsx)(Mn, {
 							id: String(e),
@@ -6730,25 +7569,31 @@ function _u({ receipt: e }) {
 							id: String(e),
 							children: gu(e)
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+						children: vu.map((e) => /* @__PURE__ */ (0, $.jsx)(kn, {
+							id: String(e),
+							children: yu(e)
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						}, e))
 					})
 				})
 			})] }),
-			t.error ? /* @__PURE__ */ (0, $.jsx)(B, {
+			t.error ? /* @__PURE__ */ (0, $.jsx)(V, {
 				divided: !0,
 				children: /* @__PURE__ */ (0, $.jsx)(fn, {
 					titleKey: "settings:retention.loadFailed",
 					query: t
 				})
 			}) : null,
-			n.error ? /* @__PURE__ */ (0, $.jsx)(B, {
+			n.error ? /* @__PURE__ */ (0, $.jsx)(V, {
 				divided: !0,
-				children: /* @__PURE__ */ (0, $.jsx)(j, { children: n.error })
+				children: /* @__PURE__ */ (0, $.jsx)(M, { children: n.error })
 			}) : null
 		]
 	});
 }
 // src/react/settings/library-sharing-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function yu({ value: e }) {
 ========
@@ -6764,6 +7609,15 @@ function bu({ value: e }) {
 ========
 function yu({ value: e }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function xu({ value: e }) {
+	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)("ul", {
+		className: "list-disc space-y-2 pl-5",
+		children: Mi(e.fields, e.field_codes).map((e) => /* @__PURE__ */ (0, $.jsx)("li", { children: /* @__PURE__ */ (0, $.jsx)(F, { children: e }) }, e))
+	}), /* @__PURE__ */ (0, $.jsx)(F, { children: G(e, "notice") })] });
+}
+function Su({ value: e }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let t = e.participation, n = {
 		"not-attempted": J("settings:librarySharing.notSent"),
 		queued: J("settings:librarySharing.waiting"),
@@ -6779,7 +7633,7 @@ function yu({ value: e }) {
 		blocked: "warning"
 	};
 	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
-		e.consent_state === "needs-consent" ? /* @__PURE__ */ (0, $.jsxs)(B, {
+		e.consent_state === "needs-consent" ? /* @__PURE__ */ (0, $.jsxs)(V, {
 			divided: !0,
 			children: [/* @__PURE__ */ (0, $.jsx)("span", {
 				className: "self-start",
@@ -6787,40 +7641,52 @@ function yu({ value: e }) {
 					tone: "warning",
 					children: J("settings:librarySharing.needsConsent")
 				})
-			}), /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:librarySharing.fieldsChanged") })]
+			}), /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:librarySharing.fieldsChanged") })]
 		}) : null,
-		t ? /* @__PURE__ */ (0, $.jsxs)(B, {
+		t ? /* @__PURE__ */ (0, $.jsxs)(V, {
 			divided: !0,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			children: [/* @__PURE__ */ (0, $.jsx)(It, { children: /* @__PURE__ */ (0, $.jsx)(M, {
+========
+			children: [/* @__PURE__ */ (0, $.jsx)(Mt, { children: /* @__PURE__ */ (0, $.jsx)(N, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				term: J("settings:librarySharing.participation"),
 				children: /* @__PURE__ */ (0, $.jsx)(Hn, {
 					"aria-label": J("settings:librarySharing.participation"),
 					tone: t.pending_state ? "progress" : r[t.status] || "neutral",
 					children: t.pending_state ? t.pending_state === "disabled" ? J("settings:librarySharing.pendingOff") : J("settings:librarySharing.pendingOn") : n[t.status] || J("settings:librarySharing.resultUnknown")
 				})
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			}) }), e.last_sent_at ? /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:librarySharing.lastSentAt", { date: new Date(e.last_sent_at).toLocaleDateString(Yr) }) }) : null]
+========
+			}) }), e.last_sent_at ? /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:librarySharing.lastSentAt", { date: new Date(e.last_sent_at).toLocaleDateString(Kr) }) }) : null]
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		}) : null,
-		e.enabled && e.last_attempt?.snapshot_id ? /* @__PURE__ */ (0, $.jsxs)(B, {
+		e.enabled && e.last_attempt?.snapshot_id ? /* @__PURE__ */ (0, $.jsxs)(V, {
 			divided: !0,
 			children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				/* @__PURE__ */ (0, $.jsxs)(It, { children: [/* @__PURE__ */ (0, $.jsx)(M, {
+========
+				/* @__PURE__ */ (0, $.jsxs)(Mt, { children: [/* @__PURE__ */ (0, $.jsx)(N, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					term: J("settings:librarySharing.snapshot"),
 					children: /* @__PURE__ */ (0, $.jsx)(Hn, {
 						tone: r[e.last_attempt.status || ""] || "neutral",
 						children: n[e.last_attempt.status || ""] || J("settings:librarySharing.waitingData")
 					})
-				}), /* @__PURE__ */ (0, $.jsx)(M, {
+				}), /* @__PURE__ */ (0, $.jsx)(N, {
 					term: J("settings:librarySharing.snapshotId"),
 					children: e.last_attempt.snapshot_id
 				})] }),
-				e.last_attempt.raw_bytes !== void 0 && e.last_attempt.compressed_bytes !== void 0 ? /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:librarySharing.snapshotSizes", {
+				e.last_attempt.raw_bytes !== void 0 && e.last_attempt.compressed_bytes !== void 0 ? /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:librarySharing.snapshotSizes", {
 					raw: (e.last_attempt.raw_bytes / 1024).toFixed(1),
 					compressed: (e.last_attempt.compressed_bytes / 1024).toFixed(1)
 				}) }) : null,
-				e.last_attempt.status === "accepted" ? /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:librarySharing.acceptedHelp") }) : null
+				e.last_attempt.status === "accepted" ? /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:librarySharing.acceptedHelp") }) : null
 			]
 		}) : null,
-		e.enabled && e.last_attempt?.status === "failed" ? /* @__PURE__ */ (0, $.jsxs)(B, {
+		e.enabled && e.last_attempt?.status === "failed" ? /* @__PURE__ */ (0, $.jsxs)(V, {
 			divided: !0,
 			children: [/* @__PURE__ */ (0, $.jsx)("span", {
 				className: "self-start",
@@ -6828,16 +7694,21 @@ function yu({ value: e }) {
 					tone: e.last_attempt.attempted ? "error" : "warning",
 					children: e.last_attempt.attempted ? J("settings:librarySharing.uploadFailed") : J("settings:librarySharing.retryPending")
 				})
-			}), /* @__PURE__ */ (0, $.jsx)(j, { children: e.last_attempt.attempted ? J("settings:librarySharing.failedThisWeek") : J("settings:librarySharing.incomplete") })]
+			}), /* @__PURE__ */ (0, $.jsx)(M, { children: e.last_attempt.attempted ? J("settings:librarySharing.failedThisWeek") : J("settings:librarySharing.incomplete") })]
 		}) : null,
-		e.enabled && e.last_attempt?.status === "waiting-data" ? /* @__PURE__ */ (0, $.jsxs)(B, {
+		e.enabled && e.last_attempt?.status === "waiting-data" ? /* @__PURE__ */ (0, $.jsxs)(V, {
 			divided: !0,
 			children: [/* @__PURE__ */ (0, $.jsx)("span", {
 				className: "self-start",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				children: /* @__PURE__ */ (0, $.jsx)(Hn, { children: J("settings:librarySharing.waitingData") })
 			}), /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:librarySharing.waitingDataHelp") })]
+========
+				children: /* @__PURE__ */ (0, $.jsx)(zn, { children: J("settings:librarySharing.waitingData") })
+			}), /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:librarySharing.waitingDataHelp") })]
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		}) : null,
-		e.enabled && e.last_attempt?.status === "unknown" ? /* @__PURE__ */ (0, $.jsxs)(B, {
+		e.enabled && e.last_attempt?.status === "unknown" ? /* @__PURE__ */ (0, $.jsxs)(V, {
 			divided: !0,
 			children: [/* @__PURE__ */ (0, $.jsx)("span", {
 				className: "self-start",
@@ -6845,36 +7716,44 @@ function yu({ value: e }) {
 					tone: "warning",
 					children: J("settings:librarySharing.resultUnknown")
 				})
-			}), /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:librarySharing.resultUnknownHelp") })]
+			}), /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:librarySharing.resultUnknownHelp") })]
 		}) : null
 	] });
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function xu({ preview: e }) {
 ========
 function bu({ preview: e }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function Cu({ preview: e }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let t = JSON.stringify(e.data, null, 2);
 	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
-		/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:librarySharing.snapshotSizes", {
+		/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:librarySharing.snapshotSizes", {
 			raw: (e.bytes / 1024).toFixed(1),
 			compressed: (e.compressed_bytes / 1024).toFixed(1)
 		}) }),
-		/* @__PURE__ */ (0, $.jsx)(pt, {
+		/* @__PURE__ */ (0, $.jsx)(ft, {
 			code: t,
 			language: "json",
 			label: J("settings:librarySharing.previewLabel"),
 			maxCharacters: 24e3
 		}),
-		t.length > 24e3 ? /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:librarySharing.truncated") }) : null
+		t.length > 24e3 ? /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:librarySharing.truncated") }) : null
 	] });
 }
 // src/react/settings/seed-sharing-details.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Su() {
 ========
 function xu() {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function wu() {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
 		/* @__PURE__ */ (0, $.jsx)("ul", {
 			className: "list-disc space-y-2 pl-5",
@@ -6884,20 +7763,24 @@ function xu() {
 				"decisions",
 				"images",
 				"sources"
-			].map((e) => /* @__PURE__ */ (0, $.jsx)("li", { children: /* @__PURE__ */ (0, $.jsx)(P, { children: J(`settings:seedSharing.${e}`) }) }, e))
+			].map((e) => /* @__PURE__ */ (0, $.jsx)("li", { children: /* @__PURE__ */ (0, $.jsx)(F, { children: J(`settings:seedSharing.${e}`) }) }, e))
 		}),
-		/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:seedSharing.excluded") }),
-		/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:seedSharing.independent") }),
-		/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:seedSharing.notice") })
+		/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:seedSharing.excluded") }),
+		/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:seedSharing.independent") }),
+		/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:seedSharing.notice") })
 	] });
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Cu({ value: e }) {
 ========
 function Su({ value: e }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function Tu({ value: e }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let t = e.last_attempt.status;
-	return /* @__PURE__ */ (0, $.jsxs)(B, {
+	return /* @__PURE__ */ (0, $.jsxs)(V, {
 		divided: !0,
 		children: [
 			/* @__PURE__ */ (0, $.jsx)(Hn, {
@@ -6905,41 +7788,50 @@ function Su({ value: e }) {
 				tone: t === "failed" ? "error" : t === "accepted" ? "success" : "neutral",
 				children: J(t ? `settings:seedSharing.status.${t}` : "settings:librarySharing.notSent")
 			}),
-			t === "accepted" ? /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:seedSharing.acceptedHelp") }) : null,
-			e.name_candidates && Object.values(e.name_candidates).some(Boolean) ? /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:seedSharing.names", { ...e.name_candidates }) }) : null
+			t === "accepted" ? /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:seedSharing.acceptedHelp") }) : null,
+			e.name_candidates && Object.values(e.name_candidates).some(Boolean) ? /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:seedSharing.names", { ...e.name_candidates }) }) : null
 		]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function wu({ preview: e }) {
 ========
 function Cu({ preview: e }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function Eu({ preview: e }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let t = JSON.stringify(e.data, null, 2);
-	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(pt, {
+	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(ft, {
 		code: t,
 		language: "json",
 		label: J("settings:seedSharing.previewData"),
 		maxCharacters: 24e3
-	}), t.length > 24e3 ? /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:librarySharing.truncated") }) : null] });
+	}), t.length > 24e3 ? /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:librarySharing.truncated") }) : null] });
 }
 // src/react/settings/sharing-choice.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Tu({ label: e, description: t, selected: n, available: r, disabled: i, busy: a = !1, onChange: o }) {
 ========
 function wu({ label: e, description: t, selected: n, available: r, disabled: i, busy: a = !1, onChange: o }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(L, { children: /* @__PURE__ */ (0, $.jsx)(z, {
+========
+function Du({ label: e, description: t, selected: n, available: r, disabled: i, busy: a = !1, onChange: o }) {
+	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(R, { children: /* @__PURE__ */ (0, $.jsx)(B, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		label: e,
 		description: t,
-		children: /* @__PURE__ */ (0, $.jsx)(V, {
+		children: /* @__PURE__ */ (0, $.jsx)(Bn, {
 			"aria-label": e,
 			isSelected: n,
 			isDisabled: i,
 			onChange: o,
 			...W(a)
 		})
-	}) }), r === !1 ? /* @__PURE__ */ (0, $.jsx)(B, {
+	}) }), r === !1 ? /* @__PURE__ */ (0, $.jsx)(V, {
 		divided: !0,
 		children: /* @__PURE__ */ (0, $.jsx)(Hn, {
 			className: "self-start",
@@ -6948,6 +7840,7 @@ function wu({ label: e, description: t, selected: n, available: r, disabled: i, 
 	}) : null] });
 }
 // src/react/settings/community-sharing-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 var Eu = "/api/configuration/community-sharing", Du = ["community-sharing"];
 async function Ou(e) {
@@ -6965,17 +7858,30 @@ async function Du(e) {
 }
 function Ou(e) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var Ou = "/api/configuration/community-sharing", ku = ["community-sharing"];
+async function Au(e) {
+	let t = await H(Ou, e);
+	if (!t?.library || !t.metadata || !t.product_usage) throw Error(J("settings:communitySharing.readFailed"));
+	return t;
+}
+function ju(e) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let t = JSON.stringify({
 		library: e.library.data,
 		public_metadata: e.metadata.data
 	}, null, 2), n = URL.createObjectURL(new Blob([t], { type: "application/json" })), r = document.createElement("a");
 	r.href = n, r.download = "peach-community-sharing-preview.json", r.click(), setTimeout(() => URL.revokeObjectURL(n), 1e3);
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Au({ title: e, children: t }) {
 ========
 function ku({ title: e, children: t }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function Mu({ title: e, children: t }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	return /* @__PURE__ */ (0, $.jsxs)("div", {
 		className: "flex min-w-0 flex-col gap-2",
 		children: [/* @__PURE__ */ (0, $.jsx)("p", {
@@ -6984,6 +7890,7 @@ function ku({ title: e, children: t }) {
 		}), t]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function ju({ active: e, receipt: t }) {
 	let n = oa(), r = X({
@@ -6997,25 +7904,40 @@ function Au({ active: e, receipt: t }) {
 		enabled: e,
 		queryFn: ({ signal: e }) => Du(e)
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function Nu({ active: e, receipt: t }) {
+	let n = ia(), r = X({
+		queryKey: ku,
+		enabled: e,
+		queryFn: ({ signal: e }) => Au(e)
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	}), [i, a] = (0, Z.useState)(null), o = (0, Z.useRef)(null);
 	(0, Z.useEffect)(() => {
 		i && o.current?.focus();
 	}, [i]);
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 	let s = Y(), c = r.data, l = c?.library.enabled === !0, u = c?.metadata.enabled === !0, d = c?.product_usage.enabled === !0, f = l || u || d, p = l && u && d, m = c ? c.library.available && c.metadata.available && c.product_usage.available : void 0, h = f && !p, g = c?.library.participation, _ = c?.product_usage.delivery, v = !!(c && (c.library.consent_state === "needs-consent" || c.library.last_sent_at || c.library.last_attempt?.status || g?.pending_state || g?.status && g.status !== "not-attempted" || c.metadata.last_attempt.status || _ || Object.values(c.metadata.name_candidates ?? {}).some(Boolean))), y = (e) => n.setQueryData(Du, e), b = () => void s.run("refresh", Ou, y), x = () => void s.run("preview", async (e) => {
 ========
 	let s = Y(), c = r.data, l = c?.library.enabled === !0, u = c?.metadata.enabled === !0, d = c?.product_usage.enabled === !0, f = l || u || d, p = l && u && d, m = c ? c.library.available && c.metadata.available && c.product_usage.available : void 0, h = f && !p, g = c?.library.participation, _ = c?.product_usage.delivery, v = !!(c && (c.library.consent_state === "needs-consent" || c.library.last_sent_at || c.library.last_attempt?.status || g?.pending_state || g?.status && g.status !== "not-attempted" || c.metadata.last_attempt.status || _ || Object.values(c.metadata.name_candidates ?? {}).some(Boolean))), y = (e) => n.setQueryData(Eu, e), b = () => void s.run("refresh", Du, y), x = () => void s.run("preview", async (e) => {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+	let s = Y(), c = r.data, l = c?.library.enabled === !0, u = c?.metadata.enabled === !0, d = c?.product_usage.enabled === !0, f = l || u || d, p = l && u && d, m = c ? c.library.available && c.metadata.available && c.product_usage.available : void 0, h = f && !p, g = c?.library.participation, _ = c?.product_usage.delivery, v = !!(c && (c.library.consent_state === "needs-consent" || c.library.last_sent_at || c.library.last_attempt?.status || g?.pending_state || g?.status && g.status !== "not-attempted" || c.metadata.last_attempt.status || _ || Object.values(c.metadata.name_candidates ?? {}).some(Boolean))), y = (e) => n.setQueryData(ku, e), b = () => void s.run("refresh", Au, y), x = () => void s.run("preview", async (e) => {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		let [t, n] = await Promise.all([H("/api/configuration/library-sharing/preview", e), H("/api/configuration/seed-sharing/preview", e)]);
 		return {
 			library: t,
 			metadata: n
 		};
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 	}, a), S = (e) => void s.run("save", (t) => U(Eu, {
 ========
 	}, a), S = (e) => void s.run("save", (t) => U(Tu, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+	}, a), S = (e) => void s.run("save", (t) => U(Ou, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		enabled: e,
 		...e && i ? {
 			consent: !0,
@@ -7034,11 +7956,15 @@ function Au({ active: e, receipt: t }) {
 		s.setError(K(e)), r.refetch();
 	});
 	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		/* @__PURE__ */ (0, $.jsx)(Tu, {
 ========
 		/* @__PURE__ */ (0, $.jsx)(wu, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+		/* @__PURE__ */ (0, $.jsx)(Du, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			label: J("settings:communitySharing.enable"),
 			description: J("settings:communitySharing.description"),
 			selected: f,
@@ -7047,7 +7973,7 @@ function Au({ active: e, receipt: t }) {
 			busy: !!s.busy,
 			onChange: (e) => e ? x() : S(!1)
 		}),
-		h ? /* @__PURE__ */ (0, $.jsx)(B, {
+		h ? /* @__PURE__ */ (0, $.jsx)(V, {
 			divided: !0,
 			children: /* @__PURE__ */ (0, $.jsx)(Hn, {
 				className: "self-start",
@@ -7057,7 +7983,7 @@ function Au({ active: e, receipt: t }) {
 		}) : null,
 		c && i ? /* @__PURE__ */ (0, $.jsx)("section", {
 			"aria-labelledby": "community-sharing-preview",
-			children: /* @__PURE__ */ (0, $.jsxs)(B, {
+			children: /* @__PURE__ */ (0, $.jsxs)(V, {
 				divided: !0,
 				children: [
 					/* @__PURE__ */ (0, $.jsx)("h4", {
@@ -7067,17 +7993,18 @@ function Au({ active: e, receipt: t }) {
 						className: "text-body-semibold text-text-primary",
 						children: J("settings:communitySharing.previewTitle")
 					}),
-					/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:communitySharing.productUsageScope") }),
-					/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:librarySharing.previewSummary", {
+					/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:communitySharing.productUsageScope") }),
+					/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:librarySharing.previewSummary", {
 						count: i.library.data.library.length,
 						uncoded: i.library.data.coverage.uncoded_items,
 						size: (i.library.bytes / 1024).toFixed(1)
 					}) }),
-					/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:seedSharing.summary", {
+					/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:seedSharing.summary", {
 						count: i.metadata.data.claims.length,
 						omitted: i.metadata.data.omitted,
 						size: (i.metadata.bytes / 1024).toFixed(1)
 					}) }),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					/* @__PURE__ */ (0, $.jsx)(Tt, {
 						summary: J("settings:communitySharing.previewDetails"),
 						children: /* @__PURE__ */ (0, $.jsxs)("div", {
@@ -7097,20 +8024,33 @@ function Au({ active: e, receipt: t }) {
 								title: J("settings:seedSharing.title"),
 								children: [/* @__PURE__ */ (0, $.jsx)(xu, {}), /* @__PURE__ */ (0, $.jsx)(Cu, { preview: i.metadata })]
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+					/* @__PURE__ */ (0, $.jsx)(j, {
+						summary: J("settings:communitySharing.previewDetails"),
+						children: /* @__PURE__ */ (0, $.jsxs)("div", {
+							className: "flex min-w-0 flex-col gap-6",
+							children: [/* @__PURE__ */ (0, $.jsxs)(Mu, {
+								title: J("settings:communitySharing.study"),
+								children: [/* @__PURE__ */ (0, $.jsx)(xu, { value: c.library }), /* @__PURE__ */ (0, $.jsx)(Cu, { preview: i.library })]
+							}), /* @__PURE__ */ (0, $.jsxs)(Mu, {
+								title: J("settings:seedSharing.title"),
+								children: [/* @__PURE__ */ (0, $.jsx)(wu, {}), /* @__PURE__ */ (0, $.jsx)(Eu, { preview: i.metadata })]
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							})]
 						})
 					})
 				]
 			})
 		}) : null,
-		c?.failed?.length || r.isError || s.error ? /* @__PURE__ */ (0, $.jsx)(B, {
+		c?.failed?.length || r.isError || s.error ? /* @__PURE__ */ (0, $.jsx)(V, {
 			divided: !0,
-			children: /* @__PURE__ */ (0, $.jsx)(j, { children: s.error || (c?.failed?.length ? J("settings:communitySharing.saveFailed") : J("settings:communitySharing.readFailed")) })
+			children: /* @__PURE__ */ (0, $.jsx)(M, { children: s.error || (c?.failed?.length ? J("settings:communitySharing.saveFailed") : J("settings:communitySharing.readFailed")) })
 		}) : null,
 		c && !i && v ? /* @__PURE__ */ (0, $.jsx)("div", {
 			id: "seedSharing",
-			children: /* @__PURE__ */ (0, $.jsx)(B, {
+			children: /* @__PURE__ */ (0, $.jsx)(V, {
 				divided: !0,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				children: /* @__PURE__ */ (0, $.jsxs)(Tt, {
 					summary: J("settings:communitySharing.deliveryStatus"),
 					children: [
@@ -7132,12 +8072,25 @@ function Au({ active: e, receipt: t }) {
 							title: J("settings:seedSharing.title"),
 							children: /* @__PURE__ */ (0, $.jsx)(Su, { value: c.metadata })
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+				children: /* @__PURE__ */ (0, $.jsxs)(j, {
+					summary: J("settings:communitySharing.deliveryStatus"),
+					children: [
+						_ ? /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:communitySharing.productDelivery." + _.status) }) : null,
+						/* @__PURE__ */ (0, $.jsx)(Mu, {
+							title: J("settings:communitySharing.study"),
+							children: /* @__PURE__ */ (0, $.jsx)(Su, { value: c.library })
+						}),
+						/* @__PURE__ */ (0, $.jsx)(Mu, {
+							title: J("settings:seedSharing.title"),
+							children: /* @__PURE__ */ (0, $.jsx)(Tu, { value: c.metadata })
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						})
 					]
 				})
 			})
 		}) : null,
-		/* @__PURE__ */ (0, $.jsx)(N, {
+		/* @__PURE__ */ (0, $.jsx)(P, {
 			status: c && !i && !v ? /* @__PURE__ */ (0, $.jsx)("span", {
 				id: "seedSharing",
 				children: /* @__PURE__ */ (0, $.jsx)(Hn, {
@@ -7153,11 +8106,15 @@ function Au({ active: e, receipt: t }) {
 				}),
 				/* @__PURE__ */ (0, $.jsx)(A, {
 					variant: "secondary",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 					onClick: () => ku(i),
 ========
 					onClick: () => Ou(i),
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+					onClick: () => ju(i),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					children: J("settings:librarySharing.downloadPreview")
 				}),
 				p ? null : /* @__PURE__ */ (0, $.jsx)(A, {
@@ -7183,6 +8140,7 @@ function Au({ active: e, receipt: t }) {
 	] });
 }
 // src/react/settings/remote-reporting-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Mu({ value: e, onChange: t, busy: n = !1 }) {
 	return /* @__PURE__ */ (0, $.jsx)(Tu, {
@@ -7190,6 +8148,10 @@ function Mu({ value: e, onChange: t, busy: n = !1 }) {
 function ju({ value: e, onChange: t, busy: n = !1 }) {
 	return /* @__PURE__ */ (0, $.jsx)(wu, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function Pu({ value: e, onChange: t, busy: n = !1 }) {
+	return /* @__PURE__ */ (0, $.jsx)(Du, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		label: J("settings:dataSharing.reportErrors"),
 		description: J("settings:dataSharing.reportErrorsHelp"),
 		selected: e.usage && e.errors,
@@ -7202,6 +8164,7 @@ function ju({ value: e, onChange: t, busy: n = !1 }) {
 		})
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Nu({ initial: e, receipt: t }) {
 	let [n, r] = (0, Z.useState)(e), i = Y(), a = Object.values(n.delivery ?? {}).flatMap((e) => e.last_sent_at ? [Date.parse(e.last_sent_at)] : []).filter(Number.isFinite), o = a.length ? Math.max(...a) : null;
@@ -7213,6 +8176,12 @@ function Mu({ initial: e, receipt: t }) {
 	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
 		/* @__PURE__ */ (0, $.jsx)(ju, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function Fu({ initial: e, receipt: t }) {
+	let [n, r] = (0, Z.useState)(e), i = Y(), a = Object.values(n.delivery ?? {}).flatMap((e) => e.last_sent_at ? [Date.parse(e.last_sent_at)] : []).filter(Number.isFinite), o = a.length ? Math.max(...a) : null;
+	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
+		/* @__PURE__ */ (0, $.jsx)(Pu, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			value: n,
 			busy: i.busy === "save",
 			onChange: (e) => {
@@ -7224,24 +8193,33 @@ function Mu({ initial: e, receipt: t }) {
 				});
 			}
 		}),
-		/* @__PURE__ */ (0, $.jsxs)(B, {
+		/* @__PURE__ */ (0, $.jsxs)(V, {
 			divided: !0,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			children: [/* @__PURE__ */ (0, $.jsxs)(Tt, {
+========
+			children: [/* @__PURE__ */ (0, $.jsxs)(j, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				summary: J("settings:diagnosticsReporting.fieldsAndRules"),
 				children: [
-					/* @__PURE__ */ (0, $.jsx)(P, { children: q(n.field_codes?.usage ?? "", n.fields.usage) }),
-					/* @__PURE__ */ (0, $.jsx)(P, { children: q(n.field_codes?.errors ?? "", n.fields.errors) }),
-					/* @__PURE__ */ (0, $.jsx)(P, { children: G(n, "notice") })
+					/* @__PURE__ */ (0, $.jsx)(F, { children: q(n.field_codes?.usage ?? "", n.fields.usage) }),
+					/* @__PURE__ */ (0, $.jsx)(F, { children: q(n.field_codes?.errors ?? "", n.fields.errors) }),
+					/* @__PURE__ */ (0, $.jsx)(F, { children: G(n, "notice") })
 				]
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			}), o === null ? null : /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:librarySharing.lastSentAt", { date: new Date(o).toLocaleDateString(Yr) }) })]
+========
+			}), o === null ? null : /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:librarySharing.lastSentAt", { date: new Date(o).toLocaleDateString(Kr) }) })]
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		}),
-		i.error ? /* @__PURE__ */ (0, $.jsx)(B, {
+		i.error ? /* @__PURE__ */ (0, $.jsx)(V, {
 			divided: !0,
-			children: /* @__PURE__ */ (0, $.jsx)(j, { children: i.error })
+			children: /* @__PURE__ */ (0, $.jsx)(M, { children: i.error })
 		}) : null
 	] });
 }
 // src/react/evilcharts/registry/charts/recharts-pie-chart.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 var Pu = 5, Fu = 2e3, Iu = 0, Lu = "80%", Ru = 0, zu = 0, Bu = 0, Vu = 360, Hu = [], Uu = (0, Z.createContext)(null);
 function Wu() {
@@ -7259,6 +8237,15 @@ function Uu() {
 }
 function Wu({ config: e, data: t, dataKey: n, nameKey: r, children: i, className: a, chartProps: o, defaultSelectedSector: s = null, onSelectionChange: c, isLoading: l = !1 }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var Iu = 5, Lu = 2e3, Ru = 0, zu = "80%", Bu = 0, Vu = 0, Hu = 0, Uu = 360, Wu = [], Gu = (0, Z.createContext)(null);
+function Ku() {
+	let e = (0, Z.use)(Gu);
+	if (!e) throw Error("Pie chart parts (<Pie />, <Tooltip />, …) must be used within <EvilPieChart />");
+	return e;
+}
+function qu({ config: e, data: t, dataKey: n, nameKey: r, children: i, className: a, chartProps: o, defaultSelectedSector: s = null, onSelectionChange: c, isLoading: l = !1 }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let [u, d] = (0, Z.useState)(s), f = (0, Z.useCallback)((e) => {
 		if (d(e), e === null) {
 			c?.(null);
@@ -7291,20 +8278,28 @@ function Wu({ config: e, data: t, dataKey: n, nameKey: r, children: i, className
 		u,
 		f
 	]);
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 	return /* @__PURE__ */ (0, $.jsx)(Uu, {
 ========
 	return /* @__PURE__ */ (0, $.jsx)(Hu, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+	return /* @__PURE__ */ (0, $.jsx)(Gu, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		value: p,
-		children: /* @__PURE__ */ (0, $.jsxs)(at, {
+		children: /* @__PURE__ */ (0, $.jsxs)(it, {
 			className: a,
 			config: e,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			children: [/* @__PURE__ */ (0, $.jsx)(Yt, { isLoading: l }), /* @__PURE__ */ (0, $.jsx)(Yc, {
 ========
 			children: [/* @__PURE__ */ (0, $.jsx)(Kt, { isLoading: l }), /* @__PURE__ */ (0, $.jsx)(Jc, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			children: [/* @__PURE__ */ (0, $.jsx)(Wt, { isLoading: l }), /* @__PURE__ */ (0, $.jsx)(qc, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				id: "evil-charts-pie-chart",
 				accessibilityLayer: !0,
 				...o,
@@ -7313,6 +8308,7 @@ function Wu({ config: e, data: t, dataKey: n, nameKey: r, children: i, className
 		})
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 var Ku = () => null, qu = (e, t) => {
 	let n = null;
@@ -7326,6 +8322,14 @@ var Gu = () => null, Ku = (e, t) => {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		let { dataKey: r, labelListProps: i } = e.props;
 		n = /* @__PURE__ */ (0, $.jsx)(Gt, {
+========
+var Ju = () => null, Yu = (e, t) => {
+	let n = null;
+	return Z.Children.forEach(e, (e) => {
+		if (!(0, Z.isValidElement)(e) || e.type !== Ju) return;
+		let { dataKey: r, labelListProps: i } = e.props;
+		n = /* @__PURE__ */ (0, $.jsx)(Bt, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			dataKey: r ?? t,
 			stroke: "none",
 			fontSize: 12,
@@ -7335,11 +8339,15 @@ var Gu = () => null, Ku = (e, t) => {
 			...i
 		});
 	}), n;
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 }, Ju = ({ id: e, config: t }) => /* @__PURE__ */ (0, $.jsx)($.Fragment, { children: Object.entries(t).map(([t, n]) => {
 	let r = Fr(n);
 ========
 }, qu = ({ id: e, config: t }) => /* @__PURE__ */ (0, $.jsx)($.Fragment, { children: Object.entries(t).map(([t, n]) => {
+========
+}, Xu = ({ id: e, config: t }) => /* @__PURE__ */ (0, $.jsx)($.Fragment, { children: Object.entries(t).map(([t, n]) => {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let r = Mr(n);
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	return /* @__PURE__ */ (0, $.jsx)("linearGradient", {
@@ -7362,11 +8370,15 @@ var Gu = () => null, Ku = (e, t) => {
 			}, i);
 		})
 	}, `${e}-colors-${t}`);
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 }) }), Yu = ({ id: e, glowingSectors: t }) => /* @__PURE__ */ (0, $.jsx)($.Fragment, { children: t.map((t) => /* @__PURE__ */ (0, $.jsxs)("filter", {
 ========
 }) }), Ju = ({ id: e, glowingSectors: t }) => /* @__PURE__ */ (0, $.jsx)($.Fragment, { children: t.map((t) => /* @__PURE__ */ (0, $.jsxs)("filter", {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+}) }), Zu = ({ id: e, glowingSectors: t }) => /* @__PURE__ */ (0, $.jsx)($.Fragment, { children: t.map((t) => /* @__PURE__ */ (0, $.jsxs)("filter", {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	id: `${e}-glow-${t}`,
 	x: "-100%",
 	y: "-100%",
@@ -7386,6 +8398,7 @@ var Gu = () => null, Ku = (e, t) => {
 		}),
 		/* @__PURE__ */ (0, $.jsxs)("feMerge", { children: [/* @__PURE__ */ (0, $.jsx)("feMergeNode", { in: "glow" }), /* @__PURE__ */ (0, $.jsx)("feMergeNode", { in: "SourceGraphic" })] })
 	]
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 }, `${e}-glow-${t}`)) }), Xu = Array.from({ length: Pu }, (e, t) => ({
 	name: `loading${t}`,
@@ -7399,6 +8412,13 @@ var Gu = () => null, Ku = (e, t) => {
 	value: 100 / Nu
 })), Xu = (e) => {
 	let { index: t = 0, ...n } = e, r = t / Nu * (Pu / 1e3);
+========
+}, `${e}-glow-${t}`)) }), Qu = Array.from({ length: Iu }, (e, t) => ({
+	name: `loading${t}`,
+	value: 100 / Iu
+})), $u = (e) => {
+	let { index: t = 0, ...n } = e, r = t / Iu * (Lu / 1e3);
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	return /* @__PURE__ */ (0, $.jsx)(oi.g, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		initial: { opacity: .15 },
@@ -7408,11 +8428,15 @@ var Gu = () => null, Ku = (e, t) => {
 			.15
 		] },
 		transition: {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			duration: Fu / 1e3,
 ========
 			duration: Pu / 1e3,
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			duration: Lu / 1e3,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			delay: r,
 			repeat: 1e400,
 			ease: "easeInOut"
@@ -7423,6 +8447,7 @@ var Gu = () => null, Ku = (e, t) => {
 		})
 	});
 };
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 Gu.Pie = function({ variant: e = "gradient", innerRadius: t = Iu, outerRadius: n = Lu, cornerRadius: r = Ru, paddingAngle: i = zu, startAngle: a = Bu, endAngle: o = Vu, isClickable: s = !1, glowingSectors: c = Hu, children: l, pieProps: u }) {
 	let { config: d, data: f, dataKey: p, nameKey: m, isLoading: h, selectedSector: g, selectSector: _ } = Wu(), v = (0, Z.useId)().replace(/:/g, "");
@@ -7434,6 +8459,12 @@ Wu.Pie = function({ variant: e = "gradient", innerRadius: t = Fu, outerRadius: n
 	if (h) return /* @__PURE__ */ (0, $.jsx)(Bc, {
 		data: Yu,
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+qu.Pie = function({ variant: e = "gradient", innerRadius: t = Ru, outerRadius: n = zu, cornerRadius: r = Bu, paddingAngle: i = Vu, startAngle: a = Hu, endAngle: o = Uu, isClickable: s = !1, glowingSectors: c = Wu, children: l, pieProps: u }) {
+	let { config: d, data: f, dataKey: p, nameKey: m, isLoading: h, selectedSector: g, selectSector: _ } = Ku(), v = (0, Z.useId)().replace(/:/g, "");
+	if (h) return /* @__PURE__ */ (0, $.jsx)(zc, {
+		data: Qu,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		dataKey: "value",
 		nameKey: "name",
 		innerRadius: t,
@@ -7444,10 +8475,16 @@ Wu.Pie = function({ variant: e = "gradient", innerRadius: t = Fu, outerRadius: n
 		endAngle: o,
 		strokeWidth: 0,
 		isAnimationActive: !1,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		shape: (e) => /* @__PURE__ */ (0, $.jsx)(Zu, { ...e })
 	});
 	let y = qu(l, p), b = f.map((e) => ({
+========
+		shape: (e) => /* @__PURE__ */ (0, $.jsx)($u, { ...e })
+	});
+	let y = Yu(l, p), b = f.map((e) => ({
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		...e,
 		fill: `url(#${v}-colors-${e[m]})`
 	}));
@@ -7492,6 +8529,7 @@ Wu.Pie = function({ variant: e = "gradient", innerRadius: t = Fu, outerRadius: n
 		},
 		...u,
 		children: y
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 	}), /* @__PURE__ */ (0, $.jsxs)("defs", { children: [/* @__PURE__ */ (0, $.jsx)(Ju, {
 		id: v,
@@ -7516,14 +8554,28 @@ Wu.Pie = function({ variant: e = "gradient", innerRadius: t = Fu, outerRadius: n
 	let { isLoading: r, nameKey: i } = Uu();
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	return r ? null : /* @__PURE__ */ (0, $.jsx)(lt, {
+========
+	}), /* @__PURE__ */ (0, $.jsxs)("defs", { children: [/* @__PURE__ */ (0, $.jsx)(Xu, {
+		id: v,
+		config: d,
+		variant: e
+	}), c.length > 0 && /* @__PURE__ */ (0, $.jsx)(Zu, {
+		id: v,
+		glowingSectors: c
+	})] })] });
+}, qu.Label = Ju, qu.Tooltip = function({ variant: e, roundness: t, defaultIndex: n }) {
+	let { isLoading: r, nameKey: i } = Ku();
+	return r ? null : /* @__PURE__ */ (0, $.jsx)(ct, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		defaultIndex: n,
-		content: /* @__PURE__ */ (0, $.jsx)(ut, {
+		content: /* @__PURE__ */ (0, $.jsx)(lt, {
 			nameKey: i,
 			hideLabel: !0,
 			roundness: t,
 			variant: e
 		})
 	});
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 }, Gu.Legend = function({ variant: e, align: t = "center", verticalAlign: n = "bottom", isClickable: r = !1 }) {
 	let { nameKey: i, selectedSector: a, selectSector: o } = Wu();
@@ -7532,9 +8584,14 @@ Wu.Pie = function({ variant: e = "gradient", innerRadius: t = Fu, outerRadius: n
 	let { nameKey: i, selectedSector: a, selectSector: o } = Uu();
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	return /* @__PURE__ */ (0, $.jsx)(ot, {
+========
+}, qu.Legend = function({ variant: e, align: t = "center", verticalAlign: n = "bottom", isClickable: r = !1 }) {
+	let { nameKey: i, selectedSector: a, selectSector: o } = Ku();
+	return /* @__PURE__ */ (0, $.jsx)(at, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		verticalAlign: n,
 		align: t,
-		content: /* @__PURE__ */ (0, $.jsx)(st, {
+		content: /* @__PURE__ */ (0, $.jsx)(ot, {
 			selected: a,
 			onSelectChange: o,
 			isClickable: r,
@@ -7542,6 +8599,7 @@ Wu.Pie = function({ variant: e = "gradient", innerRadius: t = Fu, outerRadius: n
 			variant: e
 		})
 	});
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 }, Gu.Background = function({ variant: e = "dots" }) {
 	return /* @__PURE__ */ (0, $.jsx)(it, { variant: e });
@@ -7555,6 +8613,13 @@ var Qu = {
 // src/react/settings/storage-charts.tsx
 var Zu = {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+}, qu.Background = function({ variant: e = "dots" }) {
+	return /* @__PURE__ */ (0, $.jsx)(rt, { variant: e });
+};
+// src/react/settings/storage-charts.tsx
+var ed = {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	database: "var(--color-chart-1)",
 	backups: "var(--color-chart-2)",
 	playback: "var(--color-chart-3)",
@@ -7564,11 +8629,15 @@ var Zu = {
 	follow_snapshots: "var(--color-chart-7)",
 	records: "var(--color-chart-8)",
 	project_archives: "var(--color-chart-9)"
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 }, $u = "var(--color-text-tertiary)", ed = {
 ========
 }, Qu = "var(--color-text-tertiary)", $u = {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+}, td = "var(--color-text-tertiary)", nd = {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	database: "bg-chart-1",
 	backups: "bg-chart-2",
 	playback: "bg-chart-3",
@@ -7578,6 +8647,7 @@ var Zu = {
 	follow_snapshots: "bg-chart-7",
 	records: "bg-chart-8",
 	project_archives: "bg-chart-9"
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 }, td = (e) => kr(e);
 function nd(e) {
@@ -7587,13 +8657,23 @@ function nd(e) {
 function td(e) {
 	let t = e.filter((e) => Zu[e.key] && e.bytes > 0).map((e) => ({
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+}, rd = (e) => Er(e);
+function id(e) {
+	let t = e.filter((e) => ed[e.key] && e.bytes > 0).map((e) => ({
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		key: e.key,
 		target: e.key,
 		label: e.label,
 		bytes: e.bytes,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		color: Qu[e.key]
 	})), n = e.filter((e) => !Qu[e.key]).reduce((e, t) => e + t.bytes, 0);
+========
+		color: ed[e.key]
+	})), n = e.filter((e) => !ed[e.key]).reduce((e, t) => e + t.bytes, 0);
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	return n > 0 ? [...t, {
 ========
 		color: Zu[e.key]
@@ -7605,6 +8685,7 @@ function td(e) {
 		label: J("settings:storageCharts.rest"),
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		bytes: n,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		color: $u
 	}] : t;
 }
@@ -7620,6 +8701,13 @@ function rd({ storage: e }) {
 }
 function nd({ storage: e, onPick: t }) {
 	let n = e.usage, r = td(n.categories), i = Object.fromEntries(r.map((e) => [e.key, {
+========
+		color: td
+	}] : t;
+}
+function ad({ storage: e }) {
+	let t = e.usage, n = id(t.categories), r = Object.fromEntries(n.map((e) => [e.key, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		label: e.label,
 		colors: Ui(e.color)
 	}])), a = r.map((e) => ({
@@ -7632,9 +8720,14 @@ function nd({ storage: e, onPick: t }) {
 		children: [/* @__PURE__ */ (0, $.jsxs)("div", {
 			className: "relative mx-auto size-48 flex-none",
 			role: "img",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			"aria-label": J("settings:storageCharts.categoryShare", { size: td(t.total_bytes) }),
 			children: [/* @__PURE__ */ (0, $.jsxs)(Gu, {
+========
+			"aria-label": J("settings:storageCharts.categoryShare", { size: rd(t.total_bytes) }),
+			children: [/* @__PURE__ */ (0, $.jsxs)(qu, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				data: i,
 ========
 			"aria-label": J("settings:storageCharts.categoryShare", { size: ed(n.total_bytes) }),
@@ -7645,33 +8738,45 @@ function nd({ storage: e, onPick: t }) {
 				nameKey: "slice",
 				config: i,
 				className: "aspect-square size-48 flex-none",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 				children: [/* @__PURE__ */ (0, $.jsx)(Gu.Pie, {
 ========
 				children: [/* @__PURE__ */ (0, $.jsx)(Wu.Pie, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+				children: [/* @__PURE__ */ (0, $.jsx)(qu.Pie, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					innerRadius: "68%",
 					outerRadius: "100%",
 					paddingAngle: 1,
 					cornerRadius: 3
-				}), /* @__PURE__ */ (0, $.jsx)(ct, {
+				}), /* @__PURE__ */ (0, $.jsx)(st, {
 					nameKey: "slice",
 					hideLabel: !0,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 					format: td
 ========
 					format: ed
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+					format: rd
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				})]
 			}), /* @__PURE__ */ (0, $.jsxs)("div", {
 				className: "pointer-events-none absolute inset-0 flex flex-col items-center justify-center",
 				children: [/* @__PURE__ */ (0, $.jsx)("b", {
 					className: "text-title-2-medium tabular-nums text-text-primary",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 					children: td(t.total_bytes)
 ========
 					children: ed(n.total_bytes)
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+					children: rd(t.total_bytes)
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				}), /* @__PURE__ */ (0, $.jsx)("small", {
 					className: "text-caption-1-regular tabular-nums text-text-secondary",
 					children: J("settings:storageCharts.fileCount", { count: n.total_files })
@@ -7688,11 +8793,16 @@ function nd({ storage: e, onPick: t }) {
 					children: [
 						/* @__PURE__ */ (0, $.jsx)("i", {
 							"aria-hidden": !0,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 							className: `${Wn} ${ed[e.key] || "bg-text-tertiary"}`
+========
+							className: `${Hn} ${nd[e.key] || "bg-text-tertiary"}`
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						}),
 						e.label,
 						/* @__PURE__ */ (0, $.jsx)("span", {
 							className: "tabular-nums text-text-primary",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 							children: td(e.bytes)
 						})
 					]
@@ -7732,6 +8842,17 @@ function id({ storage: e }) {
 }
 function rd({ storage: e }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+							children: rd(e.bytes)
+						})
+					]
+				}, e.key))
+			}), /* @__PURE__ */ (0, $.jsx)(od, { storage: e })]
+		})]
+	});
+}
+function od({ storage: e }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	if (e.total_bytes === null || e.free_bytes === null || !e.usage) return null;
 	let t = Math.min(e.usage.total_bytes, e.total_bytes), n = e.free_bytes, r = Math.max(0, e.total_bytes - n - t), i = {
 		peach: {
@@ -7740,11 +8861,15 @@ function rd({ storage: e }) {
 		},
 		others: {
 			label: J("settings:storageCharts.otherFiles"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			colors: Gi($u)
 ========
 			colors: Ui(Qu)
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			colors: Ui(td)
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		},
 		free: {
 			label: J("settings:storageCharts.free"),
@@ -7756,16 +8881,21 @@ function rd({ storage: e }) {
 		children: [/* @__PURE__ */ (0, $.jsx)("p", {
 			className: "text-caption-1-regular text-text-secondary",
 			children: J("settings:storageCharts.diskSummary", {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 				total: td(e.total_bytes),
 ========
 				total: ed(e.total_bytes),
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+				total: rd(e.total_bytes),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				systemDrive: e.system_drive ? J("settings:storageCharts.systemDrive") : "",
 				share: ((t) => {
 					let n = t / e.total_bytes * 100;
 					return n < .1 ? J("settings:storageCharts.underTenthPercent") : `${n.toFixed(+(n < 10))}%`;
 				})(t),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 				free: td(n)
 ========
@@ -7773,6 +8903,11 @@ function rd({ storage: e }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			})
 		}), /* @__PURE__ */ (0, $.jsxs)(jt, {
+========
+				free: rd(n)
+			})
+		}), /* @__PURE__ */ (0, $.jsxs)(Dt, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			data: [{
 				disk: J("settings:libraryIcons.hardDrive"),
 				peach: t,
@@ -7791,6 +8926,7 @@ function rd({ storage: e }) {
 			} },
 			className: "aspect-auto h-6 flex-none",
 			children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				/* @__PURE__ */ (0, $.jsx)(jt.YAxis, {
 					dataKey: "disk",
 					hide: !0
@@ -7806,11 +8942,25 @@ function rd({ storage: e }) {
 ========
 					format: ed
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+				/* @__PURE__ */ (0, $.jsx)(Dt.YAxis, {
+					dataKey: "disk",
+					hide: !0
+				}),
+				/* @__PURE__ */ (0, $.jsx)(Dt.XAxis, { hide: !0 }),
+				/* @__PURE__ */ (0, $.jsx)(Dt.Bar, { dataKey: "peach" }),
+				/* @__PURE__ */ (0, $.jsx)(Dt.Bar, { dataKey: "others" }),
+				/* @__PURE__ */ (0, $.jsx)(Dt.Bar, { dataKey: "free" }),
+				/* @__PURE__ */ (0, $.jsx)(st, {
+					hideLabel: !0,
+					format: rd
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				})
 			]
 		})]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 ========
 // src/react/components/configuration-fields.tsx
@@ -7865,6 +9015,10 @@ function ad({ prefix: e, suffix: t, unit: n, fieldClassName: r, ...i }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 // src/react/settings/storage-budget-settings.tsx
 var od = [
+========
+// src/react/settings/storage-budget-settings.tsx
+var sd = [
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	[
 		"minimum_free_gib",
 		J("settings:storageLimits.reservedSpace"),
@@ -7880,6 +9034,7 @@ var od = [
 		J("settings:storageLimits.cacheLimit"),
 		J("settings:storageLimits.cacheLimitHelp")
 	]
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 ], od = (e) => !e.trim() || /^\d+$/.test(e.trim()) && Number(e) <= 1048576 ? "" : J("settings:storageLimits.invalidLimit"), sd = (e) => Fi(e.reasons, e.reason_codes?.map((e) => e?.code ?? null), e.reason_codes?.map((e) => e?.params ?? null));
 function cd({ initial: e, after: t, receipt: n }) {
@@ -7889,6 +9044,11 @@ function cd({ initial: e, after: t, receipt: n }) {
 function ld({ initial: e, after: t, receipt: n }) {
 	let [r, i] = (0, Z.useState)(e.policy), a = Y(G(e, "error")), [o, s] = (0, Z.useState)(""), [c, l] = (0, Z.useState)({}), u = rl();
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+], cd = (e) => !e.trim() || /^\d+$/.test(e.trim()) && Number(e) <= 1048576 ? "" : J("settings:storageLimits.invalidLimit"), ld = (e) => Mi(e.reasons, e.reason_codes?.map((e) => e?.code ?? null), e.reason_codes?.map((e) => e?.params ?? null));
+function ud({ initial: e, after: t, receipt: n }) {
+	let [r, i] = (0, Z.useState)(e.policy), a = Y(G(e, "error")), [o, s] = (0, Z.useState)(""), [c, l] = (0, Z.useState)({}), u = ol();
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	(0, Z.useEffect)(() => {
 		if (!r?.enabled || e.policy?.external_cache_path) return;
 		let t = new AbortController();
@@ -7907,9 +9067,9 @@ function ld({ initial: e, after: t, receipt: n }) {
 		...n,
 		[e]: t
 	}), f = e.last_check;
-	if (!r) return /* @__PURE__ */ (0, $.jsx)(R, {
+	if (!r) return /* @__PURE__ */ (0, $.jsx)(z, {
 		title: J("settings:storageLimits.title"),
-		children: /* @__PURE__ */ (0, $.jsx)(B, { children: /* @__PURE__ */ (0, $.jsx)(j, { children: a.error || J("settings:storageLimits.loadFailed") }) })
+		children: /* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsx)(M, { children: a.error || J("settings:storageLimits.loadFailed") }) })
 	});
 	let p = (e) => {
 		let t = c[e] ?? (r[e] ? String(r[e]) : "");
@@ -7919,7 +9079,11 @@ function ld({ initial: e, after: t, receipt: n }) {
 			validationBehavior: "aria",
 			isInvalid: !!u.errors[e],
 			hint: u.errors[e],
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			onBlur: () => u.update(e, sd(t)),
+========
+			onBlur: () => u.update(e, cd(t)),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			onChange: (t) => {
 				l((n) => ({
 					...n,
@@ -7928,14 +9092,20 @@ function ld({ initial: e, after: t, receipt: n }) {
 			}
 		};
 	};
-	return /* @__PURE__ */ (0, $.jsxs)(R, {
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
 		id: "storageBudgetSettings",
 		title: J("settings:storageLimits.title"),
 		onSubmit: (e) => {
 			e.preventDefault();
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			let o = r.enabled ? od.map(([e]) => e) : [];
 			r.enabled && r.external_cache_path && o.push("external_cache_max_gib");
 			let c = Object.fromEntries(o.map((e) => [e, sd(p(e).value)]));
+========
+			let o = r.enabled ? sd.map(([e]) => e) : [];
+			r.enabled && r.external_cache_path && o.push("external_cache_max_gib");
+			let c = Object.fromEntries(o.map((e) => [e, cd(p(e).value)]));
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			if (!u.check(e.currentTarget, c)) return;
 			let d = {
 				...r,
@@ -7946,15 +9116,16 @@ function ld({ initial: e, after: t, receipt: n }) {
 			});
 		},
 		children: [
-			/* @__PURE__ */ (0, $.jsxs)(L, { children: [/* @__PURE__ */ (0, $.jsx)(z, {
+			/* @__PURE__ */ (0, $.jsxs)(R, { children: [/* @__PURE__ */ (0, $.jsx)(B, {
 				label: J("settings:storageLimits.enable"),
 				description: J("settings:storageLimits.enableHelp"),
-				children: /* @__PURE__ */ (0, $.jsx)(V, {
+				children: /* @__PURE__ */ (0, $.jsx)(Bn, {
 					"aria-label": J("settings:storageLimits.enable"),
 					isSelected: r.enabled,
 					isDisabled: !!a.busy,
 					onChange: (e) => d("enabled", e)
 				})
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			}), r.enabled ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [od.map(([e, t, n]) => /* @__PURE__ */ (0, $.jsx)(z, {
 				label: t,
 				description: n,
@@ -7963,30 +9134,36 @@ function ld({ initial: e, after: t, receipt: n }) {
 ========
 				children: /* @__PURE__ */ (0, $.jsx)(ad, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			}), r.enabled ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [sd.map(([e, t, n]) => /* @__PURE__ */ (0, $.jsx)(B, {
+				label: t,
+				description: n,
+				children: /* @__PURE__ */ (0, $.jsx)(Zc, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					"aria-label": J("settings:storageLimits.limitGib", { label: t }),
 					unit: "GiB",
-					inputMode: "numeric",
-					pattern: "[0-9]*",
 					size: "small",
-					className: "w-32 shrink-0",
+					minValue: 0,
+					maxValue: 1048576,
+					className: "w-44 shrink-0",
 					placeholder: J(e === "minimum_free_gib" ? "settings:shared.auto" : "settings:shared.noLimit"),
 					...p(e),
 					isDisabled: !!a.busy
 				})
-			}, e)), /* @__PURE__ */ (0, $.jsx)(z, {
+			}, e)), /* @__PURE__ */ (0, $.jsx)(B, {
 				label: J("settings:storageLimits.autoClean"),
 				description: J("settings:storageLimits.autoCleanHelp"),
-				children: /* @__PURE__ */ (0, $.jsx)(V, {
+				children: /* @__PURE__ */ (0, $.jsx)(Bn, {
 					"aria-label": J("settings:storageLimits.autoClean"),
 					isSelected: r.auto_clean,
 					isDisabled: !!a.busy,
 					onChange: (e) => d("auto_clean", e)
 				})
 			})] }) : null] }),
-			r.enabled ? /* @__PURE__ */ (0, $.jsxs)(B, {
+			r.enabled ? /* @__PURE__ */ (0, $.jsxs)(V, {
 				divided: !0,
 				children: [
-					/* @__PURE__ */ (0, $.jsx)(F, {
+					/* @__PURE__ */ (0, $.jsx)(I, {
 						label: J("settings:storageLimits.externalCache"),
 						hint: o || J("settings:storageLimits.externalCacheHelp"),
 						value: r.external_cache_path,
@@ -7996,31 +9173,41 @@ function ld({ initial: e, after: t, receipt: n }) {
 						onChange: (e) => d("external_cache_path", e),
 						isDisabled: !!a.busy
 					}),
-					r.external_cache_path ? /* @__PURE__ */ (0, $.jsx)(L, { children: /* @__PURE__ */ (0, $.jsx)(z, {
+					r.external_cache_path ? /* @__PURE__ */ (0, $.jsx)(R, { children: /* @__PURE__ */ (0, $.jsx)(B, {
 						label: J("settings:storageLimits.externalCacheLimit"),
 						description: J("settings:storageLimits.externalCacheLimitHelp"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 						children: /* @__PURE__ */ (0, $.jsx)(_t, {
 ========
 						children: /* @__PURE__ */ (0, $.jsx)(ad, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+						children: /* @__PURE__ */ (0, $.jsx)(Zc, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							"aria-label": J("settings:storageLimits.externalCacheLimitGib"),
 							unit: "GiB",
 							size: "small",
-							className: "w-32 shrink-0",
+							className: "w-44 shrink-0",
 							placeholder: J("settings:shared.noLimit"),
-							inputMode: "numeric",
-							pattern: "[0-9]*",
+							minValue: 0,
+							maxValue: 1048576,
 							...p("external_cache_max_gib"),
 							isDisabled: !!a.busy
 						})
 					}) }) : null,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:storageLimits.limitsHelp") }),
 					f?.paused ? /* @__PURE__ */ (0, $.jsx)(j, { children: J("settings:storageLimits.pausedWithReasons", { reasons: cd(f).join(J("shell:format.semicolonSeparator")) }) }) : null,
 					a.error ? /* @__PURE__ */ (0, $.jsx)(j, { children: a.error }) : null
+========
+					/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:storageLimits.limitsHelp") }),
+					f?.paused ? /* @__PURE__ */ (0, $.jsx)(M, { children: J("settings:storageLimits.pausedWithReasons", { reasons: ld(f).join(J("shell:format.semicolonSeparator")) }) }) : null,
+					a.error ? /* @__PURE__ */ (0, $.jsx)(M, { children: a.error }) : null
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				]
-			}) : a.error ? /* @__PURE__ */ (0, $.jsx)(B, { children: /* @__PURE__ */ (0, $.jsx)(j, { children: a.error }) }) : null,
-			/* @__PURE__ */ (0, $.jsx)(N, { children: /* @__PURE__ */ (0, $.jsx)(A, {
+			}) : a.error ? /* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsx)(M, { children: a.error }) }) : null,
+			/* @__PURE__ */ (0, $.jsx)(P, { children: /* @__PURE__ */ (0, $.jsx)(A, {
 				type: "submit",
 				...W(a.busy === "save"),
 				children: J("settings:shared.saveSettings")
@@ -8029,6 +9216,7 @@ function ld({ initial: e, after: t, receipt: n }) {
 	});
 }
 // src/react/settings/storage-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 var ld = "/api/configuration/storage", ud = 1500, dd = 36e5, fd = 864e5, pd = (e) => e instanceof Ye && ir(e.body)?.target || K(e);
 function md(e) {
@@ -8036,6 +9224,10 @@ function md(e) {
 var ud = "/api/configuration/storage", dd = 1500, fd = 36e5, pd = 864e5, md = (e) => e instanceof Ye && tr(e.body)?.target || K(e);
 function hd(e) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var dd = "/api/configuration/storage", fd = 1500, pd = 36e5, md = 864e5, hd = (e) => e instanceof Je && nr(e.body)?.target || K(e);
+function gd(e) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	if (e.free_bytes === null || e.total_bytes === null) return J("settings:shared.notFound");
 	let t = J("settings:storageSpace.diskFreeOfTotal", {
 		free: kr(e.free_bytes),
@@ -8043,19 +9235,31 @@ function hd(e) {
 	});
 	return e.system_drive ? J("settings:storageSpace.systemDriveSuffix", { summary: t }) : t;
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var gd = (e) => e.cleanable && e.reclaimable > 0, _d = (e) => ({
+========
+var _d = (e) => e.cleanable && e.reclaimable > 0, vd = (e) => ({
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	...e,
 	label: q(`storage.category.${e.key}.label`, e.label),
 	description: q(`storage.category.${e.key}.description`, e.description),
 	note: q(`storage.category.${e.key}.note`, e.note)
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 }), vd = (e) => [G(e, "message"), ...(e.notes ?? []).map((t, n) => q(e.note_codes?.[n]?.code ?? "", t, e.note_codes?.[n]?.params))], yd = (e) => ({
 	text: G(e, "text"),
 	command: G(e, "command")
 });
 function bd({ job: e }) {
+========
+}), yd = (e) => [G(e, "message"), ...(e.notes ?? []).map((t, n) => q(e.note_codes?.[n]?.code ?? "", t, e.note_codes?.[n]?.params))], bd = (e) => ({
+	text: G(e, "text"),
+	command: G(e, "command")
+});
+function xd({ job: e }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let t = e.files || 0, n = e.expected_files || 0, r = {
-		files: /* @__PURE__ */ (0, $.jsx)(Je, { value: t }),
-		size: /* @__PURE__ */ (0, $.jsx)(Je, {
+		files: /* @__PURE__ */ (0, $.jsx)(qe, { value: t }),
+		size: /* @__PURE__ */ (0, $.jsx)(qe, {
 			value: e.bytes || 0,
 			format: kr
 		})
@@ -8067,28 +9271,44 @@ function bd({ job: e }) {
 			label: J("settings:storageSpace.measureProgress"),
 			value: Math.min(t, n * .99),
 			max: n
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		}), /* @__PURE__ */ (0, $.jsx)(P, { children: Ki("settings:storageSpace.measuringOfLast", {
+========
+		}), /* @__PURE__ */ (0, $.jsx)(F, { children: Wi("settings:storageSpace.measuringOfLast", {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			count: t,
 			expected: n
-		}, r) })] }) : /* @__PURE__ */ (0, $.jsx)(Ke, {
+		}, r) })] }) : /* @__PURE__ */ (0, $.jsx)(Ge, {
 			kind: "radar",
 			label: J("settings:storageSpace.measuringLabel")
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		}), n ? null : /* @__PURE__ */ (0, $.jsx)(P, { children: Ki("settings:storageSpace.measuring", { count: t }, r) })]
 	});
 }
 var xd = /* @__PURE__ */ new Set([
+========
+		}), n ? null : /* @__PURE__ */ (0, $.jsx)(F, { children: Wi("settings:storageSpace.measuring", { count: t }, r) })]
+	});
+}
+var Sd = /* @__PURE__ */ new Set([
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	"follow_snapshots",
 	"source_snapshots",
 	"project_archives"
 ]);
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function Sd({ category: e, selected: t, disabled: n, onToggle: r }) {
 	let i = gd(e), a = e.key === "follow_snapshots", o = a || e.key === "project_archives", s = e.cleanable ? e.reclaimable > 0 ? J("settings:storageSpace.afterCleanup", { effect: e.note }) : J("settings:storageSpace.nothingToClean") : o ? e.note : J("settings:storageSpace.cannotClean", { reason: e.note });
+========
+function Cd({ category: e, selected: t, disabled: n, onToggle: r }) {
+	let i = _d(e), a = e.key === "follow_snapshots", o = a || e.key === "project_archives", s = e.cleanable ? e.reclaimable > 0 ? J("settings:storageSpace.afterCleanup", { effect: e.note }) : J("settings:storageSpace.nothingToClean") : o ? e.note : J("settings:storageSpace.cannotClean", { reason: e.note });
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	return /* @__PURE__ */ (0, $.jsxs)("div", {
 		"data-category": e.key,
 		tabIndex: -1,
 		className: "flex min-h-13 w-full scroll-mt-20 items-start gap-3 border-b border-separator-border py-2.5 pr-3 outline-none last:border-b-0",
 		children: [
-			e.cleanable ? /* @__PURE__ */ (0, $.jsx)(dt, {
+			e.cleanable ? /* @__PURE__ */ (0, $.jsx)(ut, {
 				"aria-label": J("settings:storageSpace.cleanCategory", { category: e.label }),
 				isSelected: t,
 				isDisabled: !i || n,
@@ -8105,11 +9325,15 @@ function Sd({ category: e, selected: t, disabled: n, onToggle: r }) {
 						className: "flex items-center gap-2 text-body-regular text-text-primary",
 						children: [/* @__PURE__ */ (0, $.jsx)("i", {
 							"aria-hidden": !0,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 							className: `size-2.5 shrink-0 rounded-xs ${ed[e.key] || "bg-text-tertiary"}`
 ========
 							className: `size-2.5 shrink-0 rounded-xs ${$u[e.key] || "bg-text-tertiary"}`
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+							className: `size-2.5 shrink-0 rounded-xs ${nd[e.key] || "bg-text-tertiary"}`
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						}), /* @__PURE__ */ (0, $.jsx)("span", {
 							"data-copy-key": `storage.category.${e.key}.label`,
 							children: e.label
@@ -8125,8 +9349,13 @@ function Sd({ category: e, selected: t, disabled: n, onToggle: r }) {
 						className: "text-caption-1-regular text-text-tertiary",
 						children: s
 					}),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					a ? /* @__PURE__ */ (0, $.jsx)(Jt, {
 						href: `${mn}#repair-item-follow-evidence`,
+========
+					a ? /* @__PURE__ */ (0, $.jsx)(Ut, {
+						href: `${dn}#repair-item-follow-evidence`,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						size: "xs",
 						trailingIcon: Kr,
 						className: "mt-1 self-start whitespace-normal",
@@ -8139,7 +9368,7 @@ function Sd({ category: e, selected: t, disabled: n, onToggle: r }) {
 			}),
 			/* @__PURE__ */ (0, $.jsxs)("div", {
 				className: "flex shrink-0 flex-col items-end gap-0.5 text-right",
-				children: [/* @__PURE__ */ (0, $.jsx)(Je, {
+				children: [/* @__PURE__ */ (0, $.jsx)(qe, {
 					value: e.bytes,
 					format: kr,
 					className: "text-body-regular text-text-primary"
@@ -8155,10 +9384,17 @@ function Sd({ category: e, selected: t, disabled: n, onToggle: r }) {
 		]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function Cd({ initial: e, receipt: t, active: n = !0 }) {
 	let [r, i] = (0, Z.useState)(e), [a, o] = (0, Z.useState)(""), [s, c] = (0, Z.useState)(/* @__PURE__ */ new Set()), l = Y(), u = r.job.state !== "idle", d = (0, Z.useRef)(u), f = (0, Z.useRef)(!1), p = (0, Z.useRef)(null);
 	(0, Z.useEffect)(() => {
 		n && !f.current && (f.current = !0, e.usage || e.job.state !== "idle" || document.body.classList.contains("peach-guiding") || l.run("measure", (e) => U(`${ud}/measure`, {}, "POST", e), i));
+========
+function wd({ initial: e, receipt: t, active: n = !0 }) {
+	let [r, i] = (0, Z.useState)(e), [a, o] = (0, Z.useState)(""), [s, c] = (0, Z.useState)(/* @__PURE__ */ new Set()), l = Y(), u = r.job.state !== "idle", d = (0, Z.useRef)(u), f = (0, Z.useRef)(!1);
+	(0, Z.useEffect)(() => {
+		n && !f.current && (f.current = !0, e.usage || e.job.state !== "idle" || document.body.classList.contains("peach-guiding") || l.run("measure", (e) => U(`${dd}/measure`, {}, "POST", e), i));
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	}, [
 		n,
 		e,
@@ -8168,19 +9404,32 @@ function Cd({ initial: e, receipt: t, active: n = !0 }) {
 		let e = new AbortController();
 		return mi({
 			signal: e.signal,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			everyMs: dd,
 			limitMs: fd,
 			read: (e) => H(ud, e),
+========
+			everyMs: fd,
+			limitMs: pd,
+			read: (e) => H(dd, e),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			apply: i,
 			done: (e) => e.job.state === "idle"
 		}), () => e.abort();
 	}, [u]), (0, Z.useEffect)(() => {
 		u ? d.current = !0 : d.current && (d.current = !1, c(/* @__PURE__ */ new Set()), r.job.error || t(G(r.job, "message") || J("settings:storageSpace.measured")));
 	}, [u]);
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	let m = () => void l.run("measure", (e) => U(`${ud}/measure`, {}, "POST", e), i), h = r.usage && {
 		...r.usage,
 		categories: r.usage.categories.map(_d)
 	}, g = h?.categories.filter(gd) ?? [], _ = g.filter((e) => s.has(e.key)), v = (e, t) => {
+========
+	let p = () => void l.run("measure", (e) => U(`${dd}/measure`, {}, "POST", e), i), m = r.usage && {
+		...r.usage,
+		categories: r.usage.categories.map(vd)
+	}, h = m?.categories.filter(_d) ?? [], g = h.filter((e) => s.has(e.key)), _ = (e, t) => {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		if (!e.length) return;
 		let n = e.reduce((e, t) => e + t.reclaimable, 0);
 		fr({
@@ -8196,7 +9445,11 @@ function Cd({ initial: e, receipt: t, active: n = !0 }) {
 			confirmLabel: J("settings:storageSpace.cleanSize", { size: kr(n) }),
 			holdToConfirm: !0,
 			danger: e.some((e) => e.key === "backups"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			onConfirm: async () => i(await U(`${ud}/clean`, { categories: e.map((e) => e.key) }))
+========
+			onConfirm: async () => i(await U(`${dd}/clean`, { categories: e.map((e) => e.key) }))
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		});
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 	}, v = () => void l.run("relocate", async (e) => {
@@ -8217,6 +9470,7 @@ function Cd({ initial: e, receipt: t, active: n = !0 }) {
 			confirmLabel: J("settings:storageSpace.moveDataDirectory"),
 			onConfirm: async () => {
 				try {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 					o(Ii(await U(`${ld}/relocate`, { target: t })));
 ========
@@ -8229,6 +9483,15 @@ function Cd({ initial: e, receipt: t, active: n = !0 }) {
 		});
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 	}, () => void 0), y = r.relocation.last, b = y && (y.state === "error" || (y.notes?.length ?? 0) > 0 || Date.now() - y.finished_at * 1e3 < fd), x = m?.categories.find((e) => e.key === r.job.category)?.label, S = a || (r.job.state === "cleaning" ? J("settings:storageSpace.cleaningCategory", { category: x || "" }) : r.job.state === "measuring" ? J("settings:storageSpace.measuringStatus") : g.length ? J("settings:storageSpace.selectedSummary", {
+========
+					o(Ni(await U(`${dd}/relocate`, { target: t })));
+				} catch (e) {
+					throw Error(hd(e));
+				}
+			}
+		});
+	}, () => void 0), y = r.relocation.last, b = y && (y.state === "error" || (y.notes?.length ?? 0) > 0 || Date.now() - y.finished_at * 1e3 < md), x = m?.categories.find((e) => e.key === r.job.category)?.label, S = a || (r.job.state === "cleaning" ? J("settings:storageSpace.cleaningCategory", { category: x || "" }) : r.job.state === "measuring" ? J("settings:storageSpace.measuringStatus") : g.length ? J("settings:storageSpace.selectedSummary", {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		count: g.length,
 		size: kr(g.reduce((e, t) => e + t.reclaimable, 0))
 	}) : m ? J("settings:storageSpace.measuredAt", { time: (/* @__PURE__ */ new Date(m.measured_at * 1e3)).toLocaleString(Yr) }) : ""), C = u || !!a, w = (e) => (t) => c((n) => {
@@ -8249,28 +9512,42 @@ function Cd({ initial: e, receipt: t, active: n = !0 }) {
 		let r = new Set(n);
 		return t ? r.add(e) : r.delete(e), r;
 	});
-	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsxs)(R, {
+	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsxs)(z, {
 		id: "storageSettings",
 		guide: "storage",
 		title: J("settings:diskUsage.title"),
 		children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			/* @__PURE__ */ (0, $.jsxs)(It, { children: [/* @__PURE__ */ (0, $.jsx)(M, {
+========
+			/* @__PURE__ */ (0, $.jsxs)(Mt, { children: [/* @__PURE__ */ (0, $.jsx)(N, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				term: J("settings:shared.dataDirectory"),
 				children: /* @__PURE__ */ (0, $.jsx)(sn, {
 					path: r.data_root,
 					className: "text-body-regular text-text-primary",
 					onRevealed: t
 				})
-			}), /* @__PURE__ */ (0, $.jsx)(M, {
+			}), /* @__PURE__ */ (0, $.jsx)(N, {
 				term: J("settings:diskUsage.disk"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				children: hd(r)
+========
+				children: gd(r)
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			})] }),
-			/* @__PURE__ */ (0, $.jsxs)(B, {
+			/* @__PURE__ */ (0, $.jsxs)(V, {
 				divided: !0,
 				children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					r.job.state === "measuring" ? /* @__PURE__ */ (0, $.jsx)(bd, { job: r.job }) : null,
 					h?.capacity_error ? /* @__PURE__ */ (0, $.jsxs)(j, { children: [J("settings:storageSpace.capacityIncomplete"), h.capacity_error] }) : null,
 					h?.allocated_bytes == null ? null : /* @__PURE__ */ (0, $.jsxs)(P, { children: [
+========
+					r.job.state === "measuring" ? /* @__PURE__ */ (0, $.jsx)(xd, { job: r.job }) : null,
+					m?.capacity_error ? /* @__PURE__ */ (0, $.jsxs)(M, { children: [J("settings:storageSpace.capacityIncomplete"), m.capacity_error] }) : null,
+					m?.allocated_bytes == null ? null : /* @__PURE__ */ (0, $.jsxs)(F, { children: [
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						J("settings:storageSpace.allocatedOnDisk"),
 						" ",
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
@@ -8288,8 +9565,12 @@ function Cd({ initial: e, receipt: t, active: n = !0 }) {
 						}),
 						children: [/* @__PURE__ */ (0, $.jsx)("div", {
 							className: "border-b border-separator-border p-4",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 							children: /* @__PURE__ */ (0, $.jsx)(rd, { storage: m ? {
+========
+							children: /* @__PURE__ */ (0, $.jsx)(ad, { storage: m ? {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 								...r,
 								usage: m
 							} : r })
@@ -8305,22 +9586,33 @@ function Cd({ initial: e, receipt: t, active: n = !0 }) {
 						}), /* @__PURE__ */ (0, $.jsx)("div", {
 							ref: p,
 							className: "flex flex-col pl-4",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 							children: h.categories.filter((e) => e.files > 0 || !xd.has(e.key)).map((e) => /* @__PURE__ */ (0, $.jsx)(Sd, {
+========
+							children: m.categories.filter((e) => e.files > 0 || !Sd.has(e.key)).map((e) => /* @__PURE__ */ (0, $.jsx)(Cd, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 								category: e,
 								selected: s.has(e.key),
 								disabled: w,
 								onToggle: E(e.key)
 							}, e.key))
 						})]
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					}) : r.job.state === "measuring" ? null : /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:diskUsage.emptyHelp") }),
 					r.relocation.available ? null : /* @__PURE__ */ (0, $.jsx)(P, { children: G(r.relocation, "message") }),
 					!r.relocation.available && r.relocation.steps?.length ? /* @__PURE__ */ (0, $.jsxs)(Tt, {
+========
+					}) : r.job.state === "measuring" ? null : /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:diskUsage.emptyHelp") }),
+					r.relocation.available ? null : /* @__PURE__ */ (0, $.jsx)(F, { children: G(r.relocation, "message") }),
+					!r.relocation.available && r.relocation.steps?.length ? /* @__PURE__ */ (0, $.jsxs)(j, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						summary: /* @__PURE__ */ (0, $.jsx)("span", {
 							"data-copy-key": "settings.storageSpace.moveOnHost",
 							children: J("settings:storageSpace.moveOnHost")
 						}),
-						children: [/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:storageSpace.containerPanel") }), /* @__PURE__ */ (0, $.jsx)(ht, {
+						children: [/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:storageSpace.containerPanel") }), /* @__PURE__ */ (0, $.jsx)(mt, {
 							label: J("settings:storageSpace.moveOnHost"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 							steps: r.relocation.steps.map(yd)
 						})]
 					}) : null,
@@ -8331,6 +9623,18 @@ function Cd({ initial: e, receipt: t, active: n = !0 }) {
 			}),
 			/* @__PURE__ */ (0, $.jsxs)(N, {
 				status: C ? /* @__PURE__ */ (0, $.jsx)("p", {
+========
+							steps: r.relocation.steps.map(bd)
+						})]
+					}) : null,
+					r.job.error ? /* @__PURE__ */ (0, $.jsx)(M, { children: G(r.job, "message") }) : null,
+					l.error ? /* @__PURE__ */ (0, $.jsx)(M, { children: l.error }) : null,
+					b && y ? y.state === "error" ? /* @__PURE__ */ (0, $.jsx)(M, { children: yd(y).join(J("shell:format.semicolonSeparator")) }) : /* @__PURE__ */ (0, $.jsx)(F, { children: yd(y).join(J("shell:format.semicolonSeparator")) }) : null
+				]
+			}),
+			/* @__PURE__ */ (0, $.jsxs)(P, {
+				status: S ? /* @__PURE__ */ (0, $.jsx)("p", {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					role: a ? "status" : void 0,
 					children: C
 				}) : null,
@@ -8363,14 +9667,22 @@ function Cd({ initial: e, receipt: t, active: n = !0 }) {
 				]
 			})
 		]
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	}), r.budget ? /* @__PURE__ */ (0, $.jsx)(ld, {
+========
+	}), r.budget ? /* @__PURE__ */ (0, $.jsx)(ud, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		initial: r.budget,
 		after: i,
 		receipt: t
 	}) : null] });
 }
 // src/react/settings/upgrade-repairs.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var wd = {
+========
+var Td = {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	pending: J("settings:upgradeRepairs.pending"),
 	running: J("settings:upgradeRepairs.repairing"),
 	failed: J("settings:repairCenter.needsRetry"),
@@ -8378,6 +9690,7 @@ var wd = {
 	review: J("settings:upgradeRepairs.needsReview"),
 	complete: J("settings:shared.completed"),
 	unavailable: J("settings:upgradeRepairs.unavailable")
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 }, wd = (e) => Ki("settings:upgradeRepairs.itemCount", { count: e }, { value: /* @__PURE__ */ (0, $.jsx)(Je, { value: e }) });
 function Td({ lastCapacityCheckPassed: e = !1 } = {}) {
@@ -8385,17 +9698,22 @@ function Td({ lastCapacityCheckPassed: e = !1 } = {}) {
 ========
 }, Td = (e) => Wi("settings:upgradeRepairs.itemCount", { count: e }, { value: /* @__PURE__ */ (0, $.jsx)(Je, { value: e }) });
 function Ed({ lastCapacityCheckPassed: e = !1 } = {}) {
+========
+}, Ed = (e) => Wi("settings:upgradeRepairs.itemCount", { count: e }, { value: /* @__PURE__ */ (0, $.jsx)(qe, { value: e }) });
+function Dd({ lastCapacityCheckPassed: e = !1 } = {}) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let { snapshot: t } = Ji(), [n, r] = (0, Z.useState)(null), i = Y();
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	(0, Z.useEffect)(() => r(null), [t]);
 	let a = n ?? t?.repairs, o = a?.state || "pending", s = a?.message_code === "labels.upgradeRepairs.mediaPaused" && e, c = a?.items.reduce((e, t) => e + (t.pending || 0), 0) || 0, l = a?.items.reduce((e, t) => e + (t.failed || 0), 0) || 0, u = a?.items.reduce((e, t) => e + (t.deferred || 0), 0) || 0, d = a?.items.reduce((e, t) => e + (t.review_count || 0), 0) || 0;
-	return /* @__PURE__ */ (0, $.jsxs)(R, {
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
 		id: "upgradeRepairs",
 		title: J("settings:upgradeRepairs.title"),
 		aside: /* @__PURE__ */ (0, $.jsx)(Hn, {
 			tone: o === "failed" ? "error" : o === "running" ? "progress" : o === "review" ? "warning" : o === "complete" ? "success" : "neutral",
 			children: /* @__PURE__ */ (0, $.jsx)("span", {
 				"data-copy-key": `upgradeRepairs.${o}.status`,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				children: wd[o] || J("settings:shared.notFound")
 			}, o)
 		}),
@@ -8404,17 +9722,36 @@ function Ed({ lastCapacityCheckPassed: e = !1 } = {}) {
 				/* @__PURE__ */ (0, $.jsx)(M, {
 					term: J("settings:upgradeRepairs.toDo"),
 					children: /* @__PURE__ */ (0, $.jsx)("span", { children: Td(c) })
+========
+				children: Td[o] || J("settings:shared.notFound")
+			}, o)
+		}),
+		children: [
+			/* @__PURE__ */ (0, $.jsxs)(Mt, { children: [
+				/* @__PURE__ */ (0, $.jsx)(N, {
+					term: J("settings:upgradeRepairs.toDo"),
+					children: /* @__PURE__ */ (0, $.jsx)("span", { children: Ed(c) })
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				}),
-				/* @__PURE__ */ (0, $.jsx)(M, {
+				/* @__PURE__ */ (0, $.jsx)(N, {
 					term: J("settings:shared.failed"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					children: /* @__PURE__ */ (0, $.jsx)("span", { children: Td(l) })
+========
+					children: /* @__PURE__ */ (0, $.jsx)("span", { children: Ed(l) })
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				}),
-				u ? /* @__PURE__ */ (0, $.jsx)(M, {
+				u ? /* @__PURE__ */ (0, $.jsx)(N, {
 					term: J("settings:upgradeRepairs.deferred"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					children: /* @__PURE__ */ (0, $.jsx)("span", { children: Td(u) })
+========
+					children: /* @__PURE__ */ (0, $.jsx)("span", { children: Ed(u) })
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				}) : null,
-				/* @__PURE__ */ (0, $.jsx)(M, {
+				/* @__PURE__ */ (0, $.jsx)(N, {
 					term: J("settings:upgradeRepairs.toReview"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					children: /* @__PURE__ */ (0, $.jsx)("span", { children: Td(d) })
 				})
 			] }),
@@ -8428,6 +9765,21 @@ function Ed({ lastCapacityCheckPassed: e = !1 } = {}) {
 				}) : null,
 				children: [/* @__PURE__ */ (0, $.jsx)(Jt, {
 					href: mn,
+========
+					children: /* @__PURE__ */ (0, $.jsx)("span", { children: Ed(d) })
+				})
+			] }),
+			s && !i.error ? /* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:upgradeRepairs.capacityReady") }) }) : a?.message || i.error ? /* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsx)(M, { children: i.error || G(a, "message") }) }) : null,
+			o === "running" ? /* @__PURE__ */ (0, $.jsxs)(V, { children: [/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:upgradeRepairs.runningHelp") }), /* @__PURE__ */ (0, $.jsx)(Un, {})] }) : null,
+			o === "deferred" ? /* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:upgradeRepairs.deferredHelp") }) }) : null,
+			/* @__PURE__ */ (0, $.jsxs)(P, {
+				status: d ? /* @__PURE__ */ (0, $.jsx)(Ot, {
+					href: "/api/configuration/upgrade-repairs/review",
+					children: J("settings:upgradeRepairs.downloadReviewLog")
+				}) : null,
+				children: [/* @__PURE__ */ (0, $.jsx)(Ut, {
+					href: dn,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					size: "small",
 					trailingIcon: Kr,
 					children: J("settings:upgradeRepairs.repairCenterLink")
@@ -8445,12 +9797,20 @@ function Ed({ lastCapacityCheckPassed: e = !1 } = {}) {
 	});
 }
 // src/react/settings/maintenance-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var Dd = [
+========
+var Od = [
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	["6", J("settings:automaticUpdates.every6Hours")],
 	["24", J("settings:automaticUpdates.daily")],
 	["168", J("settings:automaticUpdates.weekly")]
 ];
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function Od({ entry: e, children: t }) {
+========
+function kd({ entry: e, children: t }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	return /* @__PURE__ */ (0, $.jsxs)("section", {
 		id: e.id,
 		"aria-labelledby": `${e.id}-title`,
@@ -8465,7 +9825,11 @@ function Od({ entry: e, children: t }) {
 		})]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function kd({ data: e, receipt: t, reopenTutorial: n, active: r }) {
+========
+function Ad({ data: e, receipt: t, reopenTutorial: n, active: r }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let i = {
 		id: "maintenance-updates",
 		label: J("settings:maintenanceGroups.updates")
@@ -8493,6 +9857,7 @@ function kd({ data: e, receipt: t, reopenTutorial: n, active: r }) {
 		label: J("settings:configurationPage.contents"),
 		entries: c,
 		children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			/* @__PURE__ */ (0, $.jsxs)(Od, {
 				entry: i,
 				children: [
@@ -8519,10 +9884,31 @@ function kd({ data: e, receipt: t, reopenTutorial: n, active: r }) {
 ========
 					e.startup_supported ?? e.startup?.available ? /* @__PURE__ */ (0, $.jsx)(Pl, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			/* @__PURE__ */ (0, $.jsxs)(kd, {
+				entry: i,
+				children: [
+					e.updates ? /* @__PURE__ */ (0, $.jsx)(mu, {
+						initial: e.updates,
+						initialJob: e.update_job
+					}) : null,
+					e.automatic_updates?.available ? /* @__PURE__ */ (0, $.jsx)(Md, {
+						initial: e.automatic_updates,
+						receipt: t
+					}) : null,
+					/* @__PURE__ */ (0, $.jsx)(Dd, { lastCapacityCheckPassed: e.storage?.budget?.last_check?.paused === !1 })
+				]
+			}),
+			/* @__PURE__ */ (0, $.jsxs)(kd, {
+				entry: a,
+				children: [
+					e.startup_supported ?? e.startup?.available ? /* @__PURE__ */ (0, $.jsx)(Ll, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						active: r,
 						initial: e.startup,
 						receipt: t
 					}) : null,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 					e.storage ? /* @__PURE__ */ (0, $.jsx)(Ql, { receipt: t }) : null,
 					e.storage ? /* @__PURE__ */ (0, $.jsx)(Sd, {
@@ -8530,20 +9916,33 @@ function kd({ data: e, receipt: t, reopenTutorial: n, active: r }) {
 					e.storage ? /* @__PURE__ */ (0, $.jsx)(Zl, { receipt: t }) : null,
 					e.storage ? /* @__PURE__ */ (0, $.jsx)(Cd, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+					e.storage ? /* @__PURE__ */ (0, $.jsx)(eu, { receipt: t }) : null,
+					e.storage ? /* @__PURE__ */ (0, $.jsx)(wd, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						initial: e.storage,
 						receipt: t,
 						active: r
 					}) : null,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					/* @__PURE__ */ (0, $.jsx)(Md, {
 						facts: e.facts,
 						receipt: t
 					}),
 					/* @__PURE__ */ (0, $.jsx)(Ad, {
+========
+					/* @__PURE__ */ (0, $.jsx)(Nd, {
+						facts: e.facts,
+						receipt: t
+					}),
+					/* @__PURE__ */ (0, $.jsx)(jd, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						receipt: t,
 						reopenTutorial: n
 					})
 				]
 			}),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			e.storage ? /* @__PURE__ */ (0, $.jsxs)(Od, {
 				entry: o,
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
@@ -8553,44 +9952,71 @@ function kd({ data: e, receipt: t, reopenTutorial: n, active: r }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			}) : null,
 			/* @__PURE__ */ (0, $.jsxs)(Od, {
+========
+			e.storage ? /* @__PURE__ */ (0, $.jsxs)(kd, {
+				entry: o,
+				children: [/* @__PURE__ */ (0, $.jsx)(Gl, { receipt: t }), /* @__PURE__ */ (0, $.jsx)(bu, { receipt: t })]
+			}) : null,
+			/* @__PURE__ */ (0, $.jsxs)(kd, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				entry: s,
-				children: [e.remote_reporting ? /* @__PURE__ */ (0, $.jsx)(R, {
+				children: [e.remote_reporting ? /* @__PURE__ */ (0, $.jsx)(z, {
 					guide: "diagnostics-reporting",
 					title: J("settings:dataSharing.diagnosticsTitle"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 					children: /* @__PURE__ */ (0, $.jsx)(Nu, {
 ========
 					children: /* @__PURE__ */ (0, $.jsx)(Mu, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+					children: /* @__PURE__ */ (0, $.jsx)(Fu, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						initial: e.remote_reporting,
 						receipt: t
 					})
-				}) : null, /* @__PURE__ */ (0, $.jsx)(R, {
+				}) : null, /* @__PURE__ */ (0, $.jsx)(z, {
 					id: "librarySharing",
 					guide: "reporting",
 					title: J("settings:dataSharing.communityTitle"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 					children: /* @__PURE__ */ (0, $.jsx)(ju, {
 ========
 					children: /* @__PURE__ */ (0, $.jsx)(Au, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+					children: /* @__PURE__ */ (0, $.jsx)(Nu, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						active: r,
 						receipt: t
 					})
 				})]
 			}),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			e.uninstall ? /* @__PURE__ */ (0, $.jsx)(Nd, {
+========
+			e.uninstall ? /* @__PURE__ */ (0, $.jsx)(Pd, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				uninstall: e.uninstall,
 				receipt: t
 			}) : null
 		]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function Ad({ reopenTutorial: e }) {
 	return /* @__PURE__ */ (0, $.jsx)("section", {
 		"aria-label": J("settings:tour.guidedTour"),
 		className: "w-full",
 		children: /* @__PURE__ */ (0, $.jsx)(In, { children: /* @__PURE__ */ (0, $.jsx)(L, { children: /* @__PURE__ */ (0, $.jsx)(z, {
+========
+function jd({ reopenTutorial: e }) {
+	return /* @__PURE__ */ (0, $.jsx)("section", {
+		"aria-label": J("settings:tour.guidedTour"),
+		className: "w-full",
+		children: /* @__PURE__ */ (0, $.jsx)(Nn, { children: /* @__PURE__ */ (0, $.jsx)(R, { children: /* @__PURE__ */ (0, $.jsx)(B, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			label: J("settings:tour.guidedTour"),
 			description: J("settings:tour.reopenDescription"),
 			children: /* @__PURE__ */ (0, $.jsx)(A, {
@@ -8601,31 +10027,35 @@ function Ad({ reopenTutorial: e }) {
 		}) }) })
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function jd({ initial: e, receipt: t }) {
+========
+function Md({ initial: e, receipt: t }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let [n, r] = (0, Z.useState)(e.mode), [i, a] = (0, Z.useState)(e.interval_hours), o = Y(e.error ? G(e, "error") : e.error), s = (r) => {
 		r.preventDefault(), e.available && o.run("save", (e) => U("/api/configuration/automatic-updates", {
 			mode: n,
 			interval_hours: i
 		}, "POST", e), () => t(J("settings:shared.settingsSaved")));
 	}, c = J(e.available ? "settings:autoUpdate.autoCheckHelp" : "settings:automaticUpdates.needsTray");
-	return /* @__PURE__ */ (0, $.jsxs)(R, {
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
 		id: "automaticUpdates",
 		guide: "automatic-updates",
 		title: J("settings:autoUpdate.title"),
 		onSubmit: s,
 		children: [
-			/* @__PURE__ */ (0, $.jsxs)(L, { children: [
-				/* @__PURE__ */ (0, $.jsx)(z, {
+			/* @__PURE__ */ (0, $.jsxs)(R, { children: [
+				/* @__PURE__ */ (0, $.jsx)(B, {
 					label: J("settings:autoUpdate.autoCheck"),
 					description: c,
-					children: /* @__PURE__ */ (0, $.jsx)(V, {
+					children: /* @__PURE__ */ (0, $.jsx)(Bn, {
 						"aria-label": J("settings:autoUpdate.autoCheck"),
 						isSelected: n !== "off",
 						isDisabled: !e.available,
 						onChange: (e) => r(e ? "check" : "off")
 					})
 				}),
-				/* @__PURE__ */ (0, $.jsx)(z, {
+				/* @__PURE__ */ (0, $.jsx)(B, {
 					label: J("settings:autoUpdate.frequency"),
 					children: /* @__PURE__ */ (0, $.jsx)(An, {
 						"aria-label": J("settings:autoUpdate.frequency"),
@@ -8634,20 +10064,24 @@ function jd({ initial: e, receipt: t }) {
 						onSelectionChange: (e) => {
 							e !== null && a(Number(e));
 						},
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 						children: Ed.map(([e, t]) => /* @__PURE__ */ (0, $.jsx)(Mn, {
 ========
 						children: Dd.map(([e, t]) => /* @__PURE__ */ (0, $.jsx)(kn, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+						children: Od.map(([e, t]) => /* @__PURE__ */ (0, $.jsx)(kn, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							id: e,
 							children: t
 						}, e))
 					})
 				}),
-				e.download_available ? /* @__PURE__ */ (0, $.jsx)(z, {
+				e.download_available ? /* @__PURE__ */ (0, $.jsx)(B, {
 					label: J("settings:autoUpdate.autoDownload"),
 					description: J("settings:autoUpdate.autoDownloadHelp"),
-					children: /* @__PURE__ */ (0, $.jsx)(V, {
+					children: /* @__PURE__ */ (0, $.jsx)(Bn, {
 						"aria-label": J("settings:autoUpdate.autoDownload"),
 						isSelected: n === "download",
 						isDisabled: !e.available || !e.download_available || n === "off",
@@ -8655,11 +10089,11 @@ function jd({ initial: e, receipt: t }) {
 					})
 				}) : null
 			] }),
-			o.error ? /* @__PURE__ */ (0, $.jsx)(B, {
+			o.error ? /* @__PURE__ */ (0, $.jsx)(V, {
 				divided: !0,
-				children: /* @__PURE__ */ (0, $.jsx)(j, { children: o.error })
+				children: /* @__PURE__ */ (0, $.jsx)(M, { children: o.error })
 			}) : null,
-			/* @__PURE__ */ (0, $.jsx)(N, { children: /* @__PURE__ */ (0, $.jsx)(A, {
+			/* @__PURE__ */ (0, $.jsx)(P, { children: /* @__PURE__ */ (0, $.jsx)(A, {
 				type: "submit",
 				disabled: !e.available,
 				...W(o.busy === "save"),
@@ -8668,14 +10102,22 @@ function jd({ initial: e, receipt: t }) {
 		]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function Md({ facts: e, receipt: t }) {
+========
+function Nd({ facts: e, receipt: t }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let [n, r] = (0, Z.useState)(null), i = n ?? e, a = Y(), o = (e) => void a.run(e, (t) => U("/api/configuration/media-tools", { tool: e }, "POST", t), (e) => {
 		r(e.facts.map(ai)), t(Ii(e) || e.message);
 	});
-	return /* @__PURE__ */ (0, $.jsxs)(R, {
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
 		guide: "facts",
 		title: J("settings:runtimeInfo.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		children: [/* @__PURE__ */ (0, $.jsx)(It, { children: i.map(({ term: e, value: t, install_tool: n, download_url: r, download_label: i }) => /* @__PURE__ */ (0, $.jsx)(M, {
+========
+		children: [/* @__PURE__ */ (0, $.jsx)(Mt, { children: i.map(({ term: e, value: t, install_tool: n, download_url: r, download_label: i }) => /* @__PURE__ */ (0, $.jsx)(N, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			term: e,
 			children: n ? /* @__PURE__ */ (0, $.jsxs)("span", {
 				className: "flex min-w-0 items-center gap-3",
@@ -8689,18 +10131,26 @@ function Md({ facts: e, receipt: t }) {
 					...W(a.busy === n),
 					children: J("settings:shared.install")
 				})]
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			}) : /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [t, r ? /* @__PURE__ */ (0, $.jsx)(Mt, {
+========
+			}) : /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [t, r ? /* @__PURE__ */ (0, $.jsx)(Ot, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				href: r,
 				children: i
 			}) : null] })
-		}, e)) }), a.error ? /* @__PURE__ */ (0, $.jsx)(j, { children: a.error }) : null]
+		}, e)) }), a.error ? /* @__PURE__ */ (0, $.jsx)(M, { children: a.error }) : null]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Md({ uninstall: e, receipt: t }) {
 	let [n, r] = (0, Z.useState)(!1), i = e.full_available && n, [a, o] = (0, Z.useState)(""), s = () => void fr({
 ========
 function Nd({ uninstall: e, receipt: t }) {
+========
+function Pd({ uninstall: e, receipt: t }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let [n, r] = (0, Z.useState)(!1), i = e.full_available && n, [a, o] = (0, Z.useState)(""), s = () => void lr({
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		title: J("settings:uninstall.title"),
@@ -8716,32 +10166,36 @@ function Nd({ uninstall: e, receipt: t }) {
 			o(Ii(e) || e.message);
 		}
 	}), c = a || G(e, "message");
-	if (!e.available) return /* @__PURE__ */ (0, $.jsx)(R, {
+	if (!e.available) return /* @__PURE__ */ (0, $.jsx)(z, {
 		id: "uninstallPeach",
 		guide: "uninstall",
 		title: J("settings:uninstall.title"),
-		children: /* @__PURE__ */ (0, $.jsx)(B, { children: /* @__PURE__ */ (0, $.jsx)(P, { children: c }) })
+		children: /* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsx)(F, { children: c }) })
 	});
 	let l = [.../* @__PURE__ */ new Set([e.data_root, ...e.directories])];
-	return /* @__PURE__ */ (0, $.jsxs)(R, {
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
 		id: "uninstallPeach",
 		guide: "uninstall",
 		title: J("settings:uninstall.title"),
 		children: [
-			/* @__PURE__ */ (0, $.jsx)(B, { children: /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:uninstall.help") }) }),
-			e.full_available ? /* @__PURE__ */ (0, $.jsx)(L, { children: /* @__PURE__ */ (0, $.jsx)(z, {
+			/* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:uninstall.help") }) }),
+			e.full_available ? /* @__PURE__ */ (0, $.jsx)(R, { children: /* @__PURE__ */ (0, $.jsx)(B, {
 				label: J("settings:uninstall.full"),
 				description: J("settings:uninstall.fullHelp"),
-				children: /* @__PURE__ */ (0, $.jsx)(V, {
+				children: /* @__PURE__ */ (0, $.jsx)(Bn, {
 					"aria-label": J("settings:uninstall.full"),
 					isSelected: i,
 					isDisabled: !!a,
 					onChange: r
 				})
 			}) }) : null,
-			/* @__PURE__ */ (0, $.jsx)(B, {
+			/* @__PURE__ */ (0, $.jsx)(V, {
 				divided: !0,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				children: /* @__PURE__ */ (0, $.jsx)(Tt, {
+========
+				children: /* @__PURE__ */ (0, $.jsx)(j, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					summary: J("settings:shared.dataDirectory"),
 					children: l.map((e) => /* @__PURE__ */ (0, $.jsx)(sn, {
 						path: e,
@@ -8750,7 +10204,7 @@ function Nd({ uninstall: e, receipt: t }) {
 					}, e))
 				})
 			}),
-			/* @__PURE__ */ (0, $.jsx)(N, {
+			/* @__PURE__ */ (0, $.jsx)(P, {
 				status: c ? /* @__PURE__ */ (0, $.jsx)("p", {
 					role: a ? "status" : void 0,
 					children: c
@@ -8766,7 +10220,11 @@ function Nd({ uninstall: e, receipt: t }) {
 	});
 }
 // src/react/restart-redirect.ts
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var Pd = 8e3, Fd = [
+========
+var Fd = 8e3, Id = [
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	{
 		name: J("settings:cloudDriveGuide.tierHdd"),
 		cache: "10–20 GiB",
@@ -8785,11 +10243,16 @@ var Pd = 8e3, Fd = [
 		read: "256 / 128 KB",
 		task: J("settings:cloudDriveGuide.tasksTwoPlus")
 	}
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 ], Id = [
+========
+], Ld = [
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	["cache", J("settings:cloudDriveGuide.cacheLimit")],
 	["read", J("settings:cloudDriveGuide.readLength")],
 	["task", J("settings:cloudDriveGuide.concurrentVideos")]
 ];
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function Ld() {
 	return /* @__PURE__ */ (0, $.jsx)("div", {
 		className: "@container flex flex-col gap-3",
@@ -8797,22 +10260,39 @@ function Ld() {
 			summary: J("settings:cloudDriveGuide.title"),
 			children: [
 				/* @__PURE__ */ (0, $.jsxs)(P, { children: [J("settings:cloudDriveGuide.mountFirst"), /* @__PURE__ */ (0, $.jsx)(Mt, {
+========
+function Rd() {
+	return /* @__PURE__ */ (0, $.jsx)("div", {
+		className: "@container flex flex-col gap-3",
+		children: /* @__PURE__ */ (0, $.jsxs)(j, {
+			summary: J("settings:cloudDriveGuide.title"),
+			children: [
+				/* @__PURE__ */ (0, $.jsxs)(F, { children: [J("settings:cloudDriveGuide.mountFirst"), /* @__PURE__ */ (0, $.jsx)(Ot, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					href: "https://www.clouddrive2.com/help.html",
 					children: J("settings:cloudDriveGuide.mountHelp")
 				})] }),
-				/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:cloudDriveGuide.cacheHelp") }),
-				/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:cloudDriveGuide.writeAccess") }),
+				/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:cloudDriveGuide.cacheHelp") }),
+				/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:cloudDriveGuide.writeAccess") }),
 				/* @__PURE__ */ (0, $.jsx)("ul", {
 					"aria-label": J("settings:cloudDriveGuide.tiersLabel"),
 					className: "flex flex-col gap-2",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					children: Fd.map((e) => /* @__PURE__ */ (0, $.jsxs)("li", {
+========
+					children: Id.map((e) => /* @__PURE__ */ (0, $.jsxs)("li", {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						className: "flex flex-col gap-2 rounded-2lg border border-separator-border bg-background-primary-default p-3",
 						children: [/* @__PURE__ */ (0, $.jsx)("p", {
 							className: "text-body-medium text-text-primary",
 							children: e.name
 						}), /* @__PURE__ */ (0, $.jsx)("dl", {
 							className: "inline-grid grid-cols-1 gap-2 @md:grid-cols-3",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 							children: Id.map(([t, n]) => /* @__PURE__ */ (0, $.jsxs)("div", {
+========
+							children: Ld.map(([t, n]) => /* @__PURE__ */ (0, $.jsxs)("div", {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 								className: "flex flex-col",
 								children: [/* @__PURE__ */ (0, $.jsx)("dt", {
 									className: "text-caption-1-regular text-text-secondary",
@@ -8833,8 +10313,13 @@ function Ld() {
 						/* @__PURE__ */ (0, $.jsx)("li", { children: J("settings:cloudDriveGuide.cacheTypesTip") })
 					]
 				}),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				/* @__PURE__ */ (0, $.jsx)(P, { children: /* @__PURE__ */ (0, $.jsx)(Mt, {
 					href: Si("guide/CLOUDDRIVE.md"),
+========
+				/* @__PURE__ */ (0, $.jsx)(F, { children: /* @__PURE__ */ (0, $.jsx)(Ot, {
+					href: yi("guide/CLOUDDRIVE.md"),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					children: J("settings:cloudDriveGuide.fullGuide")
 				}) })
 			]
@@ -8842,7 +10327,11 @@ function Ld() {
 	});
 }
 // src/react/settings/cloud-proxy-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var Rd = "/api/configuration/cloud-proxies", zd = (e) => e.mode === "http" || e.mode === "socks5", Bd = (e) => !e.trim() || e.trim().length > 253 || /[/@?#\s]/.test(e.trim()) ? q("errors.clouddriveProxy.hostOnly", "") : "", Vd = (e) => !/^\d+$/.test(e.trim()) || Number(e) < 1 || Number(e) > 65535 ? q("errors.clouddriveProxy.portRange", "") : "", Hd = [
+========
+var zd = "/api/configuration/cloud-proxies", Bd = (e) => e.mode === "http" || e.mode === "socks5", Vd = (e) => !e.trim() || e.trim().length > 253 || /[/@?#\s]/.test(e.trim()) ? q("errors.clouddriveProxy.hostOnly", "") : "", Hd = (e) => !/^\d+$/.test(e.trim()) || Number(e) < 1 || Number(e) > 65535 ? q("errors.clouddriveProxy.portRange", "") : "", Ud = [
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	[
 		"direct",
 		J("settings:cloudProxy.direct"),
@@ -8864,6 +10353,7 @@ var Rd = "/api/configuration/cloud-proxies", zd = (e) => e.mode === "http" || e.
 		"network"
 	]
 ];
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Hd({ receipt: e }) {
 	let [t, n] = (0, Z.useState)(null), [r, i] = (0, Z.useState)(!0), a = (0, Z.useRef)(/* @__PURE__ */ new Set()), o = (0, Z.useRef)(/* @__PURE__ */ new Set()), [s, c] = (0, Z.useState)(!1), l = (0, Z.useRef)(() => void 0), u = Y(), { checked: d, checkFailed: f } = ga(), p = (e) => {
@@ -8873,6 +10363,11 @@ function Ud({ receipt: e }) {
 	let [t, n] = (0, Z.useState)(null), [r, i] = (0, Z.useState)(!0), a = (0, Z.useRef)(/* @__PURE__ */ new Set()), o = (0, Z.useRef)(/* @__PURE__ */ new Set()), [s, c] = (0, Z.useState)(!1), l = (0, Z.useRef)(() => void 0), u = Y(), { checked: d, checkFailed: f } = ma(), p = (e) => {
 		o.current.size || u.run("refresh", (e) => H(Rd, e), (t) => {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function Wd({ receipt: e }) {
+	let [t, n] = (0, Z.useState)(null), [r, i] = (0, Z.useState)(!0), a = (0, Z.useRef)(/* @__PURE__ */ new Set()), o = (0, Z.useRef)(/* @__PURE__ */ new Set()), [s, c] = (0, Z.useState)(!1), l = (0, Z.useRef)(() => void 0), u = Y(), { checked: d, checkFailed: f } = ma(), p = (e) => {
+		o.current.size || u.run("refresh", (e) => H(zd, e), (t) => {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			a.current.clear(), n(t), i(!1), e && d(J("settings:cloudProxy.refreshed"));
 		}, (t) => {
 			let n = t instanceof Error ? t.message : J("settings:cloudProxy.loadFailed");
@@ -8895,40 +10390,62 @@ function Ud({ receipt: e }) {
 		});
 	}, [t]), r ? /* @__PURE__ */ (0, $.jsx)(Cn, {
 		label: J("settings:cloudProxy.loading"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		html: cr
 	}) : /* @__PURE__ */ (0, $.jsxs)(R, {
+========
+		html: ar
+	}) : /* @__PURE__ */ (0, $.jsxs)(z, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		guide: "cloud-proxy",
 		title: J("settings:cloudProxy.title"),
-		children: [/* @__PURE__ */ (0, $.jsxs)(B, { children: [/* @__PURE__ */ (0, $.jsx)(P, { children: Qe }), /* @__PURE__ */ (0, $.jsxs)("div", {
+		children: [/* @__PURE__ */ (0, $.jsxs)(V, { children: [/* @__PURE__ */ (0, $.jsx)(F, { children: Ze }), /* @__PURE__ */ (0, $.jsxs)("div", {
 			className: "flex min-w-0 flex-col gap-4",
 			children: [
-				u.error ? /* @__PURE__ */ (0, $.jsx)(I, {
+				u.error ? /* @__PURE__ */ (0, $.jsx)(L, {
 					tone: "error",
 					title: J("settings:cloudProxy.readFailedTitle"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					action: /* @__PURE__ */ (0, $.jsx)(Jt, {
+========
+					action: /* @__PURE__ */ (0, $.jsx)(Ut, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						href: "/settings/downloads",
 						size: "small",
 						children: J("settings:cloudProxy.downloadSettingsLink")
 					}),
 					children: u.error
 				}) : null,
-				t?.configured === !1 ? /* @__PURE__ */ (0, $.jsx)(I, {
+				t?.configured === !1 ? /* @__PURE__ */ (0, $.jsx)(L, {
 					tone: "neutral",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					action: /* @__PURE__ */ (0, $.jsx)(Jt, {
+========
+					action: /* @__PURE__ */ (0, $.jsx)(Ut, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						href: "/settings/downloads",
 						size: "small",
 						children: J("settings:cloudProxy.downloadSettingsLink")
 					}),
 					children: J("settings:cloudProxy.notConfigured")
-				}) : t?.accounts.length === 0 && !t.unlinked?.length ? /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:cloudProxy.noLibraries") }) : null,
+				}) : t?.accounts.length === 0 && !t.unlinked?.length ? /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:cloudProxy.noLibraries") }) : null,
 				t?.unlinked?.map((e) => /* @__PURE__ */ (0, $.jsxs)("div", {
 					className: "flex min-w-0 flex-col gap-1",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					children: [/* @__PURE__ */ (0, $.jsx)(Rt, { children: /* @__PURE__ */ (0, $.jsxs)("span", {
 						className: "inline-flex items-center gap-2",
 						children: [/* @__PURE__ */ (0, $.jsx)(Vn, { mark: ka(e.location) }), e.name]
 					}) }), /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:cloudProxy.unmatched") })]
 				}, e.root)),
 				t?.accounts.map((t) => /* @__PURE__ */ (0, $.jsx)(Wd, {
+========
+					children: [/* @__PURE__ */ (0, $.jsx)(Nt, { children: /* @__PURE__ */ (0, $.jsxs)("span", {
+						className: "inline-flex items-center gap-2",
+						children: [/* @__PURE__ */ (0, $.jsx)(Rn, { mark: Da(e.location) }), e.name]
+					}) }), /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:cloudProxy.unmatched") })]
+				}, e.root)),
+				t?.accounts.map((t) => /* @__PURE__ */ (0, $.jsx)(Gd, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					initial: t,
 					receipt: e,
 					onDirty: () => a.current.add(t.id),
@@ -8943,7 +10460,7 @@ function Ud({ receipt: e }) {
 					}
 				}, t.id + t.revision))
 			]
-		})] }), /* @__PURE__ */ (0, $.jsx)(N, { children: /* @__PURE__ */ (0, $.jsx)(A, {
+		})] }), /* @__PURE__ */ (0, $.jsx)(P, { children: /* @__PURE__ */ (0, $.jsx)(A, {
 			variant: "secondary",
 			disabled: s,
 			onClick: () => p(!0),
@@ -8952,6 +10469,7 @@ function Ud({ receipt: e }) {
 		}) })]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Ud({ initial: e, receipt: t, onDirty: n, onSaved: r, onSaving: i }) {
 	let [a, o] = (0, Z.useState)(e), [s, c] = (0, Z.useState)([]), [l, u] = (0, Z.useState)({}), d = il(), f = ni(a.libraries?.map((e) => e.name) ?? []) || a.name, p = Y(), m = (e, t) => {
@@ -8959,6 +10477,10 @@ function Ud({ initial: e, receipt: t, onDirty: n, onSaved: r, onSaving: i }) {
 function Wd({ initial: e, receipt: t, onDirty: n, onSaved: r, onSaving: i }) {
 	let [a, o] = (0, Z.useState)(e), [s, c] = (0, Z.useState)([]), [l, u] = (0, Z.useState)({}), d = rl(), f = $r(a.libraries?.map((e) => e.name) ?? []) || a.name, p = Y(), m = (e, t) => {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function Gd({ initial: e, receipt: t, onDirty: n, onSaved: r, onSaving: i }) {
+	let [a, o] = (0, Z.useState)(e), [s, c] = (0, Z.useState)([]), [l, u] = (0, Z.useState)({}), d = ol(), f = $r(a.libraries?.map((e) => e.name) ?? []) || a.name, p = Y(), m = (e, t) => {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		o((n) => ({
 			...n,
 			[e]: t
@@ -8971,12 +10493,21 @@ function Wd({ initial: e, receipt: t, onDirty: n, onSaved: r, onSaving: i }) {
 			let n = {}, l = {};
 			for (let e of s) {
 				let t = a[e];
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				zd(t) && (n[`${e}-host`] = Bd(t.host), n[`${e}-port`] = Vd(h(e))), l[e] = {
 					...t,
 					port: zd(t) ? Number(h(e)) : t.port
 				};
 			}
 			d.check(e.currentTarget, n) && (i(!0), p.run("save", (e) => U(Rd, {
+========
+				Bd(t) && (n[`${e}-host`] = Vd(t.host), n[`${e}-port`] = Hd(h(e))), l[e] = {
+					...t,
+					port: Bd(t) ? Number(h(e)) : t.port
+				};
+			}
+			d.check(e.currentTarget, n) && (i(!0), p.run("save", (e) => U(zd, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				id: a.id,
 				revision: a.revision,
 				...l
@@ -8986,16 +10517,24 @@ function Wd({ initial: e, receipt: t, onDirty: n, onSaved: r, onSaving: i }) {
 		},
 		className: "flex min-w-0 flex-col gap-4 border-t border-separator-border pt-4",
 		children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			/* @__PURE__ */ (0, $.jsx)(Rt, { children: /* @__PURE__ */ (0, $.jsxs)("span", {
+========
+			/* @__PURE__ */ (0, $.jsx)(Nt, { children: /* @__PURE__ */ (0, $.jsxs)("span", {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				className: "inline-flex items-center gap-2",
 				children: [/* @__PURE__ */ (0, $.jsx)(Vn, { mark: ka(a.libraries?.[0]?.location || (a.cloud === "115open" ? "115" : a.cloud.toLowerCase())) }), f]
 			}) }),
-			/* @__PURE__ */ (0, $.jsxs)(P, { children: [
+			/* @__PURE__ */ (0, $.jsxs)(F, { children: [
 				a.name,
 				" · ",
 				a.path
 			] }),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			["data", "api"].map((e) => /* @__PURE__ */ (0, $.jsx)(Gd, {
+========
+			["data", "api"].map((e) => /* @__PURE__ */ (0, $.jsx)(Kd, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				kind: e,
 				label: J(e === "data" ? "settings:cloudProxy.dataProxy" : "settings:cloudProxy.apiProxy"),
 				value: a[e],
@@ -9010,8 +10549,8 @@ function Wd({ initial: e, receipt: t, onDirty: n, onSaved: r, onSaving: i }) {
 					})), m(e, a[e]);
 				}
 			}, e)),
-			a.writable ? null : /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:cloudProxy.needsWritePermission") }),
-			p.error ? /* @__PURE__ */ (0, $.jsx)(I, {
+			a.writable ? null : /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:cloudProxy.needsWritePermission") }),
+			p.error ? /* @__PURE__ */ (0, $.jsx)(L, {
 				tone: "error",
 				title: J("settings:shared.notSaved"),
 				children: p.error
@@ -9028,6 +10567,7 @@ function Wd({ initial: e, receipt: t, onDirty: n, onSaved: r, onSaving: i }) {
 		]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function Gd({ kind: e, label: t, value: n, port: r, disabled: i, validation: a, onChange: o, onPortChange: s }) {
 	let c = zd(n), l = `${e}-host`, u = `${e}-port`;
 	return /* @__PURE__ */ (0, $.jsxs)("div", {
@@ -9035,6 +10575,15 @@ function Gd({ kind: e, label: t, value: n, port: r, disabled: i, validation: a, 
 		children: [
 			/* @__PURE__ */ (0, $.jsx)(Rt, { children: t }),
 			/* @__PURE__ */ (0, $.jsxs)(kn, {
+========
+function Kd({ kind: e, label: t, value: n, port: r, disabled: i, validation: a, onChange: o, onPortChange: s }) {
+	let c = Bd(n), l = `${e}-host`, u = `${e}-port`;
+	return /* @__PURE__ */ (0, $.jsxs)("div", {
+		className: "flex min-w-0 flex-col gap-3",
+		children: [
+			/* @__PURE__ */ (0, $.jsx)(Nt, { children: t }),
+			/* @__PURE__ */ (0, $.jsxs)(En, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				"aria-label": t,
 				selectedKey: n.mode,
 				isDisabled: i,
@@ -9048,11 +10597,15 @@ function Gd({ kind: e, label: t, value: n, port: r, disabled: i, validation: a, 
 					id: "unknown",
 					glyph: "info",
 					children: J("settings:cloudProxy.unknownType")
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 				}) : null, Vd.map(([e, t, n]) => /* @__PURE__ */ (0, $.jsx)(jn, {
 ========
 				}) : null, Hd.map(([e, t, n]) => /* @__PURE__ */ (0, $.jsx)(On, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+				}) : null, Ud.map(([e, t, n]) => /* @__PURE__ */ (0, $.jsx)(On, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					id: e,
 					glyph: n,
 					children: t
@@ -9060,7 +10613,7 @@ function Gd({ kind: e, label: t, value: n, port: r, disabled: i, validation: a, 
 			}),
 			c ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsxs)("div", {
 				className: "flex flex-wrap gap-3",
-				children: [/* @__PURE__ */ (0, $.jsx)(F, {
+				children: [/* @__PURE__ */ (0, $.jsx)(I, {
 					className: "min-w-40 flex-1",
 					label: J("settings:cloudProxy.host", { label: t }),
 					value: n.host,
@@ -9070,14 +10623,18 @@ function Gd({ kind: e, label: t, value: n, port: r, disabled: i, validation: a, 
 					validationBehavior: "aria",
 					isInvalid: !!a.errors[l],
 					hint: a.errors[l],
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					onBlur: () => a.update(l, Bd(n.host)),
+========
+					onBlur: () => a.update(l, Vd(n.host)),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					onChange: (e) => {
 						o({
 							...n,
 							host: e
 						}), a.update(l);
 					}
-				}), /* @__PURE__ */ (0, $.jsx)(F, {
+				}), /* @__PURE__ */ (0, $.jsx)(I, {
 					className: "w-full sm:w-28",
 					label: J("settings:cloudProxy.port", { label: t }),
 					value: r,
@@ -9087,15 +10644,23 @@ function Gd({ kind: e, label: t, value: n, port: r, disabled: i, validation: a, 
 					validationBehavior: "aria",
 					isInvalid: !!a.errors[u],
 					hint: a.errors[u],
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					onBlur: () => a.update(u, Vd(r)),
+========
+					onBlur: () => a.update(u, Hd(r)),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					onChange: (e) => {
 						s(e), a.update(u);
 					}
 				})]
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			}), /* @__PURE__ */ (0, $.jsxs)(Tt, {
+========
+			}), /* @__PURE__ */ (0, $.jsxs)(j, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				summary: J("settings:cloudProxy.authentication"),
 				children: [
-					/* @__PURE__ */ (0, $.jsx)(F, {
+					/* @__PURE__ */ (0, $.jsx)(I, {
 						label: J("settings:cloudProxy.username", { label: t }),
 						value: n.username,
 						autoComplete: "off",
@@ -9105,7 +10670,7 @@ function Gd({ kind: e, label: t, value: n, port: r, disabled: i, validation: a, 
 							username: e
 						})
 					}),
-					/* @__PURE__ */ (0, $.jsx)(F, {
+					/* @__PURE__ */ (0, $.jsx)(I, {
 						label: J("settings:cloudProxy.password", { label: t }),
 						type: "password",
 						value: n.password || "",
@@ -9117,7 +10682,7 @@ function Gd({ kind: e, label: t, value: n, port: r, disabled: i, validation: a, 
 							password: e
 						})
 					}),
-					n.password_set ? /* @__PURE__ */ (0, $.jsx)(dt, {
+					n.password_set ? /* @__PURE__ */ (0, $.jsx)(ut, {
 						isSelected: !!n.clear_password,
 						isDisabled: i,
 						onChange: (e) => o({
@@ -9132,13 +10697,18 @@ function Gd({ kind: e, label: t, value: n, port: r, disabled: i, validation: a, 
 	});
 }
 // src/react/settings/code-pattern-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var Kd = "^\\+{3}\\s*(?<code>FC2-PPV-\\d+)\n\\[(?<code>[A-Z]+-\\d+)\\]";
 function qd({ receipt: e }) {
+========
+var qd = "^\\+{3}\\s*(?<code>FC2-PPV-\\d+)\n\\[(?<code>[A-Z]+-\\d+)\\]";
+function Jd({ receipt: e }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let t = X({
 		queryKey: xn,
 		queryFn: ({ signal: e }) => wr(e)
 	}), [n, r] = (0, Z.useState)(null), i = Y(), a = n ?? (t.data?.codePatterns ?? []).join("\n"), o = i.error || (t.error ? K(t.error) : "");
-	return /* @__PURE__ */ (0, $.jsxs)(R, {
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
 		guide: "codes",
 		title: J("settings:codePatterns.title"),
 		onSubmit: (t) => {
@@ -9148,7 +10718,11 @@ function qd({ receipt: e }) {
 				vi.setQueryData(xn, t), r(null), e(J("settings:shared.settingsSaved"));
 			});
 		},
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		children: [/* @__PURE__ */ (0, $.jsxs)(B, { children: [/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:codePatterns.help") }), /* @__PURE__ */ (0, $.jsx)(Jn, {
+========
+		children: [/* @__PURE__ */ (0, $.jsxs)(V, { children: [/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:codePatterns.help") }), /* @__PURE__ */ (0, $.jsx)(Kn, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			id: "codePatternSetting",
 			"aria-label": J("settings:codePatterns.title"),
 			rows: 3,
@@ -9156,13 +10730,17 @@ function qd({ receipt: e }) {
 			maxRows: 12,
 			spellCheck: "false",
 			autoComplete: "off",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			placeholder: Kd,
+========
+			placeholder: qd,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			value: a,
 			isDisabled: !t.data,
 			isInvalid: !!o,
 			hint: o || void 0,
 			onChange: r
-		})] }), /* @__PURE__ */ (0, $.jsx)(N, { children: /* @__PURE__ */ (0, $.jsx)(A, {
+		})] }), /* @__PURE__ */ (0, $.jsx)(P, { children: /* @__PURE__ */ (0, $.jsx)(A, {
 			type: "submit",
 			...W(i.busy === "save"),
 			children: J("settings:shared.saveSettings")
@@ -9170,11 +10748,19 @@ function qd({ receipt: e }) {
 	});
 }
 // src/react/settings/service-preferences.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var Jd = [
 	["off", J("settings:timelineThumbnails.off")],
 	["precise", J("settings:timelineThumbnails.precise")],
 	["coarse", J("settings:timelineThumbnails.coarse")]
 ], Yd = [
+========
+var Yd = [
+	["off", J("settings:timelineThumbnails.off")],
+	["precise", J("settings:timelineThumbnails.precise")],
+	["coarse", J("settings:timelineThumbnails.coarse")]
+], Xd = [
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	{
 		key: "sourceBudgetRequests",
 		fallback: 6e3,
@@ -9220,14 +10806,23 @@ var Jd = [
 		option: (e) => J("settings:sourceBudget.gigabyteCount", { count: e })
 	}
 ];
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function Xd({ receipt: e }) {
 	let t = X({
 		queryKey: xn,
 		queryFn: ({ signal: e }) => wr(e)
 	}), n = la(), r = n.error || t.error, i = !t.data || n.isPending;
 	return /* @__PURE__ */ (0, $.jsxs)(R, {
+========
+function Zd({ receipt: e }) {
+	let t = X({
+		queryKey: vn,
+		queryFn: ({ signal: e }) => xr(e)
+	}), n = sa(), r = n.error || t.error, i = !t.data || n.isPending;
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		title: J("settings:taskSpeed.title"),
-		children: [/* @__PURE__ */ (0, $.jsxs)(L, { children: [/* @__PURE__ */ (0, $.jsx)(z, {
+		children: [/* @__PURE__ */ (0, $.jsxs)(R, { children: [/* @__PURE__ */ (0, $.jsx)(B, {
 			label: J("settings:taskSpeed.defaultSpeed"),
 			description: J("settings:taskSpeed.defaultSpeedHelp"),
 			children: /* @__PURE__ */ (0, $.jsx)(un, {
@@ -9235,7 +10830,11 @@ function Xd({ receipt: e }) {
 				busy: i,
 				onChange: (t) => n.mutate({ taskSpeedMode: t }, { onSuccess: () => e(J("settings:taskSpeed.saved")) })
 			})
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		}), Yd.map((r) => /* @__PURE__ */ (0, $.jsx)(z, {
+========
+		}), Xd.map((r) => /* @__PURE__ */ (0, $.jsx)(B, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			label: r.label(),
 			description: r.help(),
 			children: /* @__PURE__ */ (0, $.jsx)("div", {
@@ -9254,16 +10853,23 @@ function Xd({ receipt: e }) {
 					}, e))
 				})
 			})
-		}, r.key))] }), r ? /* @__PURE__ */ (0, $.jsx)(B, {
+		}, r.key))] }), r ? /* @__PURE__ */ (0, $.jsx)(V, {
 			divided: !0,
-			children: /* @__PURE__ */ (0, $.jsx)(j, { children: K(r) })
+			children: /* @__PURE__ */ (0, $.jsx)(M, { children: K(r) })
 		}) : null]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function Zd({ epoch: e = 0, disabled: t = !1 }) {
 	let n = X({
 		queryKey: Un,
 		queryFn: ({ signal: e }) => Er(e),
+========
+function Qd({ epoch: e = 0, disabled: t = !1 }) {
+	let n = X({
+		queryKey: Vn,
+		queryFn: ({ signal: e }) => Cr(e),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		refetchOnMount: "always"
 	}), r = ua(), i = r.reset;
 	(0, Z.useEffect)(() => {
@@ -9271,7 +10877,7 @@ function Zd({ epoch: e = 0, disabled: t = !1 }) {
 	}, [e, i]);
 	let a = n.data, o = r.error || n.error;
 	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
-		/* @__PURE__ */ (0, $.jsx)(L, { children: /* @__PURE__ */ (0, $.jsx)(z, {
+		/* @__PURE__ */ (0, $.jsx)(R, { children: /* @__PURE__ */ (0, $.jsx)(B, {
 			label: J("settings:videoPreviews.timeline"),
 			description: J("settings:videoPreviews.timelineHelp"),
 			children: /* @__PURE__ */ (0, $.jsx)("div", {
@@ -9283,19 +10889,24 @@ function Zd({ epoch: e = 0, disabled: t = !1 }) {
 					onSelectionChange: (e) => {
 						e !== null && r.mutate(String(e));
 					},
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 					children: qd.map(([e, t]) => /* @__PURE__ */ (0, $.jsx)(Mn, {
 ========
 					children: Jd.map(([e, t]) => /* @__PURE__ */ (0, $.jsx)(kn, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+					children: Yd.map(([e, t]) => /* @__PURE__ */ (0, $.jsx)(kn, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						id: e,
 						children: t
 					}, e))
 				})
 			})
 		}) }),
-		r.isPending || a?.status === "running" ? /* @__PURE__ */ (0, $.jsxs)(B, {
+		r.isPending || a?.status === "running" ? /* @__PURE__ */ (0, $.jsxs)(V, {
 			divided: !0,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			children: [r.isPending ? /* @__PURE__ */ (0, $.jsx)(Kn, {
 				embedded: !0,
 				kind: "gather",
@@ -9305,13 +10916,25 @@ function Zd({ epoch: e = 0, disabled: t = !1 }) {
 				kind: $n("timeline-thumbnails"),
 				label: J("settings:timelineThumbnails.generating")
 			}), r.isPending ? null : /* @__PURE__ */ (0, $.jsx)(Gn, {})]
+========
+			children: [r.isPending ? /* @__PURE__ */ (0, $.jsx)(Wn, {
+				embedded: !0,
+				kind: "gather",
+				label: J("settings:shared.saving")
+			}) : /* @__PURE__ */ (0, $.jsx)(Wn, {
+				embedded: !0,
+				kind: Zn("timeline-thumbnails"),
+				label: J("settings:timelineThumbnails.generating")
+			}), r.isPending ? null : /* @__PURE__ */ (0, $.jsx)(Un, {})]
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		}) : null,
-		o ? /* @__PURE__ */ (0, $.jsx)(B, {
+		o ? /* @__PURE__ */ (0, $.jsx)(V, {
 			divided: !0,
-			children: /* @__PURE__ */ (0, $.jsx)(j, { children: K(o) })
+			children: /* @__PURE__ */ (0, $.jsx)(M, { children: K(o) })
 		}) : null
 	] });
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Zd({ receipt: e }) {
 	let t = tr();
@@ -9319,11 +10942,16 @@ function Zd({ receipt: e }) {
 function Qd({ receipt: e }) {
 	let t = Qn();
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function $d({ receipt: e }) {
+	let t = $n();
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	(0, Z.useSyncExternalStore)(t.subscribe, t.version);
 	let n = X({
 		queryKey: xn,
 		queryFn: ({ signal: e }) => wr(e),
 		refetchOnMount: "always"
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	}), r = la(), i = n.data?.followInitialDays ?? t.value.followInitialDays, a = r.error || n.error;
 	return /* @__PURE__ */ (0, $.jsxs)(R, {
 		guide: "follow-options",
@@ -9332,6 +10960,16 @@ function Qd({ receipt: e }) {
 			/* @__PURE__ */ (0, $.jsx)(ef, { kind: "follow" }),
 			/* @__PURE__ */ (0, $.jsx)(ef, { kind: "feed" }),
 			/* @__PURE__ */ (0, $.jsx)(z, {
+========
+	}), r = sa(), i = n.data?.followInitialDays ?? t.value.followInitialDays, a = r.error || n.error;
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
+		guide: "follow-options",
+		title: J("settings:followFetch.title"),
+		children: [/* @__PURE__ */ (0, $.jsxs)(R, { children: [
+			/* @__PURE__ */ (0, $.jsx)(tf, { kind: "follow" }),
+			/* @__PURE__ */ (0, $.jsx)(tf, { kind: "feed" }),
+			/* @__PURE__ */ (0, $.jsx)(B, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				label: J("settings:followFetch.initialRange"),
 				description: J("settings:followFetch.initialRangeHelp"),
 				children: /* @__PURE__ */ (0, $.jsx)("div", {
@@ -9346,14 +10984,18 @@ function Qd({ receipt: e }) {
 								typeof n.followInitialDays == "number" && (t.value.followInitialDays = n.followInitialDays), t.save(), e(J("settings:followSchedule.initialRangeSaved"));
 							} });
 						},
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 						children: Ft.map(([e, t]) => /* @__PURE__ */ (0, $.jsx)(Mn, {
+========
+						children: jt.map(([e, t]) => /* @__PURE__ */ (0, $.jsx)(kn, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							id: e,
 							children: t
 						}, e))
 					})
 				})
 			}),
-			/* @__PURE__ */ (0, $.jsx)(z, {
+			/* @__PURE__ */ (0, $.jsx)(B, {
 				label: J("settings:followFetch.avatarRefresh"),
 				description: J("settings:followFetch.avatarRefreshHelp"),
 				children: /* @__PURE__ */ (0, $.jsx)("span", {
@@ -9361,7 +11003,7 @@ function Qd({ receipt: e }) {
 					children: J("settings:followSchedule.avatarRefresh")
 				})
 			}),
-			/* @__PURE__ */ (0, $.jsx)(z, {
+			/* @__PURE__ */ (0, $.jsx)(B, {
 				label: J("settings:followFetch.faviconRefresh"),
 				description: J("settings:followFetch.faviconRefreshHelp"),
 				children: /* @__PURE__ */ (0, $.jsx)("span", {
@@ -9369,19 +11011,22 @@ function Qd({ receipt: e }) {
 					children: J("settings:followSchedule.faviconRefresh")
 				})
 			})
-		] }), a ? /* @__PURE__ */ (0, $.jsx)(B, {
+		] }), a ? /* @__PURE__ */ (0, $.jsx)(V, {
 			divided: !0,
-			children: /* @__PURE__ */ (0, $.jsx)(j, { children: K(a) })
+			children: /* @__PURE__ */ (0, $.jsx)(M, { children: K(a) })
 		}) : null]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var $d = {
+========
+var ef = {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	follow: {
 		id: "followScheduleSetting",
 		label: () => J("settings:followFetch.autoCheck"),
 		help: () => J("settings:followSchedule.autoCheckHelp"),
 		input: () => J("settings:followSchedule.autoCheckInterval"),
-		name: "follow-interval",
 		running: () => J("settings:followSchedule.checking"),
 		activity: "follow-check",
 		failure: () => J("settings:followSchedule.lastCheckFailed")
@@ -9391,12 +11036,12 @@ var $d = {
 		label: () => J("settings:followFetch.feedSchedule"),
 		help: () => J("settings:followSchedule.feedScheduleHelp"),
 		input: () => J("settings:followSchedule.feedScheduleInterval"),
-		name: "feed-interval",
 		running: () => J("settings:followSchedule.fetchingFeeds"),
 		activity: "feed-check",
 		failure: () => J("settings:followSchedule.lastFetchFailed")
 	}
 };
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function $d({ kind: e }) {
 	let t = Qd[e], { key: n, fetch: r, fallback: i } = gn[e], a = X({
@@ -9420,13 +11065,23 @@ function ef({ kind: e }) {
 		className: "flex items-center gap-1 text-body-2-regular text-text-secondary",
 		children: [/* @__PURE__ */ (0, $.jsx)(Ge, { className: "size-4" }), J("settings:shared.saving")]
 	}) : null, b = s && !s.available ? J("settings:followSchedule.primaryOnly") : t.help();
+========
+function tf({ kind: e }) {
+	let t = ef[e], { key: n, fetch: r } = pn[e], i = X({
+		queryKey: n,
+		queryFn: ({ signal: e }) => r(e),
+		refetchOnMount: "always",
+		refetchInterval: Ti
+	}), a = oa(e), o = i.data, [s, c] = (0, Z.useState)("toggle"), [l, u] = (0, Z.useState)(0), d = a.error || i.error, f = o && !o.available ? J("settings:followSchedule.primaryOnly") : t.help();
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
-		/* @__PURE__ */ (0, $.jsx)(z, {
+		/* @__PURE__ */ (0, $.jsx)(B, {
 			label: t.label(),
-			description: b,
-			children: /* @__PURE__ */ (0, $.jsxs)("div", {
+			description: f,
+			children: /* @__PURE__ */ (0, $.jsx)("div", {
 				id: t.id,
 				className: "flex min-h-9 shrink-0 flex-wrap items-center justify-end gap-2",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				children: [
 					/* @__PURE__ */ (0, $.jsx)(V, {
 						"aria-label": t.label(),
@@ -9481,18 +11136,44 @@ function ef({ kind: e }) {
 			label: t.running()
 		}) }) : null,
 		/* @__PURE__ */ (0, $.jsx)(tf, {
+========
+				children: /* @__PURE__ */ (0, $.jsx)(Zt, {
+					id: t.id,
+					label: t.input(),
+					toggleLabel: t.label(),
+					switchFirst: !0,
+					value: o ? o.enabled ? o.interval_minutes : 0 : null,
+					disabled: o ? !o.available : !1,
+					saving: a.isPending ? s : null,
+					onApply: (e) => {
+						c(e > 0 && o?.enabled ? "value" : "toggle"), a.mutate(e, { onError: () => u((e) => e + 1) });
+					}
+				}, l)
+			})
+		}),
+		o?.running ? /* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsx)(Wn, {
+			embedded: !0,
+			kind: Zn(t.activity),
+			label: t.running()
+		}) }) : null,
+		/* @__PURE__ */ (0, $.jsx)(nf, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			kind: e,
-			status: s,
+			status: o,
 			title: t.failure()
 		}),
-		v ? /* @__PURE__ */ (0, $.jsx)(B, { children: /* @__PURE__ */ (0, $.jsx)(j, { children: K(v) }) }) : null
+		d ? /* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsx)(M, { children: K(d) }) }) : null
 	] });
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function ef({ kind: e, status: t, title: n }) {
 	let r = sa(e);
 ========
 function tf({ kind: e, status: t, title: n }) {
+========
+function nf({ kind: e, status: t, title: n }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let r = aa(e);
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	if (!t?.enabled || t.running || !t.last_error) return null;
@@ -9501,7 +11182,7 @@ function tf({ kind: e, status: t, title: n }) {
 		o,
 		r.error ? J("settings:followSchedule.retryFailed", { error: K(r.error) }) : ""
 	].filter(Boolean).join("\n");
-	return /* @__PURE__ */ (0, $.jsx)(B, { children: /* @__PURE__ */ (0, $.jsx)(I, {
+	return /* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsx)(L, {
 		tone: "error",
 		title: n,
 		action: /* @__PURE__ */ (0, $.jsx)(A, {
@@ -9516,22 +11197,30 @@ function tf({ kind: e, status: t, title: n }) {
 	}) });
 }
 // src/react/settings/media-processing-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function nf({ receipt: e }) {
 	let t = X({
 		queryKey: Xt,
 		queryFn: ({ signal: e }) => Cr(e)
+========
+function rf({ receipt: e }) {
+	let t = X({
+		queryKey: Gt,
+		queryFn: ({ signal: e }) => br(e)
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	}), n = Y(), r = n.error || (t.error ? K(t.error) : ""), i = !t.data || t.isFetching || !!n.busy;
-	return /* @__PURE__ */ (0, $.jsxs)(R, {
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
 		guide: "preview",
 		title: J("settings:videoPreviews.title"),
 		children: [
-			/* @__PURE__ */ (0, $.jsx)(L, { children: /* @__PURE__ */ (0, $.jsx)(z, {
+			/* @__PURE__ */ (0, $.jsx)(R, { children: /* @__PURE__ */ (0, $.jsx)(B, {
 				label: J("settings:videoPreviews.generate"),
 				description: J("settings:videoPreviews.generateHelp"),
-				children: /* @__PURE__ */ (0, $.jsx)(V, {
+				children: /* @__PURE__ */ (0, $.jsx)(Bn, {
 					"aria-label": J("settings:videoPreviews.generate"),
 					isSelected: !!t.data && !t.data.metadata_only,
 					isDisabled: i,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					onChange: (t) => void n.run("save", (e) => U(Zt, { metadata_only: !t }, "POST", e), (t) => {
 						vi.setQueryData(Xt, t), vi.invalidateQueries({ queryKey: Un }), vi.invalidateQueries({ queryKey: Ut }), e(t.metadata_only ? J("settings:videoPreview.turnedOff") : J("settings:videoPreview.turnedOn"));
 					})
@@ -9539,6 +11228,15 @@ function nf({ receipt: e }) {
 			}) }),
 			/* @__PURE__ */ (0, $.jsx)(Zd, { disabled: !t.data || t.data.metadata_only || !!n.busy }),
 			/* @__PURE__ */ (0, $.jsx)(L, { children: /* @__PURE__ */ (0, $.jsx)(z, {
+========
+					onChange: (t) => void n.run("save", (e) => U(Kt, { metadata_only: !t }, "POST", e), (t) => {
+						hi.setQueryData(Gt, t), hi.invalidateQueries({ queryKey: Vn }), hi.invalidateQueries({ queryKey: Rt }), e(t.metadata_only ? J("settings:videoPreview.turnedOff") : J("settings:videoPreview.turnedOn"));
+					})
+				})
+			}) }),
+			/* @__PURE__ */ (0, $.jsx)(Qd, { disabled: !t.data || t.data.metadata_only || !!n.busy }),
+			/* @__PURE__ */ (0, $.jsx)(R, { children: /* @__PURE__ */ (0, $.jsx)(B, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				label: J("settings:videoPreviews.decoder"),
 				description: J("settings:videoPreviews.decoderHelp"),
 				children: /* @__PURE__ */ (0, $.jsx)("div", {
@@ -9548,8 +11246,13 @@ function nf({ receipt: e }) {
 						selectedKey: t.data?.preview_acceleration || "auto",
 						isDisabled: i || !!t.data?.metadata_only,
 						onSelectionChange: (t) => {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 							t !== null && n.run("preview_acceleration", (e) => U(Zt, { preview_acceleration: String(t) }, "POST", e), (t) => {
 								vi.setQueryData(Xt, t), e(J("settings:videoPreview.decodingSaved"));
+========
+							t !== null && n.run("preview_acceleration", (e) => U(Kt, { preview_acceleration: String(t) }, "POST", e), (t) => {
+								hi.setQueryData(Gt, t), e(J("settings:videoPreview.decodingSaved"));
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							});
 						},
 						children: [/* @__PURE__ */ (0, $.jsx)(jn, {
@@ -9564,37 +11267,52 @@ function nf({ receipt: e }) {
 					})
 				})
 			}) }),
-			n.busy ? /* @__PURE__ */ (0, $.jsx)(B, {
+			n.busy ? /* @__PURE__ */ (0, $.jsx)(V, {
 				divided: !0,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				children: /* @__PURE__ */ (0, $.jsx)(Kn, {
+========
+				children: /* @__PURE__ */ (0, $.jsx)(Wn, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					embedded: !0,
 					kind: "gather",
 					label: J("settings:shared.saving")
 				})
 			}) : null,
-			r ? /* @__PURE__ */ (0, $.jsx)(B, {
+			r ? /* @__PURE__ */ (0, $.jsx)(V, {
 				divided: !0,
-				children: /* @__PURE__ */ (0, $.jsx)(j, { children: r })
+				children: /* @__PURE__ */ (0, $.jsx)(M, { children: r })
 			}) : null
 		]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var rf = [
+========
+var af = [
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	0,
 	1080,
 	720,
 	480
 ];
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function af({ receipt: e }) {
 	let t = X({
 		queryKey: Xt,
 		queryFn: ({ signal: e }) => Cr(e)
+========
+function of({ receipt: e }) {
+	let t = X({
+		queryKey: Gt,
+		queryFn: ({ signal: e }) => br(e)
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	}), n = Y(), r = n.error || (t.error ? K(t.error) : ""), i = !t.data || t.isFetching || !!n.busy;
-	return /* @__PURE__ */ (0, $.jsxs)(R, {
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
 		guide: "transcode",
 		title: J("settings:transcoding.title"),
 		children: [
-			/* @__PURE__ */ (0, $.jsxs)(L, { children: [/* @__PURE__ */ (0, $.jsx)(z, {
+			/* @__PURE__ */ (0, $.jsxs)(R, { children: [/* @__PURE__ */ (0, $.jsx)(B, {
 				label: J("settings:transcoding.mode"),
 				children: /* @__PURE__ */ (0, $.jsx)("div", {
 					id: "playbackAccelerationSetting",
@@ -9603,8 +11321,13 @@ function af({ receipt: e }) {
 						selectedKey: t.data?.playback_acceleration || "auto",
 						isDisabled: i,
 						onSelectionChange: (t) => {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 							t !== null && n.run("playback_acceleration", (e) => U(Zt, { playback_acceleration: String(t) }, "POST", e), (t) => {
 								vi.setQueryData(Xt, t), e(J("settings:playbackTranscode.saved"));
+========
+							t !== null && n.run("playback_acceleration", (e) => U(Kt, { playback_acceleration: String(t) }, "POST", e), (t) => {
+								hi.setQueryData(Gt, t), e(J("settings:playbackTranscode.saved"));
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							});
 						},
 						children: [/* @__PURE__ */ (0, $.jsx)(jn, {
@@ -9618,7 +11341,7 @@ function af({ receipt: e }) {
 						})]
 					})
 				})
-			}), /* @__PURE__ */ (0, $.jsx)(z, {
+			}), /* @__PURE__ */ (0, $.jsx)(B, {
 				label: J("settings:transcoding.quality"),
 				description: J("settings:transcoding.qualityHelp"),
 				children: /* @__PURE__ */ (0, $.jsx)("div", {
@@ -9628,6 +11351,7 @@ function af({ receipt: e }) {
 						selectedKey: String(t.data?.playback_max_height ?? 0),
 						isDisabled: i,
 						onSelectionChange: (t) => {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 							t !== null && n.run("playback_max_height", (e) => U(Zt, { playback_max_height: Number(t) }, "POST", e), (t) => {
 								vi.setQueryData(Xt, t), e(J("settings:playbackTranscode.qualitySaved"));
 							});
@@ -9637,29 +11361,44 @@ function af({ receipt: e }) {
 ========
 						children: rf.map((e) => /* @__PURE__ */ (0, $.jsx)(On, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+							t !== null && n.run("playback_max_height", (e) => U(Kt, { playback_max_height: Number(t) }, "POST", e), (t) => {
+								hi.setQueryData(Gt, t), e(J("settings:playbackTranscode.qualitySaved"));
+							});
+						},
+						children: af.map((e) => /* @__PURE__ */ (0, $.jsx)(On, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							id: String(e),
 							children: e ? J("settings:transcoding.qualityHeight", { height: e }) : J("settings:transcoding.original")
 						}, e))
 					})
 				})
 			})] }),
-			n.busy ? /* @__PURE__ */ (0, $.jsx)(B, {
+			n.busy ? /* @__PURE__ */ (0, $.jsx)(V, {
 				divided: !0,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				children: /* @__PURE__ */ (0, $.jsx)(Kn, {
+========
+				children: /* @__PURE__ */ (0, $.jsx)(Wn, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					embedded: !0,
 					kind: "gather",
 					label: J("settings:shared.saving")
 				})
 			}) : null,
-			r ? /* @__PURE__ */ (0, $.jsx)(B, {
+			r ? /* @__PURE__ */ (0, $.jsx)(V, {
 				divided: !0,
-				children: /* @__PURE__ */ (0, $.jsx)(j, { children: r })
+				children: /* @__PURE__ */ (0, $.jsx)(M, { children: r })
 			}) : null
 		]
 	});
 }
 // src/react/settings/library-icon-picker.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var of = [
+========
+var sf = [
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	["", J("settings:libraryIcons.auto")],
 	["hard-drive", J("settings:libraryIcons.hardDrive")],
 	["database", J("settings:libraryIcons.database")],
@@ -9703,6 +11442,7 @@ var of = [
 	["star", J("settings:libraryIcons.favorites")],
 	["tags", J("settings:libraryIcons.topics")]
 ];
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function of(e) {
 	let t = e === "local" ? "" : Qt[e];
@@ -9715,6 +11455,15 @@ function sf(e) {
 var cf = "auto";
 function lf({ value: e, label: t, kind: n = "local", onChange: r }) {
 	let i = (0, Z.useRef)(null), [a, o] = (0, Z.useState)(!1), [s, c] = (0, Z.useState)(e), [l, u] = sf(n);
+========
+function cf(e) {
+	let t = e === "local" ? "" : qt[e];
+	return t ? [t, J("settings:libraryIcons.auto")] : ["hard-drive", J("settings:libraryIcons.default")];
+}
+var lf = "auto";
+function uf({ value: e, label: t, kind: n = "local", onChange: r }) {
+	let i = (0, Z.useRef)(null), [a, o] = (0, Z.useState)(!1), [s, c] = (0, Z.useState)(e), [l, u] = cf(n);
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(A, {
 		ref: i,
 		variant: "secondary",
@@ -9728,11 +11477,15 @@ function lf({ value: e, label: t, kind: n = "local", onChange: r }) {
 		children: /* @__PURE__ */ (0, $.jsxs)("span", {
 			"data-icon-choice": !0,
 			className: "flex items-center gap-2",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			children: [/* @__PURE__ */ (0, $.jsx)(Vn, { mark: e || l }), ((e) => e && af.find(([t]) => t === e)?.[1] || u)(e)]
 ========
 			children: [/* @__PURE__ */ (0, $.jsx)(Rn, { mark: e || l }), ((e) => e && of.find(([t]) => t === e)?.[1] || u)(e)]
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			children: [/* @__PURE__ */ (0, $.jsx)(Rn, { mark: e || l }), ((e) => e && sf.find(([t]) => t === e)?.[1] || u)(e)]
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		})
 	}), /* @__PURE__ */ (0, $.jsx)(O, {
 		triggerRef: i,
@@ -9740,7 +11493,11 @@ function lf({ value: e, label: t, kind: n = "local", onChange: r }) {
 		onOpenChange: o,
 		placement: "bottom start",
 		offset: 4,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		className: $t,
+========
+		className: Jt,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		children: /* @__PURE__ */ (0, $.jsxs)(ze, {
 			"aria-label": J("settings:libraryIcons.dialogLabel", { label: t }),
 			className: "flex w-72 flex-col gap-3 outline-none",
@@ -9752,6 +11509,7 @@ function lf({ value: e, label: t, kind: n = "local", onChange: r }) {
 				}),
 				/* @__PURE__ */ (0, $.jsx)(Ve, {
 					"aria-label": J("settings:libraryIcons.choices"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					value: s || cf,
 					onChange: (e) => c(e === cf ? "" : e),
 					className: "inline-grid grid-cols-7 gap-1",
@@ -9766,6 +11524,17 @@ function lf({ value: e, label: t, kind: n = "local", onChange: r }) {
 						children: /* @__PURE__ */ (0, $.jsx)(Rn, { mark: e || l })
 					}, e || cf))
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+					value: s || lf,
+					onChange: (e) => c(e === lf ? "" : e),
+					className: "inline-grid grid-cols-7 gap-1",
+					children: sf.map(([e, t]) => /* @__PURE__ */ (0, $.jsx)(He, {
+						value: e || lf,
+						"aria-label": e ? t : u,
+						className: "flex h-10 cursor-pointer items-center justify-center rounded-lg text-foreground-icon-secondary outline-none hover:bg-dropdown-item-hover-background focus-visible:ring-2 focus-visible:ring-border-focus-ring data-selected:bg-dropdown-item-hover-background data-selected:text-text-primary",
+						children: /* @__PURE__ */ (0, $.jsx)(Rn, { mark: e || l })
+					}, e || lf))
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				}),
 				/* @__PURE__ */ (0, $.jsxs)("div", {
 					className: "flex justify-end gap-2 border-t border-separator-border pt-2.5",
@@ -9786,19 +11555,31 @@ function lf({ value: e, label: t, kind: n = "local", onChange: r }) {
 	})] });
 }
 // src/react/settings/library-policy-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var uf = [
+========
+var df = [
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	["probe", J("settings:libraryPolicy.stepProbe")],
 	["metadata", J("settings:libraryPolicy.stepMetadata")],
 	["cover", J("settings:libraryPolicy.stepCovers")],
 	["people", J("settings:libraryPolicy.stepAvatars")],
 	["preview", J("settings:libraryPolicy.stepContactSheet")]
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 ], df = [
+========
+], ff = [
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	"probe",
 	"metadata",
 	"cover",
 	"people",
 	"preview"
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 ], ff = [
+========
+], pf = [
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	[
 		"auto",
 		J("settings:libraryPolicy.auto"),
@@ -9815,11 +11596,19 @@ var uf = [
 		J("settings:libraryPolicy.customHint")
 	]
 ];
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function pf() {
 	return /* @__PURE__ */ (0, $.jsxs)("div", {
 		"data-policy-legend": "",
 		className: "flex flex-col gap-1",
 		children: [/* @__PURE__ */ (0, $.jsx)(P, { children: on }), /* @__PURE__ */ (0, $.jsxs)(Tt, {
+========
+function mf() {
+	return /* @__PURE__ */ (0, $.jsxs)("div", {
+		"data-policy-legend": "",
+		className: "flex flex-col gap-1",
+		children: [/* @__PURE__ */ (0, $.jsx)(F, { children: nn }), /* @__PURE__ */ (0, $.jsxs)(j, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			summary: J("settings:libraryPolicy.compare"),
 			children: [/* @__PURE__ */ (0, $.jsx)("div", {
 				"data-static-table": "",
@@ -9845,6 +11634,7 @@ function pf() {
 						children: "—"
 					}) : e }, nn[t]))] }, e)) })]
 				})
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			}), /* @__PURE__ */ (0, $.jsx)(P, { children: rn })]
 		})]
 	});
@@ -9854,6 +11644,13 @@ function pf({ name: e, value: t, onChange: n }) {
 	return /* @__PURE__ */ (0, $.jsx)(kn, {
 ========
 function mf({ name: e, value: t, onChange: n }) {
+========
+			}), /* @__PURE__ */ (0, $.jsx)(F, { children: en })]
+		})]
+	});
+}
+function hf({ name: e, value: t, onChange: n }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	return /* @__PURE__ */ (0, $.jsx)(En, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		"data-guide-target": "library-policy",
@@ -9863,6 +11660,7 @@ function mf({ name: e, value: t, onChange: n }) {
 		prefix: J("settings:libraryPolicy.mode"),
 		renderValue: /* @__PURE__ */ (0, $.jsx)("span", {
 			className: "truncate",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			children: ff.find(([e]) => e === t)?.[1]
 		}),
 		onSelectionChange: (e) => n(String(e)),
@@ -9871,6 +11669,12 @@ function mf({ name: e, value: t, onChange: n }) {
 ========
 		children: ff.map(([e, t, n]) => /* @__PURE__ */ (0, $.jsx)(On, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			children: pf.find(([e]) => e === t)?.[1]
+		}),
+		onSelectionChange: (e) => n(String(e)),
+		children: pf.map(([e, t, n]) => /* @__PURE__ */ (0, $.jsx)(On, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			id: e,
 			textValue: t,
 			children: /* @__PURE__ */ (0, $.jsxs)("span", {
@@ -9883,6 +11687,7 @@ function mf({ name: e, value: t, onChange: n }) {
 		}, e))
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function mf({ name: e, value: t, onChange: n, previewsOff: r = !1 }) {
 	return /* @__PURE__ */ (0, $.jsxs)(Tt, {
@@ -9890,26 +11695,42 @@ function mf({ name: e, value: t, onChange: n, previewsOff: r = !1 }) {
 function hf({ name: e, value: t, onChange: n, previewsOff: r = !1 }) {
 	return /* @__PURE__ */ (0, $.jsxs)(Ct, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function gf({ name: e, value: t, onChange: n, previewsOff: r = !1 }) {
+	return /* @__PURE__ */ (0, $.jsxs)(j, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		defaultOpen: !0,
 		summary: J("settings:libraryPolicy.stepsSummary", {
 			name: e,
 			selected: t.length,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			total: uf.length
+========
+			total: df.length
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		}),
 		children: [/* @__PURE__ */ (0, $.jsx)("div", {
 			className: "flex flex-wrap gap-x-6 gap-y-2",
 			role: "group",
 			"aria-label": J("settings:libraryPolicy.stepsLabel", { name: e }),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			children: uf.map(([e, i]) => /* @__PURE__ */ (0, $.jsx)(dt, {
+========
+			children: df.map(([e, i]) => /* @__PURE__ */ (0, $.jsx)(ut, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				isSelected: t.includes(e),
 				isDisabled: r && e === "preview",
 				onChange: (r) => n(r ? [...t, e] : t.filter((t) => t !== e)),
 				children: i
 			}, e))
-		}), r ? /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:libraryPolicy.previewsOff") }) : null]
+		}), r ? /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:libraryPolicy.previewsOff") }) : null]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function gf({ id: e, name: t, value: n, onChange: r }) {
+========
+function _f({ id: e, name: t, value: n, onChange: r }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let i = (0, Z.useRef)(null), [a, o] = (0, Z.useState)(!1), s = Ue.find(([e]) => e === n)?.[1] || J("settings:libraryColor.none"), c = (t) => {
 		r(t), hi(e, t), o(!1);
 	};
@@ -9953,7 +11774,11 @@ function gf({ id: e, name: t, value: n, onChange: r }) {
 			placement: "bottom start",
 			offset: 8,
 			containerPadding: 12,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			className: $t,
+========
+			className: Jt,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			children: /* @__PURE__ */ (0, $.jsxs)(ze, {
 				"aria-label": J("settings:libraryColor.dialogLabel", { name: t || J("settings:mediaLibraries.untitled") }),
 				className: "outline-none",
@@ -9995,8 +11820,13 @@ function gf({ id: e, name: t, value: n, onChange: r }) {
 	})] });
 }
 // src/react/settings/push-discovery-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var _f = "/api/configuration/push-discovery", vf = "/api/configuration/push-discovery/secret";
 function yf({ label: e, help: t, status: n, children: r }) {
+========
+var vf = "/api/configuration/push-discovery", yf = "/api/configuration/push-discovery/secret";
+function bf({ label: e, help: t, status: n, children: r }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	return /* @__PURE__ */ (0, $.jsxs)("div", {
 		className: "flex min-h-13 w-full items-center justify-between gap-4 border-b border-separator-border py-2.5 pr-2.5 last:border-b-0",
 		children: [/* @__PURE__ */ (0, $.jsxs)("div", {
@@ -10004,13 +11834,14 @@ function yf({ label: e, help: t, status: n, children: r }) {
 			children: [/* @__PURE__ */ (0, $.jsx)("p", {
 				className: "text-body-regular text-text-primary",
 				children: e
-			}), /* @__PURE__ */ (0, $.jsxs)(P, { children: [/* @__PURE__ */ (0, $.jsx)("span", { children: t }), n ? /* @__PURE__ */ (0, $.jsx)("span", {
+			}), /* @__PURE__ */ (0, $.jsxs)(F, { children: [/* @__PURE__ */ (0, $.jsx)("span", { children: t }), n ? /* @__PURE__ */ (0, $.jsx)("span", {
 				className: "block",
 				children: n
 			}) : null] })]
 		}), r]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function yf({ initial: e, receipt: t }) {
 	let [n, r] = (0, Z.useState)(e), [i, a] = (0, Z.useState)(e.prefixes), [o, s] = (0, Z.useState)(""), c = Y(), l = n.media_roots, u = il(), d = (0, Z.useId)(), [f, p] = (0, Z.useState)(e), m = (e, n) => {
@@ -10018,6 +11849,10 @@ function yf({ initial: e, receipt: t }) {
 function bf({ initial: e, receipt: t }) {
 	let [n, r] = (0, Z.useState)(e), [i, a] = (0, Z.useState)(e.prefixes), [o, s] = (0, Z.useState)(""), c = Y(), l = n.media_roots, u = rl(), d = (0, Z.useId)(), [f, p] = (0, Z.useState)(e), m = (e, n) => {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function xf({ initial: e, receipt: t }) {
+	let [n, r] = (0, Z.useState)(e), [i, a] = (0, Z.useState)(e.prefixes), [o, s] = (0, Z.useState)(""), c = Y(), l = n.media_roots, u = ol(), d = (0, Z.useId)(), [f, p] = (0, Z.useState)(e), m = (e, n) => {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		r(e), p(e), a(e.prefixes), s(""), t(n);
 	}, h = (e, t) => a((n) => n.map((n, r) => r === e ? {
 		...n,
@@ -10026,11 +11861,15 @@ function bf({ initial: e, receipt: t }) {
 		e.preventDefault();
 		let t = {}, r = /* @__PURE__ */ new Set();
 		for (let [e, n] of i.entries()) {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			let i = sl(n.prefix), a = n.root.trim();
 ========
 			let i = ol(n.prefix), a = n.root.trim();
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			let i = ll(n.prefix), a = n.root.trim();
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			a ? l.some((e) => e.toLowerCase() === a.toLowerCase()) || (t[`root-${e}`] = q(l.length ? "errors.pushDiscovery.undeclaredRoot" : "errors.pushDiscovery.noDeclaredRoots", "", {
 				root: a,
 				known: l
@@ -10043,21 +11882,32 @@ function bf({ initial: e, receipt: t }) {
 			cloud: n.cloud,
 			prefixes: i
 		};
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		c.run("save", (e) => U(_f, a, "POST", e), (e) => m(e, J("settings:shared.settingsSaved")), (e) => s(K(e)));
 	}, _ = () => {
 		c.run("secret", (e) => U(vf, {}, "POST", e), (e) => m(e, J("settings:pushDiscovery.secretRotated")), (e) => s(K(e)));
+========
+		c.run("save", (e) => U(vf, a, "POST", e), (e) => m(e, J("settings:shared.settingsSaved")), (e) => s(K(e)));
+	}, _ = () => {
+		c.run("secret", (e) => U(yf, {}, "POST", e), (e) => m(e, J("settings:pushDiscovery.secretRotated")), (e) => s(K(e)));
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	}, v = [
 		J("settings:pushDiscovery.ingestedCount", { count: f.queue.ingested }),
 		f.queue.failed ? J("settings:pushDiscovery.failedCount", { count: f.queue.failed }) : "",
 		f.queue.pending ? J("settings:pushDiscovery.pendingCount", { count: f.queue.pending }) : ""
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	].filter(Boolean).join(J("shell:format.clauseSeparator")), y = f.local_running ? J("settings:pushDiscovery.monitoring", { paths: ni(f.local_roots) }) : (f.local_message ? G(f, "local_message") : "") || J("settings:pushDiscovery.notRunningDetail");
 	return /* @__PURE__ */ (0, $.jsxs)(R, {
+========
+	].filter(Boolean).join(J("shell:format.clauseSeparator")), y = f.local_running ? J("settings:pushDiscovery.monitoring", { paths: $r(f.local_roots) }) : (f.local_message ? G(f, "local_message") : "") || J("settings:pushDiscovery.notRunningDetail");
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		id: "pushDiscovery",
 		guide: "discovery",
 		title: J("settings:fileDiscovery.title"),
 		onSubmit: g,
 		children: [
-			/* @__PURE__ */ (0, $.jsx)(B, { children: /* @__PURE__ */ (0, $.jsxs)("div", {
+			/* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsxs)("div", {
 				className: "flex flex-wrap items-center gap-2",
 				children: [/* @__PURE__ */ (0, $.jsx)("span", {
 					className: "text-body-regular text-text-secondary",
@@ -10067,12 +11917,17 @@ function bf({ initial: e, receipt: t }) {
 					children: !f.enabled || !f.watch_local ? J("settings:shared.notEnabled") : f.local_running ? J("settings:shared.running") : J("settings:pushDiscovery.notRunning")
 				})]
 			}) }),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			/* @__PURE__ */ (0, $.jsxs)(L, { children: [
 				/* @__PURE__ */ (0, $.jsx)(yf, {
+========
+			/* @__PURE__ */ (0, $.jsxs)(R, { children: [
+				/* @__PURE__ */ (0, $.jsx)(bf, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					label: J("settings:fileDiscovery.autoImport"),
 					help: J("settings:fileDiscovery.autoImportHelp"),
 					status: f.enabled ? v : void 0,
-					children: /* @__PURE__ */ (0, $.jsx)(V, {
+					children: /* @__PURE__ */ (0, $.jsx)(Bn, {
 						"aria-label": J("settings:fileDiscovery.autoImport"),
 						isSelected: n.enabled,
 						isDisabled: !n.available,
@@ -10082,11 +11937,15 @@ function bf({ initial: e, receipt: t }) {
 						})
 					})
 				}),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				/* @__PURE__ */ (0, $.jsx)(yf, {
+========
+				/* @__PURE__ */ (0, $.jsx)(bf, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					label: J("settings:fileDiscovery.monitorLocal"),
 					help: J("settings:fileDiscovery.monitorLocalHelp"),
 					status: f.enabled && f.watch_local ? y : void 0,
-					children: /* @__PURE__ */ (0, $.jsx)(V, {
+					children: /* @__PURE__ */ (0, $.jsx)(Bn, {
 						"aria-label": J("settings:fileDiscovery.monitorLocal"),
 						isSelected: n.watch_local,
 						isDisabled: !n.available || !n.enabled,
@@ -10096,10 +11955,10 @@ function bf({ initial: e, receipt: t }) {
 						})
 					})
 				}),
-				/* @__PURE__ */ (0, $.jsx)(z, {
+				/* @__PURE__ */ (0, $.jsx)(B, {
 					label: J("settings:fileDiscovery.cloudNotify"),
 					description: J("settings:fileDiscovery.cloudNotifyHelp"),
-					children: /* @__PURE__ */ (0, $.jsx)(V, {
+					children: /* @__PURE__ */ (0, $.jsx)(Bn, {
 						"aria-label": J("settings:fileDiscovery.cloudNotify"),
 						isSelected: n.cloud,
 						isDisabled: !n.available || !n.enabled,
@@ -10110,38 +11969,48 @@ function bf({ initial: e, receipt: t }) {
 					})
 				})
 			] }),
-			f.enabled && f.queue.last_error ? /* @__PURE__ */ (0, $.jsx)(B, {
+			f.enabled && f.queue.last_error ? /* @__PURE__ */ (0, $.jsx)(V, {
 				divided: !0,
-				children: /* @__PURE__ */ (0, $.jsx)(I, {
+				children: /* @__PURE__ */ (0, $.jsx)(L, {
 					tone: "error",
 					title: J("settings:pushDiscovery.lastImportFailed"),
 					children: f.queue.last_error
 				})
 			}) : null,
-			f.enabled && f.cloud ? /* @__PURE__ */ (0, $.jsxs)(B, {
+			f.enabled && f.cloud ? /* @__PURE__ */ (0, $.jsxs)(V, {
 				divided: !0,
 				children: [/* @__PURE__ */ (0, $.jsxs)("div", {
 					className: "flex flex-col gap-1",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					children: [/* @__PURE__ */ (0, $.jsx)(Rt, { children: J("settings:fileDiscovery.webhookConfig") }), /* @__PURE__ */ (0, $.jsx)(P, { children: f.config_toml ? J("settings:pushDiscovery.webhookHelp") : f.origin ? J("settings:pushDiscovery.noSecret") : J("settings:pushDiscovery.needsLanUrl") })]
 				}), f.config_toml ? /* @__PURE__ */ (0, $.jsxs)(Tt, {
+========
+					children: [/* @__PURE__ */ (0, $.jsx)(Nt, { children: J("settings:fileDiscovery.webhookConfig") }), /* @__PURE__ */ (0, $.jsx)(F, { children: f.config_toml ? J("settings:pushDiscovery.webhookHelp") : f.origin ? J("settings:pushDiscovery.noSecret") : J("settings:pushDiscovery.needsLanUrl") })]
+				}), f.config_toml ? /* @__PURE__ */ (0, $.jsxs)(j, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					summary: J("settings:fileDiscovery.viewConfig"),
-					children: [/* @__PURE__ */ (0, $.jsx)(pt, {
+					children: [/* @__PURE__ */ (0, $.jsx)(ft, {
 						code: f.config_toml,
 						language: "toml",
 						label: J("settings:pushDiscovery.configLabel"),
 						bounded: !1,
 						copyLabel: J("settings:pushDiscovery.copyConfig"),
 						onCopy: () => t(J("settings:pushDiscovery.configCopied"))
-					}), /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:pushDiscovery.invalidPasteHelp") })]
+					}), /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:pushDiscovery.invalidPasteHelp") })]
 				}) : null]
 			}) : null,
-			/* @__PURE__ */ (0, $.jsx)(B, {
+			/* @__PURE__ */ (0, $.jsx)(V, {
 				divided: !0,
 				children: /* @__PURE__ */ (0, $.jsxs)("div", {
 					className: "flex flex-col gap-3",
 					children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 						/* @__PURE__ */ (0, $.jsx)(Rt, { children: J("settings:pushDiscovery.cloudPrefixes") }),
 						/* @__PURE__ */ (0, $.jsx)(P, { children: /* @__PURE__ */ (0, $.jsx)("span", {
+========
+						/* @__PURE__ */ (0, $.jsx)(Nt, { children: J("settings:pushDiscovery.cloudPrefixes") }),
+						/* @__PURE__ */ (0, $.jsx)(F, { children: /* @__PURE__ */ (0, $.jsx)("span", {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							"data-copy-key": "settings.pushDiscovery.cloudPrefixesHelp",
 							children: J("settings:pushDiscovery.cloudPrefixesHelp")
 						}) }),
@@ -10154,7 +12023,7 @@ function bf({ initial: e, receipt: t }) {
 								return /* @__PURE__ */ (0, $.jsxs)("div", {
 									className: "flex items-start gap-2",
 									children: [
-										/* @__PURE__ */ (0, $.jsx)(F, {
+										/* @__PURE__ */ (0, $.jsx)(I, {
 											className: "min-w-0 flex-1",
 											"aria-label": J("settings:pushDiscovery.prefixLabel", { index: t + 1 }),
 											placeholder: "/115open/Peach",
@@ -10188,7 +12057,11 @@ function bf({ initial: e, receipt: t }) {
 													glyph: "folder-open",
 													children: e
 												}, e))
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 											}), o ? /* @__PURE__ */ (0, $.jsx)(Lt, {
+========
+											}), o ? /* @__PURE__ */ (0, $.jsx)(M, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 												id: `${d}-${t}`,
 												role: "alert",
 												children: o
@@ -10197,7 +12070,11 @@ function bf({ initial: e, receipt: t }) {
 										/* @__PURE__ */ (0, $.jsx)(A, {
 											variant: "secondary",
 											iconOnly: !0,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 											leadingIcon: wt,
+========
+											leadingIcon: xt,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 											"aria-label": J("settings:pushDiscovery.removeRow"),
 											onClick: () => {
 												a((e) => e.filter((e, n) => n !== t)), u.clear();
@@ -10218,11 +12095,11 @@ function bf({ initial: e, receipt: t }) {
 					]
 				})
 			}),
-			o || c.error ? /* @__PURE__ */ (0, $.jsx)(B, {
+			o || c.error ? /* @__PURE__ */ (0, $.jsx)(V, {
 				divided: !0,
-				children: /* @__PURE__ */ (0, $.jsx)(j, { children: o || c.error })
+				children: /* @__PURE__ */ (0, $.jsx)(M, { children: o || c.error })
 			}) : null,
-			/* @__PURE__ */ (0, $.jsxs)(N, { children: [f.enabled && f.cloud && f.config_toml ? /* @__PURE__ */ (0, $.jsx)(A, {
+			/* @__PURE__ */ (0, $.jsxs)(P, { children: [f.enabled && f.cloud && f.config_toml ? /* @__PURE__ */ (0, $.jsx)(A, {
 				variant: "secondary",
 				onClick: _,
 				disabled: !n.available,
@@ -10238,7 +12115,11 @@ function bf({ initial: e, receipt: t }) {
 	});
 }
 // src/react/settings/media-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 async function xf(e) {
+========
+async function Sf(e) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let t;
 	try {
 		t = await Sr();
@@ -10253,18 +12134,26 @@ async function xf(e) {
 	});
 	return n;
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 var xf = (e) => wa.find(([t]) => t === e)?.[1] ?? e, Sf = [...wa, ["smb", J("settings:mediaLibraries.smbShare")]], Cf = (e) => e.library_icon || of(e.transport === "smb" ? "smb" : e.location)[0], wf = async (e) => fi(e, (e) => U(tn, e)), Tf = (e) => ({
 ========
 var Sf = (e) => Sa.find(([t]) => t === e)?.[1] ?? e, Cf = [...Sa, ["smb", J("settings:mediaLibraries.smbShare")]], wf = (e) => e.library_icon || sf(e.transport === "smb" ? "smb" : e.location)[0], Tf = async (e) => li(e, (e) => U(Qt, e)), Ef = (e) => ({
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var Cf = (e) => Sa.find(([t]) => t === e)?.[1] ?? e, wf = [...Sa, ["smb", J("settings:mediaLibraries.smbShare")]], Tf = (e) => e.library_icon || cf(e.transport === "smb" ? "smb" : e.location)[0], Ef = async (e) => li(e, (e) => U(Qt, e)), Df = (e) => ({
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	library_id: e.library_id,
 	library: e.library,
 	library_icon: e.library_icon,
 	library_color: e.library_color,
 	library_policy: e.library_policy,
 	library_stages: e.library_stages
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 }), Df = (e) => e.library_stages ? df.filter((t) => e.library_stages.split(",").includes(t)) : [], Of = (e = "") => ({
+========
+}), Of = (e) => e.library_stages ? ff.filter((t) => e.library_stages.split(",").includes(t)) : [], kf = (e = "") => ({
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	path: e,
 	transport: e.startsWith("smb://") ? "smb" : "filesystem",
 	location: "local",
@@ -10277,11 +12166,15 @@ var Sf = (e) => Sa.find(([t]) => t === e)?.[1] ?? e, Cf = [...Sa, ["smb", J("set
 	library_stages: "",
 	cost: "free"
 });
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Of(e) {
 	let t = e.media_sources?.filter((e) => wa.some(([t]) => t === e.location));
 ========
 function kf(e) {
+========
+function Af(e) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let t = e.media_sources?.filter((e) => Sa.some(([t]) => t === e.location));
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	return t?.length ? t.map((e) => ({
@@ -10298,6 +12191,7 @@ function kf(e) {
 		library_policy: e.library_policy || "auto",
 		library_stages: e.library_stages || "",
 		root_id: e.root_id,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		library_id: e.library_id || yi(),
 		cost: e.cost ?? zi(e.location)
@@ -10323,6 +12217,19 @@ function jf({ data: e, receipt: t }) {
 		if (n && e.editable) {
 			let t = /* @__PURE__ */ new Map();
 			for (let n of kf(e)) t.set(n.library_id, (t.get(n.library_id) ?? 0) + 1);
+========
+		library_id: e.library_id || gi(),
+		cost: e.cost ?? Ii(e.location)
+	})) : (e.media_dirs.length ? e.media_dirs : [""]).map((e) => kf(e));
+}
+var jf = (e) => !(e instanceof Je) || e.status !== 400 ? null : nr(e.body) ?? null;
+function Mf({ data: e, receipt: t }) {
+	let n = !e.section_errors?.media_sources && !e.section_errors?.library_count, r = !!e.media_sources?.some((e) => Ea(e.location));
+	return (0, Z.useEffect)(() => {
+		if (n && e.editable) {
+			let t = /* @__PURE__ */ new Map();
+			for (let n of Af(e)) t.set(n.library_id, (t.get(n.library_id) ?? 0) + 1);
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			vi("media", {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				folders: [...t.values()],
@@ -10341,6 +12248,7 @@ function jf({ data: e, receipt: t }) {
 		e,
 		r,
 		n
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 	]), /* @__PURE__ */ (0, $.jsx)(Xc, { entries: [
 ========
@@ -10350,9 +12258,16 @@ function jf({ data: e, receipt: t }) {
 			id: "library-folders",
 			label: J("settings:libraryFolders.title"),
 			content: e.editable ? /* @__PURE__ */ (0, $.jsx)(Mf, {
+========
+	]), /* @__PURE__ */ (0, $.jsx)(Qc, { entries: [
+		n && {
+			id: "library-folders",
+			label: J("settings:libraryFolders.title"),
+			content: e.editable ? /* @__PURE__ */ (0, $.jsx)(Nf, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				data: e,
 				receipt: t
-			}) : /* @__PURE__ */ (0, $.jsx)(I, {
+			}) : /* @__PURE__ */ (0, $.jsx)(L, {
 				tone: "neutral",
 				title: J("settings:mediaLibraries.readOnly"),
 				children: e.notice
@@ -10361,17 +12276,29 @@ function jf({ data: e, receipt: t }) {
 		n && !e.editable && !!e.media_sources && {
 			id: "library-mounts",
 			label: J("settings:mountStatus.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			content: /* @__PURE__ */ (0, $.jsx)(Pf, { data: e })
+========
+			content: /* @__PURE__ */ (0, $.jsx)(Ff, { data: e })
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		},
 		n && r && {
 			id: "library-cloud-proxy",
 			label: J("settings:cloudProxy.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			content: /* @__PURE__ */ (0, $.jsx)(Ud, { receipt: t })
+========
+			content: /* @__PURE__ */ (0, $.jsx)(Wd, { receipt: t })
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		},
 		n && e.push_discovery && {
 			id: "library-discovery",
 			label: J("settings:fileDiscovery.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			content: /* @__PURE__ */ (0, $.jsx)(bf, {
+========
+			content: /* @__PURE__ */ (0, $.jsx)(xf, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				initial: e.push_discovery,
 				receipt: t
 			})
@@ -10379,21 +12306,34 @@ function jf({ data: e, receipt: t }) {
 		{
 			id: "library-code-patterns",
 			label: J("settings:codePatterns.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			content: /* @__PURE__ */ (0, $.jsx)(qd, { receipt: t })
+========
+			content: /* @__PURE__ */ (0, $.jsx)(Jd, { receipt: t })
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		},
 		{
 			id: "library-video-previews",
 			label: J("settings:videoPreviews.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			content: /* @__PURE__ */ (0, $.jsx)(nf, { receipt: t })
+========
+			content: /* @__PURE__ */ (0, $.jsx)(rf, { receipt: t })
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		},
 		{
 			id: "library-transcoding",
 			label: J("settings:transcoding.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			content: /* @__PURE__ */ (0, $.jsx)(af, { receipt: t })
+========
+			content: /* @__PURE__ */ (0, $.jsx)(of, { receipt: t })
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		},
 		{
 			id: "library-task-speed",
 			label: J("settings:taskSpeed.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			content: /* @__PURE__ */ (0, $.jsx)(Xd, { receipt: t })
 		}
 	] });
@@ -10417,6 +12357,23 @@ function Mf({ data: e, receipt: t }) {
 		queryFn: ({ signal: e }) => Cr(e)
 	}, vi).data?.metadata_only === !0, [g, _] = (0, Z.useState)(!1), [v, y] = (0, Z.useState)(""), [b, x] = (0, Z.useState)({}), [S, C] = (0, Z.useState)(null), w = (0, Z.useRef)(e.revision), T = (0, Z.useRef)(!1), E = Y();
 	$i();
+========
+			content: /* @__PURE__ */ (0, $.jsx)(Zd, { receipt: t })
+		}
+	] });
+}
+function Nf({ data: e, receipt: t }) {
+	let { checked: n, checkFailed: r } = ma(), { rows: i, edit: a, add: o, remove: s, errors: c, setErrors: l, picking: u, pick: d, inputRef: f } = Oa({
+		initial: () => Af(e),
+		blank: () => kf(),
+		pickFolder: Ef,
+		describe: K
+	}), [p, m] = (0, Z.useState)(!1), h = X({
+		queryKey: Gt,
+		queryFn: ({ signal: e }) => br(e)
+	}, hi).data?.metadata_only === !0, [g, _] = (0, Z.useState)(!1), [v, y] = (0, Z.useState)(""), [b, x] = (0, Z.useState)({}), [S, C] = (0, Z.useState)(null), w = (0, Z.useRef)(e.revision), T = (0, Z.useRef)(!1), E = Y();
+	Zi();
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let D = (e, t) => {
 		i.forEach((n, r) => {
 			n.library_id === i[e].library_id && a(r, t);
@@ -10430,7 +12387,11 @@ function Mf({ data: e, receipt: t }) {
 	let te = (e, t) => {
 		let n = i.find((e) => e.library_id === t);
 		if (n) {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			a(e, Ef(n));
+========
+			a(e, Df(n));
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			return;
 		}
 		let r = yi();
@@ -10445,7 +12406,11 @@ function Mf({ data: e, receipt: t }) {
 	};
 	(0, Z.useEffect)(() => {
 		if (!S) return;
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		let e = setTimeout(() => location.assign(S.url), Pd);
+========
+		let e = setTimeout(() => location.assign(S.url), Fd);
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		return () => clearTimeout(e);
 	}, [S]);
 	let ne = (e) => {
@@ -10455,14 +12420,18 @@ function Mf({ data: e, receipt: t }) {
 			_(!0);
 			let n = e.currentTarget;
 			requestAnimationFrame(() => n.querySelector(`[data-media-read-policy="${t}"] button`)?.focus());
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		} else E.busy || T.current || (y(""), T.current = !0, xf(p).then((e) => {
+========
+		} else E.busy || T.current || (y(""), T.current = !0, Sf(p).then((e) => {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			T.current = !1, e && ae();
 		}));
 	}, re = (t) => e.media_sources?.find((e) => e.root_id === t.root_id && e.path === t.path), ie = (e) => {
 		let t = e.transport === "smb" ? re(e) : void 0;
 		return t?.smb_username || t?.smb_password_saved ? t : void 0;
 	}, ae = () => {
-		E.run("save", (t) => U(tt, {
+		E.run("save", (t) => U(et, {
 			revision: w.current,
 			media_dirs: i.map((e) => e.path),
 			...e.media_sources ? { media_sources: i.map((e) => e.smb_clear && !ie(e) ? {
@@ -10474,19 +12443,27 @@ function Mf({ data: e, receipt: t }) {
 		}, "POST", t), (e) => {
 			w.current = e.revision, l([]), t(J("settings:shared.settingsSaved")), C(e);
 		}, (e) => {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			let t = Af(e);
+========
+			let t = jf(e);
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			l(t?.media_dirs ?? []), (!t || t.port) && y(t?.port || K(e));
 		});
 	};
-	if (S) return /* @__PURE__ */ (0, $.jsx)(R, {
+	if (S) return /* @__PURE__ */ (0, $.jsx)(z, {
 		guide: "media",
 		title: J("settings:libraryFolders.title"),
-		children: /* @__PURE__ */ (0, $.jsx)(B, { children: /* @__PURE__ */ (0, $.jsxs)(I, {
+		children: /* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsxs)(L, {
 			tone: "success",
 			title: J("settings:shared.configSaved"),
 			children: [
 				J("settings:mediaLibraries.restartingRedirect"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				/* @__PURE__ */ (0, $.jsx)(Jt, {
+========
+				/* @__PURE__ */ (0, $.jsx)(Ut, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					href: S.url,
 					size: "small",
 					children: J("settings:mediaLibraries.goToCollection")
@@ -10495,6 +12472,7 @@ function Mf({ data: e, receipt: t }) {
 			]
 		}) })
 	});
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	let oe = i.some((e) => Oa(e.location)), se = oe ? (e.mount_dependencies ?? []).filter((e) => !e.available) : [];
 	return /* @__PURE__ */ (0, $.jsxs)(R, {
 		guide: "media",
@@ -10502,6 +12480,15 @@ function Mf({ data: e, receipt: t }) {
 		onSubmit: ne,
 		children: [/* @__PURE__ */ (0, $.jsxs)(B, { children: [
 			/* @__PURE__ */ (0, $.jsx)(pf, {}),
+========
+	let oe = i.some((e) => Ea(e.location)), se = oe ? (e.mount_dependencies ?? []).filter((e) => !e.available) : [];
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
+		guide: "media",
+		title: J("settings:libraryFolders.title"),
+		onSubmit: ne,
+		children: [/* @__PURE__ */ (0, $.jsxs)(V, { children: [
+			/* @__PURE__ */ (0, $.jsx)(mf, {}),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			/* @__PURE__ */ (0, $.jsx)("div", {
 				role: "group",
 				"aria-label": J("settings:libraryFolders.title"),
@@ -10524,13 +12511,17 @@ function Mf({ data: e, receipt: t }) {
 							/* @__PURE__ */ (0, $.jsxs)("div", {
 								"data-library-head": "",
 								children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 									/* @__PURE__ */ (0, $.jsx)(lf, {
+========
+									/* @__PURE__ */ (0, $.jsx)(uf, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 										label: J("settings:mediaLibraries.iconLabel", { name: m }),
 										value: e.library_icon,
 										kind: e.transport === "smb" ? "smb" : e.location,
 										onChange: (e) => D(t, { library_icon: e })
 									}),
-									/* @__PURE__ */ (0, $.jsx)(F, {
+									/* @__PURE__ */ (0, $.jsx)(I, {
 										className: "w-full",
 										"aria-label": J("settings:mediaLibraries.nameLabel", { name: m }),
 										maxLength: 80,
@@ -10538,27 +12529,47 @@ function Mf({ data: e, receipt: t }) {
 										value: e.library,
 										onChange: (e) => D(t, { library: e })
 									}),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 									/* @__PURE__ */ (0, $.jsx)(gf, {
+========
+									/* @__PURE__ */ (0, $.jsx)(_f, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 										id: e.library_id,
 										name: e.library,
 										value: e.library_color,
 										onChange: (e) => D(t, { library_color: e })
 									}),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 									/* @__PURE__ */ (0, $.jsx)(mf, {
+========
+									/* @__PURE__ */ (0, $.jsx)(hf, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 										name: m,
 										value: p,
 										onChange: (n) => D(t, {
 											library_policy: n,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 											library_stages: n === "custom" ? e.library_stages || df.join(",") : ""
+========
+											library_stages: n === "custom" ? e.library_stages || ff.join(",") : ""
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 										})
 									})
 								]
 							}),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 							p === "custom" ? /* @__PURE__ */ (0, $.jsx)(hf, {
 								name: m,
 								value: Df(e),
 								previewsOff: h,
 								onChange: (e) => D(t, { library_stages: df.filter((t) => e.includes(t)).join(",") })
+========
+							p === "custom" ? /* @__PURE__ */ (0, $.jsx)(gf, {
+								name: m,
+								value: Of(e),
+								previewsOff: h,
+								onChange: (e) => D(t, { library_stages: ff.filter((t) => e.includes(t)).join(",") })
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 							}) : null,
 							/* @__PURE__ */ (0, $.jsxs)("div", {
 								"data-library-folders": "",
@@ -10579,18 +12590,26 @@ function Mf({ data: e, receipt: t }) {
 										picking: u === o,
 										onPick: () => void d(o),
 										onRemove: i.length > 1 ? () => s(o) : void 0,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 										status: re(t) ? /* @__PURE__ */ (0, $.jsx)(Mf, { online: re(t)?.online }) : null,
 										children: [/* @__PURE__ */ (0, $.jsxs)(Sa, { children: [
 											/* @__PURE__ */ (0, $.jsx)(Da, {
 ========
 										status: re(t) ? /* @__PURE__ */ (0, $.jsx)(Nf, { online: re(t)?.online }) : null,
+========
+										status: re(t) ? /* @__PURE__ */ (0, $.jsx)(Pf, { online: re(t)?.online }) : null,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 										children: [/* @__PURE__ */ (0, $.jsxs)(ba, { children: [
 											/* @__PURE__ */ (0, $.jsx)(Ta, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 												index: o,
 												value: t.transport === "smb" ? "smb" : t.location,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 												options: Cf,
+========
+												options: wf,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 												onChange: (e) => {
 													let n = e === "smb";
 													a(o, {
@@ -10646,11 +12665,15 @@ function Mf({ data: e, receipt: t }) {
 													selectedKey: t.library_id,
 													renderValue: /* @__PURE__ */ (0, $.jsxs)("span", {
 														className: "flex min-w-0 items-center gap-2",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 														children: [/* @__PURE__ */ (0, $.jsx)(Vn, { mark: Cf(e) }), /* @__PURE__ */ (0, $.jsx)("span", {
 ========
 														children: [/* @__PURE__ */ (0, $.jsx)(Rn, { mark: wf(e) }), /* @__PURE__ */ (0, $.jsx)("span", {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+														children: [/* @__PURE__ */ (0, $.jsx)(Rn, { mark: Tf(e) }), /* @__PURE__ */ (0, $.jsx)("span", {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 															className: "truncate",
 															children: m
 														})]
@@ -10663,11 +12686,15 @@ function Mf({ data: e, receipt: t }) {
 														textValue: e.library || J("settings:mediaLibraries.untitled"),
 														children: /* @__PURE__ */ (0, $.jsxs)("span", {
 															className: "flex min-w-0 items-center gap-2",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 															children: [/* @__PURE__ */ (0, $.jsx)(Vn, { mark: Cf(e) }), /* @__PURE__ */ (0, $.jsx)("span", {
 ========
 															children: [/* @__PURE__ */ (0, $.jsx)(Rn, { mark: wf(e) }), /* @__PURE__ */ (0, $.jsx)("span", {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+															children: [/* @__PURE__ */ (0, $.jsx)(Rn, { mark: Tf(e) }), /* @__PURE__ */ (0, $.jsx)("span", {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 																className: "truncate",
 																children: e.library || J("settings:mediaLibraries.untitled")
 															})]
@@ -10688,7 +12715,7 @@ function Mf({ data: e, receipt: t }) {
 												/* @__PURE__ */ (0, $.jsxs)(Sa, { children: [/* @__PURE__ */ (0, $.jsx)(xa, {
 													label: J("settings:smbShare.account"),
 													className: "w-full @lg:flex-1",
-													children: /* @__PURE__ */ (0, $.jsx)(F, {
+													children: /* @__PURE__ */ (0, $.jsx)(I, {
 														"aria-label": J("settings:smbShare.accountLabel", { index: o + 1 }),
 														value: t.smb_username || "",
 														autoComplete: "off",
@@ -10698,7 +12725,7 @@ function Mf({ data: e, receipt: t }) {
 												}), /* @__PURE__ */ (0, $.jsx)(xa, {
 													label: J("settings:smbShare.password"),
 													className: "w-full @lg:flex-1",
-													children: /* @__PURE__ */ (0, $.jsx)(F, {
+													children: /* @__PURE__ */ (0, $.jsx)(I, {
 														"aria-label": J("settings:smbShare.passwordLabel", { index: o + 1 }),
 														type: "password",
 														value: t.smb_password || "",
@@ -10708,14 +12735,14 @@ function Mf({ data: e, receipt: t }) {
 														onChange: (e) => a(o, { smb_password: e })
 													})
 												})] }),
-												p ? /* @__PURE__ */ (0, $.jsx)(dt, {
+												p ? /* @__PURE__ */ (0, $.jsx)(ut, {
 													isSelected: h,
 													onChange: (e) => a(o, { smb_clear: e }),
 													children: J("settings:smbShare.removeAccount")
 												}) : null,
 												/* @__PURE__ */ (0, $.jsxs)("div", {
 													className: "flex flex-wrap items-center justify-between gap-3",
-													children: [/* @__PURE__ */ (0, $.jsx)(V, {
+													children: [/* @__PURE__ */ (0, $.jsx)(Bn, {
 														"data-smb-encryption": "",
 														isSelected: t.smb_encrypt || !1,
 														isDisabled: h,
@@ -10747,8 +12774,13 @@ function Mf({ data: e, receipt: t }) {
 														children: J("settings:smbShare.testConnection")
 													})]
 												}),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 												b[o] ? /* @__PURE__ */ (0, $.jsx)(P, { children: b[o].message }) : null,
 												b[o]?.directories.length ? /* @__PURE__ */ (0, $.jsx)(kn, {
+========
+												b[o] ? /* @__PURE__ */ (0, $.jsx)(F, { children: b[o].message }) : null,
+												b[o]?.directories.length ? /* @__PURE__ */ (0, $.jsx)(En, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 													"aria-label": J("settings:smbShare.subdirectoryLabel", { index: o + 1 }),
 													placeholder: J("settings:smbShare.openSubdirectory"),
 													selectedKey: null,
@@ -10770,7 +12802,7 @@ function Mf({ data: e, receipt: t }) {
 														children: e
 													}, e))
 												}) : null,
-												/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:smbShare.help") })
+												/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:smbShare.help") })
 											]
 										}) : null]
 									}, o);
@@ -10781,7 +12813,11 @@ function Mf({ data: e, receipt: t }) {
 										"aria-label": J("settings:mediaLibraries.addDirectoryLabel", { name: m }),
 										onClick: () => {
 											o(), a(i.length, {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 												...Ef(e),
+========
+												...Df(e),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 												location: e.location,
 												cost: e.cost
 											});
@@ -10800,6 +12836,7 @@ function Mf({ data: e, receipt: t }) {
 				onClick: o,
 				children: J("settings:mediaLibraries.addLibrary")
 			}),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			/* @__PURE__ */ (0, $.jsx)(P, { children: Ht }),
 			oe ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(Ea, {}), /* @__PURE__ */ (0, $.jsx)(Id, {})] }) : null,
@@ -10811,6 +12848,14 @@ function Mf({ data: e, receipt: t }) {
 				J("settings:mediaLibraries.dependencyMissingName", { name: e.name }),
 				J("shell:format.sentenceGap"),
 				/* @__PURE__ */ (0, $.jsxs)(Mt, {
+========
+			/* @__PURE__ */ (0, $.jsx)(F, { children: Lt }),
+			oe ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(wa, {}), /* @__PURE__ */ (0, $.jsx)(Rd, {})] }) : null,
+			se.map((e) => /* @__PURE__ */ (0, $.jsxs)(F, { children: [
+				J("settings:mediaLibraries.dependencyMissingName", { name: e.name }),
+				J("shell:format.sentenceGap"),
+				/* @__PURE__ */ (0, $.jsxs)(Ot, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					href: e.download_url,
 					children: [
 						J("settings:shared.download"),
@@ -10819,17 +12864,17 @@ function Mf({ data: e, receipt: t }) {
 					]
 				})
 			] }, e.name)),
-			/* @__PURE__ */ (0, $.jsx)(dt, {
+			/* @__PURE__ */ (0, $.jsx)(ut, {
 				isSelected: p,
 				onChange: m,
 				children: J("settings:mediaLibraries.scanAfterSave")
 			}),
-			v ? /* @__PURE__ */ (0, $.jsx)(I, {
+			v ? /* @__PURE__ */ (0, $.jsx)(L, {
 				tone: "error",
 				title: J("settings:shared.notSaved"),
 				children: v
 			}) : null
-		] }), /* @__PURE__ */ (0, $.jsx)(N, {
+		] }), /* @__PURE__ */ (0, $.jsx)(P, {
 			status: J("settings:libraryFolders.restartNotice"),
 			children: /* @__PURE__ */ (0, $.jsx)(A, {
 				type: "submit",
@@ -10839,6 +12884,7 @@ function Mf({ data: e, receipt: t }) {
 		})]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Mf({ online: e }) {
 	return /* @__PURE__ */ (0, $.jsx)(_a, { online: e });
@@ -10865,15 +12911,34 @@ function Pf({ data: e }) {
 				term: /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(Rn, { mark: Da(e.location) }), Sf(e.location)] }),
 				children: [e.path || J("settings:mountStatus.notConfigured"), /* @__PURE__ */ (0, $.jsx)(Nf, { online: e.online })]
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function Pf({ online: e }) {
+	return /* @__PURE__ */ (0, $.jsx)(ha, { online: e });
+}
+function Ff({ data: e }) {
+	let t = e.media_sources, n = Y(), { checked: r, checkFailed: i } = ma();
+	return t ? /* @__PURE__ */ (0, $.jsxs)(z, {
+		guide: "mounts",
+		title: J("settings:mountStatus.title"),
+		children: [
+			/* @__PURE__ */ (0, $.jsx)(Mt, { children: t.map((e, t) => /* @__PURE__ */ (0, $.jsxs)(N, {
+				term: /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(Rn, { mark: Da(e.location) }), Cf(e.location)] }),
+				children: [e.path || J("settings:mountStatus.notConfigured"), /* @__PURE__ */ (0, $.jsx)(Pf, { online: e.online })]
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			}, t)) }),
-			n.error ? /* @__PURE__ */ (0, $.jsx)(B, {
+			n.error ? /* @__PURE__ */ (0, $.jsx)(V, {
 				divided: !0,
-				children: /* @__PURE__ */ (0, $.jsx)(j, { children: n.error })
+				children: /* @__PURE__ */ (0, $.jsx)(M, { children: n.error })
 			}) : null,
-			/* @__PURE__ */ (0, $.jsx)(N, { children: /* @__PURE__ */ (0, $.jsx)(A, {
+			/* @__PURE__ */ (0, $.jsx)(P, { children: /* @__PURE__ */ (0, $.jsx)(A, {
 				variant: "secondary",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				onClick: () => void n.run("refresh", (e) => br(e), (e) => {
 					vi.setQueryData($e, e), !e.section_errors?.media_sources && e.media_sources ? r(J("settings:mountStatus.refreshed")) : i(J("settings:mountStatus.refresh"), e.section_errors?.media_sources?.message || J("settings:shared.notFound"));
+========
+				onClick: () => void n.run("refresh", (e) => _r(e), (e) => {
+					hi.setQueryData(Qe, e), !e.section_errors?.media_sources && e.media_sources ? r(J("settings:mountStatus.refreshed")) : i(J("settings:mountStatus.refresh"), e.section_errors?.media_sources?.message || J("settings:shared.notFound"));
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				}, (e) => {
 					let t = K(e);
 					n.setError(t), i(J("settings:mountStatus.refresh"), t);
@@ -10885,8 +12950,13 @@ function Pf({ data: e }) {
 	}) : null;
 }
 // src/react/settings/password-pair.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function Ff({ label: e, password: t, confirmation: n, onPassword: r, onConfirmation: i, disabled: a = !1, passwordError: o, passwordHint: s, confirmationError: c, confirmationInvalid: l = !1 }) {
 	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(F, {
+========
+function If({ label: e, password: t, confirmation: n, onPassword: r, onConfirmation: i, disabled: a = !1, passwordError: o, passwordHint: s, confirmationError: c, confirmationInvalid: l = !1 }) {
+	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(I, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		id: "access-password",
 		type: "password",
 		label: e,
@@ -10899,7 +12969,7 @@ function Ff({ label: e, password: t, confirmation: n, onPassword: r, onConfirmat
 		validationBehavior: "aria",
 		isInvalid: !a && !!o,
 		hint: a ? s : o || s
-	}), /* @__PURE__ */ (0, $.jsx)(F, {
+	}), /* @__PURE__ */ (0, $.jsx)(I, {
 		id: "access-confirm",
 		type: "password",
 		label: J("settings:accessPassword.confirm"),
@@ -10915,12 +12985,20 @@ function Ff({ label: e, password: t, confirmation: n, onPassword: r, onConfirmat
 	})] });
 }
 // src/react/settings/access-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var If = {
+========
+var Lf = {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	legacy: J("settings:accessPassword.legacyHelp"),
 	locked: J("settings:accessPassword.lockedHelp"),
 	password: J("settings:accessPassword.passwordHelp")
 };
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function Lf({ initial: e, receipt: t, onSaved: n }) {
+========
+function Rf({ initial: e, receipt: t, onSaved: n }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let [r, i] = (0, Z.useState)(e), [a, o] = (0, Z.useState)(""), [s, c] = (0, Z.useState)(""), [l, u] = (0, Z.useState)(""), [d, f] = (0, Z.useState)(!1), [p, m] = (0, Z.useState)({}), h = (0, Z.useRef)(null), g = Y(), _ = (e) => {
 		e.preventDefault();
 		let p = {};
@@ -10934,29 +13012,37 @@ function Lf({ initial: e, receipt: t, onSaved: n }) {
 		}, "POST", e), (e) => {
 			i(e), o(""), c(""), u(""), f(!1), m({}), n?.(e), t(e.mode === "open" ? J("settings:accessPassword.turnedOff") : J("settings:shared.settingsSaved"));
 		}, (e) => {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			let t = e instanceof Ye ? e.body : null, n = ir(t) || ir(t?.detail);
 			n ? m(n) : g.setError(K(e));
 		});
 	}, v = If[r.mode], y = r.mode !== "locked";
 	return /* @__PURE__ */ (0, $.jsxs)(R, {
+========
+			let t = e instanceof Je ? e.body : null, n = nr(t) || nr(t?.detail);
+			n ? m(n) : g.setError(K(e));
+		});
+	}, v = Lf[r.mode], y = r.mode !== "locked";
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		guide: "access",
 		title: J("settings:accessPassword.title"),
 		onSubmit: _,
 		children: [/* @__PURE__ */ (0, $.jsx)("div", {
 			ref: h,
-			children: /* @__PURE__ */ (0, $.jsxs)(B, { children: [
-				v ? /* @__PURE__ */ (0, $.jsx)(P, { children: v }) : null,
-				r.mode === "open" ? /* @__PURE__ */ (0, $.jsx)(I, {
+			children: /* @__PURE__ */ (0, $.jsxs)(V, { children: [
+				v ? /* @__PURE__ */ (0, $.jsx)(F, { children: v }) : null,
+				r.mode === "open" ? /* @__PURE__ */ (0, $.jsx)(L, {
 					tone: "warning",
 					title: J("settings:accessPassword.notSet"),
 					children: J("settings:accessPassword.openWarning")
 				}) : null,
-				r.mode === "password" || r.mode === "legacy" ? /* @__PURE__ */ (0, $.jsx)(dt, {
+				r.mode === "password" || r.mode === "legacy" ? /* @__PURE__ */ (0, $.jsx)(ut, {
 					isSelected: d,
 					onChange: f,
 					children: J("settings:accessPassword.turnOff")
 				}) : null,
-				r.mode === "password" ? /* @__PURE__ */ (0, $.jsx)(F, {
+				r.mode === "password" ? /* @__PURE__ */ (0, $.jsx)(I, {
 					id: "access-current",
 					type: "password",
 					label: J("settings:accessPassword.current"),
@@ -10969,7 +13055,11 @@ function Lf({ initial: e, receipt: t, onSaved: n }) {
 					isInvalid: !!p.current_password,
 					hint: p.current_password
 				}) : null,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				y && !d ? /* @__PURE__ */ (0, $.jsx)(Ff, {
+========
+				y && !d ? /* @__PURE__ */ (0, $.jsx)(If, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					label: r.mode === "password" ? J("settings:accessPassword.new") : J("settings:accessPassword.set"),
 					password: s,
 					confirmation: l,
@@ -10979,14 +13069,14 @@ function Lf({ initial: e, receipt: t, onSaved: n }) {
 					confirmationError: p.confirmation,
 					passwordHint: J("settings:accessPassword.newHelp")
 				}) : null,
-				d ? /* @__PURE__ */ (0, $.jsx)(I, {
+				d ? /* @__PURE__ */ (0, $.jsx)(L, {
 					tone: "warning",
 					title: J("settings:accessPassword.scope"),
 					children: J("settings:accessPassword.disableWarning")
 				}) : null,
-				g.error ? /* @__PURE__ */ (0, $.jsx)(j, { children: g.error }) : null
+				g.error ? /* @__PURE__ */ (0, $.jsx)(M, { children: g.error }) : null
 			] })
-		}), y ? /* @__PURE__ */ (0, $.jsx)(N, { children: /* @__PURE__ */ (0, $.jsx)(A, {
+		}), y ? /* @__PURE__ */ (0, $.jsx)(P, { children: /* @__PURE__ */ (0, $.jsx)(A, {
 			type: "submit",
 			...W(g.busy === "save"),
 			children: J("settings:shared.saveSettings")
@@ -10994,6 +13084,7 @@ function Lf({ initial: e, receipt: t, onSaved: n }) {
 	});
 }
 // src/react/settings/api-token-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var Rf = "/api/configuration/access/token/rotate";
 function zf(e, t) {
 	let n = J("settings:accessToken.scriptsInvalidated"), r = J(e === "legacy" ? "settings:accessToken.rotateEffectLegacy" : e === "open" ? "settings:accessToken.rotateEffectOpen" : "settings:accessToken.rotateEffectPassword", { scripts: n });
@@ -11007,15 +13098,25 @@ function Bf({ initial: e, mode: t, receipt: n }) {
 	let [r, i] = (0, Z.useState)(e), [a, o] = (0, Z.useState)(null), s = Y(), c = ia();
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	return /* @__PURE__ */ (0, $.jsxs)(R, {
+========
+var zf = "/api/configuration/access/token/rotate";
+function Bf(e, t) {
+	let n = J("settings:accessToken.scriptsInvalidated"), r = J(e === "legacy" ? "settings:accessToken.rotateEffectLegacy" : e === "open" ? "settings:accessToken.rotateEffectOpen" : "settings:accessToken.rotateEffectPassword", { scripts: n });
+	return t ? J("settings:accessToken.rotateEffectPaired", { sentence: r }) : r;
+}
+function Vf({ initial: e, mode: t, receipt: n }) {
+	let [r, i] = (0, Z.useState)(e), [a, o] = (0, Z.useState)(null), s = Y(), c = ia();
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		title: J("settings:accessToken.title"),
-		children: [/* @__PURE__ */ (0, $.jsxs)(B, { children: [
-			/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:accessToken.help") }),
+		children: [/* @__PURE__ */ (0, $.jsxs)(V, { children: [
+			/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:accessToken.help") }),
 			a ? /* @__PURE__ */ (0, $.jsxs)("div", {
 				className: "flex min-w-0 flex-col gap-2",
 				children: [
 					/* @__PURE__ */ (0, $.jsxs)("div", {
 						className: "flex min-w-0 flex-wrap items-end gap-2",
-						children: [/* @__PURE__ */ (0, $.jsx)(F, {
+						children: [/* @__PURE__ */ (0, $.jsx)(I, {
 							className: "min-w-0 flex-1",
 							label: J("settings:accessToken.newToken"),
 							value: a.token,
@@ -11028,33 +13129,40 @@ function Bf({ initial: e, mode: t, receipt: n }) {
 							children: J("settings:accessToken.copy")
 						})]
 					}),
-					s.error ? /* @__PURE__ */ (0, $.jsx)(P, {
+					s.error ? /* @__PURE__ */ (0, $.jsx)(F, {
 						role: "status",
 						children: J("settings:accessToken.copyFailed")
 					}) : null,
-					/* @__PURE__ */ (0, $.jsx)(I, {
+					/* @__PURE__ */ (0, $.jsx)(L, {
 						tone: "info",
 						title: J("settings:accessToken.shownOnce"),
 						children: J("settings:accessToken.shownOnceHelp")
 					})
 				]
 			}) : null,
-			a?.relogin ? /* @__PURE__ */ (0, $.jsx)(I, {
+			a?.relogin ? /* @__PURE__ */ (0, $.jsx)(L, {
 				tone: "warning",
 				title: J("settings:accessToken.reloginTitle"),
 				children: J("settings:accessToken.reloginHelp")
 			}) : null,
-			r.rotatable ? null : /* @__PURE__ */ (0, $.jsx)(P, { children: r.reason })
-		] }), r.rotatable ? /* @__PURE__ */ (0, $.jsx)(N, {
+			r.rotatable ? null : /* @__PURE__ */ (0, $.jsx)(F, { children: r.reason })
+		] }), r.rotatable ? /* @__PURE__ */ (0, $.jsx)(P, {
 			status: J("settings:accessToken.immediate"),
 			children: /* @__PURE__ */ (0, $.jsx)(A, {
 				variant: "secondary",
 				onClick: () => void fr({
 					title: J("settings:accessToken.rotateTitle"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					body: zf(t, r.paired),
 					confirmLabel: J("settings:accessToken.rotate"),
 					onConfirm: async () => {
 						let e = await U(Rf, {});
+========
+					body: Bf(t, r.paired),
+					confirmLabel: J("settings:accessToken.rotate"),
+					onConfirm: async () => {
+						let e = await U(zf, {});
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						i(e), o(e), e.mode === "legacy" && c.invalidateQueries({ queryKey: ["access-sessions"] }), n(e.signed_out ? J("settings:accessToken.rotatedSignedOut", { count: e.signed_out }) : J("settings:accessToken.rotated"));
 					}
 				}),
@@ -11064,7 +13172,11 @@ function Bf({ initial: e, mode: t, receipt: n }) {
 	});
 }
 // src/react/settings/certificate-trust.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function Vf({ rows: e, label: t }) {
+========
+function Hf({ rows: e, label: t }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let n = e.length + 8, r = e.flatMap((e, t) => [...e].flatMap((e, n) => e === "1" ? [`M${n + 4} ${t + 4}h1v1h-1z`] : [])).join("");
 	return /* @__PURE__ */ (0, $.jsx)("svg", {
 		role: "img",
@@ -11078,12 +13190,20 @@ function Vf({ rows: e, label: t }) {
 		})
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var Hf = [
+========
+var Uf = [
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	[J("settings:certificateTrust.iosDevices"), J("settings:certificateTrust.iosSteps")],
 	["Android", J("settings:certificateTrust.androidSteps")],
 	[J("settings:certificateTrust.computer"), J("settings:certificateTrust.computerSteps")]
 ];
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function Uf({ initial: e }) {
+========
+function Wf({ initial: e }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let t = Math.max(60, e.expires_in - 60) * 1e3, n = X({
 		queryKey: ["ca-certificate"],
 		initialData: e,
@@ -11098,12 +13218,12 @@ function Uf({ initial: e }) {
 		16,
 		24
 	].map((e) => a.slice(e, e + 8).join(":"));
-	return /* @__PURE__ */ (0, $.jsxs)(R, {
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
 		title: J("settings:certificateTrust.title"),
 		children: [
-			/* @__PURE__ */ (0, $.jsxs)(B, { children: [/* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:certificateTrust.help") }), /* @__PURE__ */ (0, $.jsxs)("div", {
+			/* @__PURE__ */ (0, $.jsxs)(V, { children: [/* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:certificateTrust.help") }), /* @__PURE__ */ (0, $.jsxs)("div", {
 				className: "flex min-w-0 flex-wrap items-start gap-4",
-				children: [i ? /* @__PURE__ */ (0, $.jsx)(I, {
+				children: [i ? /* @__PURE__ */ (0, $.jsx)(L, {
 					tone: "error",
 					title: /* @__PURE__ */ (0, $.jsx)("span", {
 						"data-copy-key": "settings.certificateTrust.qrRefreshFailed",
@@ -11120,15 +13240,23 @@ function Uf({ initial: e }) {
 						})
 					}),
 					children: K(n.error)
-				}) : n.isStale ? /* @__PURE__ */ (0, $.jsx)(P, {
+				}) : n.isStale ? /* @__PURE__ */ (0, $.jsx)(F, {
 					role: "status",
 					children: J("settings:certificateTrust.qrRefreshing")
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				}) : /* @__PURE__ */ (0, $.jsx)(Vf, {
+========
+				}) : /* @__PURE__ */ (0, $.jsx)(Hf, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					rows: r.qr,
 					label: J("settings:certificateTrust.qrLabel")
 				}), /* @__PURE__ */ (0, $.jsxs)("div", {
 					className: "flex min-w-0 flex-1 basis-64 flex-col gap-2",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					children: [/* @__PURE__ */ (0, $.jsxs)(It, { children: [/* @__PURE__ */ (0, $.jsx)(M, {
+========
+					children: [/* @__PURE__ */ (0, $.jsxs)(Mt, { children: [/* @__PURE__ */ (0, $.jsx)(N, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						term: J("settings:certificateTrust.fingerprint"),
 						children: /* @__PURE__ */ (0, $.jsx)("span", {
 							className: "flex max-w-sm flex-wrap justify-end gap-x-2 font-mono text-caption-1-regular",
@@ -11137,21 +13265,25 @@ function Uf({ initial: e }) {
 								children: e
 							}, t))
 						})
-					}), /* @__PURE__ */ (0, $.jsx)(M, {
+					}), /* @__PURE__ */ (0, $.jsx)(N, {
 						term: J("settings:certificateTrust.validUntil"),
 						children: r.not_after
-					})] }), !i && !n.isStale ? /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:certificateTrust.qrHelp") }) : null]
+					})] }), !i && !n.isStale ? /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:certificateTrust.qrHelp") }) : null]
 				})]
 			})] }),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			/* @__PURE__ */ (0, $.jsx)(L, { children: Hf.map(([e, t]) => /* @__PURE__ */ (0, $.jsx)(z, {
+========
+			/* @__PURE__ */ (0, $.jsx)(R, { children: Uf.map(([e, t]) => /* @__PURE__ */ (0, $.jsx)(B, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				label: e,
 				description: t
 			}, e)) }),
-			/* @__PURE__ */ (0, $.jsx)(B, {
+			/* @__PURE__ */ (0, $.jsx)(V, {
 				divided: !0,
-				children: /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:certificateTrust.verifyHelp") })
+				children: /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:certificateTrust.verifyHelp") })
 			}),
-			/* @__PURE__ */ (0, $.jsx)(N, { children: /* @__PURE__ */ (0, $.jsx)(Xe, {
+			/* @__PURE__ */ (0, $.jsx)(P, { children: /* @__PURE__ */ (0, $.jsx)(Ye, {
 				href: r.download,
 				download: "peach-local-ca.crt",
 				leadingIcon: fa,
@@ -11161,6 +13293,7 @@ function Uf({ initial: e }) {
 	});
 }
 // src/react/settings/device-sessions.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 var Uf = "/api/configuration/access/sessions", Wf = (e) => e.device || J("settings:deviceSessions.unknownBrowser"), Gf = {
 	glyph: Vt,
@@ -11208,6 +13341,30 @@ var Wf = "/api/configuration/access/sessions", Gf = (e) => e.device || J("settin
 		platform: qf,
 		terminal: Ot,
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var Gf = "/api/configuration/access/sessions", Kf = (e) => e.device || J("settings:deviceSessions.unknownBrowser"), qf = {
+	glyph: It,
+	brand: "apple"
+}, Jf = {
+	glyph: ei,
+	brand: "android"
+}, Yf = {
+	iPhone: {
+		platform: qf,
+		terminal: Xn
+	},
+	iPad: {
+		platform: qf,
+		terminal: Et
+	},
+	Android: {
+		platform: Jf,
+		terminal: Xn
+	},
+	"Android tablet": {
+		platform: Jf,
+		terminal: Et,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		label: () => J("settings:deviceSessions.androidTablet")
 	},
 	ChromeOS: {
@@ -11216,12 +13373,17 @@ var Wf = "/api/configuration/access/sessions", Gf = (e) => e.device || J("settin
 	},
 	Windows: {
 		platform: {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			glyph: Yn,
+========
+			glyph: qn,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			brand: "windows"
 		},
 		terminal: ha
 	},
 	macOS: {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		platform: Gf,
 		terminal: ha
@@ -11237,24 +13399,46 @@ function Yf({ platform: e }) {
 	Linux: { terminal: pa }
 }, Yf = "inline size-4 -mt-0.5 mr-1 align-middle";
 function Xf({ platform: e }) {
+========
+		platform: qf,
+		terminal: pa
+	},
+	Linux: { terminal: pa }
+}, Xf = "inline size-4 -mt-0.5 mr-1 align-middle";
+function Zf({ platform: e }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	if ("browser" in e) return /* @__PURE__ */ (0, $.jsx)(ka, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		name: e.browser,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		className: Yf
+========
+		className: Xf
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	});
 	let { glyph: t, brand: n } = e;
 	return /* @__PURE__ */ (0, $.jsx)(t, {
 		"aria-hidden": !0,
 		"data-platform-mark": n,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		className: Yf
 	});
 }
 function Zf({ row: e }) {
 	if (!e.device) return Gf(e);
 	let t = e.device.split(" · "), n = Jf[t.at(-1) ?? ""] ? t.pop() : "", r = t.join(" · "), i = n ? Jf[n].platform : void 0;
+========
+		className: Xf
+	});
+}
+function Qf({ row: e }) {
+	if (!e.device) return Kf(e);
+	let t = e.device.split(" · "), n = Yf[t.at(-1) ?? ""] ? t.pop() : "", r = t.join(" · "), i = n ? Yf[n].platform : void 0;
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
 		r ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [Ma(r) ? /* @__PURE__ */ (0, $.jsx)(ja, {
 			name: r,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			className: Yf
 		}) : null, r] }) : null,
 		r && n ? " · " : null,
@@ -11268,16 +13452,31 @@ function Zf({ row: e }) {
 function Qf({ row: e }) {
 	let t = Jf[e.device.split(" · ").at(-1) ?? ""]?.terminal ?? mr;
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			className: Xf
+		}) : null, r] }) : null,
+		r && n ? " · " : null,
+		n ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [i ? /* @__PURE__ */ (0, $.jsx)(Zf, { platform: i }) : null, Yf[n].label?.() ?? n] }) : null
+	] });
+}
+function $f({ row: e }) {
+	let t = Yf[e.device.split(" · ").at(-1) ?? ""]?.terminal ?? mr;
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	return /* @__PURE__ */ (0, $.jsx)(t, {
 		"aria-hidden": !0,
 		className: "size-5 shrink-0 text-foreground-icon-secondary"
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function $f({ row: e, children: t }) {
+========
+function ep({ row: e, children: t }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	return /* @__PURE__ */ (0, $.jsxs)("div", {
 		className: "flex min-h-13 w-full items-center justify-between gap-4 border-b border-separator-border py-2.5 pr-2.5 last:border-b-0",
 		children: [/* @__PURE__ */ (0, $.jsxs)("div", {
 			className: "flex min-w-0 items-center gap-3",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			children: [/* @__PURE__ */ (0, $.jsx)(Qf, { row: e }), /* @__PURE__ */ (0, $.jsxs)("div", {
 				className: "flex min-w-0 flex-col",
 				children: [/* @__PURE__ */ (0, $.jsx)("p", {
@@ -11286,15 +13485,30 @@ function $f({ row: e, children: t }) {
 				}), /* @__PURE__ */ (0, $.jsx)("p", {
 					className: "text-body-2-regular text-text-secondary",
 					children: np(e)
+========
+			children: [/* @__PURE__ */ (0, $.jsx)($f, { row: e }), /* @__PURE__ */ (0, $.jsxs)("div", {
+				className: "flex min-w-0 flex-col",
+				children: [/* @__PURE__ */ (0, $.jsx)("p", {
+					className: "text-body-regular text-text-primary",
+					children: /* @__PURE__ */ (0, $.jsx)(Qf, { row: e })
+				}), /* @__PURE__ */ (0, $.jsx)("p", {
+					className: "text-body-2-regular text-text-secondary",
+					children: rp(e)
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				})]
 			})]
 		}), t]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function ep(e, t = Date.now() / 1e3) {
+========
+function tp(e, t = Date.now() / 1e3) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let n = Math.max(0, t - e);
 	return n < 60 ? J("settings:deviceSessions.justNow") : n < 3600 ? J("settings:deviceSessions.minutesAgo", { count: Math.floor(n / 60) }) : n < 86400 ? J("settings:deviceSessions.hoursAgo", { count: Math.floor(n / 3600) }) : n < 2592e3 ? J("settings:deviceSessions.daysAgo", { count: Math.floor(n / 86400) }) : (/* @__PURE__ */ new Date(e * 1e3)).toLocaleDateString(Yr);
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function tp(e) {
 	return e.network === "loopback" ? J("settings:deviceSessions.loopback") : e.network ? e.remote ? J("settings:deviceSessions.viaRemoteAccess", { network: e.network }) : e.network : "";
 }
@@ -11304,15 +13518,31 @@ function rp({ revision: e, receipt: t }) {
 		queryKey: ["access-sessions", e],
 		refetchOnMount: "always",
 		queryFn: ({ signal: e }) => H(Wf, e)
+========
+function np(e) {
+	return e.network === "loopback" ? J("settings:deviceSessions.loopback") : e.network ? e.remote ? J("settings:deviceSessions.viaRemoteAccess", { network: e.network }) : e.network : "";
+}
+var rp = (e) => [J("settings:deviceSessions.lastActive", { time: tp(e.last_seen) }), np(e)].filter(Boolean).join(" · ");
+function ip({ revision: e, receipt: t }) {
+	let n = X({
+		queryKey: ["access-sessions", e],
+		refetchOnMount: "always",
+		queryFn: ({ signal: e }) => H(Gf, e)
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	});
-	return n.error ? /* @__PURE__ */ (0, $.jsx)(R, {
+	return n.error ? /* @__PURE__ */ (0, $.jsx)(z, {
 		title: J("settings:signedInDevices.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		children: /* @__PURE__ */ (0, $.jsx)(B, { children: /* @__PURE__ */ (0, $.jsx)(fn, {
+========
+		children: /* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsx)(ln, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			titleKey: "settings:deviceSessions.loadFailed",
 			query: n
 		}) })
 	}) : n.isFetching || !n.data ? /* @__PURE__ */ (0, $.jsx)(Cn, {
 		label: J("settings:deviceSessions.loading"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		html: vr
 	}) : /* @__PURE__ */ (0, $.jsx)(rp, {
@@ -11320,11 +13550,19 @@ function rp({ revision: e, receipt: t }) {
 		html: hr
 	}) : /* @__PURE__ */ (0, $.jsx)(ip, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+		html: hr
+	}) : /* @__PURE__ */ (0, $.jsx)(ap, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		initial: n.data,
 		receipt: t
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function ip({ initial: e, receipt: t }) {
+========
+function ap({ initial: e, receipt: t }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let [n, r] = (0, Z.useState)(e);
 	(0, Z.useEffect)(() => r(e), [e]);
 	let i = n.sessions.filter((e) => !e.current);
@@ -11337,39 +13575,56 @@ function ip({ initial: e, receipt: t }) {
 	let a = (e) => void fr({
 		title: J("settings:deviceSessions.revokeTitle"),
 		body: J("settings:deviceSessions.revokeBody", {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			device: Gf(e),
 			details: np(e)
 		}),
 		confirmLabel: J("settings:deviceSessions.revokeConfirm"),
 		onConfirm: async () => {
 			r(await U(`${Wf}/revoke`, {
+========
+			device: Kf(e),
+			details: rp(e)
+		}),
+		confirmLabel: J("settings:deviceSessions.revokeConfirm"),
+		onConfirm: async () => {
+			r(await U(`${Gf}/revoke`, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				revision: n.revision,
 				id: e.id
 			})), t(J("settings:deviceSessions.revoked"));
 		}
 	});
-	return /* @__PURE__ */ (0, $.jsxs)(R, {
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
 		title: J("settings:signedInDevices.title"),
 		children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			n.sessions.length ? /* @__PURE__ */ (0, $.jsx)(L, { children: n.sessions.map((e) => /* @__PURE__ */ (0, $.jsx)($f, {
+========
+			n.sessions.length ? /* @__PURE__ */ (0, $.jsx)(R, { children: n.sessions.map((e) => /* @__PURE__ */ (0, $.jsx)(ep, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				row: e,
-				children: e.current ? /* @__PURE__ */ (0, $.jsx)(ft, {
+				children: e.current ? /* @__PURE__ */ (0, $.jsx)(dt, {
 					color: "blue",
 					variant: "caption",
 					children: J("settings:deviceSessions.thisDevice")
 				}) : n.manageable ? /* @__PURE__ */ (0, $.jsx)(A, {
 					size: "small",
 					variant: "secondary",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					"aria-label": J("settings:deviceSessions.revokeDevice", { device: Gf(e) }),
+========
+					"aria-label": J("settings:deviceSessions.revokeDevice", { device: Kf(e) }),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					onClick: () => a(e),
 					children: J("settings:deviceSessions.revoke")
 				}) : null
-			}, e.id)) }) : /* @__PURE__ */ (0, $.jsx)(B, { children: /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:deviceSessions.empty") }) }),
-			!n.manageable && i.length ? /* @__PURE__ */ (0, $.jsx)(B, {
+			}, e.id)) }) : /* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:deviceSessions.empty") }) }),
+			!n.manageable && i.length ? /* @__PURE__ */ (0, $.jsx)(V, {
 				divided: !0,
-				children: /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:deviceSessions.serverOnly") })
+				children: /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:deviceSessions.serverOnly") })
 			}) : null,
-			n.manageable && i.length ? /* @__PURE__ */ (0, $.jsx)(N, {
+			n.manageable && i.length ? /* @__PURE__ */ (0, $.jsx)(P, {
 				status: J("settings:signedInDevices.passwordChangeNotice"),
 				children: /* @__PURE__ */ (0, $.jsx)(A, {
 					variant: "secondary",
@@ -11378,7 +13633,11 @@ function ip({ initial: e, receipt: t }) {
 						body: J("settings:deviceSessions.revokeOthersBody", { count: i.length }),
 						confirmLabel: J("settings:deviceSessions.revokeConfirm"),
 						onConfirm: async () => {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 							let e = await U(`${Wf}/revoke`, {
+========
+							let e = await U(`${Gf}/revoke`, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 								revision: n.revision,
 								scope: "others"
 							});
@@ -11392,12 +13651,17 @@ function ip({ initial: e, receipt: t }) {
 	});
 }
 // src/react/settings/port-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var ap = [{
+========
+var op = [{
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	value: "0.0.0.0",
 	label: J("settings:accessAddress.lanDevices")
 }, {
 	value: "127.0.0.1",
 	label: J("settings:accessAddress.thisComputerOnly")
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 }], ap = (e) => /^\d+$/.test(e.trim()) && Number(e) >= 1 && Number(e) <= 65535 ? "" : q("errors.onboarding.portInvalid", ""), op = (e) => /^[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?$/i.test(e.trim()) ? "" : q("errors.onboarding.mdnsNameInvalid", "");
 function sp({ data: e, receipt: t }) {
@@ -11410,29 +13674,47 @@ function cp({ data: e, receipt: t }) {
 	return (0, Z.useEffect)(() => {
 		if (!f) return;
 		let e = setTimeout(() => location.assign(f.url), Pd);
+========
+}], sp = (e) => /^\d+$/.test(e.trim()) && Number(e) >= 1 && Number(e) <= 65535 ? "" : q("errors.onboarding.portInvalid", ""), cp = (e) => /^[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?$/i.test(e.trim()) ? "" : q("errors.onboarding.mdnsNameInvalid", "");
+function lp({ data: e, receipt: t }) {
+	let n = e.network, r = n ? n.editable : e.editable && e.port_editable !== !1, [i, a] = (0, Z.useState)(n?.host ?? "127.0.0.1"), [o, s] = (0, Z.useState)(n?.mdns_name ?? "peach"), [c, l] = (0, Z.useState)(String(e.port)), u = ol(), d = u.errors, [f, p] = (0, Z.useState)(null), m = Y();
+	return (0, Z.useEffect)(() => {
+		if (!f) return;
+		let e = setTimeout(() => location.assign(f.url), Fd);
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		return () => clearTimeout(e);
-	}, [f]), f ? /* @__PURE__ */ (0, $.jsx)(R, {
+	}, [f]), f ? /* @__PURE__ */ (0, $.jsx)(z, {
 		guide: "port",
 		title: J("settings:accessUrls.title"),
-		children: /* @__PURE__ */ (0, $.jsx)(B, { children: /* @__PURE__ */ (0, $.jsxs)(I, {
+		children: /* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsxs)(L, {
 			tone: "success",
 			title: J("settings:shared.configSaved"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			children: [J("settings:accessAddress.restarting"), /* @__PURE__ */ (0, $.jsx)(Jt, {
+========
+			children: [J("settings:accessAddress.restarting"), /* @__PURE__ */ (0, $.jsx)(Ut, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				href: f.url,
 				size: "small",
 				children: J("settings:accessAddress.backToNetwork")
 			})]
 		}) })
-	}) : /* @__PURE__ */ (0, $.jsxs)(R, {
+	}) : /* @__PURE__ */ (0, $.jsxs)(z, {
 		guide: "port",
 		title: J("settings:accessUrls.title"),
 		onSubmit: r ? (r) => {
 			r.preventDefault();
 			let a = r.currentTarget;
 			u.check(a, {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				port: op(c),
 				mdns_name: n?.editable && i === "0.0.0.0" ? sp(o) : ""
 			}) && m.run("save", (t) => U(tt, {
+========
+				port: sp(c),
+				mdns_name: n?.editable && i === "0.0.0.0" ? cp(o) : ""
+			}) && m.run("save", (t) => U(et, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				revision: e.revision,
 				media_dirs: e.media_dirs,
 				...e.media_sources ? { media_sources: e.media_sources } : {},
@@ -11445,26 +13727,44 @@ function cp({ data: e, receipt: t }) {
 			}, "POST", t), (e) => {
 				p({ url: new URL("/settings/network", e.url).href }), t(J("settings:shared.settingsSaved"));
 			}, (e) => {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				let t = e instanceof Ye && e.status === 400 ? ir(e.body) : null;
 				t && (t.port || t.host || t.mdns_name) ? u.check(a, t) : m.setError(K(e));
 			});
 		} : void 0,
 		children: [/* @__PURE__ */ (0, $.jsxs)(B, { children: [
 			n ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(lp, {
+========
+				let t = e instanceof Je && e.status === 400 ? nr(e.body) : null;
+				t && (t.port || t.host || t.mdns_name) ? u.check(a, t) : m.setError(K(e));
+			});
+		} : void 0,
+		children: [/* @__PURE__ */ (0, $.jsxs)(V, { children: [
+			n ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(up, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				label: J("settings:accessAddress.localUrl"),
 				value: n.local_url,
 				receipt: t
 			}), n.lan_url || n.ip_url ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				/* @__PURE__ */ (0, $.jsx)(lp, {
+========
+				/* @__PURE__ */ (0, $.jsx)(up, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					label: J("settings:accessAddress.phoneUrl"),
 					value: n.lan_url || n.ip_url,
 					receipt: t
 				}),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				n.lan_url && n.ip_url ? /* @__PURE__ */ (0, $.jsx)(lp, {
+========
+				n.lan_url && n.ip_url ? /* @__PURE__ */ (0, $.jsx)(up, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					label: J("settings:accessAddress.alternateIp"),
 					value: n.ip_url,
 					receipt: t
 				}) : null,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				/* @__PURE__ */ (0, $.jsxs)(P, { children: [J("settings:accessAddress.sameWifi"), n.ip_url && n.lan_url ? J("settings:accessAddress.tryIp") : ""] })
 			] }) : /* @__PURE__ */ (0, $.jsx)(P, { children: n.scope === "local" ? J("settings:accessAddress.localOnly") : J("settings:accessAddress.lanUnavailable") })] }) : null,
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
@@ -11472,10 +13772,16 @@ function cp({ data: e, receipt: t }) {
 ========
 			r ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [n?.editable ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(id, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+				/* @__PURE__ */ (0, $.jsxs)(F, { children: [J("settings:accessAddress.sameWifi"), n.ip_url && n.lan_url ? J("settings:accessAddress.tryIp") : ""] })
+			] }) : /* @__PURE__ */ (0, $.jsx)(F, { children: n.scope === "local" ? J("settings:accessAddress.localOnly") : J("settings:accessAddress.lanUnavailable") })] }) : null,
+			r ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [n?.editable ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(Jc, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				id: "configHost",
 				label: J("settings:accessAddress.whoCanConnect"),
 				value: i,
 				onChange: a,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				options: ap,
 				isDisabled: !!m.busy,
 				isInvalid: !!d.host,
@@ -11486,6 +13792,13 @@ function cp({ data: e, receipt: t }) {
 				children: d.host ? /* @__PURE__ */ (0, $.jsx)(j, { children: d.host }) : null
 			}), i === "0.0.0.0" ? /* @__PURE__ */ (0, $.jsx)(ad, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+				options: op,
+				isDisabled: !!m.busy,
+				isInvalid: !!d.host,
+				children: d.host ? /* @__PURE__ */ (0, $.jsx)(M, { children: d.host }) : null
+			}), i === "0.0.0.0" ? /* @__PURE__ */ (0, $.jsx)(Yc, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				id: "configMdnsName",
 				"data-settings-field": "mdns_name",
 				label: J("settings:accessUrls.lanUrl"),
@@ -11493,7 +13806,11 @@ function cp({ data: e, receipt: t }) {
 				onChange: (e) => {
 					s(e), u.update("mdns_name");
 				},
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				onBlur: () => u.update("mdns_name", sp(o)),
+========
+				onBlur: () => u.update("mdns_name", cp(o)),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				prefix: n.local_url.startsWith("https:") ? "https://" : "http://",
 				suffix: ".local",
 				autoComplete: "off",
@@ -11503,11 +13820,15 @@ function cp({ data: e, receipt: t }) {
 				validationBehavior: "aria",
 				isInvalid: !!d.mdns_name,
 				hint: d.mdns_name || void 0
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			}) : null] }) : null, /* @__PURE__ */ (0, $.jsx)(_t, {
 ========
 			}) : null] }) : null, /* @__PURE__ */ (0, $.jsx)(ad, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			}) : null] }) : null, /* @__PURE__ */ (0, $.jsx)(Yc, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				id: "configPort",
 				"data-settings-field": "port",
 				label: J("settings:accessUrls.port"),
@@ -11517,19 +13838,23 @@ function cp({ data: e, receipt: t }) {
 				onChange: (e) => {
 					l(e), u.update("port");
 				},
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				onBlur: () => u.update("port", op(c)),
+========
+				onBlur: () => u.update("port", sp(c)),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				isDisabled: !!m.busy,
 				validationBehavior: "aria",
 				isInvalid: !!d.port,
 				hint: d.port
-			})] }) : /* @__PURE__ */ (0, $.jsx)(P, { children: e.notice || J("settings:accessAddress.managedByStartup") }),
-			n?.editable && i === "0.0.0.0" && n.scope === "local" ? /* @__PURE__ */ (0, $.jsx)(P, { children: J("settings:accessAddress.phoneUrlAfterRestart") }) : null,
-			m.error ? /* @__PURE__ */ (0, $.jsx)(I, {
+			})] }) : /* @__PURE__ */ (0, $.jsx)(F, { children: e.notice || J("settings:accessAddress.managedByStartup") }),
+			n?.editable && i === "0.0.0.0" && n.scope === "local" ? /* @__PURE__ */ (0, $.jsx)(F, { children: J("settings:accessAddress.phoneUrlAfterRestart") }) : null,
+			m.error ? /* @__PURE__ */ (0, $.jsx)(L, {
 				tone: "error",
 				title: J("settings:shared.notSaved"),
 				children: m.error
 			}) : null
-		] }), r ? /* @__PURE__ */ (0, $.jsx)(N, {
+		] }), r ? /* @__PURE__ */ (0, $.jsx)(P, {
 			status: J("settings:accessUrls.restartNotice"),
 			children: /* @__PURE__ */ (0, $.jsx)(A, {
 				type: "submit",
@@ -11539,13 +13864,17 @@ function cp({ data: e, receipt: t }) {
 		}) : null]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function lp({ label: e, value: t, receipt: n }) {
+========
+function up({ label: e, value: t, receipt: n }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let r = Y();
 	return /* @__PURE__ */ (0, $.jsxs)("div", {
 		className: "flex min-w-0 flex-col gap-2",
 		children: [/* @__PURE__ */ (0, $.jsxs)("div", {
 			className: "flex min-w-0 flex-wrap items-end gap-2",
-			children: [/* @__PURE__ */ (0, $.jsx)(F, {
+			children: [/* @__PURE__ */ (0, $.jsx)(I, {
 				className: "min-w-0 flex-1",
 				label: e,
 				value: t,
@@ -11557,14 +13886,18 @@ function lp({ label: e, value: t, receipt: n }) {
 				onClick: () => void r.run("copy", () => ma(t), () => n(J("settings:accessAddress.copied"))),
 				children: J("settings:accessAddress.copyUrl")
 			})]
-		}), r.error ? /* @__PURE__ */ (0, $.jsx)(P, {
+		}), r.error ? /* @__PURE__ */ (0, $.jsx)(F, {
 			role: "status",
 			children: J("settings:accessAddress.copyFailed")
 		}) : null]
 	});
 }
 // src/react/settings/peach-proxy-fields.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var up = [
+========
+var dp = [
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	[
 		"environment",
 		J("settings:peachProxy.environment"),
@@ -11580,20 +13913,30 @@ var up = [
 		J("settings:shared.custom"),
 		"settings"
 	]
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 ], dp = [
 	up[0],
 	up[1],
+========
+], fp = [
+	dp[0],
+	dp[1],
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	[
 		"peach",
 		J("settings:peachProxy.usePeachProxy"),
 		"settings"
 	]
 ];
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function dp({ mode: e, onChange: t, labelledBy: n, website: r = !1 }) {
 	return /* @__PURE__ */ (0, $.jsx)(kn, {
 ========
 function fp({ mode: e, onChange: t, labelledBy: n, website: r = !1 }) {
+========
+function pp({ mode: e, onChange: t, labelledBy: n, website: r = !1 }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	return /* @__PURE__ */ (0, $.jsx)(En, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		"aria-label": n ? void 0 : J(r ? "settings:peachProxy.website" : "settings:peachProxy.mode"),
@@ -11602,19 +13945,28 @@ function fp({ mode: e, onChange: t, labelledBy: n, website: r = !1 }) {
 		onSelectionChange: (e) => {
 			e !== null && t(String(e));
 		},
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		children: (r ? up : lp).map(([e, t, n]) => /* @__PURE__ */ (0, $.jsx)(jn, {
 ========
 		children: (r ? dp : up).map(([e, t, n]) => /* @__PURE__ */ (0, $.jsx)(On, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+		children: (r ? fp : dp).map(([e, t, n]) => /* @__PURE__ */ (0, $.jsx)(On, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			id: e,
 			glyph: n,
 			children: t
 		}, e))
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function pp({ id: e, value: t, onChange: n, saved: r = !1, required: i, error: a, onBlur: o }) {
 	return /* @__PURE__ */ (0, $.jsx)(F, {
+========
+function mp({ id: e, value: t, onChange: n, saved: r = !1, required: i, error: a, onBlur: o }) {
+	return /* @__PURE__ */ (0, $.jsx)(I, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		id: e,
 		type: "password",
 		label: J("settings:peachProxy.url"),
@@ -11632,16 +13984,28 @@ function pp({ id: e, value: t, onChange: n, saved: r = !1, required: i, error: a
 	});
 }
 // src/react/settings/tunnel-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var mp = 2e3, hp = 3e5, gp = [["quick", J("settings:cloudflareTunnel.quick")], ["named", J("settings:cloudflareTunnel.named")]], _p = {
 	quick: J("settings:remoteAccess.quickHelp"),
 	named: J("settings:remoteAccess.namedHelp")
 };
 function vp(e, t = !1) {
+========
+var hp = 2e3, gp = 3e5, _p = [["quick", J("settings:cloudflareTunnel.quick")], ["named", J("settings:cloudflareTunnel.named")]], vp = {
+	quick: J("settings:remoteAccess.quickHelp"),
+	named: J("settings:remoteAccess.namedHelp")
+};
+function yp(e, t = !1) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	if (!e.trim() && !t) return "";
 	let n = e.trim().replace(/\.+$/, "").replace(/^https?:\/\//i, "").replace(/\/+$/, "").replace(/\.+$/, "");
 	return n ? n.length > 253 || !/^[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?)+$/i.test(n) ? q("errors.tunnel.invalidHostname", "", { value: e }) : "" : q("errors.tunnel.hostnameRequired", "");
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function yp({ revision: e, initial: t, receipt: n, blocked: r = !1 }) {
+========
+function bp({ revision: e, initial: t, receipt: n, blocked: r = !1 }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let [i, a] = (0, Z.useState)(t);
 	(0, Z.useEffect)(() => {
 		r && a((e) => e.state === "stopped" ? e : {
@@ -11651,16 +14015,21 @@ function yp({ revision: e, initial: t, receipt: n, blocked: r = !1 }) {
 			url: ""
 		});
 	}, [r]);
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 	let [o, s] = (0, Z.useState)(e), [c, l] = (0, Z.useState)(t.mode), [u, d] = (0, Z.useState)(t.hostname), [f, p] = (0, Z.useState)(""), m = il(), h = m.errors, g = Y(), _ = i.state === "starting" || i.state === "running", v = i.named_available && c === "named";
 ========
 	let [o, s] = (0, Z.useState)(e), [c, l] = (0, Z.useState)(t.mode), [u, d] = (0, Z.useState)(t.hostname), [f, p] = (0, Z.useState)(""), m = rl(), h = m.errors, g = Y(), _ = i.state === "starting" || i.state === "running", v = i.named_available && c === "named";
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+	let [o, s] = (0, Z.useState)(e), [c, l] = (0, Z.useState)(t.mode), [u, d] = (0, Z.useState)(t.hostname), [f, p] = (0, Z.useState)(""), m = ol(), h = m.errors, g = Y(), _ = i.state === "starting" || i.state === "running", v = i.named_available && c === "named";
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	(0, Z.useEffect)(() => {
 		if (i.state !== "starting") return;
 		let e = new AbortController();
 		return mi({
 			signal: e.signal,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			everyMs: pp,
 			limitMs: mp,
@@ -11668,17 +14037,29 @@ function yp({ revision: e, initial: t, receipt: n, blocked: r = !1 }) {
 ========
 			everyMs: mp,
 			limitMs: hp,
+========
+			everyMs: hp,
+			limitMs: gp,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			read: (e) => _r(e),
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			apply: (e) => {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				e.tunnel && (vi.setQueryData($e, e), a(e.tunnel), s(e.revision));
+========
+				e.tunnel && (hi.setQueryData(Qe, e), a(e.tunnel), s(e.revision));
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			},
 			done: (e) => !!e.tunnel && e.tunnel.state !== "starting"
 		}), () => e.abort();
 	}, [i.state]);
 	let y = (e, t, n, r) => {
 		m.check(e, {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			hostname: v && !_ ? vp(u, n && !i.hostname) : "",
+========
+			hostname: v && !_ ? yp(u, n && !i.hostname) : "",
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			token: v && n && !_ && !i.token_set && !f.trim() ? q("errors.tunnel.tokenRequired", "") : ""
 		}) && g.run(t, (e) => U("/api/configuration/tunnel", {
 			revision: o,
@@ -11689,11 +14070,15 @@ function yp({ revision: e, initial: t, receipt: n, blocked: r = !1 }) {
 		}, "POST", e), (e) => {
 			a(e), s(e.revision), l(e.mode), d(e.hostname), p(""), r(e);
 		}, (t) => {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			let n = t instanceof Ye ? t.body : null, r = ir(n) || ir(n?.detail);
+========
+			let n = t instanceof Je ? t.body : null, r = nr(n) || nr(n?.detail);
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			r ? m.check(e, r) : g.setError(K(t));
 		});
 	};
-	return /* @__PURE__ */ (0, $.jsxs)(R, {
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
 		id: "tunnel",
 		guide: "tunnel",
 		title: J("settings:remoteAccess.title"),
@@ -11704,14 +14089,20 @@ function yp({ revision: e, initial: t, receipt: n, blocked: r = !1 }) {
 			tone: i.error ? "error" : _ ? "progress" : "neutral",
 			children: i.error ? J("settings:cloudflareTunnel.connectionFailed") : i.state === "running" ? J("settings:shared.running") : i.state === "starting" ? J("settings:cloudflareTunnel.connectingStatus") : J("settings:shared.stopped")
 		}),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		children: [/* @__PURE__ */ (0, $.jsxs)(B, { children: [
 			i.named_available ? /* @__PURE__ */ (0, $.jsx)(On, {
+========
+		children: [/* @__PURE__ */ (0, $.jsxs)(V, { children: [
+			i.named_available ? /* @__PURE__ */ (0, $.jsx)(Tn, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				"aria-label": J("settings:cloudflareTunnel.modeLabel"),
 				value: c,
 				isDisabled: _ || r,
 				onChange: (e) => {
 					l(e), m.clear();
 				},
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 				className: bn,
 				children: hp.map(([e, t]) => /* @__PURE__ */ (0, $.jsx)(He, {
@@ -11719,13 +14110,22 @@ function yp({ revision: e, initial: t, receipt: n, blocked: r = !1 }) {
 				className: _n,
 				children: gp.map(([e, t]) => /* @__PURE__ */ (0, $.jsx)(He, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+				className: _n,
+				children: _p.map(([e, t]) => /* @__PURE__ */ (0, $.jsx)(He, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					value: e,
 					className: yn,
 					children: t
 				}, e))
 			}) : null,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			/* @__PURE__ */ (0, $.jsx)(P, { children: _p[v ? "named" : "quick"] }),
 			v ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(F, {
+========
+			/* @__PURE__ */ (0, $.jsx)(F, { children: vp[v ? "named" : "quick"] }),
+			v ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(I, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				id: "tunnel-hostname",
 				"data-settings-field": "hostname",
 				label: J("settings:remoteAccess.hostname"),
@@ -11738,11 +14138,15 @@ function yp({ revision: e, initial: t, receipt: n, blocked: r = !1 }) {
 				isDisabled: _ || r,
 				validationBehavior: "aria",
 				onBlur: () => {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					u.trim() && m.update("hostname", vp(u));
+========
+					u.trim() && m.update("hostname", yp(u));
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				},
 				isInvalid: !!h.hostname,
 				hint: h.hostname || J("settings:remoteAccess.hostnameHelp")
-			}), /* @__PURE__ */ (0, $.jsx)(F, {
+			}), /* @__PURE__ */ (0, $.jsx)(I, {
 				id: "tunnel-token",
 				"data-settings-field": "token",
 				type: "password",
@@ -11758,27 +14162,31 @@ function yp({ revision: e, initial: t, receipt: n, blocked: r = !1 }) {
 				isInvalid: !!h.token,
 				hint: h.token || (i.token_set ? J("settings:cloudflareTunnel.tokenSaved") : J("settings:cloudflareTunnel.tokenHint"))
 			})] }) : null,
-			i.available ? null : /* @__PURE__ */ (0, $.jsx)(I, {
+			i.available ? null : /* @__PURE__ */ (0, $.jsx)(L, {
 				tone: "warning",
 				title: J("settings:cloudflareTunnel.binaryMissing"),
 				children: J("settings:cloudflareTunnel.binaryMissingHelp")
 			}),
-			i.state === "running" && i.url ? /* @__PURE__ */ (0, $.jsx)(I, {
+			i.state === "running" && i.url ? /* @__PURE__ */ (0, $.jsx)(L, {
 				tone: "info",
 				title: J("settings:cloudflareTunnel.publicUrl"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				children: /* @__PURE__ */ (0, $.jsx)(Mt, {
+========
+				children: /* @__PURE__ */ (0, $.jsx)(Ot, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					href: i.url,
 					children: i.url
 				})
 			}) : null,
-			i.state === "starting" ? /* @__PURE__ */ (0, $.jsx)(I, {
+			i.state === "starting" ? /* @__PURE__ */ (0, $.jsx)(L, {
 				tone: "info",
 				title: J("settings:cloudflareTunnel.connectingTitle"),
 				children: J("settings:cloudflareTunnel.connectingHelp")
 			}) : null,
-			i.error ? /* @__PURE__ */ (0, $.jsx)(j, { children: G(i, "error") }) : null,
-			g.error ? /* @__PURE__ */ (0, $.jsx)(j, { children: g.error }) : null
-		] }), /* @__PURE__ */ (0, $.jsxs)(N, { children: [/* @__PURE__ */ (0, $.jsx)(A, {
+			i.error ? /* @__PURE__ */ (0, $.jsx)(M, { children: G(i, "error") }) : null,
+			g.error ? /* @__PURE__ */ (0, $.jsx)(M, { children: g.error }) : null
+		] }), /* @__PURE__ */ (0, $.jsxs)(P, { children: [/* @__PURE__ */ (0, $.jsx)(A, {
 			variant: i.named_available ? "secondary" : "primary",
 			onClick: (e) => y(e.currentTarget.form, "toggle", !_, (e) => n(e.enabled ? J("settings:cloudflareTunnel.started") : J("settings:cloudflareTunnel.stopped"))),
 			...W(g.busy === "toggle"),
@@ -11792,6 +14200,7 @@ function yp({ revision: e, initial: t, receipt: n, blocked: r = !1 }) {
 	});
 }
 // src/react/settings/network-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function bp({ data: e, receipt: t, issues: n }) {
 	let [r, i] = (0, Z.useState)(e.access), a = r?.mode === "open" || r?.mode === "locked";
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
@@ -11803,6 +14212,15 @@ function bp({ data: e, receipt: t, issues: n }) {
 			id: "network-addresses",
 			label: J("settings:accessUrls.title"),
 			content: /* @__PURE__ */ (0, $.jsx)(cp, {
+========
+function xp({ data: e, receipt: t, issues: n }) {
+	let [r, i] = (0, Z.useState)(e.access), a = r?.mode === "open" || r?.mode === "locked";
+	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [n, /* @__PURE__ */ (0, $.jsx)(Qc, { entries: [
+		(!!e.network || e.editable && e.port_editable !== !1 && !e.section_errors?.media_sources) && {
+			id: "network-addresses",
+			label: J("settings:accessUrls.title"),
+			content: /* @__PURE__ */ (0, $.jsx)(lp, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				data: e,
 				receipt: t
 			})
@@ -11810,7 +14228,11 @@ function bp({ data: e, receipt: t, issues: n }) {
 		e.access && {
 			id: "network-access",
 			label: J("settings:accessPassword.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			content: /* @__PURE__ */ (0, $.jsx)(Lf, {
+========
+			content: /* @__PURE__ */ (0, $.jsx)(Rf, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				initial: e.access,
 				receipt: t,
 				onSaved: i
@@ -11819,7 +14241,11 @@ function bp({ data: e, receipt: t, issues: n }) {
 		r && (r.mode === "password" || r.mode === "legacy") && {
 			id: "network-devices",
 			label: J("settings:signedInDevices.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			content: /* @__PURE__ */ (0, $.jsx)(rp, {
+========
+			content: /* @__PURE__ */ (0, $.jsx)(ip, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				revision: r.revision,
 				receipt: t
 			})
@@ -11827,7 +14253,11 @@ function bp({ data: e, receipt: t, issues: n }) {
 		r && e.api_token && {
 			id: "network-api-token",
 			label: J("settings:accessToken.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			content: /* @__PURE__ */ (0, $.jsx)(Bf, {
+========
+			content: /* @__PURE__ */ (0, $.jsx)(Vf, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				initial: e.api_token,
 				mode: r.mode,
 				receipt: t
@@ -11836,12 +14266,20 @@ function bp({ data: e, receipt: t, issues: n }) {
 		e.certificate && {
 			id: "network-certificate",
 			label: J("settings:certificateTrust.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			content: /* @__PURE__ */ (0, $.jsx)(Uf, { initial: e.certificate })
+========
+			content: /* @__PURE__ */ (0, $.jsx)(Wf, { initial: e.certificate })
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		},
 		e.tunnel && {
 			id: "network-tunnel",
 			label: J("settings:remoteAccess.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			content: /* @__PURE__ */ (0, $.jsx)(yp, {
+========
+			content: /* @__PURE__ */ (0, $.jsx)(bp, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				revision: e.revision,
 				initial: e.tunnel,
 				receipt: t,
@@ -11851,13 +14289,18 @@ function bp({ data: e, receipt: t, issues: n }) {
 		e.peach_proxy && {
 			id: "peachProxy",
 			label: J("settings:peachProxy.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			content: /* @__PURE__ */ (0, $.jsx)(xp, {
+========
+			content: /* @__PURE__ */ (0, $.jsx)(Sp, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				initial: e.peach_proxy,
 				receipt: t
 			})
 		}
 	] })] });
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function bp({ initial: e, receipt: t }) {
 	let [n, r] = (0, Z.useState)(e), [i, a] = (0, Z.useState)(e.mode), [o, s] = (0, Z.useState)(e.website_mode ?? "environment"), [c, l] = (0, Z.useState)(""), u = Y(), d = il(), f = () => {
@@ -11865,6 +14308,10 @@ function bp({ initial: e, receipt: t }) {
 function xp({ initial: e, receipt: t }) {
 	let [n, r] = (0, Z.useState)(e), [i, a] = (0, Z.useState)(e.mode), [o, s] = (0, Z.useState)(e.website_mode ?? "environment"), [c, l] = (0, Z.useState)(""), u = Y(), d = rl(), f = () => {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function Sp({ initial: e, receipt: t }) {
+	let [n, r] = (0, Z.useState)(e), [i, a] = (0, Z.useState)(e.mode), [o, s] = (0, Z.useState)(e.website_mode ?? "environment"), [c, l] = (0, Z.useState)(""), u = Y(), d = ol(), f = () => {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		if (i !== "proxy" || !c && n.proxy_saved) return "";
 		let e = c.trim(), t = /^(?:https?|socks5h?):\/\/([^/?#\s]+)\/?$/i.exec(e)?.[1];
 		if (t && /:\d+$/.test(t)) try {
@@ -11872,7 +14319,7 @@ function xp({ initial: e, receipt: t }) {
 		} catch {}
 		return q("errors.peachProxy.addressInvalid", "");
 	};
-	return /* @__PURE__ */ (0, $.jsxs)(R, {
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
 		guide: "proxy",
 		title: J("settings:peachProxy.title"),
 		onSubmit: (e) => {
@@ -11885,28 +14332,40 @@ function xp({ initial: e, receipt: t }) {
 			});
 		},
 		children: [
-			/* @__PURE__ */ (0, $.jsxs)(L, { children: [/* @__PURE__ */ (0, $.jsx)(z, {
+			/* @__PURE__ */ (0, $.jsxs)(R, { children: [/* @__PURE__ */ (0, $.jsx)(B, {
 				label: J("settings:peachProxy.mode"),
 				description: J("settings:peachProxy.modeHelp"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				children: /* @__PURE__ */ (0, $.jsx)(fp, {
+========
+				children: /* @__PURE__ */ (0, $.jsx)(pp, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					mode: i,
 					onChange: (e) => {
 						a(e), d.clear();
 					}
 				})
-			}), /* @__PURE__ */ (0, $.jsx)(z, {
+			}), /* @__PURE__ */ (0, $.jsx)(B, {
 				label: J("settings:peachProxy.website"),
 				description: J("settings:peachProxy.websiteHelp"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				children: /* @__PURE__ */ (0, $.jsx)(fp, {
+========
+				children: /* @__PURE__ */ (0, $.jsx)(pp, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					website: !0,
 					mode: o,
 					onChange: s
 				})
 			})] }),
-			i === "proxy" || n.needs_selection || u.error ? /* @__PURE__ */ (0, $.jsxs)(B, {
+			i === "proxy" || n.needs_selection || u.error ? /* @__PURE__ */ (0, $.jsxs)(V, {
 				divided: !0,
 				children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					i === "proxy" ? /* @__PURE__ */ (0, $.jsx)(pp, {
+========
+					i === "proxy" ? /* @__PURE__ */ (0, $.jsx)(mp, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						id: "peachProxyAddress",
 						value: c,
 						saved: n.proxy_saved,
@@ -11918,15 +14377,15 @@ function xp({ initial: e, receipt: t }) {
 							l(e), d.update("peachProxyAddress");
 						}
 					}) : null,
-					n.needs_selection ? /* @__PURE__ */ (0, $.jsx)(I, {
+					n.needs_selection ? /* @__PURE__ */ (0, $.jsx)(L, {
 						tone: "warning",
 						title: J("settings:peachProxy.chooseMode"),
 						children: J("settings:peachProxy.modeConflict")
 					}) : null,
-					u.error ? /* @__PURE__ */ (0, $.jsx)(j, { children: u.error }) : null
+					u.error ? /* @__PURE__ */ (0, $.jsx)(M, { children: u.error }) : null
 				]
 			}) : null,
-			/* @__PURE__ */ (0, $.jsx)(N, { children: /* @__PURE__ */ (0, $.jsx)(A, {
+			/* @__PURE__ */ (0, $.jsx)(P, { children: /* @__PURE__ */ (0, $.jsx)(A, {
 				type: "submit",
 				...W(u.busy === "save"),
 				children: J("settings:shared.saveSettings")
@@ -11935,6 +14394,7 @@ function xp({ initial: e, receipt: t }) {
 	});
 }
 // src/react/follow-manage/credentials.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 var xp = J("follow:sourceCredentials.clearBody"), Sp = J("follow:sourceCredentials.worldReadable"), Cp = [Pt, Nt];
 function wp(e, t) {
@@ -11950,17 +14410,26 @@ function Tp(e, t) {
 function Ep({ row: e }) {
 	if (dr(e)) return /* @__PURE__ */ (0, $.jsx)(ft, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var Cp = J("follow:sourceCredentials.clearBody"), wp = J("follow:sourceCredentials.worldReadable"), Tp = [At, kt];
+function Ep(e, t) {
+	return (e.shared_fields || []).includes(t) ? J("follow:sourceCredentials.fromSharedHint") : e.fields.includes(t) ? J("follow:sourceCredentials.savedHint") : J("follow:sourceCredentials.notSet");
+}
+function Dp({ row: e }) {
+	if (dr(e)) return /* @__PURE__ */ (0, $.jsx)(dt, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		variant: "caption",
 		color: "lime",
 		children: J("follow:sourceCredentials.configured")
 	});
 	let t = e.requirement === "required" ? "yellow" : e.requirement === "blocked" ? "rose" : "neutral";
-	return /* @__PURE__ */ (0, $.jsx)(ft, {
+	return /* @__PURE__ */ (0, $.jsx)(dt, {
 		variant: "caption",
 		color: t,
-		children: nt[e.requirement] || ""
+		children: tt[e.requirement] || ""
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Ep({ row: e, readOnly: t, open: n, toast: r }) {
 	let [i, a] = (0, Z.useState)({}), [o, s] = (0, Z.useState)(""), c = mr(e), l = e.browser_login === !0 && !t, u = Ia(Fa(e.provider), l && n, Cp), d = ra({
@@ -11968,17 +14437,25 @@ function Ep({ row: e, readOnly: t, open: n, toast: r }) {
 ========
 function Dp({ row: e, readOnly: t, open: n, toast: r }) {
 	let [i, a] = (0, Z.useState)({}), [o, s] = (0, Z.useState)(""), c = dr(e), l = e.browser_login === !0 && !t, u = Fa(Pa(e.provider), l && n, wp), d = ta({
+========
+function Op({ row: e, readOnly: t, open: n, toast: r }) {
+	let [i, a] = (0, Z.useState)({}), [o, s] = (0, Z.useState)(""), c = dr(e), l = e.browser_login === !0 && !t, u = Pa(Na(e.provider), l && n, Tp), d = ta({
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		mutationFn: (t) => wi(e.provider, t),
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		onSuccess: (e, t) => {
 			if (e.note) s(q(e.note_code ?? "", e.note));
 			else {
 				s(""), a({});
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 				for (let e of Cp) vi.invalidateQueries({
 ========
 				for (let e of wp) hi.invalidateQueries({
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+				for (let e of Tp) hi.invalidateQueries({
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					queryKey: e,
 					exact: !0
 				});
@@ -11994,7 +14471,11 @@ function Dp({ row: e, readOnly: t, open: n, toast: r }) {
 	return /* @__PURE__ */ (0, $.jsxs)("div", {
 		className: "flex flex-col gap-3",
 		children: [
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			/* @__PURE__ */ (0, $.jsxs)(P, { children: [G(e, "why"), e.where ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [" ", /* @__PURE__ */ (0, $.jsx)(Mt, {
+========
+			/* @__PURE__ */ (0, $.jsxs)(F, { children: [G(e, "why"), e.where ? /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [" ", /* @__PURE__ */ (0, $.jsx)(Ot, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				href: e.where,
 				children: J("follow:sourceCredentials.getCredentials")
 			})] }) : null] }),
@@ -12017,13 +14498,17 @@ function Dp({ row: e, readOnly: t, open: n, toast: r }) {
 				login: u,
 				saved: c
 			})] }) : null,
-			e.howto ? /* @__PURE__ */ (0, $.jsx)(P, { children: G(e, "howto") }) : null,
+			e.howto ? /* @__PURE__ */ (0, $.jsx)(F, { children: G(e, "howto") }) : null,
 			/* @__PURE__ */ (0, $.jsx)("div", {
 				className: "flex w-full flex-col gap-3",
-				children: (e.needs || []).map((n) => /* @__PURE__ */ (0, $.jsx)(F, {
+				children: (e.needs || []).map((n) => /* @__PURE__ */ (0, $.jsx)(I, {
 					type: "password",
 					label: n,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					placeholder: Tp(e, n),
+========
+					placeholder: Ep(e, n),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					autoComplete: "off",
 					spellCheck: "false",
 					isDisabled: t || u.busy,
@@ -12043,7 +14528,11 @@ function Dp({ row: e, readOnly: t, open: n, toast: r }) {
 					...W(d.isPending || u.busy),
 					onClick: () => void fr({
 						title: J("follow:sourceCredentials.clearTitle"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 						body: Sp,
+========
+						body: Cp,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						confirmLabel: J("follow:sourceCredentials.clearTitle"),
 						danger: !0,
 						holdToConfirm: !0,
@@ -12058,12 +14547,16 @@ function Dp({ row: e, readOnly: t, open: n, toast: r }) {
 					children: J("follow:shared.saveSettings")
 				})]
 			}),
-			o || u.error ? /* @__PURE__ */ (0, $.jsx)(j, { children: o || u.error }) : null,
-			(e.shared_fields || []).length ? /* @__PURE__ */ (0, $.jsx)(P, { children: J("follow:sourceCredentials.sharedFieldsHint", {
+			o || u.error ? /* @__PURE__ */ (0, $.jsx)(M, { children: o || u.error }) : null,
+			(e.shared_fields || []).length ? /* @__PURE__ */ (0, $.jsx)(F, { children: J("follow:sourceCredentials.sharedFieldsHint", {
 				count: e.shared_fields.length,
 				fields: ni(e.shared_fields)
 			}) }) : null,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			e.path ? /* @__PURE__ */ (0, $.jsx)(Tt, {
+========
+			e.path ? /* @__PURE__ */ (0, $.jsx)(j, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				summary: J("follow:sourceCredentials.credentialsFile"),
 				children: /* @__PURE__ */ (0, $.jsx)(sn, {
 					path: e.path,
@@ -12074,6 +14567,7 @@ function Dp({ row: e, readOnly: t, open: n, toast: r }) {
 		]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Dp({ row: e, readOnly: t, toast: n }) {
 	let [r, i] = (0, Z.useState)(e.requirement === "required" && !mr(e)), a = /* @__PURE__ */ (0, $.jsxs)("span", {
@@ -12082,6 +14576,10 @@ var Op = (e) => e.requirement === "required" && !dr(e), kp = (e) => `credential-
 function Ap({ row: e, readOnly: t, open: n, onOpen: r, toast: i }) {
 	let a = /* @__PURE__ */ (0, $.jsxs)("span", {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function kp({ row: e, readOnly: t, toast: n }) {
+	let [r, i] = (0, Z.useState)(e.requirement === "required" && !dr(e)), a = /* @__PURE__ */ (0, $.jsxs)("span", {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		className: "flex min-w-0 flex-wrap items-center gap-2",
 		children: [
 			/* @__PURE__ */ (0, $.jsx)("span", {
@@ -12096,8 +14594,13 @@ function Ap({ row: e, readOnly: t, open: n, onOpen: r, toast: i }) {
 				className: "min-w-0 text-body-medium wrap-anywhere text-text-primary",
 				children: e.provider_label
 			}),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			/* @__PURE__ */ (0, $.jsx)(Ep, { row: e }),
 			e.missing.map((e) => /* @__PURE__ */ (0, $.jsx)(ft, {
+========
+			/* @__PURE__ */ (0, $.jsx)(Dp, { row: e }),
+			e.missing.map((e) => /* @__PURE__ */ (0, $.jsx)(dt, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				variant: "caption",
 				color: "rose",
 				children: J("follow:sourceCredentials.missingField", { field: e })
@@ -12106,7 +14609,7 @@ function Ap({ row: e, readOnly: t, open: n, onOpen: r, toast: i }) {
 	});
 	return e.requirement === "none" || e.requirement === "blocked" ? /* @__PURE__ */ (0, $.jsxs)("div", {
 		className: "flex flex-wrap items-center gap-3 border-b border-separator-border px-6 py-5 last:border-b-0 max-sm:px-4",
-		children: [a, e.requirement === "blocked" ? /* @__PURE__ */ (0, $.jsx)(P, { children: G(e, "why") }) : null]
+		children: [a, e.requirement === "blocked" ? /* @__PURE__ */ (0, $.jsx)(F, { children: G(e, "why") }) : null]
 	}) : /* @__PURE__ */ (0, $.jsxs)("div", {
 		id: kp(e.provider),
 		tabIndex: -1,
@@ -12114,6 +14617,7 @@ function Ap({ row: e, readOnly: t, open: n, onOpen: r, toast: i }) {
 		className: "flex scroll-mt-20 flex-col gap-2 border-b border-separator-border px-6 py-5 outline-none last:border-b-0 max-sm:px-4",
 		children: [
 			a,
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			/* @__PURE__ */ (0, $.jsx)(Tt, {
 				summary: mr(e) ? J("follow:sourceCredentials.editCredentials") : J("follow:sourceCredentials.enterCredentials"),
@@ -12127,20 +14631,32 @@ function Ap({ row: e, readOnly: t, open: n, onOpen: r, toast: i }) {
 				onOpenChange: r,
 				children: /* @__PURE__ */ (0, $.jsx)(Dp, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			/* @__PURE__ */ (0, $.jsx)(j, {
+				summary: dr(e) ? J("follow:sourceCredentials.editCredentials") : J("follow:sourceCredentials.enterCredentials"),
+				isOpen: r,
+				onOpenChange: i,
+				children: /* @__PURE__ */ (0, $.jsx)(Op, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					row: e,
 					readOnly: t,
 					open: n,
 					toast: i
 				})
 			}),
-			e.world_readable ? /* @__PURE__ */ (0, $.jsx)(I, {
+			e.world_readable ? /* @__PURE__ */ (0, $.jsx)(L, {
 				tone: "error",
 				title: J("follow:sourceCredentials.permissionsTooOpen"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				children: Cp
+========
+				children: wp
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			}) : null
 		]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Op({ data: e, readOnly: t, toast: n, embedded: r = !1 }) {
 	let i = e.providers || [], a = i.filter((e) => e.requirement === "required" && !mr(e));
@@ -12170,6 +14686,13 @@ function jp({ data: e, readOnly: t, toast: n, embedded: r = !1 }) {
 	if ((0, Z.useEffect)(() => {
 		xi("credentials", { done: i.filter(mr).map((e) => e.provider) });
 	}, [e]), !i.length) return /* @__PURE__ */ (0, $.jsx)(kt, {
+========
+function Ap({ data: e, readOnly: t, toast: n, embedded: r = !1 }) {
+	let i = e.providers || [], a = i.filter((e) => e.requirement === "required" && !dr(e));
+	if ((0, Z.useEffect)(() => {
+		vi("credentials", { done: i.filter(dr).map((e) => e.provider) });
+	}, [e]), !i.length) return /* @__PURE__ */ (0, $.jsx)(Tt, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		size: "compact",
 		icon: ur,
 		title: J("follow:sourceCredentials.emptyTitle")
@@ -12209,7 +14732,11 @@ function jp({ data: e, readOnly: t, toast: n, embedded: r = !1 }) {
 				padding: "none",
 				className: "flex flex-col overflow-hidden"
 			}),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			children: e.rows.map((e) => /* @__PURE__ */ (0, $.jsx)(Ap, {
+========
+			children: e.rows.map((e) => /* @__PURE__ */ (0, $.jsx)(kp, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				row: e,
 				readOnly: t,
 				toast: n,
@@ -12218,11 +14745,16 @@ function jp({ data: e, readOnly: t, toast: n, embedded: r = !1 }) {
 			}, e.provider))
 		})]
 	}, e.title)) });
-	return r ? /* @__PURE__ */ (0, $.jsx)(R, {
+	return r ? /* @__PURE__ */ (0, $.jsx)(z, {
 		guide: "credentials",
 		title: J("follow:sourceCredentials.sectionTitle"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		aside: f || void 0,
 		children: /* @__PURE__ */ (0, $.jsx)(B, { children: /* @__PURE__ */ (0, $.jsx)("div", {
+========
+		aside: o || void 0,
+		children: /* @__PURE__ */ (0, $.jsx)(V, { children: /* @__PURE__ */ (0, $.jsx)("div", {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			className: "flex flex-col gap-4",
 			children: p
 		}) })
@@ -12241,7 +14773,11 @@ function jp({ data: e, readOnly: t, toast: n, embedded: r = !1 }) {
 	});
 }
 // src/react/settings/entry-links-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function Mp(e) {
+========
+function jp(e) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let t = e.host.trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
 	if (!t) return "";
 	let n = t.length > 100 ? "errors.entryLinks.hostTooLong" : /^[a-z\d](?:[a-z\d-]*[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]*[a-z\d])?)+$/i.test(t) ? "" : "errors.entryLinks.hostShape";
@@ -12251,6 +14787,7 @@ function Mp(e) {
 		example: e.default_host
 	}) : "";
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Ap({ initial: e, receipt: t }) {
 	let [n, r] = (0, Z.useState)(e.sites), i = Y(), a = il(), o = (e, t) => r((n) => n.map((n) => n.key === e ? {
@@ -12258,22 +14795,36 @@ function Ap({ initial: e, receipt: t }) {
 function Np({ initial: e, receipt: t }) {
 	let [n, r] = (0, Z.useState)(e.sites), i = Y(), a = rl(), o = (e, t) => r((n) => n.map((n) => n.key === e ? {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function Mp({ initial: e, receipt: t }) {
+	let [n, r] = (0, Z.useState)(e.sites), i = Y(), a = ol(), o = (e, t) => r((n) => n.map((n) => n.key === e ? {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		...n,
 		host: t
 	} : n));
-	return /* @__PURE__ */ (0, $.jsxs)(R, {
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
 		guide: "entry-links",
 		title: J("settings:entryLinks.title"),
 		onSubmit: (e) => {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			if (e.preventDefault(), !a.check(e.currentTarget, Object.fromEntries(n.map((e) => [e.key, Mp(e)])))) return;
+========
+			if (e.preventDefault(), !a.check(e.currentTarget, Object.fromEntries(n.map((e) => [e.key, jp(e)])))) return;
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			let o = { sites: Object.fromEntries(n.map((e) => [e.key, { host: e.host }])) };
 			i.run("save", (e) => U("/api/configuration/entry-links", o, "POST", e), (e) => {
 				r(e.sites), t(J("settings:shared.settingsSaved"));
 			});
 		},
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		children: [/* @__PURE__ */ (0, $.jsxs)(B, { children: [
 			/* @__PURE__ */ (0, $.jsx)(P, { children: Dt }),
 			n.map((e) => /* @__PURE__ */ (0, $.jsx)(F, {
+========
+		children: [/* @__PURE__ */ (0, $.jsxs)(V, { children: [
+			/* @__PURE__ */ (0, $.jsx)(F, { children: Ct }),
+			n.map((e) => /* @__PURE__ */ (0, $.jsx)(I, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				id: `entry-link-${e.key}`,
 				label: /* @__PURE__ */ (0, $.jsx)(Rn, {
 					site: e.key,
@@ -12288,12 +14839,18 @@ function Np({ initial: e, receipt: t }) {
 				onChange: (t) => {
 					o(e.key, t), a.update(e.key);
 				},
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				onBlur: () => a.update(e.key, Mp(e)),
 				validationBehavior: "aria",
 				hint: a.errors[e.key] || Ot
+========
+				onBlur: () => a.update(e.key, jp(e)),
+				validationBehavior: "aria",
+				hint: a.errors[e.key] || wt
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			}, e.key)),
-			i.error ? /* @__PURE__ */ (0, $.jsx)(j, { children: i.error }) : null
-		] }), /* @__PURE__ */ (0, $.jsx)(N, { children: /* @__PURE__ */ (0, $.jsx)(A, {
+			i.error ? /* @__PURE__ */ (0, $.jsx)(M, { children: i.error }) : null
+		] }), /* @__PURE__ */ (0, $.jsx)(P, { children: /* @__PURE__ */ (0, $.jsx)(A, {
 			type: "submit",
 			...W(i.busy === "save"),
 			children: J("settings:shared.saveSettings")
@@ -12301,12 +14858,21 @@ function Np({ initial: e, receipt: t }) {
 	});
 }
 // src/react/settings/indexer-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var Pp = "/api/configuration/indexers", Fp = [
 	"name",
 	"url",
 	"api_key"
 ], Ip = (e, t) => `${e.key}-${t}`;
 function Lp(e, t) {
+========
+var Np = "/api/configuration/indexers", Pp = [
+	"name",
+	"url",
+	"api_key"
+], Fp = (e, t) => `${e.key}-${t}`;
+function Ip(e, t) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let n = t.trim();
 	if (e === "name") return !n || n.length > 80 ? q("errors.resourceSearch.invalidIndexerName", "") : "";
 	if (e === "api_key") return n.length > 512 || /\s/.test(n) ? q("errors.resourceSearch.invalidApiKey", "") : "";
@@ -12316,10 +14882,17 @@ function Lp(e, t) {
 	} catch {}
 	return q("errors.resourceSearch.endpointFormat", "");
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function Rp({ receipt: e }) {
 	let t = X({
 		queryKey: ["indexers"],
 		queryFn: ({ signal: e }) => H(Pp, e),
+========
+function Lp({ receipt: e }) {
+	let t = X({
+		queryKey: ["indexers"],
+		queryFn: ({ signal: e }) => H(Np, e),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		refetchOnMount: "always"
 	});
 	return t.error ? /* @__PURE__ */ (0, $.jsx)(fn, {
@@ -12327,6 +14900,7 @@ function Rp({ receipt: e }) {
 		query: t
 	}) : t.isFetching ? /* @__PURE__ */ (0, $.jsx)(Cn, {
 		label: J("settings:indexers.loading"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 		html: qr
 	}) : t.data ? /* @__PURE__ */ (0, $.jsx)(Rp, {
@@ -12334,20 +14908,34 @@ function Rp({ receipt: e }) {
 		html: Wr
 	}) : t.data ? /* @__PURE__ */ (0, $.jsx)(Vp, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+		html: Wr
+	}) : t.data ? /* @__PURE__ */ (0, $.jsx)(Bp, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		initial: t.data,
 		receipt: e
 	}) : null;
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function zp(e) {
+========
+function Rp(e) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	try {
 		return new globalThis.URL(e).host;
 	} catch {
 		return e;
 	}
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function Bp({ row: e, index: t }) {
 	let n = [
 		e.url ? zp(e.url) : J("settings:indexers.noUrl"),
+========
+function zp({ row: e, index: t }) {
+	let n = [
+		e.url ? Rp(e.url) : J("settings:indexers.noUrl"),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		e.enabled ? J("settings:shared.enabled") : J("settings:shared.disabled"),
 		e.api_key_set && !e.clear_api_key ? J("settings:indexers.apiKeySaved") : e.api_key ? J("settings:indexers.apiKeyUnsaved") : J("settings:indexers.noApiKey")
 	];
@@ -12362,6 +14950,7 @@ function Bp({ row: e, index: t }) {
 		})]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Rp({ initial: e, receipt: t }) {
 	let [n, r] = (0, Z.useState)(e.indexers), [i, a] = (0, Z.useState)({}), o = il(), s = Y();
@@ -12369,6 +14958,10 @@ function Rp({ initial: e, receipt: t }) {
 function Vp({ initial: e, receipt: t }) {
 	let [n, r] = (0, Z.useState)(e.indexers), [i, a] = (0, Z.useState)({}), o = rl(), s = Y();
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+function Bp({ initial: e, receipt: t }) {
+	let [n, r] = (0, Z.useState)(e.indexers), [i, a] = (0, Z.useState)({}), o = ol(), s = Y();
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	(0, Z.useEffect)(() => {
 		xi("indexers", { open: e.indexers.map((e) => !e.url) });
 	}, [e]);
@@ -12376,7 +14969,11 @@ function Vp({ initial: e, receipt: t }) {
 		...n,
 		...t
 	} : n)), l = (e, t) => {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		let n = Ip(e, t), r = e[t] ?? "";
+========
+		let n = Fp(e, t), r = e[t] ?? "";
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		return {
 			"data-settings-field": n,
 			value: r,
@@ -12387,62 +14984,91 @@ function Vp({ initial: e, receipt: t }) {
 				c(e.key, { [t]: r }), o.update(n);
 			},
 			onBlur: () => {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				r && o.update(n, Lp(t, r));
+========
+				r && o.update(n, Ip(t, r));
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 			}
 		};
 	};
-	return /* @__PURE__ */ (0, $.jsxs)(R, {
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
 		guide: "indexers",
 		title: J("settings:indexers.title"),
 		onSubmit: (e) => {
 			e.preventDefault();
 			let i = {}, c = {};
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			for (let e of n) for (let t of Fp) {
 				let n = Lp(t, e[t] ?? "");
 				n && (i[Ip(e, t)] = n, c[e.key] = !0);
 			}
 			o.check(e.currentTarget, i) ? s.run("save", (e) => U(Pp, { indexers: n }, "POST", e), (e) => {
+========
+			for (let e of n) for (let t of Pp) {
+				let n = Ip(t, e[t] ?? "");
+				n && (i[Fp(e, t)] = n, c[e.key] = !0);
+			}
+			o.check(e.currentTarget, i) ? s.run("save", (e) => U(Np, { indexers: n }, "POST", e), (e) => {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				r(e.indexers), t(J("settings:indexers.saved"));
 			}) : a((e) => ({
 				...e,
 				...c
 			}));
 		},
-		children: [/* @__PURE__ */ (0, $.jsxs)(B, { children: [/* @__PURE__ */ (0, $.jsxs)("div", {
+		children: [/* @__PURE__ */ (0, $.jsxs)(V, { children: [/* @__PURE__ */ (0, $.jsxs)("div", {
 			className: "flex min-w-0 flex-col gap-4",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			children: [/* @__PURE__ */ (0, $.jsx)(Tt, {
+========
+			children: [/* @__PURE__ */ (0, $.jsx)(j, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				summary: J("settings:indexers.connectHelp"),
-				children: /* @__PURE__ */ (0, $.jsxs)(P, { children: [
+				children: /* @__PURE__ */ (0, $.jsxs)(F, { children: [
 					J("settings:indexers.helpText"),
 					" ",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					/* @__PURE__ */ (0, $.jsx)(Mt, {
 						href: Si("guide/RESOURCE_SEARCH.md"),
+========
+					/* @__PURE__ */ (0, $.jsx)(Ot, {
+						href: yi("guide/RESOURCE_SEARCH.md"),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						children: J("settings:indexers.setupGuide")
 					})
 				] })
 			}), n.map((t, n) => /* @__PURE__ */ (0, $.jsx)("div", {
 				className: "min-w-0 border-t border-separator-border pt-2",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				children: /* @__PURE__ */ (0, $.jsx)(Tt, {
+========
+				children: /* @__PURE__ */ (0, $.jsx)(j, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					isOpen: i[t.key] ?? !e.indexers.some((e) => e.key === t.key && e.url),
 					onOpenChange: (e) => a((n) => ({
 						...n,
 						[t.key]: e
 					})),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 					summary: /* @__PURE__ */ (0, $.jsx)(Bp, {
+========
+					summary: /* @__PURE__ */ (0, $.jsx)(zp, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 						row: t,
 						index: n
 					}),
 					children: /* @__PURE__ */ (0, $.jsxs)("div", {
 						className: "flex min-w-0 flex-col gap-4",
 						children: [
-							/* @__PURE__ */ (0, $.jsx)(F, {
+							/* @__PURE__ */ (0, $.jsx)(I, {
 								label: J("settings:shared.name"),
 								"aria-label": J("settings:indexers.nameLabel", { index: n + 1 }),
 								maxLength: 80,
 								isDisabled: !!s.busy,
 								...l(t, "name")
 							}),
-							/* @__PURE__ */ (0, $.jsx)(F, {
+							/* @__PURE__ */ (0, $.jsx)(I, {
 								label: J("settings:indexers.torznabUrl"),
 								"aria-label": J("settings:indexers.torznabUrlLabel", { index: n + 1 }),
 								type: "url",
@@ -12453,7 +15079,7 @@ function Vp({ initial: e, receipt: t }) {
 							}),
 							/* @__PURE__ */ (0, $.jsxs)("div", {
 								className: "flex min-w-0 flex-col gap-2",
-								children: [/* @__PURE__ */ (0, $.jsx)(F, {
+								children: [/* @__PURE__ */ (0, $.jsx)(I, {
 									label: "API key",
 									"aria-label": J("settings:indexers.apiKeyLabel", { index: n + 1 }),
 									type: "password",
@@ -12461,7 +15087,7 @@ function Vp({ initial: e, receipt: t }) {
 									placeholder: t.api_key_set ? J("settings:shared.savedLeaveBlank") : void 0,
 									isDisabled: !!s.busy,
 									...l(t, "api_key")
-								}), t.api_key_set ? /* @__PURE__ */ (0, $.jsx)(dt, {
+								}), t.api_key_set ? /* @__PURE__ */ (0, $.jsx)(ut, {
 									isSelected: !!t.clear_api_key,
 									isDisabled: !!s.busy,
 									onChange: (e) => c(t.key, { clear_api_key: e }),
@@ -12470,7 +15096,7 @@ function Vp({ initial: e, receipt: t }) {
 							}),
 							/* @__PURE__ */ (0, $.jsxs)("div", {
 								className: "flex min-h-10 items-center justify-between gap-3",
-								children: [/* @__PURE__ */ (0, $.jsx)(V, {
+								children: [/* @__PURE__ */ (0, $.jsx)(Bn, {
 									isSelected: t.enabled,
 									isDisabled: !!s.busy,
 									onChange: (e) => c(t.key, { enabled: e }),
@@ -12479,7 +15105,11 @@ function Vp({ initial: e, receipt: t }) {
 									variant: "secondary",
 									type: "button",
 									size: "small",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 									leadingIcon: wt,
+========
+									leadingIcon: xt,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 									disabled: !!s.busy,
 									"aria-label": J("settings:indexers.removeLabel", { index: n + 1 }),
 									onClick: () => r((e) => e.filter((e) => e.key !== t.key)),
@@ -12490,7 +15120,7 @@ function Vp({ initial: e, receipt: t }) {
 					})
 				})
 			}, t.key))]
-		}), s.error ? /* @__PURE__ */ (0, $.jsx)(j, { children: s.error }) : null] }), /* @__PURE__ */ (0, $.jsxs)(N, { children: [/* @__PURE__ */ (0, $.jsx)(A, {
+		}), s.error ? /* @__PURE__ */ (0, $.jsx)(M, { children: s.error }) : null] }), /* @__PURE__ */ (0, $.jsxs)(P, { children: [/* @__PURE__ */ (0, $.jsx)(A, {
 			variant: "secondary",
 			type: "button",
 			disabled: !!s.busy || n.length >= e.max_indexers,
@@ -12510,8 +15140,13 @@ function Vp({ initial: e, receipt: t }) {
 	});
 }
 // src/react/settings/scraping-browser-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var Hp = ["window", "headless"], Up = (e) => J(e === "headless" ? "settings:scrapingBrowser.headless" : "settings:scrapingBrowser.window");
 function Wp(e) {
+========
+var Vp = ["window", "headless"], Hp = (e) => J(e === "headless" ? "settings:scrapingBrowser.headless" : "settings:scrapingBrowser.window");
+function Up(e) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let t = X({
 		queryKey: _n,
 		queryFn: ({ signal: e }) => Tr(e),
@@ -12522,12 +15157,16 @@ function Wp(e) {
 		n !== void 0 && xi("scrapingBrowser", { available: n });
 	}, [n]), t;
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Hp({ sources: e, receipt: t }) {
 	let n = ra({
 		mutationFn: (e) => U(vn, { browser_mode: e }),
 ========
 function Gp({ sources: e, receipt: t }) {
+========
+function Wp({ sources: e, receipt: t }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let n = ta({
 		mutationFn: (e) => U(hn, { browser_mode: e }),
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
@@ -12537,10 +15176,15 @@ function Gp({ sources: e, receipt: t }) {
 				browser_mode: e.browser_mode
 			}), t(J("settings:shared.settingsSaved"));
 		}
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	}, vi), r = n.error || e.error;
 	return !e.data?.browser_available && !r ? null : /* @__PURE__ */ (0, $.jsxs)(R, {
+========
+	}, hi), r = n.error || e.error;
+	return !e.data?.browser_available && !r ? null : /* @__PURE__ */ (0, $.jsxs)(z, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		title: J("settings:scrapingBrowser.title"),
-		children: [e.data?.browser_available ? /* @__PURE__ */ (0, $.jsx)(L, { children: /* @__PURE__ */ (0, $.jsx)(z, {
+		children: [e.data?.browser_available ? /* @__PURE__ */ (0, $.jsx)(R, { children: /* @__PURE__ */ (0, $.jsx)(B, {
 			label: J("settings:scrapingBrowser.mode"),
 			description: J("settings:scrapingBrowser.modeHelp"),
 			children: /* @__PURE__ */ (0, $.jsx)("div", {
@@ -12553,6 +15197,7 @@ function Gp({ sources: e, receipt: t }) {
 					onSelectionChange: (e) => {
 						e !== null && n.mutate(String(e));
 					},
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 					children: zp.map((e) => /* @__PURE__ */ (0, $.jsx)(Mn, {
 ========
@@ -12560,38 +15205,61 @@ function Gp({ sources: e, receipt: t }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 						id: e,
 						children: Up(e)
+========
+					children: Vp.map((e) => /* @__PURE__ */ (0, $.jsx)(kn, {
+						id: e,
+						children: Hp(e)
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					}, e))
 				})
 			})
-		}) }) : null, r ? /* @__PURE__ */ (0, $.jsx)(B, {
+		}) }) : null, r ? /* @__PURE__ */ (0, $.jsx)(V, {
 			divided: !0,
-			children: /* @__PURE__ */ (0, $.jsx)(j, { children: K(r) })
+			children: /* @__PURE__ */ (0, $.jsx)(M, { children: K(r) })
 		}) : null]
 	});
 }
 // src/react/settings/want-search-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var Kp = [
+========
+var Gp = [
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	1,
 	3,
 	7,
 	14,
 	30
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 ], qp = [
+========
+], Kp = [
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	1,
 	3,
 	5,
 	10,
 	0
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 ], Jp = (e) => e === 1 ? J("settings:wantSearch.daily") : J("settings:wantSearch.everyDays", { count: e }), Yp = (e) => e === 0 ? J("settings:wantSearch.never") : J("settings:wantSearch.attempts", { count: e });
 function Xp({ receipt: e }) {
+========
+], qp = (e) => e === 1 ? J("settings:wantSearch.daily") : J("settings:wantSearch.everyDays", { count: e }), Jp = (e) => e === 0 ? J("settings:wantSearch.never") : J("settings:wantSearch.attempts", { count: e });
+function Yp({ receipt: e }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let t = X({
 		queryKey: xn,
 		queryFn: ({ signal: e }) => wr(e),
 		refetchOnMount: "always"
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	}), n = la("want-search"), r = !t.data || n.isPending, i = (t) => n.mutate(t, { onSuccess: () => e(J("settings:shared.settingsSaved")) }), a = n.error || t.error;
 	return /* @__PURE__ */ (0, $.jsxs)(R, {
+========
+	}), n = sa("want-search"), r = !t.data || n.isPending, i = (t) => n.mutate(t, { onSuccess: () => e(J("settings:shared.settingsSaved")) }), a = n.error || t.error;
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		title: J("settings:wantSearch.title"),
-		children: [/* @__PURE__ */ (0, $.jsxs)(L, { children: [/* @__PURE__ */ (0, $.jsx)(z, {
+		children: [/* @__PURE__ */ (0, $.jsxs)(R, { children: [/* @__PURE__ */ (0, $.jsx)(B, {
 			label: J("settings:wantSearch.interval"),
 			description: J("settings:wantSearch.intervalHelp"),
 			children: /* @__PURE__ */ (0, $.jsx)("div", {
@@ -12604,6 +15272,7 @@ function Xp({ receipt: e }) {
 					onSelectionChange: (e) => {
 						e !== null && i({ wantStaleSearchDays: Number(e) });
 					},
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 					children: Up.map((e) => /* @__PURE__ */ (0, $.jsx)(Mn, {
 ========
@@ -12611,10 +15280,15 @@ function Xp({ receipt: e }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 						id: String(e),
 						children: Jp(e)
+========
+					children: Gp.map((e) => /* @__PURE__ */ (0, $.jsx)(kn, {
+						id: String(e),
+						children: qp(e)
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					}, e))
 				})
 			})
-		}), /* @__PURE__ */ (0, $.jsx)(z, {
+		}), /* @__PURE__ */ (0, $.jsx)(B, {
 			label: J("settings:wantSearch.giveUp"),
 			description: J("settings:wantSearch.giveUpHelp"),
 			children: /* @__PURE__ */ (0, $.jsx)("div", {
@@ -12627,6 +15301,7 @@ function Xp({ receipt: e }) {
 					onSelectionChange: (e) => {
 						e !== null && i({ wantStaleAttemptLimit: Number(e) });
 					},
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 					children: Wp.map((e) => /* @__PURE__ */ (0, $.jsx)(Mn, {
 ========
@@ -12634,40 +15309,55 @@ function Xp({ receipt: e }) {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
 						id: String(e),
 						children: Yp(e)
+========
+					children: Kp.map((e) => /* @__PURE__ */ (0, $.jsx)(kn, {
+						id: String(e),
+						children: Jp(e)
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 					}, e))
 				})
 			})
-		})] }), a ? /* @__PURE__ */ (0, $.jsx)(B, {
+		})] }), a ? /* @__PURE__ */ (0, $.jsx)(V, {
 			divided: !0,
-			children: /* @__PURE__ */ (0, $.jsx)(j, { children: K(a) })
+			children: /* @__PURE__ */ (0, $.jsx)(M, { children: K(a) })
 		}) : null]
 	});
 }
 // src/react/settings/cover-fallback-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function Zp({ receipt: e }) {
+========
+function Xp({ receipt: e }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let t = X({
 		queryKey: xn,
 		queryFn: ({ signal: e }) => wr(e),
 		refetchOnMount: "always"
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	}), n = la("cover-fallback"), r = n.error || t.error;
 	return /* @__PURE__ */ (0, $.jsxs)(R, {
+========
+	}), n = sa("cover-fallback"), r = n.error || t.error;
+	return /* @__PURE__ */ (0, $.jsxs)(z, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		title: J("settings:coverFallback.title"),
-		children: [/* @__PURE__ */ (0, $.jsx)(L, { children: /* @__PURE__ */ (0, $.jsx)(z, {
+		children: [/* @__PURE__ */ (0, $.jsx)(R, { children: /* @__PURE__ */ (0, $.jsx)(B, {
 			label: J("settings:coverFallback.javdb"),
 			description: J("settings:coverFallback.javdbHelp"),
-			children: /* @__PURE__ */ (0, $.jsx)(V, {
+			children: /* @__PURE__ */ (0, $.jsx)(Bn, {
 				"aria-label": J("settings:coverFallback.javdb"),
 				isSelected: t.data?.javdbCoverFallback === !0,
 				isDisabled: !t.data || n.isPending,
 				onChange: (t) => n.mutate({ javdbCoverFallback: t }, { onSuccess: () => e(J("settings:shared.settingsSaved")) })
 			})
-		}) }), r ? /* @__PURE__ */ (0, $.jsx)(B, {
+		}) }), r ? /* @__PURE__ */ (0, $.jsx)(V, {
 			divided: !0,
-			children: /* @__PURE__ */ (0, $.jsx)(j, { children: K(r) })
+			children: /* @__PURE__ */ (0, $.jsx)(M, { children: K(r) })
 		}) : null]
 	});
 }
 // src/react/settings/source-settings.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 function Yp({ data: e, receipt: t, active: n, issues: r }) {
 	let i = Vp(n), a = X({
@@ -12681,23 +15371,36 @@ function Yp({ data: e, receipt: t, active: n, issues: r }) {
 function Qp({ data: e, receipt: t, active: n, issues: r }) {
 	let i = Wp(n), a = X({
 		queryKey: Mt,
+========
+function Zp({ data: e, receipt: t, active: n, issues: r }) {
+	let i = Up(n), a = X({
+		queryKey: At,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		queryFn: ({ signal: e }) => vr(e),
 		enabled: n,
 		refetchOnMount: "always"
 	});
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [r, /* @__PURE__ */ (0, $.jsx)(Yc, { entries: [
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+	return /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [r, /* @__PURE__ */ (0, $.jsx)(Qc, { entries: [
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		{
 			id: "sources-credentials",
 			label: J("follow:sourceCredentials.sectionTitle"),
 			content: /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)("div", {
 				"data-guide-target": "sources",
-				children: /* @__PURE__ */ (0, $.jsx)(Xe, {
+				children: /* @__PURE__ */ (0, $.jsx)(Ye, {
 					href: "/sources",
 					variant: "secondary",
 					children: J("settings:sourceSettings.sourcesLink")
 				})
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			}), a.data ? /* @__PURE__ */ (0, $.jsx)(jp, {
+========
+			}), a.data ? /* @__PURE__ */ (0, $.jsx)(Ap, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				data: a.data,
 				readOnly: !!e.ledger_read_only,
 				toast: t,
@@ -12713,12 +15416,20 @@ function Qp({ data: e, receipt: t, active: n, issues: r }) {
 		{
 			id: "sources-follow-fetch",
 			label: J("settings:followFetch.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			content: /* @__PURE__ */ (0, $.jsx)(Qd, { receipt: t })
+========
+			content: /* @__PURE__ */ (0, $.jsx)($d, { receipt: t })
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		},
 		(i.data?.browser_available || i.isError) && {
 			id: "sources-scraping-browser",
 			label: J("settings:scrapingBrowser.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			content: /* @__PURE__ */ (0, $.jsx)(Gp, {
+========
+			content: /* @__PURE__ */ (0, $.jsx)(Wp, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				sources: i,
 				receipt: t
 			})
@@ -12726,12 +15437,20 @@ function Qp({ data: e, receipt: t, active: n, issues: r }) {
 		{
 			id: "sources-covers",
 			label: J("settings:coverFallback.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			content: /* @__PURE__ */ (0, $.jsx)(Zp, { receipt: t })
+========
+			content: /* @__PURE__ */ (0, $.jsx)(Xp, { receipt: t })
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		},
 		e.entry_links && {
 			id: "sources-entry-links",
 			label: J("settings:entryLinks.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			content: /* @__PURE__ */ (0, $.jsx)(Np, {
+========
+			content: /* @__PURE__ */ (0, $.jsx)(Mp, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				initial: e.entry_links,
 				receipt: t
 			})
@@ -12739,20 +15458,35 @@ function Qp({ data: e, receipt: t, active: n, issues: r }) {
 		{
 			id: "sources-indexers",
 			label: J("settings:indexers.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			content: /* @__PURE__ */ (0, $.jsx)(Rp, { receipt: t })
+========
+			content: /* @__PURE__ */ (0, $.jsx)(Lp, { receipt: t })
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		},
 		{
 			id: "sources-want-search",
 			label: J("settings:wantSearch.title"),
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			content: /* @__PURE__ */ (0, $.jsx)(Xp, { receipt: t })
+========
+			content: /* @__PURE__ */ (0, $.jsx)(Yp, { receipt: t })
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		}
 	] })] });
 }
 // src/react/settings/configuration-panel.ts
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var $p = "flex flex-col gap-6";
 function em(e) {
 	return {
 		className: e.active ? `${$p} ui-board-group-active` : $p,
+========
+var Qp = "flex flex-col gap-6";
+function $p(e) {
+	return {
+		className: e.active ? `${Qp} ui-board-group-active` : Qp,
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		"data-board-group": String(e.index),
 		id: e.id,
 		role: "tabpanel",
@@ -12760,12 +15494,16 @@ function em(e) {
 	};
 }
 // src/react/settings/configuration-shape.ts
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function tm(e) {
+========
+function em(e) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let t = e.downloads;
 	if (!t) return null;
 	let n = t.media_sources ?? [];
 	return {
-		cloud: n.some((e) => Ze.includes(e)),
+		cloud: n.some((e) => Xe.includes(e)),
 		has115: n.includes("115"),
 		pikpak: n.includes("pikpak"),
 		pikpakRoots: t.pikpak_roots.length > 0,
@@ -12774,7 +15512,11 @@ function tm(e) {
 		localDownload: !0
 	};
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function nm(e) {
+========
+function tm(e) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let t = e.tunnel;
 	return {
 		port: !!(e.editable && e.port_editable !== !1),
@@ -12789,7 +15531,11 @@ function nm(e) {
 		tunnelNote: !!(t && (!t.available || t.state === "starting" || t.state === "running" && t.url))
 	};
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function rm(e) {
+========
+function nm(e) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	let t = e.updates, n = e.update_job?.state ?? "idle", r = !t || t.state === "unchecked" && !t.checked_at && n === "idle", i = +!!t?.package_kind + (r ? 0 : +!!t?.checked_at + (t?.state === "unchecked" ? 0 : 1) + (n === "idle" ? 0 : 1)), a = e.storage, o = e.automatic_updates;
 	return {
 		automatic: !!o?.available,
@@ -12814,12 +15560,21 @@ function rm(e) {
 	};
 }
 // src/react/settings/configuration-page.tsx
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function im({ receipt: e, reopenTutorial: t, section: n = "", diagnostics: r }) {
 	let i = X({
 		queryKey: $e,
 		queryFn: ({ signal: e }) => br(e)
 	}), a = i.data;
 	return a ? /* @__PURE__ */ (0, $.jsx)(cm, {
+========
+function rm({ receipt: e, reopenTutorial: t, section: n = "", diagnostics: r }) {
+	let i = X({
+		queryKey: Qe,
+		queryFn: ({ signal: e }) => _r(e)
+	}), a = i.data;
+	return a ? /* @__PURE__ */ (0, $.jsx)(sm, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		data: a,
 		receipt: e,
 		reopenTutorial: t,
@@ -12831,17 +15586,21 @@ function im({ receipt: e, reopenTutorial: t, section: n = "", diagnostics: r }) 
 		}
 	}) : /* @__PURE__ */ (0, $.jsx)("div", {
 		className: "ui-configpage",
-		children: /* @__PURE__ */ (0, $.jsx)(I, {
+		children: /* @__PURE__ */ (0, $.jsx)(L, {
 			tone: "error",
 			title: J("settings:configurationPage.loadFailedTitle"),
 			children: i.error ? K(i.error) : J("settings:configurationPage.loadFailed")
 		})
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 function am({ data: e, sections: t, reload: n, refreshing: r }) {
+========
+function im({ data: e, sections: t, reload: n, refreshing: r }) {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	return /* @__PURE__ */ (0, $.jsx)($.Fragment, { children: t.map((t) => {
 		let i = e.section_errors?.[t];
-		return i ? /* @__PURE__ */ (0, $.jsx)(I, {
+		return i ? /* @__PURE__ */ (0, $.jsx)(L, {
 			tone: "error",
 			title: i.title,
 			action: /* @__PURE__ */ (0, $.jsx)(A, {
@@ -12855,6 +15614,7 @@ function am({ data: e, sections: t, reload: n, refreshing: r }) {
 		}, t) : null;
 	}) });
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 var om = "(max-width:1100px)", sm = 0;
 function cm({ data: e, receipt: t, reopenTutorial: n, section: r, diagnostics: i, reload: a, refreshing: o }) {
 	let [s] = (0, Z.useState)(() => `board-tabs-${++sm}`), [c, l] = (0, Z.useState)(r), u = (0, Z.useRef)(null), d = (0, Z.useRef)(null), f = (0, Z.useRef)(c);
@@ -12868,6 +15628,16 @@ function cm({ data: e, receipt: t, reopenTutorial: n, section: r, diagnostics: i
 		let t = tm(e);
 		t && vi("downloads", t), vi("network", nm(e)), vi("maintenance", rm(e));
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+var am = "(max-width:1100px)", om = 0;
+function sm({ data: e, receipt: t, reopenTutorial: n, section: r, diagnostics: i, reload: a, refreshing: o }) {
+	let [s] = (0, Z.useState)(() => `board-tabs-${++om}`), [c, l] = (0, Z.useState)(r), u = (0, Z.useRef)(null), d = (0, Z.useRef)(null), f = (0, Z.useRef)(c);
+	(0, Z.useEffect)(() => {
+		l(r);
+	}, [r]), (0, Z.useEffect)(() => {
+		let t = em(e);
+		t && vi("downloads", t), vi("network", tm(e)), vi("maintenance", nm(e));
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 	}, [e]), (0, Z.useLayoutEffect)(() => {
 		let e = d.current, t = u.current, n = () => t.style.setProperty("--settings-nav-height", `${e.offsetHeight}px`);
 		n();
@@ -12880,7 +15650,11 @@ function cm({ data: e, receipt: t, reopenTutorial: n, section: r, diagnostics: i
 		if (!e || !t) return;
 		let n = parseFloat(getComputedStyle(e).top);
 		if (!Number.isFinite(n) || e.getBoundingClientRect().top > n + 1) return;
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 		let r = matchMedia(om).matches ? e.getBoundingClientRect().bottom + 8 : n;
+========
+		let r = matchMedia(am).matches ? e.getBoundingClientRect().bottom + 8 : n;
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		window.scrollTo(0, Math.max(0, window.scrollY + t.getBoundingClientRect().top - r));
 	}, [c]);
 	let p = (e) => {
@@ -12888,15 +15662,25 @@ function cm({ data: e, receipt: t, reopenTutorial: n, section: r, diagnostics: i
 			replace: !0,
 			state: di.navigation.location.state
 		});
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	}, [m, h] = (0, Z.useState)(() => matchMedia(om).matches);
 	(0, Z.useEffect)(() => {
 		let e = matchMedia(om), t = () => h(e.matches);
+========
+	}, [m, h] = (0, Z.useState)(() => matchMedia(am).matches);
+	(0, Z.useEffect)(() => {
+		let e = matchMedia(am), t = () => h(e.matches);
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		return e.addEventListener("change", t), () => e.removeEventListener("change", t);
 	}, []);
 	let g = {
 		data: e,
 		receipt: t
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 	}, _ = (t) => /* @__PURE__ */ (0, $.jsx)(am, {
+========
+	}, _ = (t) => /* @__PURE__ */ (0, $.jsx)(im, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 		data: e,
 		sections: t,
 		reload: a,
@@ -12910,17 +15694,26 @@ function cm({ data: e, receipt: t, reopenTutorial: n, section: r, diagnostics: i
 	], y = !!(e.peach_proxy || e.access || e.tunnel || e.editable && e.port_editable !== !1 || v.some((t) => e.section_errors?.[t])), b = e.downloads, x = [
 		{
 			id: "library",
-			title: et.library,
+			title: $e.library,
 			body: () => /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [_([
 				"media_sources",
 				"library_count",
 				"mount_dependencies"
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			]), /* @__PURE__ */ (0, $.jsx)(jf, { ...g })] })
 		},
 		{
 			id: "sources",
 			title: et.subscriptions,
 			body: (e) => /* @__PURE__ */ (0, $.jsx)(Qp, {
+========
+			]), /* @__PURE__ */ (0, $.jsx)(Mf, { ...g })] })
+		},
+		{
+			id: "sources",
+			title: $e.subscriptions,
+			body: (e) => /* @__PURE__ */ (0, $.jsx)(Zp, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				...g,
 				active: e,
 				issues: _(["entry_links"])
@@ -12928,7 +15721,7 @@ function cm({ data: e, receipt: t, reopenTutorial: n, section: r, diagnostics: i
 		},
 		{
 			id: "ai",
-			title: et.ai,
+			title: $e.ai,
 			body: (e) => /* @__PURE__ */ (0, $.jsx)(We, {
 				active: e,
 				receipt: t
@@ -12936,12 +15729,17 @@ function cm({ data: e, receipt: t, reopenTutorial: n, section: r, diagnostics: i
 		},
 		...b || e.section_errors?.downloads ? [{
 			id: "downloads",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			title: et.downloads,
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
 			body: (e) => /* @__PURE__ */ (0, $.jsx)(El, {
 ========
 			body: (e) => /* @__PURE__ */ (0, $.jsx)(Tl, {
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+			title: $e.downloads,
+			body: (e) => /* @__PURE__ */ (0, $.jsx)(Ol, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				initial: b,
 				receipt: t,
 				active: e,
@@ -12950,15 +15748,20 @@ function cm({ data: e, receipt: t, reopenTutorial: n, section: r, diagnostics: i
 		}] : [],
 		...y ? [{
 			id: "network",
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			title: et.network,
 			body: () => /* @__PURE__ */ (0, $.jsx)(bp, {
+========
+			title: $e.network,
+			body: () => /* @__PURE__ */ (0, $.jsx)(xp, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				...g,
 				issues: _(v)
 			})
 		}] : [],
 		{
 			id: "maintenance",
-			title: et.maintenance,
+			title: $e.maintenance,
 			body: (e) => /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [_([
 				"startup",
 				"uninstall",
@@ -12969,7 +15772,11 @@ function cm({ data: e, receipt: t, reopenTutorial: n, section: r, diagnostics: i
 				"update_job",
 				"automatic_updates",
 				"facts"
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 			]), /* @__PURE__ */ (0, $.jsx)(kd, {
+========
+			]), /* @__PURE__ */ (0, $.jsx)(Ad, {
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				...g,
 				active: e,
 				reopenTutorial: n
@@ -12977,7 +15784,7 @@ function cm({ data: e, receipt: t, reopenTutorial: n, section: r, diagnostics: i
 		},
 		{
 			id: "diagnostics",
-			title: et.diagnostics,
+			title: $e.diagnostics,
 			body: (e) => e ? i : void 0
 		}
 	], S = Math.max(0, x.findIndex((e) => e.title === ki(c)));
@@ -13010,7 +15817,11 @@ function cm({ data: e, receipt: t, reopenTutorial: n, section: r, diagnostics: i
 				active: r === S
 			}, a = dr(e);
 			return /* @__PURE__ */ (0, $.jsxs)("div", {
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 				...em(i),
+========
+				...$p(i),
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js
 				children: [/* @__PURE__ */ (0, $.jsxs)("header", {
 					className: "flex min-w-0 flex-col gap-1",
 					children: [/* @__PURE__ */ (0, $.jsx)("h2", {
@@ -13027,6 +15838,7 @@ function cm({ data: e, receipt: t, reopenTutorial: n, section: r, diagnostics: i
 		})]
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.configuration-page-LxH3jW_a.js
 export { im as ConfigurationPage };
 
 <<<<<<<< HEAD:web/dist/peach-app.configuration-page-mARMyKbU.js
@@ -13034,3 +15846,8 @@ export { im as ConfigurationPage };
 ========
 //# debugId=02a785d2-c422-4c24-9a3a-917d552da050
 >>>>>>>> origin/agent/claude/card-alert-spacing:web/dist/peach-app.configuration-page-LxH3jW_a.js
+========
+export { rm as ConfigurationPage };
+
+//# debugId=f1f262b7-0ca5-4b29-9ff9-3643b8fbb1cf
+>>>>>>>> origin/agent/claude/boardui-search-number-inputs:web/dist/peach-app.configuration-page-zrQ7k1M7.js

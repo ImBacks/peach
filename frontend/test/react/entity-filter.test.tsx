@@ -5,6 +5,7 @@
 import { act } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
+import { FilterSearch } from '../../src/react/components/filter-glass';
 import { EntityFilterPage } from '../../src/react/entity-filter/entity-filter-page';
 import {
   videoOnly, type EntityFilterActions, type EntityFilterHelpers, type EntityFilterProps, type EntityOnlineHead,
@@ -245,5 +246,17 @@ describe('在线视图', () => {
     })} />);
     expect($(host, '[data-filter-row="top"]')).toBeNull();
     expect($(host, '[data-filter-row="bottom"]')).not.toBeNull();
+  });
+});
+
+describe('收起的查找框', () => {
+  it('点在放大镜上就把焦点交给输入框并展开', async () => {
+    const host = await mount(<FilterSearch compact label="在这一页里查找" value="" onQuery={() => {}} />);
+    const box = $(host, '[data-filter-search]')!;
+    const input = box.querySelector('input')!;
+    const glyph = box.querySelector('svg')!;
+    await act(async () => { glyph.dispatchEvent(new MouseEvent('click', { bubbles: true })) });
+    expect(document.activeElement).toBe(input);
+    expect(box.hasAttribute('data-open')).toBe(true);
   });
 });

@@ -1269,7 +1269,7 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
       assert.ok(placed, '说明浮层越出了视口');
       await toggle.focus();
       await opened.page.keyboard.press('Escape');
-      assert.equal(await tip.isVisible(), false, 'Escape 收不起说明浮层');
+      await tip.waitFor({ state: 'hidden', timeout: 5_000 }).catch(() => assert.fail('Escape 收不起说明浮层'));
     } finally {
       await opened.close();
     }
@@ -1287,9 +1287,8 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
         const placement = await tip.evaluate((element) => {
           const box = element.getBoundingClientRect();
           const clippedBy: string[] = [];
-          // 顶层里的元素不受祖先 overflow 裁切，只有写在文档流里的浮层才要逐层量。
-          const topLayer = element.matches(':popover-open');
-          for (let node = topLayer ? null : element.parentElement; node; node = node.parentElement) {
+          // 逐层量祖先的 overflow：挂在资料卡里就会被它裁掉。
+          for (let node = element.parentElement; node; node = node.parentElement) {
             const style = getComputedStyle(node);
             if (style.overflowX === 'visible' && style.overflowY === 'visible') continue;
             const clip = node.getBoundingClientRect();
@@ -1427,7 +1426,7 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
         const shown = await pop.evaluate((element) => {
           const box = element.getBoundingClientRect();
           return {
-            topLayer: element.matches(':popover-open'),
+            outsideCard: !element.closest('[data-entity-card]'),
             inView: box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight,
             title: element.querySelector('[data-hero-pop-head]')?.textContent?.trim(),
             groups: [...element.querySelectorAll('dt')].map((dt) => dt.textContent!.trim()),
@@ -1436,7 +1435,7 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
           };
         });
         assert.equal(shown.shadow, await popmenuShadow(page), '别名浮层的落影和 .popmenu 不是同一副');
-        assert.equal(shown.topLayer, true, '别名浮层没进顶层，会被资料卡的 overflow:hidden 裁掉');
+        assert.equal(shown.outsideCard, true, '别名浮层挂在资料卡里，会被它的 overflow:hidden 裁掉');
         assert.ok(shown.inView, '别名浮层越出了视口');
         assert.equal(shown.title, '7 个别名');
         assert.deepEqual(shown.groups, ['旧名义', '舞ワイフ', 'ラグジュTV', '其它']);

@@ -450,10 +450,8 @@ body>.board-filter-frame{margin-inline:16px}
 body{font-size:14px;line-height:20px}
 button,input,select,textarea{font-family:inherit}
 .index .ihead{padding:0;gap:12px;min-width:0;flex-wrap:wrap}
-.index .ihead .geist-search{min-width:140px;margin-right:0}
 .index .ihead h2{font-size:24px;line-height:34px;font-weight:500}
 .indexheading{font-size:24px;line-height:34px}
-.index .ihead .geist-search input{font-size:14px;line-height:20px}
 /* 进场用 backwards 而不是 both：终点帧本来就是元素的自然状态，保留它只多留下一个
    `filter:blur(0)`。非 none 的 filter 会另起一个 backdrop root，卡片里任何
    backdrop-filter 从此只采样得到卡片自己的内容——左栏的玻璃于是退化成一块半透明色。
@@ -461,8 +459,7 @@ button,input,select,textarea{font-family:inherit}
 @keyframes board-dialog-in{from{opacity:0;transform:scale(.85);filter:blur(4px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
 @keyframes board-dialog-out{from{opacity:1;transform:scale(1);filter:blur(0)}to{opacity:0;transform:scale(.85);filter:blur(4px)}}
 @media(max-width:760px){
-  .index .ihead .geist-search{flex-basis:160px}
-  .index .ihead .geist-search input,.geist-input{font-size:16px}
+  .geist-input{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){:root{--board-motion:0s;--board-dialog-motion:0s;--spring-pane-ms:0;--spring-press-ms:0;--motion-swap:0s;--motion-content:0s;--motion-count:0s;--motion-reveal:0s;--motion-stagger:0ms;--motion-pop:0s}}
 /* Stat Cards 的内层读数与底栏；统计卡仍是可键盘切换的视图入口。 */
@@ -611,7 +608,7 @@ body,.disp{font-family:var(--board-font)}body{letter-spacing:0}body{font:var(--b
 .geist-button:hover:not(:disabled){background-color:var(--color-background-primary-hover);color:var(--color-text-primary)}
 /* 强调档那一面连同悬停只在下面 `body :is(…).primary` 一处给出。 */
 .geist-button.danger:hover:not(:disabled){background:var(--drop);color:#fff}
-@media(max-width:760px){.listtitle,.index .ihead h2,.indexheading{font:var(--board-figure)}input.geist-input,.geist-search input{font-size:16px}}
+@media(max-width:760px){.listtitle,.index .ihead h2,.indexheading{font:var(--board-figure)}input.geist-input{font-size:16px}}
 
 /* 每类骨架保留实际内容的列宽、轮廓和留白。 */
 .board-page-skeleton{max-width:var(--board-content);width:100%;margin:auto}
