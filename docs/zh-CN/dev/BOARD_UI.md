@@ -58,7 +58,7 @@
 | `DataTableFrame`、`DataTable`（TanStack Table 驱动） | Table；Data Table 只读不抄 | 原样（Table）加自组合 | 选中行铺蓝色薄底；不采用紧凑档分段器；行不可聚焦，焦点落在格内控件 | [表格与勾选框](../../reference-snapshots/boardui-table-measured.md) |
 | 索引搜索、标签候选 | Search Field、ComboBox | 原样 | 索引搜索按输入过滤，标签从候选列表选取 | [上游条目](../../../frontend/src/react/boardui/ORIGIN.md) |
 | 作品行菜单 | Context Menu | 原样加 Peach 行操作 | 右键和长按均可打开菜单，多选与打开详情沿用各页面动作 | [上游条目](../../../frontend/src/react/boardui/ORIGIN.md) |
-| 上传与容量读数 | File Upload、Progress、Meter | Peach 拖放组件与上游读数组合 | 各入口校验允许的文件类型和数量。上传进度按请求体字节计算，文件传完后等待服务器确认。AI 用量与会话用量的占比用 `Meter`，读数用卡内紧凑读数格 `Readout` | [上游条目](../../../frontend/src/react/boardui/ORIGIN.md) |
+| 上传与容量读数 | File Upload、Progress、Meter | Peach 拖放组件与上游读数组合 | 各入口校验允许的文件类型和数量。上传进度按请求体字节计算，文件传完后等待服务器确认。AI 设置里的用量占比用 `Meter`，读数用卡内紧凑读数格 `Readout` | [上游条目](../../../frontend/src/react/boardui/ORIGIN.md) |
 | `Pagination`、`DataTableFooter` | Pagination | 原样加本地化 | `TemplateCopyProvider` 提供页码的读屏名称；上一页和下一页也使用当前语言 | [表格与勾选框](../../reference-snapshots/boardui-table-measured.md#pagination) |
 | `Chip`；筛选条上的标签 | Chip、Badge | 原样（Chip）；自写（标签） | 已生效的筛选以详情面板标签为基底，带移除键：每一颗都要能就地撤掉，跨页面认得出是同一个词 | [页面对照](../../reference-snapshots/boardui-pages-measured.md) |
 | BoardUI `Avatar`；身份头像 | Avatar | 原样加暗色例外 | 无图头像底色不用上游暗色默认值，它与卡面同色 | [页面对照](../../reference-snapshots/boardui-pages-measured.md) |

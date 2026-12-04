@@ -1,9 +1,8 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import { Popover } from 'react-aria-components';
 import { RiBarChartLine, RiRestartLine } from '@remixicon/react';
 import { MEDIA_SOURCE_ICONS } from '@peach/legacy/ui';
 import { Button } from '@/components/base/buttons/button';
-import { Meter } from '@/components/base/meter/meter';
 import { MENU_POPOVER_SURFACE } from '@/components/base/dropdown/menu-styles';
 import { Select, SelectItem } from '@/components/base/select/select';
 import { cx } from '@/utils/cx';
@@ -13,10 +12,10 @@ import { AIProviderLogo } from '../components/ai-provider-logo';
 import { LibraryLabel } from '../components/library-label';
 import { MenuDialog } from '../components/menu-dialog';
 import { QueryErrorNote } from '../components/query-error-note';
-import { Readout, Readouts } from '../components/readout';
 import { ACCOUNT_DASHBOARDS, useAccountUsage } from '../settings/ai-account-usage';
 import { Disclosure, ExternalLink, Help, SourceMark } from '../settings/section';
 import { assistantCopy as copy } from './assistant-workspace';
+import { Chip } from '@/components/base/badges/chip';
 
 export type TokenUsage = { input_tokens: number; output_tokens: number };
 export type ConversationUsage = TokenUsage & { requests: number; measured: number };
@@ -71,8 +70,8 @@ export function ConversationUsagePopover({ usage, demo = false, pending = false,
   const percentages = new Intl.NumberFormat(undefined, { style: 'percent', maximumFractionDigits: 1 });
   const total = usage.input_tokens + usage.output_tokens;
   const segments = [
-    { key: 'usageInput', tokens: usage.input_tokens },
-    { key: 'usageOutput', tokens: usage.output_tokens },
+    { key: 'usageInput', tokens: usage.input_tokens, color: 'bg-chart-4' },
+    { key: 'usageOutput', tokens: usage.output_tokens, color: 'bg-chart-5' },
   ];
   const status = !usage.requests ? 'noUsage'
     : pending ? 'usagePending'
@@ -85,19 +84,37 @@ export function ConversationUsagePopover({ usage, demo = false, pending = false,
     <Popover triggerRef={trigger} isOpen={open} onOpenChange={changeOpen} placement="top end" offset={8}
       className={cx(MENU_POPOVER_SURFACE, 'w-72 p-3.5')}>
       <MenuDialog aria-label={label} data-copy-choice-host="" className="flex min-w-0 flex-col gap-3 outline-none">
-        <p className="text-body-2-medium text-text-primary" data-copy-key="catalog.libraryAssistant.conversationUsage">{copy('conversationUsage')}</p>
-        {usage.requests ? <Readouts className="grid-cols-2">
-          {usage.measured ? <Readout surface="popover" value={numbers.format(total)}
-            term={<span data-copy-key="catalog.libraryAssistant.usageTotal">{copy('usageTotal')}</span>} /> : null}
-          <Readout surface="popover" value={numbers.format(usage.requests)}
-            term={<span data-copy-key="catalog.libraryAssistant.usageRequests">{copy('usageRequests')}</span>} />
-        </Readouts> : null}
-        {/* 输入与输出各一条读数条，满格是这次对话的总 Token（同 BoardUI Agent Limits 的一行一条）。 */}
-        {usage.measured ? <div className="flex flex-col gap-2.5">
-          {segments.map(segment => <Meter key={segment.key} size="sm" value={segment.tokens} maxValue={Math.max(1, total)}
-            label={<span data-copy-key={'catalog.libraryAssistant.' + segment.key}>{copy(segment.key)}</span>}
-            valueLabel={numbers.format(segment.tokens) + (total > 0 ? ' · ' + percentages.format(segment.tokens / total) : '')} />)}
-        </div> : null}
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+          <p className="text-body-2-medium text-text-primary" data-copy-key="catalog.libraryAssistant.conversationUsage">{copy('conversationUsage')}</p>
+          {usage.requests ? <Chip variant="caption" color="neutral"><span className="inline-flex gap-1">
+            <span data-copy-key="catalog.libraryAssistant.usageRequests">{copy('usageRequests')}</span>
+            <span className="text-text-primary tabular-nums">{numbers.format(usage.requests)}</span>
+          </span></Chip> : null}
+        </div>
+        {usage.measured ? <>
+          <dl>
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <dt className="text-caption-1-regular text-text-secondary" data-copy-key="catalog.libraryAssistant.usageTotal">{copy('usageTotal')}</dt>
+              <dd className="order-first text-title-1-medium text-text-primary tabular-nums">{numbers.format(total)}</dd>
+            </div>
+          </dl>
+          <div aria-hidden="true" data-conversation-token-bar="" className="flex h-2.5 gap-0.5 overflow-hidden rounded-full bg-background-tertiary-default">
+            {segments.filter(segment => segment.tokens > 0).map(segment => <span key={segment.key}
+              className={cx('min-w-0 basis-0', segment.color)} style={{ '--conversation-token-weight': segment.tokens } as CSSProperties} />)}
+          </div>
+          <dl className="inline-grid w-full grid-cols-2 gap-3">
+            {segments.map(segment => <div key={segment.key} className="flex min-w-0 flex-col gap-0.5">
+              <dt className="flex min-w-0 items-center gap-1.5 text-caption-1-regular text-text-secondary">
+                <span className={cx('size-2 shrink-0 rounded-full', segment.color)} aria-hidden="true" />
+                <span data-copy-key={'catalog.libraryAssistant.' + segment.key}>{copy(segment.key)}</span>
+              </dt>
+              <dd className="flex flex-wrap items-baseline gap-x-1.5 text-body-2-medium text-text-primary tabular-nums">
+                {numbers.format(segment.tokens)}
+                {total > 0 ? <span className="text-caption-1-regular text-text-secondary">{percentages.format(segment.tokens / total)}</span> : null}
+              </dd>
+            </div>)}
+          </dl>
+        </> : null}
         {status ? <p className="text-caption-1-regular text-text-secondary" data-copy-key={'catalog.libraryAssistant.' + status}>{copy(status)}</p> : null}
         {usage.requests > 0 ? <Disclosure summary={
           <span data-copy-key="catalog.libraryAssistant.usageDetail">{copy('usageDetail')}</span>
