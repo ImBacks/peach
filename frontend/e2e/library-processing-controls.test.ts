@@ -243,6 +243,7 @@ describe('扫描与采集控制', () => {
         assert.equal(await card.getByRole('button', { name: '同步新增文件', exact: true }).locator('svg').count(), 0);
         await card.getByRole('button', { name: '更多同步方式', exact: true }).click();
         const menu = page.getByRole('menu', { name: '同步方式', exact: true });
+        await menu.waitFor();
         assert.equal(await menu.locator('svg').count(), 0);
         assert.equal(await menu.getByRole('menuitem').count(), 9);
         assert.equal(await menu.getByRole('group', { name: '日常同步', exact: true }).getByRole('menuitem').count(), 3);
