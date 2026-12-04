@@ -503,4 +503,3 @@ body:has([data-ai-agent-settings]) [data-feedback-launcher] { visibility: hidden
   background-color: var(--color-button-ghost-hover);
   color: var(--color-text-primary);
 }
-[data-conversation-token-bar] > span { flex-grow: var(--conversation-token-weight); }

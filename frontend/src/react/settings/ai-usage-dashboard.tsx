@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { EvilBarChart } from '@/registry/charts/recharts-bar-chart';
-import { Meter } from '@/components/base/meter/meter';
 import { Select, SelectItem } from '@/components/base/select/select';
 import { apiGet } from '../../api';
 import { interfaceLanguage, t } from '../../i18n';
@@ -10,6 +9,7 @@ import { ChartTip } from '../charts/chart-tip';
 import { AIProviderLabel } from '../components/ai-provider-logo';
 import { QueryErrorNote } from '../components/query-error-note';
 import { Readout, Readouts } from '../components/readout';
+import { SegmentBar } from '../components/segment-bar';
 import { ExternalLink, Help, Rows, Stack } from './section';
 import { aiModelLabel } from './use-ai-models';
 import { ACCOUNT_DASHBOARDS, useAccountUsage } from './ai-account-usage';
@@ -18,7 +18,6 @@ import { SettingsRow } from '@/components/application/settings/settings-rows';
 
 const copy = (key: string, values: Record<string, unknown> = {}) => t('settings:aiLibrary.usage.' + key, values);
 const number = new Intl.NumberFormat(interfaceLanguage);
-const percent = new Intl.NumberFormat(interfaceLanguage, { style: 'percent', maximumFractionDigits: 1 });
 const dayFormat = new Intl.DateTimeFormat(interfaceLanguage, { month: 'short', day: 'numeric', timeZone: 'UTC' });
 const tokens = (value: number) => copy('tokens', { count: number.format(value) });
 
@@ -176,11 +175,14 @@ function AccountComparison({ provider, days, active, usage }: {
       <UsageStat label="peach" value={known ? tokens(peach) : copy('unreported')} />
       <UsageStat label={accountLabel} value={organization !== null ? tokens(organization) : balance || copy('accountUnknown')} />
     </Readouts>
-    {/* Peach 在整个账户用量里占多少（同 BoardUI Agent Limits 的读数条）。账户数有延迟，
-        Peach 记到的比账户报的多时按满格画，读数照实写。 */}
-    {comparison ? <Meter value={Math.min(peach, organization)} maxValue={Math.max(1, organization)}
-      label={<span data-copy-key="settings.aiLibrary.usage.peachShare">{copy('peachShare', { days })}</span>}
-      valueLabel={percent.format(organization ? peach / organization : 0)} /> : null}
+    {/* 组织用量拆成 Peach 与其余两段，和会话用量浮层同一副分段条。账户数有延迟，
+        Peach 记到的比账户报的多时，其余那段按 0 算。 */}
+    {comparison ? <SegmentBar format={tokens} segments={[
+      { key: 'peach', value: peach, color: 'bg-chart-4',
+        name: <span data-copy-key="settings.aiLibrary.usage.peach">{copy('peach')}</span> },
+      { key: 'organizationOther', value: Math.max(0, organization - peach), color: 'bg-chart-5',
+        name: <span data-copy-key="settings.aiLibrary.usage.organizationOther">{copy('organizationOther')}</span> },
+    ]} /> : null}
     {canRetry ? <QueryErrorNote titleKey="settings:aiLibrary.usage.accountFailed" query={query} reason={problem} />
       : <Help>{problem ?? <span data-copy-key={'settings.aiLibrary.usage.' + note}>
         {copy(note, { key: provider === 'openai' ? 'OPENAI_ADMIN_KEY' : 'ANTHROPIC_ADMIN_KEY' })}

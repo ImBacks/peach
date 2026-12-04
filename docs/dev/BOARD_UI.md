@@ -1,4 +1,4 @@
-<!-- translated-from: docs/zh-CN/dev/BOARD_UI.md sha256:c16ca12367f9 -->
+<!-- translated-from: docs/zh-CN/dev/BOARD_UI.md sha256:ab6f11319411 -->
 
 # BoardUI mapping
 
@@ -60,7 +60,7 @@ Adoption modes: **As is** = the verbatim-copied BoardUI entry is used directly; 
 | `DataTableFrame`, `DataTable` (driven by TanStack Table) | Table; Data Table read but not copied | As is (Table) plus Peach compositions | Selected rows get a thin blue background; the compact-tier segmented control isn't adopted; rows aren't focusable, and focus lands on controls inside cells | [Tables and checkboxes](../reference-snapshots/boardui-table-measured.md) |
 | Index search and tag suggestions | Search Field, ComboBox | As is | Index search filters by the entered text. Tag entry offers a list of candidates | [Upstream entries](../../frontend/src/react/boardui/ORIGIN.md) |
 | Work row menus | Context Menu | As is with Peach row actions | Right-clicking or long-pressing opens the menu. Selection and detail actions follow the page’s own behavior | [Upstream entries](../../frontend/src/react/boardui/ORIGIN.md) |
-| Uploads and capacity readings | File Upload, Progress, Meter | Peach drop target with upstream indicators | Each entry point validates the accepted file types and counts. Upload progress follows request-body bytes and waits for the server response after transfer. AI usage settings show the share with `Meter` and readings in the compact in-card `Readout` | [Upstream entries](../../frontend/src/react/boardui/ORIGIN.md) |
+| Uploads and capacity readings | File Upload, Progress, Meter | Peach drop target with upstream indicators | Each entry point validates the accepted file types and counts. Upload progress follows request-body bytes and waits for the server response after transfer. The conversation usage popover and the AI settings account comparison compare their parts with the `SegmentBar` split bar; AI settings readings use the compact in-card `Readout` | [Upstream entries](../../frontend/src/react/boardui/ORIGIN.md) |
 | `Pagination`, `DataTableFooter` | Pagination | As is with localization | `TemplateCopyProvider` localizes page numbers for screen readers. Previous and next page labels use the current language | [Tables and checkboxes](../reference-snapshots/boardui-table-measured.md#pagination) |
 | `Chip`; tags on the filter bar | Chip, Badge | As is (Chip); Peach-written (tags) | Active filters are based on the tags in the details panel, with a remove button: each one must be removable in place and recognizable as the same term across pages | [Page comparison](../reference-snapshots/boardui-pages-measured.md) |
 | BoardUI `Avatar`; identity avatars | Avatar | As is, plus a dark-theme exception | Image-less avatars don't use the upstream dark default background, which matches the card surface | [Page comparison](../reference-snapshots/boardui-pages-measured.md) |
