@@ -40,7 +40,7 @@ Claude 与 Codex 的 `Stop` 钩子运行 `scripts/release_due.py --hook-event`�
 
 1. 运行 `scripts/release_review.py`（匿名读取 GitHub 元数据时加 `--public-github`），覆盖三份 Python 清单与锁、两份 npm 清单、Docker 镜像、GitHub Actions、按 SHA 固定的运行依赖及登记的参考来源。报告写到 `build/release-review.json`，含提交、时间、差异与逐项错误。网络失败记为「未取得」，其余检查继续。Docker 与 GitHub Actions 的更新以 Dependabot PR 为线索，不能凭空 PR 列表断言全部最新。
 2. 用 `scripts/npm_audit.py` 分别审计仓库根和 `frontend`（`--prefix frontend`）。未经补丁核对的 high 或任意 critical 漏洞会阻止发布。
-3. 用户手动提供的公开参考正文可以用 `--reference-evidence SOURCE=FILE` 交给本次检查。报告记录取证渠道、原始 URL 与正文 SHA-256；这个参数不修改来源登记、快照或之后发版的默认检查。参考来源的审阅与 `accept` 按 `peach-reference-evidence` 技能执行，人工笔记不被网页覆盖。
+3. 用户手动提供的公开参考正文可以用 `--reference-evidence SOURCE=FILE` 交给本次检查。报告记录取证渠道、原始 URL 与正文 SHA-256；这个参数不修改来源登记或之后发版的默认检查；正文与登记哈希一致时会补进本机缓存。参考来源的审阅与 `accept` 按 `peach-reference-evidence` 技能执行。
 
 经审阅的 npm 临时回移补丁登记在 `scripts/npm-backports.json`：适用目录、包名和版本、公告、固定源码、压缩包路径、SHA-512 完整性和到期时间。审计仍输出完整报告，只有所有高危项都能追溯到已核对的补丁包时才记为 `verified_backport`。未登记的高危、严重漏洞、过期记录、缺失或不匹配的锁及压缩包继续阻止发布。上游修复版可用时升级并移除对应登记。
 

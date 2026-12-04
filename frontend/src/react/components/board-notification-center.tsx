@@ -1,5 +1,5 @@
-/* Adapted from the BoardUI Notification Center registry. The original is
- * locked in docs/reference-snapshots/upstream/boardui-notification-center.json.
+/* Adapted from the BoardUI Notification Center registry, registered as
+ * boardui-notification-center in docs/reference-sources.json.
  * SPDX-License-Identifier: MIT */
 import type { ComponentType, MouseEvent, MouseEventHandler, ReactNode } from "react";
 import { useRef, useState } from "react";
