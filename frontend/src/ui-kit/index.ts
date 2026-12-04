@@ -6,7 +6,7 @@ export { growCollapse, setCollapseOpen, setCollapseRegionOpen, wireCollapse } fr
 export { closeAnchoredMenu, dismissMenu, presentMenu, scrollMovesAnchor, wireAnchoredMenu } from './anchored-menu';
 export { MEDIA_SOURCE_ICONS } from './media-source-icons';
 export {
-  badgeHtml, boardTabsHtml, checkboxHtml, collectionHeaderHtml, emptyStateHtml, LOAD_MORE_STATUS, noteHtml,
+  badgeHtml, boardTabsHtml, checkboxHtml, collectionHeaderHtml, LOAD_MORE_STATUS, noteHtml,
   searchInputHtml, spinnerHtml,
 } from './markup';
 export { activityMotionHtml, activityStatusHtml, type ActivityKind, type ActivitySize } from './activity-motion';

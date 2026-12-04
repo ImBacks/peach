@@ -163,7 +163,7 @@ describe('续页', () => {
       mixRelated: vi.fn(async () => []), canFlip: () => true,
     },
     skeletonHtml: () => '', wireDrag: vi.fn(), settled: vi.fn(), filters, batchSize: 3, groupCollapse: true,
-    excludeVertical: false, mix: false, shorts: false, onCount: vi.fn(), emptyHtml: () => '', canLoadMore: () => true,
+    excludeVertical: false, mix: false, shorts: false, onCount: vi.fn(), empty: () => null, canLoadMore: () => true,
   });
   const cards = (host: ParentNode) => host.querySelectorAll('[data-media-grid] > [data-media-card]').length;
   /** 请求链上有 fetch、json、查询缓存与重画几段：一拍一拍放行，直到条件成立。 */

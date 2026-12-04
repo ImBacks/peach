@@ -124,16 +124,6 @@ export function boardTabsHtml(items:{value:unknown;label:unknown;count?:unknown;
   return `<div class="ui-board-local-nav ui-board-tabs${className?` ${esc(className)}`:''}" role="tablist" aria-label="${esc(label)}">${tabs}</div>`;
 }
 
-/** Geist Empty State: icon tile, title and explanatory copy stay one semantic unit. */
-/** Geist Empty State：图标、标题与说明同处一个组件内。 */
-export function emptyStateHtml(iconName:string,title:unknown,description:unknown,{className='',actions=''}={}):string{
-  return `<div class="ui-emptystate${className?` ${esc(className)}`:''}" data-geist-empty-state role="status">
-    <div class="ui-es-icon" aria-hidden="true">${icon(iconName)}</div>
-    <div class="ui-es-copy"><h3>${esc(title)}</h3><p>${esc(description)}</p></div>
-    ${actions?`<div class="ui-es-actions">${actions}</div>`:''}
-  </div>`;
-}
-
 /**
  * 共用勾选框。原生 checkbox 在暗色下由浏览器自绘，跟站内别的控件不是同一套语言；
  * `accent-color` 也只能改选中色，未选中态连悬停反馈都给不了。所以自绘一份，关注

@@ -177,8 +177,7 @@
   --container-index-person: 150px;
   --container-index-company: 180px;
   --container-index-tag: 200px;
-  /* 空状态两档（`components/empty-state.tsx`）共用三个值，同遗留层
-   * `ui-kit/markup.css` 的 `.ui-emptystate`：图标盒子 54px 见方，说明最宽 340px、行高 1.55。 */
+  /* 空状态两档（`components/empty-state.tsx`）共用三个值：图标盒子 54px 见方，说明最宽 340px、行高 1.55。 */
   --spacing-empty-glyph: 54px;
   --container-empty-copy: 340px;
   --leading-empty-copy: 1.55;

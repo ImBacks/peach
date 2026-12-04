@@ -769,7 +769,7 @@ describe('路由冒烟', () => {
         history.pushState({}, '', '/');
         window.dispatchEvent(new PopStateEvent('popstate'));
       });
-      const note = opened.page.locator('#feedNew .feednetwork');
+      const note = opened.page.locator('#feedNew [data-feed-network]');
       await expectBody(opened.page, '/', [note]);
       assert.match(await note.innerText(), /3 部新作的封面连不上 DMM 图片主机/);
       assert.equal(await note.locator('a').getAttribute('href'), '/sources');

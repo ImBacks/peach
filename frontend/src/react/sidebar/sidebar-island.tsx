@@ -14,7 +14,8 @@
  * 位移与抻长交给 `useViewGlide` 的纵轴版，同筛选条那几排是同一种动法。
  *
  * 标题行 `[data-sidebar-head]` 画成一个没有子节点的空槽：品牌与开合键是壳的节点，由壳挪进来，组件不往这个
- * 槽里画任何东西，重画也就不碰它们。
+ * 槽里画任何东西，重画也就不碰它们。头尾两处另由 `sidebar-chrome.tsx` 画：媒体库切换弹层里的内容
+ * portal 进壳的弹层，底栏 portal 进 `#drawer` 末尾壳建好的 `.board-sidebar-foot`。
  *
  * 分组的开合走共用 Collapse 的 `setCollapseOpen`（同设置页的 `Disclosure`）：原生 `details` 给键盘与
  * 无障碍语义，`open` 不写成受控属性，收起的那段过渡里它才不会被重新画成展开。
@@ -48,6 +49,7 @@ import { readColumnFilters } from '../../column-filters';
 import { useCatalogListPosition } from '../catalog-grid/catalog-list-position';
 import { CatalogColumnFilter, CatalogColumnRangeFilter } from '../catalog-grid/catalog-column-filter';
 import { CountBadge } from '../components/status-label';
+import { LibraryMenu, SidebarFoot } from './sidebar-chrome';
 
 /* 首页那一项的键是空串；空串写进 dataTransfer 等于没写，给它一个占位。 */
 const HOME = '__home__';
@@ -92,9 +94,11 @@ export function SidebarSurface() {
 
 function Sidebar({ host: at, props: view, epoch }: { host: SidebarHost; props: SidebarProps; epoch: number }) {
   const version = useSyncExternalStore(at.store.subscribe, at.store.version);
+  const chrome = at.chrome?.() ?? null;
   return (
     <>
       <div data-sidebar-head="" />
+      {chrome ? <><SidebarFoot chrome={chrome} /><LibraryMenu chrome={chrome} store={at.store} /></> : null}
       {at.scroll.parentElement ? <SidebarWidth drawer={at.scroll.parentElement} openDrawer={at.openDrawer} /> : null}
       <Navigation host={at} epoch={epoch} version={version} />
       {view.content ? <Groups key={view.content.kind} host={at} content={view.content}
