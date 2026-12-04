@@ -49,6 +49,7 @@ Entries are written for users to scan: one sentence each, saying where something
 ### Fixed / 修复
 
 - **Settings**: Theme buttons, glow sliders, and line icons in the settings panel look as before, and the sidebar filter list no longer scrolls inside the panel (#999). / **配置**：设置面板的主题键、光晕滑杆和线条图标恢复原样，侧栏筛选列表不再在面板内单独滚动（#999）。
+- **Interface**: When the theme follows a dark system setting, secondary text matches the dark theme (#1003). / **界面**：主题跟随系统且系统为深色时，次级文字与深色主题一致（#1003）。
 - **Updates**: Updates no longer stop at "Can't read the task protection state" after an interrupted task, and the message names the file to remove (#961). / **更新**：任务中断后升级不再卡在「任务保护状态无法读取」，读不出时提示要删除的文件（#961）。
 - **Interface**: AI help opens the matching Chinese or English manual section for the running version, including offline help references. / **界面**：AI 帮助按运行版本打开对应的中英文手册章节，离线说明也可查看对应来源。
 - **Desktop**: Open Peach from the macOS menu bar in your default browser (#896). / **桌面**：从 macOS 菜单栏在系统默认浏览器中打开 Peach（#896）。
