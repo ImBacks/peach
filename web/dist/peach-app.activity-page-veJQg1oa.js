@@ -1,12 +1,12 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "3a1a609a-5d66-44c0-93a3-9109d4c96079", e._sentryDebugIdIdentifier = "sentry-dbid-3a1a609a-5d66-44c0-93a3-9109d4c96079");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "408608f1-6523-49cc-928e-bf527fb452a6", e._sentryDebugIdIdentifier = "sentry-dbid-408608f1-6523-49cc-928e-bf527fb452a6");
 	} catch {}
 })();
 import { ActionSpinner as e, AnimatedNumber as t, BackgroundIssues as n, Button as r, Chip as i, CodeBlock as a, DataTableFooter as o, Disclosure as s, DownloadsPanel as c, EmptyState as l, Gg as u, HN as d, IndexSearch as f, IssueRow as p, LinkButton as m, NameLink as h, Note as g, OV as _, ProcessingMode as v, QueryErrorNote as y, RUNNING_POLL_MS as b, TASKS_KEY as x, TRIGGER_LABELS as S, TaskIcon as C, TaskProgress as w, TaskStage as T, __toESM as E, activityKind as D, apiGet as O, busyProps as k, cardClass as ee, codedText as A, confirmModal as j, controlTask as M, cx as N, elapsedText as te, errorMessage as P, fetchTasks as ne, fmtSize as re, foldByKind as ie, foldRoutine as ae, followupDetail as oe, followupTally as F, groupFollowups as se, hasResultProblems as I, i2 as ce, interfaceLanguage as le, isActive as L, isRoutine as ue, latestOfKind as de, momentText as R, pollInterval as fe, problemDestination as pe, progressLabel as me, progressText as he, readableErrorHeadline as z, require_jsx_runtime as ge, require_react as _e, runError as B, setTaskSpeed as ve, statusLabel as ye, summaryItems as be, t as V, taskIssues as xe, taskName as H, taskRunSectionsSkeleton as Se, taskSubject as U, uo as Ce, useMutation as W, useMutationState as we, useQuery as Te, useQueryClient as Ee, withBackoff as De } from "./peach-app.js";
 import { Page as Oe } from "./peach-app.page-QAncjzM1.js";
-import { StatusCount as ke } from "./peach-app.status-count-B3fCzh0r.js";
+import { StatusCount as ke } from "./peach-app.status-count-D2tbEVP8.js";
 import { ErrorDetails as Ae, ErrorExcerpt as je } from "./peach-app.error-excerpt-Ugft6I5o.js";
 // src/react/activity/task-controls.tsx
 var G = /* @__PURE__ */ E(_e(), 1), K = ge(), q = ["task-control"], Me = {
@@ -802,4 +802,4 @@ function tt() {
 }
 export { et as ActivityPage };
 
-//# debugId=3a1a609a-5d66-44c0-93a3-9109d4c96079
+//# debugId=408608f1-6523-49cc-928e-bf527fb452a6

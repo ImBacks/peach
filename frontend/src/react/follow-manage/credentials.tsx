@@ -198,7 +198,7 @@ export function Credentials(
     return <EmptyState size="compact" icon={RiKey2Line} title={t('follow:sourceCredentials.emptyTitle')} />;
   }
   const pendingLabel = pending.length
-    ? <StatusCount onPress={openPending} label={t('follow:sourceCredentials.goToPending', { count: pending.length })}>
+    ? <StatusCount color="yellow" onPress={openPending} label={t('follow:sourceCredentials.goToPending', { count: pending.length })}>
         {t('follow:sourceCredentials.pendingCount', { count: pending.length })}
       </StatusCount>
     : null;
