@@ -101,9 +101,9 @@ describe('口味浏览器来源', () => {
       await page.getByText('导入文件 · desktop · 1,284 枚书签', { exact: true }).waitFor();
       const footer = page.getByText('2 个数据源 · 10/12–10/17', { exact: true });
       const footerStyle = await footer.evaluate(element => ({ height: element.getBoundingClientRect().height,
-        line: parseFloat(getComputedStyle(element).lineHeight), whitespace: getComputedStyle(element).whiteSpace }));
-      assert.equal(footerStyle.whitespace, 'nowrap');
-      assert.ok(footerStyle.height <= footerStyle.line + 1);
+        line: parseFloat(getComputedStyle(element).lineHeight), clipped: element.scrollHeight > element.clientHeight + 1 }));
+      assert.equal(footerStyle.clipped, false, '卡底说明被截断');
+      assert.ok(footerStyle.height <= footerStyle.line + 1, '卡底说明放得下却折了行');
       const geometry = await layout(page);
       assert.ok(geometry.scrollWidth <= geometry.viewportWidth, JSON.stringify(geometry));
       await page.screenshot({ path: `../build/taste-bookmarks-${viewport.name}.png` });
