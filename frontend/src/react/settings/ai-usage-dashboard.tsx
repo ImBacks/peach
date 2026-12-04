@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { EvilBarChart } from '@/registry/charts/recharts-bar-chart';
+import { Meter } from '@/components/base/meter/meter';
 import { Select, SelectItem } from '@/components/base/select/select';
 import { apiGet } from '../../api';
 import { interfaceLanguage, t } from '../../i18n';
@@ -8,6 +9,7 @@ import { CHART_COLORS, tone } from '../charts/chart-card';
 import { ChartTip } from '../charts/chart-tip';
 import { AIProviderLabel } from '../components/ai-provider-logo';
 import { QueryErrorNote } from '../components/query-error-note';
+import { Readout, Readouts } from '../components/readout';
 import { ExternalLink, Help, Rows, Stack } from './section';
 import { aiModelLabel } from './use-ai-models';
 import { ACCOUNT_DASHBOARDS, useAccountUsage } from './ai-account-usage';
@@ -16,6 +18,7 @@ import { SettingsRow } from '@/components/application/settings/settings-rows';
 
 const copy = (key: string, values: Record<string, unknown> = {}) => t('settings:aiLibrary.usage.' + key, values);
 const number = new Intl.NumberFormat(interfaceLanguage);
+const percent = new Intl.NumberFormat(interfaceLanguage, { style: 'percent', maximumFractionDigits: 1 });
 const dayFormat = new Intl.DateTimeFormat(interfaceLanguage, { month: 'short', day: 'numeric', timeZone: 'UTC' });
 const tokens = (value: number) => copy('tokens', { count: number.format(value) });
 
@@ -106,11 +109,11 @@ export function AIUsageDashboard({ active, available, accessRestricted, provider
         {copy(accessRestricted ? 'accessUnavailable' : 'loadUnavailable')}
       </span></Help>
         : query.isError ? <QueryErrorNote titleKey="settings:aiLibrary.usage.historyLoadFailed" query={query} /> : !usage ? <Help role="status">{copy('loading')}</Help> : <>
-        <dl className="inline-grid w-full grid-cols-2 gap-2 @min-[34rem]:grid-cols-3">
+        <Readouts className="grid-cols-2 @min-[34rem]:grid-cols-3">
           <UsageStat label="peach" value={total.requests && !total.measured ? copy('unreported') : tokens(total.input + total.output)} />
           <UsageStat label="requestSeries" value={number.format(total.requests)} />
           <UsageStat label="meteredRequests" value={number.format(total.measured) + ' / ' + number.format(total.requests)} />
-        </dl>
+        </Readouts>
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <h3 className="text-body-medium text-text-primary" data-copy-key="settings.aiLibrary.usage.history">{copy('history')}</h3>
           <Help>{usage.start} – {usage.end}</Help>
@@ -157,10 +160,7 @@ export function AIUsageDashboard({ active, available, accessRestricted, provider
 }
 
 function UsageStat({ label, value }: { label: string; value: string }) {
-  return <div className="flex min-w-0 flex-col gap-1 rounded-xl bg-background-primary-default p-3">
-    <dt className="text-caption-1-regular text-text-secondary" data-copy-key={'settings.aiLibrary.usage.' + label}>{copy(label)}</dt>
-    <dd className="text-title-2-medium text-text-primary tabular-nums wrap-anywhere">{value}</dd>
-  </div>;
+  return <Readout term={<span data-copy-key={'settings.aiLibrary.usage.' + label}>{copy(label)}</span>} value={value} />;
 }
 
 function AccountComparison({ provider, days, active, usage }: {
@@ -170,22 +170,17 @@ function AccountComparison({ provider, days, active, usage }: {
   const known = !usage.requests || usage.measured > 0;
   const { organization, balance, note, query, problem, canRetry } = useAccountUsage(provider, days, active);
   const comparison = organization !== null && known;
-  const config = { peach: { label: copy('peach'), colors: tone(CHART_COLORS[0]) },
-    organization: { label: copy('organizationUsed'), colors: tone(CHART_COLORS[1]) } };
   const accountLabel = provider === 'deepseek' ? 'balance' : provider === 'openai-oauth' ? 'subscription' : 'organizationUsed';
   return <div className="flex min-w-0 flex-col gap-3" data-ai-account-usage="">
-    <dl className="inline-grid w-full grid-cols-2 gap-2">
+    <Readouts className="grid-cols-2">
       <UsageStat label="peach" value={known ? tokens(peach) : copy('unreported')} />
       <UsageStat label={accountLabel} value={organization !== null ? tokens(organization) : balance || copy('accountUnknown')} />
-    </dl>
-    {comparison ? <EvilBarChart data={[{ range: copy('rangeDays', { days }), peach, organization }]}
-      config={config} layout="horizontal" barRadius={3} className="aspect-auto h-20 min-w-0 flex-none">
-      <EvilBarChart.YAxis dataKey="range" hide />
-      <EvilBarChart.XAxis hide domain={[0, Math.max(1, peach, organization)]} />
-      <EvilBarChart.Bar dataKey="peach" /><EvilBarChart.Bar dataKey="organization" />
-      <EvilBarChart.Legend />
-      <ChartTip hideLabel format={tokens} />
-    </EvilBarChart> : null}
+    </Readouts>
+    {/* Peach 在整个账户用量里占多少（同 BoardUI Agent Limits 的读数条）。账户数有延迟，
+        Peach 记到的比账户报的多时按满格画，读数照实写。 */}
+    {comparison ? <Meter value={Math.min(peach, organization)} maxValue={Math.max(1, organization)}
+      label={<span data-copy-key="settings.aiLibrary.usage.peachShare">{copy('peachShare', { days })}</span>}
+      valueLabel={percent.format(organization ? peach / organization : 0)} /> : null}
     {canRetry ? <QueryErrorNote titleKey="settings:aiLibrary.usage.accountFailed" query={query} reason={problem} />
       : <Help>{problem ?? <span data-copy-key={'settings.aiLibrary.usage.' + note}>
         {copy(note, { key: provider === 'openai' ? 'OPENAI_ADMIN_KEY' : 'ANTHROPIC_ADMIN_KEY' })}

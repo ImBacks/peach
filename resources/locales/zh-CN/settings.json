@@ -136,6 +136,7 @@
       "accountLoading": "正在读取服务商账户数据…",
       "subscriptionHelp": "请在 ChatGPT 用量页查看共享订阅额度。Peach 显示的用量由模型服务返回。",
       "peach": "Peach 已记录",
+      "peachShare": "近 {{days}} 天 Peach 占组织用量",
       "organizationUsed": "组织已用 Token",
       "balance": "当前余额",
       "subscription": "订阅额度",
