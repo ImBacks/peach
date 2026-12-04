@@ -886,7 +886,12 @@ html:has([data-selection-dock]) {
 .peach-react [data-stat-host] > [data-snapshot-stat] section { height: 100%; background: transparent; }
 .peach-react [data-snapshot-stat] section > div:last-child > :last-child,
 .peach-react [data-snapshot-stat]:not([data-has-caption]) section > div:last-child { display: none; }
-.peach-react #resource-sync [data-snapshot-stat] section > div:last-child p { white-space: normal; overflow-wrap: anywhere; }
+/* 卡底说明条放得下就一行，窄卡（手机两列）放不下时折到第二行，第三行起才省略：上游的单行截断
+   在两列窄卡里会把「可回收多少」这类后半句整段吃掉。资源同步的来源说明不限行数。 */
+.peach-react [data-snapshot-stat] section > div:last-child p {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal;
+}
+.peach-react #resource-sync [data-snapshot-stat] section > div:last-child p { display: block; -webkit-line-clamp: none; line-clamp: none; overflow-wrap: anywhere; }
 /* 大数按卡宽收字号：`--figure-em` 是这串字大约占几个字宽（`SnapshotStat` 算），卡宽除以它就是
    放得下的字号，封顶是原来的 display-4，最小收到正文一档；行高不变，同一排的底线仍对齐。
    数字串里没有断点，收到最小还放不下才在空格处折行，不会把七位数拆开。 */
