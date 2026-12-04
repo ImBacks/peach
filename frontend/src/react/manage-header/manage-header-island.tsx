@@ -114,7 +114,7 @@ function ManageBar({ host: at, pressed: key, menu }: Pick<ManageHeaderProps, 'me
 
 /* ── 面包屑 ──
    BoardUI Breadcrumb：上一级是链接、当前页是纯文本并带 `aria-current="page"`。宿主在 `.peach-react` 外，
-   这一块自己包一层 `.peach-react` 取 BoardUI 的 token 与 Preflight。href 留给新标签页与右键菜单；
+   这一块自己包一层 `.peach-react` 取 BoardUI 的 token 与 Preflight。当前项的主文字色在 manage-header.css 里给。href 留给新标签页与右键菜单；
    普通左键走路由，整页重载会丢掉返回表面与已读位置。 */
 function Crumb({ host: at, label, parent }: { host: ManageHeaderHost; label: string; parent: ManageHeaderView['parent'] }) {
   const follow = (event: MouseEvent<HTMLDivElement>) => {

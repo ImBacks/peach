@@ -24,6 +24,10 @@
 /* ── 面包屑 ──
    BoardUI Breadcrumb 的外观由它自己的工具类给，这里只定这一块在页头里的位置。 */
 [data-manage-crumb]{display:block;margin-top:0;margin-bottom:12px}
+/* 上游列表左右各留 4px 给上一级的悬停底：整条往左挪回 4px，文字与标题左边对齐，悬停底不被裁。 */
+[data-manage-crumb]>nav{margin-left:-4px;width:calc(100% + 4px)}
+/* 当前项取主文字色，深浅两档都和上一级的 tertiary 拉开；骨架与岛同一条规则。 */
+[data-manage-crumb] li[aria-current="page"]{color:var(--color-text-primary)}
 
 /* ── 页面标题 ── */
 /* 链接管理页落在 `#stats` 里，web/css/04-manage.css 的 `.stats h2` 同一档特指度且排在后面，多写一级 `header>` 压过它的外边距。 */
