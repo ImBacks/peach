@@ -168,7 +168,7 @@ function ScheduleRow({ kind }: { kind: keyof typeof SCHEDULES }) {
         {/* 间隔框只在开着时出现；这一行按有框的高度留位，读回状态时下面几行不跟着动。
             控件这一侧不收缩：窄屏上让左边的说明换行，不让开关与间隔框压到说明上。 */}
         <div id={row.id} className="flex min-h-9 shrink-0 flex-wrap items-center justify-end gap-2">
-          <NumberSetting key={failures} id={row.id} label={row.input()} toggleLabel={row.label()}
+          <NumberSetting key={failures} id={row.id} label={row.input()} toggleLabel={row.label()} switchFirst
             value={data ? (data.enabled ? data.interval_minutes : 0) : null} disabled={data ? !data.available : false}
             saving={save.isPending ? savingFrom : null}
             onApply={(minutes) => {

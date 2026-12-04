@@ -6,6 +6,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { NumberField } from '@/components/base/number-field/number-field';
 import { Switch } from '@/components/base/switch/switch';
+import { cx } from '@/utils/cx';
 import { ActionSpinner } from '../components/action-spinner';
 
 import { boundedPreference } from '../../number-setting';
@@ -59,10 +60,12 @@ export function dayReading(value: number, unit: string): string {
   return Number.isInteger(days) ? t('settings:numberSetting.days', { count: days }) : t('settings:numberSetting.aboutDays', { count: Math.round(days * 10) / 10 });
 }
 
-export function NumberSetting({ id, label, toggleLabel, value, disabled = false, saving = null, onApply }: {
+export function NumberSetting({ id, label, toggleLabel, switchFirst = false, value, disabled = false, saving = null, onApply }: {
   id: NumberSettingId; label: string;
   /** 开关的读屏名字；不给就是「启用{label}」。 */
   toggleLabel?: string;
+  /** 开关排在数字框前面（开关 → 数字框 → 单位）。默认排在最后，和设置面板里别的开关行对齐行尾。 */
+  switchFirst?: boolean;
   /** 当前值；null 表示还没取到（关注自动更新那一项），此时整块禁用、不改显示。 */
   value: number | null;
   disabled?: boolean;
@@ -133,7 +136,7 @@ export function NumberSetting({ id, label, toggleLabel, value, disabled = false,
   const decrement = t('settings:numberSetting.decrement', { label });
   const increment = t('settings:numberSetting.increment', { label });
   return (
-    <div data-number-setting="" className="peach-react flex flex-row-reverse items-center gap-2">
+    <div data-number-setting="" className={cx('peach-react flex items-center gap-2', !switchFirst && 'flex-row-reverse')}>
       {optional ? <Switch aria-label={toggleLabel ?? t('settings:numberSetting.enableToggle', { label })}
         data-setting-switch="" isSelected={shown > 0} isDisabled={blocked}
         aria-disabled={saving ? true : undefined} aria-busy={saving === 'toggle' || undefined}
