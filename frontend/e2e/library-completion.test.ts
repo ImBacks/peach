@@ -107,7 +107,7 @@ describe('缺预览时的统一补全入口', () => {
           await menu.waitFor({ state: 'hidden' });
         }
         await more.click();
-        await menu.getByRole('button', { name: /^仅补全预览图/ }).click();
+        await menu.getByRole('menuitem', { name: /^仅补全预览图/ }).click();
         await prompt.waitFor({ state: 'hidden' });
         await page.locator('[data-media-card] img.poster').waitFor();
         assert.deepEqual(posts, [{ stage: 'previews', asset_ids: [itemId] }]);
