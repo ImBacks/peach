@@ -135,7 +135,7 @@ describe('设置面板', () => {
       await list.locator('[data-sidebar-add]').click();
       assert.deepEqual(await getOrder(), hiddenLast);
       await resetMenu.click();
-      await page.getByRole('button', { name: '恢复顶部工具栏默认顺序', exact: true }).click();
+      await page.getByRole('menuitem', { name: '恢复顶部工具栏默认顺序', exact: true }).click();
       assert.deepEqual(await getOrder(), buttons);
       assert.deepEqual((await stored(page)).topToolbar, { order: buttons, hidden: [] });
       await page.locator('#settingsClose').click();

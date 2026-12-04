@@ -45,10 +45,14 @@ Entries are written for users to scan: one sentence each, saying where something
 - **Interface**: Search boxes, number fields, and sliders use the standard controls, with steppers in number fields and the subscription hint as a tooltip (#995). / **界面**：查找框、数字框和滑块改用统一控件，数字框带步进键，订阅说明改为提示气泡（#995）。
 - **Interface**: Glow color families show a color dot before each name, and single-choice filter buttons move with arrow keys (#996). / **界面**：光晕色系名前显示代表色点，单选筛选键可用方向键切换（#996）。
 - **Interface**: Confirmation and form dialogs share the Board UI dialog, and placeholders stay muted while a field is focused (#997). / **界面**：确认框与表单弹层统一为 Board UI 对话框，输入框聚焦时占位符保持浅色（#997）。
+- **Interface**: Action menus move with arrow keys and first letters, and unavailable settings explain why in a tooltip (#1001). / **界面**：动作菜单可用方向键和首字母切换，不可用的设置在悬停提示里说明原因（#1001）。
+- **Interface**: Heatmaps label both axes and highlight the hovered row and column, and rankings show full-width bars with counts at the end (#1004). / **界面**：热力图两条轴都有名字并高亮所指行列，排行改为整行横条，数字写在行尾（#1004）。
 
 ### Fixed / 修复
 
 - **Settings**: Theme buttons, glow sliders, and line icons in the settings panel look as before, and the sidebar filter list no longer scrolls inside the panel (#999). / **配置**：设置面板的主题键、光晕滑杆和线条图标恢复原样，侧栏筛选列表不再在面板内单独滚动（#999）。
+- **Interface**: When the theme follows a dark system setting, secondary text matches the dark theme (#1003). / **界面**：主题跟随系统且系统为深色时，次级文字与深色主题一致（#1003）。
+- **Interface**: Checkboxes in duplicate file rows and selectable tables line up with the first line of text (#1002). / **界面**：重复文件行和可勾选表格里的勾选框与第一行文字对齐（#1002）。
 - **Updates**: Updates no longer stop at "Can't read the task protection state" after an interrupted task, and the message names the file to remove (#961). / **更新**：任务中断后升级不再卡在「任务保护状态无法读取」，读不出时提示要删除的文件（#961）。
 - **Interface**: AI help opens the matching Chinese or English manual section for the running version, including offline help references. / **界面**：AI 帮助按运行版本打开对应的中英文手册章节，离线说明也可查看对应来源。
 - **Desktop**: Open Peach from the macOS menu bar in your default browser (#896). / **桌面**：从 macOS 菜单栏在系统默认浏览器中打开 Peach（#896）。

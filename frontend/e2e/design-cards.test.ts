@@ -179,10 +179,12 @@ describe('设计决定：作品卡、管理页与复核', () => {
         return value;
       };
       return {
-        body: probe('font: var(--board-body)'), caption: probe('font: var(--board-caption)'),
-        md: probe('font-size: var(--fs-md)'), muted: probe('color: var(--muted)'), text: probe(''),
-        ground: probe('background: var(--ground)'), tungsten: probe('background: var(--tungsten)'),
-        overlay: probe('background: var(--overlay-5); border: 1px solid var(--border-10)'),
+        body: probe('font: 400 var(--text-body-regular)/var(--text-body-regular--line-height) var(--font-sans)'),
+        caption: probe('font: 400 var(--text-caption-1-regular)/var(--text-caption-1-regular--line-height) var(--font-sans)'),
+        md: probe('font-size: var(--text-body-regular)'), muted: probe('color: var(--color-text-secondary)'), text: probe(''),
+        ground: probe('background: var(--color-background-secondary-default)'), tungsten: probe('background: var(--color-border-focus-ring)'),
+        overlay: probe('background: color-mix(in srgb, var(--color-text-primary) 5%, transparent);'
+          + ' border: 1px solid color-mix(in srgb, var(--color-text-primary) 10%, transparent)'),
         ...Object.fromEntries(Object.entries(wanted).map(([key, selector]) => [key, pick(root.querySelector(selector))])),
       };
     }, selectors);
@@ -276,7 +278,7 @@ describe('设计决定：作品卡、管理页与复核', () => {
       assert.deepEqual([mix.fontSize, mix.lineHeight], ['14px', '20px'], '网格里的 Mix 卡没取页面正文那一档');
       assert.equal(mixTitle.letterSpacing, 'normal', '网格里的 Mix 标题带着字距');
       assert.ok(Math.abs(parseFloat(mixTitle.lineHeight) - parseFloat(md.fontSize) * 1.45) < .5,
-        `网格里的 Mix 标题行高 ${mixTitle.lineHeight}，不是 --fs-md 的 1.45 倍`);
+        `网格里的 Mix 标题行高 ${mixTitle.lineHeight}，不是正文字号的 1.45 倍`);
 
       await page.goto(new URL('/trash', page.url()).href, { waitUntil: 'load' });
       await page.locator('#grid [data-media-card][data-variant="resource"]').first().waitFor({ timeout: 15_000 });
@@ -457,7 +459,7 @@ describe('设计决定：作品卡、管理页与复核', () => {
         };
       });
       assert.deepEqual(read.glyphs, [[true, true], [true, true], [true, true]], `批量条的字形没按行内字号缩放：${JSON.stringify(read.glyphs)}`);
-      assert.equal(read.count, await tokenColor(page, 'body', '--ink-2'), '批量条的计数不是次级墨色');
+      assert.equal(read.count, await tokenColor(page, 'body', '--color-text-secondary'), '批量条的计数不是次要文字色');
       assert.deepEqual(read.batch, read.restore);
       assert.deepEqual(read.empty.slice(0, 2), ['none', 'none']);
       assert.equal(read.empty[2], await tokenColor(page, '#trashFilter', '--color-text-primary'));
@@ -470,19 +472,23 @@ describe('设计决定：作品卡、管理页与复核', () => {
     const opened = await visit(browser, '/duplicates', DESKTOP);
     try {
       const { page } = opened;
-      await page.locator('[data-manage-crumb] [aria-current="true"]').waitFor({ timeout: 15_000 });
+      await page.locator('[data-manage-crumb] [aria-current="page"]').waitFor({ timeout: 15_000 });
       await page.locator('[data-manage-menu] a[data-manage][aria-current="page"]').waitFor();
       await settle(page);
-      const [ink, muted, fill] = await Promise.all(['--ink', '--muted', '--hover'].map((token) => tokenColor(page, 'body', token)));
+      const [ink, fill] = await Promise.all(['--ink', '--hover'].map((token) => tokenColor(page, 'body', token)));
+      const [tertiary, primary] = await Promise.all(['--color-text-tertiary', '--color-text-primary']
+        .map((token) => tokenColor(page, '[data-manage-crumb]', token)));
       const read = await page.evaluate(() => {
-        const items = [...document.querySelectorAll<HTMLElement>('[data-manage-crumb] li')];
+        const crumb = document.querySelector('[data-manage-crumb] ol')!;
         const pressed = document.querySelector<HTMLElement>('a[data-manage][aria-current="page"]')!;
         const thumb = pressed.parentElement!.querySelector('[data-pill-thumb]')!;
         const selectedBox = pressed.getBoundingClientRect(), thumbBox = thumb.getBoundingClientRect();
         return {
-          colors: items.map((item) => getComputedStyle(item).color),
-          separators: items.map((item) => item.querySelector('svg') ? getComputedStyle(item.querySelector('svg')!).stroke : null),
-          gap: getComputedStyle(document.querySelector('[data-manage-crumb] ol')!).columnGap,
+          colors: [crumb.querySelector('a')!, crumb.querySelector('[aria-current="page"]')!].map((item) => getComputedStyle(item).color),
+          separators: [...crumb.querySelectorAll(':scope > svg')].map((item) => getComputedStyle(item).color),
+          gap: getComputedStyle(crumb).columnGap,
+          crumbTextLeft: (() => { const range = document.createRange(); range.selectNodeContents(crumb.querySelector('a')!); return range.getBoundingClientRect().left; })(),
+          titleTextLeft: (() => { const range = document.createRange(); range.selectNodeContents(document.querySelector('[data-manage-title]')!); return range.getBoundingClientRect().left; })(),
           tab: getComputedStyle(pressed).color,
           fill: getComputedStyle(thumb).backgroundColor,
           buttonFill: getComputedStyle(pressed).backgroundColor,
@@ -493,9 +499,10 @@ describe('设计决定：作品卡、管理页与复核', () => {
           titleLeft: Math.round(document.querySelector('[data-manage-title]')!.getBoundingClientRect().left - document.querySelector('#grid')!.getBoundingClientRect().left),
         };
       });
-      assert.deepEqual(read.colors, [muted, ink], '上一级不是 --muted，或当前项没升到 --ink');
-      assert.deepEqual(read.separators, [muted, null], '分隔符跟着当前项提亮了，或最后一项也带了分隔符');
-      assert.equal(read.gap, '6px');
+      assert.deepEqual(read.colors, [tertiary, primary], '上一级不是 text-tertiary，或当前项没升到 text-primary');
+      assert.ok(Math.abs(read.crumbTextLeft - read.titleTextLeft) < 1, '面包屑文字左边没和标题对齐');
+      assert.deepEqual(read.separators, [tertiary], '项与项之间应只有一枚 text-tertiary 的分隔符');
+      assert.equal(read.gap, '10px');
       assert.deepEqual([read.tab, read.fill], [ink, fill]);
       assert.equal(read.buttonFill, 'rgba(0, 0, 0, 0)');
       assert.ok(read.selectionDelta.every(value => Math.abs(value) < 1), '选中底板没有对齐当前导航项');

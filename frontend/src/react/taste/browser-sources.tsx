@@ -15,7 +15,7 @@ import { busyProps } from '../settings/use-action';
 import { configureTasteBrowser, tasteKey, type BrowserSource, type TasteSource } from './taste';
 import { t } from '../../i18n';
 
-export const SOURCE_TILE = 'flex min-w-0 items-center gap-3 rounded-xl bg-background-primary-default p-3';
+export const SOURCE_TILE = cardClass({ variant: 'raised', radius: 'tile', padding: 'tile', className: 'flex items-center gap-3' });
 
 export function BrowserSources({ browsers, sources, range, children }:
   { browsers: BrowserSource[]; sources: TasteSource[]; range: string; children?: ReactNode }) {
@@ -29,7 +29,7 @@ export function BrowserSources({ browsers, sources, range, children }:
       setAdding(false); setName(''); setPath('');
     },
   });
-  return <section className={`${cardClass()} flex flex-col gap-4`} aria-label={t('manage:tasteSources.dataSources')}>
+  return <section className={cardClass({ className: 'flex flex-col gap-4' })} aria-label={t('manage:tasteSources.dataSources')}>
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h3 className="text-title-2-medium text-text-primary">{t('manage:tasteSources.dataSources')}</h3>
       <Button variant="secondary" onClick={() => setAdding(true)} disabled={adding}>{t('manage:tasteSources.addBrowser')}</Button>

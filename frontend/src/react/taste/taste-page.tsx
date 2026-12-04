@@ -23,17 +23,14 @@ import {
 } from '@remixicon/react';
 import { DeleteIcon } from '../components/action-icons';
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
-import { Button as AriaButton, Focusable, Popover, Tab, TabPanel, Tabs } from 'react-aria-components';
-import { MenuDialog as Dialog } from '../components/menu-dialog';
+import { Button as AriaButton, Focusable, Tab, TabPanel, Tabs } from 'react-aria-components';
+import { ActionMenu, ActionMenuItem } from '../components/action-menu';
 
 import { avatarInner } from '@peach/card-art';
 import { firstGrapheme, fmtSize, siteMarkUrl } from '@peach/legacy/core';
 import { confirmModal } from '@peach/legacy/ui';
 
 import { Button, ButtonLink } from '@/components/base/buttons/button';
-import {
-  MENU_ITEM, MENU_ITEM_INTERACTIVE, MENU_POPOVER_SURFACE,
-} from '@/components/base/dropdown/menu-styles';
 import { Select, SelectItem } from '@/components/base/select/select';
 import { cx } from '@/utils/cx';
 
@@ -42,7 +39,7 @@ import { useBackgroundJob } from '../background-job';
 import type { TasteProps } from '../bundle';
 import { cardClass } from '../components/card';
 import { EmptyState } from '../components/empty-state';
-import { ExpandableRanking } from '../components/expandable-ranking';
+import { BarList } from '../components/bar-list';
 import { LEGACY_AVATAR_IMG } from '../components/legacy-avatar';
 import { TaskProgress } from '../components/task-progress';
 import { activityKind } from '../../activity-kinds';
@@ -70,10 +67,9 @@ import { Tooltip, TooltipTrigger } from '@/components/base/tooltip/tooltip';
 /** 收起时露这么多条名次。二十条一次铺开会把下面几块整个顶到屏外。 */
 const RANK_PREVIEW = 10;
 
-const MENU_ROW = cx(MENU_ITEM, MENU_ITEM_INTERACTIVE, 'text-body-2-medium');
-const CARD = `${cardClass()} flex flex-col gap-4`;
+const CARD = cardClass({ className: 'flex flex-col gap-4' });
 /** 卡里的一格：旧 `.tastelead`／`.tastesource` 用的是浮层那一档面，比卡面亮一级。 */
-const TILE = 'rounded-xl bg-background-primary-default p-3';
+const TILE = cardClass({ variant: 'raised', radius: 'tile', padding: 'tile' });
 
 /* 中文正文写成常量：JSX 里换行的文字会在接缝处多出一个空格，中文句子里看得见。 */
 const REFRESH_TITLE = t('manage:taste.readHistoryTooltip');
@@ -157,7 +153,7 @@ function SiteAvatar({ name, domain }: { name: string; domain: string }) {
 /** 实体圆标。`card-art` 的 `avatarInner` 是唯一那份回落链实现，页面不重画一遍。 */
 function EntityAvatar({ html }: { html: string }) {
   return (
-    <span className={`relative inline-grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-media-placeholder text-caption-1-medium text-text-secondary ${LEGACY_AVATAR_IMG}`}
+    <span className={cx('relative inline-grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-media-placeholder text-caption-1-medium text-text-secondary', LEGACY_AVATAR_IMG)}
       dangerouslySetInnerHTML={{ __html: html }} />
   );
 }
@@ -180,57 +176,34 @@ function RankList({ rows, kind, visual, empty, onSignal }: RankListProps) {
   }
   const shares = rankShares(rows);
   return (
-    <ExpandableRanking previewCount={RANK_PREVIEW}
-      className="inline-grid w-full gap-x-7 gap-y-2 sm:grid-cols-2">
-        {rows.map((row, index) => {
-          const clickable = !!kind && !!row.peach_items;
-          const domain = String(row.source_domain || '');
-          const body = (
-            <>
-              {/* 名次条铺满整行：旧 `.taste-rank-track` 是 `position:absolute;inset:0` 加 14%
-                  不透明度的一块底，不是文字下面那道细线——一眼看的是行有多长。 */}
-              <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden
-                className="absolute inset-0 -z-10 size-full overflow-hidden rounded-lg opacity-15">
-                <rect width={shares[index]} height={1} className="fill-chart-4" />
-              </svg>
-              <span className="w-6 shrink-0 text-caption-1-regular tabular-nums text-text-secondary">
-                {index + 1}
-              </span>
-              {visual === 'domain' ? <SiteAvatar name={row.name} domain={row.name} /> : null}
-              {visual === 'creator' && !row.entity_id && !row.has_avatar && domain
-                ? <SiteAvatar name={row.name} domain={domain} /> : null}
-              {visual !== 'none' && visual !== 'domain'
-                && (row.entity_id || row.has_avatar || !domain)
-                ? <EntityAvatar html={avatarInner(
-                    row.name,
-                    row.entity_id
-                      ? { id: row.entity_id, has_image: !!row.has_image, image_version: row.image_version,
-                        avatar_focus: row.avatar_focus, avatar_stand_in: row.avatar_stand_in }
-                      : null,
-                    row.has_avatar ? row.representative_asset_id ?? null : null,
-                    visual === 'creator' ? 'creator' : kind || 'performer',
-                  )} /> : null}
-              <span className="flex min-w-0 grow flex-col gap-0.5">
-                <b className="min-w-0 text-body-medium break-words text-text-primary">{row.name}</b>
-                <small className="text-caption-1-regular text-text-secondary">{rankDetail(row)}</small>
-              </span>
-              {clickable ? <RiArrowRightSLine aria-hidden className="size-4 shrink-0 text-text-tertiary" /> : null}
-            </>
-          );
-          const shape = 'relative isolate flex min-h-11 w-full min-w-0 items-center gap-2.5'
-            + ' rounded-lg px-3 py-2 text-left';
-          return (
-            <li key={`${row.name}:${index}`} className="min-w-0">
-              {clickable
-                ? <button type="button" onClick={() => onSignal(kind, row.name)}
-                    className={`${shape} cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring`}>
-                    {body}
-                  </button>
-                : <div className={shape}>{body}</div>}
-            </li>
-          );
-        })}
-    </ExpandableRanking>
+    <BarList previewCount={RANK_PREVIEW} ranked className="inline-grid w-full gap-x-7 gap-y-2 sm:grid-cols-2"
+      rows={rows.map((row, index) => {
+        const domain = String(row.source_domain || '');
+        return {
+          key: `${row.name}:${index}`,
+          share: shares[index] ?? 0,
+          name: row.name,
+          detail: rankDetail(row),
+          leading: <>
+            {visual === 'domain' ? <SiteAvatar name={row.name} domain={row.name} /> : null}
+            {visual === 'creator' && !row.entity_id && !row.has_avatar && domain
+              ? <SiteAvatar name={row.name} domain={domain} /> : null}
+            {visual !== 'none' && visual !== 'domain'
+              && (row.entity_id || row.has_avatar || !domain)
+              ? <EntityAvatar html={avatarInner(
+                  row.name,
+                  row.entity_id
+                    ? { id: row.entity_id, has_image: !!row.has_image, image_version: row.image_version,
+                      avatar_focus: row.avatar_focus, avatar_stand_in: row.avatar_stand_in }
+                    : null,
+                  row.has_avatar ? row.representative_asset_id ?? null : null,
+                  visual === 'creator' ? 'creator' : kind || 'performer',
+                )} /> : null}
+          </>,
+          // 点得动的那些是按钮：馆藏里没有对应条目时点进去只会是一张空页。
+          onPress: kind && row.peach_items ? () => onSignal(kind, row.name) : undefined,
+        };
+      })} />
   );
 }
 
@@ -283,16 +256,16 @@ function AnalysisCard({ data, onSignal, navigate }:
             大一档、限宽 64ch。「有多少把握」是它的注脚，旧版就是一句灰字配一枚 8px 圆点。 */}
         <p className="max-w-prose text-title-2-regular wrap-anywhere text-text-primary">{codedText(analysis, 'headline')}</p>
         <p className="flex flex-wrap items-center gap-2 text-body-2-regular text-text-secondary">
-          <i aria-hidden className={`size-2 shrink-0 rounded-full ${confidence.level === 'high'
+          <i aria-hidden className={cx('size-2 shrink-0 rounded-full', confidence.level === 'high'
             ? 'bg-status-lime-text'
-            : confidence.level === 'medium' ? 'bg-status-yellow-text' : 'bg-text-tertiary'}`} />
+            : confidence.level === 'medium' ? 'bg-status-yellow-text' : 'bg-text-tertiary')} />
           <span className="min-w-0 wrap-anywhere">{codedText(confidence, 'label') || t('manage:taste.stillLearning')}</span>
         </p>
       </header>
       {analysis.points?.length ? (
         <div className="inline-grid w-full gap-3 sm:grid-cols-2">
           {analysis.points.map((point) => (
-            <div key={point.label} className={`flex min-w-0 flex-col gap-1 ${TILE}`}>
+            <div key={point.label} className={cx(TILE, 'flex flex-col gap-1')}>
               <span className="text-caption-1-regular text-text-secondary">{codedText(point, 'label')}</span>
               {/* 带结构化标签的那条逐个画成可点的标签，点了按这个标签去馆藏。外观是作品卡与 JAV 表格
                   共用的那枚标签（`data-media-tag`），次数跟在名字后面，字色同标签云的计数。 */}
@@ -317,7 +290,7 @@ function AnalysisCard({ data, onSignal, navigate }:
         <div className="flex flex-col gap-2">
           {leads.map((lead) => (
             <button key={lead.key} type="button" onClick={lead.act}
-              className={`flex w-full min-w-0 cursor-pointer items-center gap-3 ${TILE} text-left outline-none hover:bg-background-primary-hover focus-visible:ring-2 focus-visible:ring-border-focus-ring`}>
+              className={cx(TILE, 'flex w-full cursor-pointer items-center gap-3 text-left outline-none hover:bg-background-primary-hover focus-visible:ring-2 focus-visible:ring-border-focus-ring')}>
               <span className="flex min-w-0 grow flex-col gap-1">
                 <b className="text-body-2-medium wrap-anywhere text-text-primary">{lead.title}</b>
                 <small className="text-caption-1-regular wrap-anywhere text-text-secondary">{lead.detail}</small>
@@ -369,9 +342,7 @@ function HistoryActions(
   { busy, onRefresh, onImport, onImportBookmarks }:
   { busy: boolean; onRefresh(): void; onImport(): void; onImportBookmarks(): void },
 ) {
-  const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
-  const pick = (act: () => void) => { setOpen(false); act() };
   return (
     <>
       <span data-guide-target="history-import" data-split-size="small" data-button-group data-split-button data-variant="primary">
@@ -383,24 +354,21 @@ function HistoryActions(
           </Focusable>
           <Tooltip size="md">{REFRESH_TITLE}</Tooltip>
         </TooltipTrigger>
-        <Button size="small" ref={trigger} iconOnly leadingIcon={RiArrowDownSLine}
-          aria-label={t('manage:taste.moreHistoryOptions')} aria-haspopup="dialog" aria-expanded={open}
-          {...busyProps(busy)} onClick={() => { if (!busy) setOpen(true) }} />
+        <ActionMenu label={t('manage:taste.moreHistoryOptions')} className="w-52" isOpen={open}
+          onOpenChange={next => setOpen(next && !busy)} trigger={
+            <Button size="small" iconOnly leadingIcon={RiArrowDownSLine}
+              aria-label={t('manage:taste.moreHistoryOptions')} {...busyProps(busy)} />}>
+          <ActionMenuItem id="refresh" icon={<RiCompassLine aria-hidden className="size-4 shrink-0" />} onAction={onRefresh}>
+            {t('manage:taste.readBrowserHistory')}
+          </ActionMenuItem>
+          <ActionMenuItem id="import" icon={<RiUploadLine aria-hidden className="size-4 shrink-0" />} onAction={onImport}>
+            {t('manage:taste.importHistoryFile')}
+          </ActionMenuItem>
+          <ActionMenuItem id="bookmarks" icon={<RiBookmarkLine aria-hidden className="size-4 shrink-0" />} onAction={onImportBookmarks}>
+            {t('manage:taste.importBookmarksFile')}
+          </ActionMenuItem>
+        </ActionMenu>
       </span>
-      <Popover triggerRef={trigger} isOpen={open} onOpenChange={setOpen}
-        placement="bottom end" offset={4} className={MENU_POPOVER_SURFACE}>
-        <Dialog aria-label={t('manage:taste.moreHistoryOptions')} className="flex w-52 flex-col gap-1 outline-none">
-          <button type="button" className={MENU_ROW} onClick={() => pick(onRefresh)}>
-            <RiCompassLine aria-hidden className="size-4 shrink-0" />{t('manage:taste.readBrowserHistory')}
-          </button>
-          <button type="button" className={MENU_ROW} onClick={() => pick(onImport)}>
-            <RiUploadLine aria-hidden className="size-4 shrink-0" />{t('manage:taste.importHistoryFile')}
-          </button>
-          <button type="button" className={MENU_ROW} onClick={() => pick(onImportBookmarks)}>
-            <RiBookmarkLine aria-hidden className="size-4 shrink-0" />{t('manage:taste.importBookmarksFile')}
-          </button>
-        </Dialog>
-      </Popover>
     </>
   );
 }

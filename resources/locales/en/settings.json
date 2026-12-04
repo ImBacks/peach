@@ -136,6 +136,7 @@
       "accountLoading": "Loading provider account data…",
       "subscriptionHelp": "See ChatGPT’s usage page for shared subscription limits. Peach usage comes from model responses.",
       "peach": "Recorded by Peach",
+      "organizationOther": "Other organization usage",
       "organizationUsed": "Organization tokens used",
       "balance": "Current balance",
       "subscription": "Subscription usage",

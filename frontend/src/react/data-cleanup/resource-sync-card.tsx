@@ -202,7 +202,7 @@ export function ResourceSyncCard(
           onClick={() => { if (actionsReady && !scanning) scan.start.mutate() }}>{label}</Button>
       }>
         <FieldsetTitle id="resource-sync-title" gap="small">{t('cleanup:tools.resourceSync')}</FieldsetTitle>
-        <p className="max-w-190 text-body-2-regular leading-5 text-text-secondary">
+        <p className="max-w-190 text-body-2-regular text-text-secondary">
           {RESOURCE_SYNC_TEXT}
         </p>
         <div aria-live="polite" className="mt-4 flex flex-col gap-2 empty:hidden">

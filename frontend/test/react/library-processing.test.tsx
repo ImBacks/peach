@@ -50,10 +50,10 @@ it('运行时待补全数量仍可见，同步菜单等待当前任务结束',as
   const {posts}=await open({status:'running',job_id:'one',new_asset_count:12});
   const host=await mount(card({toast:vi.fn()}));
   expect(host.textContent).toContain('12 部待补全');
-  const menu=host.querySelector<HTMLButtonElement>('[data-split-button] [aria-haspopup="dialog"]')!;
+  const menu=host.querySelector<HTMLButtonElement>('[data-split-button] [aria-haspopup="true"]')!;
   expect(menu.getAttribute('aria-disabled')).toBe('true');
   await click(menu);
-  expect(document.querySelector('[role="dialog"][aria-label="同步方式"]')).toBeNull();
+  expect(document.querySelector('[role="menu"][aria-label="同步方式"]')).toBeNull();
   expect(posts()).toEqual([]);
 });
 
@@ -61,7 +61,7 @@ it('补全待处理影片只提交已登记范围，不触发文件发现',async
   const {calls}=await open({status:'idle',new_asset_count:2},
     (method)=>method==='POST'?{status:'running',job_id:'new'}:{status:'idle',new_asset_count:2});
   const host=await mount(card({toast:vi.fn()}));
-  await click(host.querySelector('[data-split-button] [aria-haspopup="dialog"]'));
+  await click(host.querySelector('[data-split-button] [aria-haspopup="true"]'));
   await startFrom(menuItem('补全待处理影片'));
   expect(calls.filter(call=>call.method==='POST').map(call=>call.body)).toEqual([{stage:'collect',scope:'new'}]);
 });
@@ -156,7 +156,7 @@ it('隐藏任务提示后卡片提供恢复入口，恢复不提交业务请求'
 const tick = (ms: number) => act(async () => { await vi.advanceTimersByTimeAsync(ms) });
 
 const menuItem = (label: string) =>
-  [...document.querySelectorAll('[role="dialog"] button')].find((item) => item.querySelector('span > span')?.textContent === label);
+  [...document.querySelectorAll('[role="menu"] [role="menuitem"]')].find((item) => item.querySelector('span > span')?.textContent === label);
 
 const startFrom = async (element: Element | null | undefined) => {
   await click(element);
@@ -177,7 +177,7 @@ it.each([
   const host = await mount(card({toast:vi.fn()}));
   if (label === '同步新增文件') await click(buttonNamed(label,host));
   else {
-    await click(host.querySelector('[data-split-button] [aria-haspopup="dialog"]'));
+    await click(host.querySelector('[data-split-button] [aria-haspopup="true"]'));
     await click(menuItem(label));
   }
   expect(document.querySelector('[data-modal-surface]')?.textContent).toContain(title);
@@ -241,16 +241,17 @@ it('扫描与补全方式共用一颗主键加一个下拉，各自交自己的�
   const host = await mount(card({ toast: vi.fn() }));
 
   await startFrom(buttonNamed('同步新增文件', host));
-  await click(host.querySelector('[data-split-button] [aria-haspopup="dialog"]'));
-  expect(document.querySelector('[role="group"][aria-label="媒体库维护"]')).not.toBeNull();
+  await click(host.querySelector('[data-split-button] [aria-haspopup="true"]'));
+  expect([...document.querySelectorAll('[role="menu"] [role="group"]')]
+    .map(group => document.getElementById(group.getAttribute('aria-labelledby') ?? '')?.textContent)).toContain('媒体库维护');
   await startFrom(menuItem('同步所有媒体库'));
-  await click(host.querySelector('[data-split-button] [aria-haspopup="dialog"]'));
+  await click(host.querySelector('[data-split-button] [aria-haspopup="true"]'));
   await startFrom(menuItem('扫描全部文件'));
-  await click(host.querySelector('[data-split-button] [aria-haspopup="dialog"]'));
+  await click(host.querySelector('[data-split-button] [aria-haspopup="true"]'));
   await startFrom(menuItem('补全资料与预览'));
-  await click(host.querySelector('[data-split-button] [aria-haspopup="dialog"]'));
+  await click(host.querySelector('[data-split-button] [aria-haspopup="true"]'));
   await startFrom(menuItem('仅补全预览图'));
-  await click(host.querySelector('[data-split-button] [aria-haspopup="dialog"]'));
+  await click(host.querySelector('[data-split-button] [aria-haspopup="true"]'));
   await startFrom(menuItem('仅补全影片资料'));
 
   expect(served.posts()).toEqual([{incremental:true}, {}, { stage: 'scan' }, { stage: 'collect' }, { stage: 'previews' }, { stage: 'metadata' }]);

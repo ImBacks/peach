@@ -1320,7 +1320,7 @@
   },
   "tasteCharts": {
     "creatorLeadSources": "创作者线索来源",
-    "creatorsLeadShare": "创作者 · 线索占比",
+    "creatorsLeadShare": "创作者 · 线索数与占比",
     "leadCount": "{{name}}：{{count, number}} 条线索",
     "leadsUnit": "条线索",
     "radarSummary": "{{label}}：{{items}}",

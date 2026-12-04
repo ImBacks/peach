@@ -89,33 +89,37 @@ describe('设计决定：设置、口味、统计与筛选玻璃', () => {
   });
 
   for (const viewport of VIEWPORTS) {
-    it(`口味维度排名宽屏跟雷达那一栏等高、窄屏按条数给高度，图拉高时条不变粗（${viewport.name}）`, { timeout: 60_000 }, async () => {
+    it(`口味维度排名宽屏跟雷达那一栏等高、窄屏每条一行放得下，拉高时行不变高（${viewport.name}）`, { timeout: 60_000 }, async () => {
       const opened = await openTaste(browser, viewport);
       try {
         const page = opened.page;
         const bars = page.locator('section[aria-label="口味维度排名"]');
-        await bars.locator('.recharts-bar-rectangle').first().waitFor({ state: 'visible', timeout: 15_000 });
+        await bars.locator('li').first().waitFor({ state: 'visible', timeout: 15_000 });
         await settle(page);
         const shown = await page.locator('section[aria-label="浏览器画像"]').evaluate((section) => {
           const radar = section.firstElementChild!.getBoundingClientRect();
-          const ranked = section.querySelector('section[aria-label="口味维度排名"]')!.getBoundingClientRect();
+          const ranked = section.querySelector('section[aria-label="口味维度排名"]')!;
           return {
             radar: radar.height,
-            ranked: ranked.height,
-            thickness: [...section.querySelectorAll('.recharts-bar-rectangle')]
-              .map((bar) => bar.getBoundingClientRect().height),
+            ranked: ranked.getBoundingClientRect().height,
+            rows: [...ranked.querySelectorAll('li')].map((row) => ({
+              height: row.getBoundingClientRect().height,
+              text: row.textContent ?? '',
+            })),
           };
         });
-        assert.equal(shown.thickness.length, TASTE_CATEGORIES.length);
+        assert.equal(shown.rows.length, TASTE_CATEGORIES.length);
+        // 每一行写着维度名和它的次数，用户不必悬停就读得到数。
+        assert.ok(shown.rows.every((row) => /\d/.test(row.text)), `有一行没写次数：${shown.rows.map((row) => row.text).join('、')}`);
         if (viewport.mobile) {
-          assert.ok(shown.ranked >= 32 * TASTE_CATEGORIES.length,
+          assert.ok(shown.ranked >= 36 * TASTE_CATEGORIES.length,
             `窄屏排行条只有 ${shown.ranked}px，${TASTE_CATEGORIES.length} 条挤不下`);
         } else {
           assert.ok(Math.abs(shown.ranked - shown.radar) < 2,
             `排行条 ${shown.ranked}px，雷达那一栏 ${shown.radar}px，两栏不等高`);
         }
-        // 26 是一格 32 里默认留出的粗细；图被拉高时多出来的高度拉开条距，不进条本身。
-        assert.ok(shown.thickness.every((height) => height <= 26.5), `条粗 ${shown.thickness.join('、')}px`);
+        // 36 是一行字的行高；整块被雷达拉高时多出来的高度留在上下，不进行本身。
+        assert.ok(shown.rows.every((row) => row.height <= 44.5), `行高 ${shown.rows.map((row) => row.height).join('、')}px`);
         assert.deepEqual(opened.problems, []);
       } finally {
         await opened.close();

@@ -5,6 +5,7 @@
  * 颜色跟着类别走，不跟着排名走。未分配图表色的类别合并为「其余」，列表里仍逐项列出。
  * 图例每一项可点，跳到下方同一类那一行。
  * 差异登记在 `../evilcharts/ORIGIN.md`。 */
+import { cx } from '@/utils/cx';
 import { fmtSize } from '@peach/legacy/core';
 
 import { LinkButton } from '@/components/base/buttons/link-button';
@@ -76,7 +77,7 @@ export function StorageOverview({ storage, onPick }: { storage: StorageState; on
         <ul className="flex flex-wrap gap-x-4 gap-y-1.5" aria-label={t('settings:storageCharts.legend')}>
           {slices.map((slice) => (
             <li key={slice.key} className="flex items-center gap-1.5">
-              <i aria-hidden className={`${TIP_SWATCH} ${CATEGORY_SWATCH[slice.key] || REST_SWATCH}`} />
+              <i aria-hidden className={cx(TIP_SWATCH, CATEGORY_SWATCH[slice.key] || REST_SWATCH)} />
               <LinkButton variant="secondary" size="xs"
                 aria-label={t('settings:storageCharts.showCategory', { category: slice.label, size: size(slice.bytes) })}
                 onClick={() => onPick(slice.target)}>

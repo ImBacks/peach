@@ -13,7 +13,7 @@ import {
 } from '../../src/react/playlists/playlists';
 import { PlaylistsPage } from '../../src/react/playlists/playlists-page';
 import { queryClient } from '../../src/react/query';
-import { buttonNamed, click, mount, settle, submit, type } from './render';
+import { click, menuItemNamed, mount, settle, submit, type } from './render';
 
 afterEach(() => { queryClient.clear() });
 notifyManager.setScheduler((notify) => notify());
@@ -76,7 +76,7 @@ const undoOf = (toast: PlaylistsProps['toast'], index = 0) =>
 
 async function menuAction(host: ParentNode, id: number, label: string) {
   await click(card(host, id).querySelector('[data-playlist-menu]'));
-  await click(buttonNamed(label));
+  await click(menuItemNamed(label));
 }
 
 type Confirmation = Parameters<typeof legacyUi.confirmModal>[0];

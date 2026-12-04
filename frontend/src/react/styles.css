@@ -528,30 +528,48 @@ html:has([data-selection-dock]) {
 .peach-react [data-mix-avatars] > :is(:hover, :focus-visible) + * + * + * + * { --lift-x: 40px; }
 
 /* 标签的类型色：本地九类取 ledger 的分类，在线那一套取上游 booru 的 tag_type（`r34-*`）。
- * 标签云、字母表的色点和浮层上排的类型药丸读同一个 `--tag-color`，和卡片上标签的着色一致。
- * 「全部」那一枚的色点是一段渐变，不落在任何一类上。 */
-.peach-react [data-tag-cat] { --tag-color: #7a91a8; }
+ * 标签云、字母表的色点、浮层上排的类型药丸、关注页的标签药丸和侧栏筛选组都读这一组 `--tag-cat-*`。
+ * 侧栏宿主不包 `.peach-react`，所以声明在 `:root` 上。两档主题同一副色。
+ * 本地与在线的 general 是同一种「普通标签」，共用一档蓝；relationship 与 artist 同色。`source` 是侧栏的存储来源组，不是标签类型，
+ * 和标签放在一组是因为侧栏按同一副写法着色。「全部」那一枚的色点是一段渐变，不落在任何一类上。 */
+:root {
+  --tag-cat-other: #7a91a8;
+  --tag-cat-general: #6c9bd6;
+  --tag-cat-artist: #d2703f;
+  --tag-cat-meta: #7f909e;
+  --tag-cat-role: #ed78af;
+  --tag-cat-appearance: #a989f5;
+  --tag-cat-scene: #53b8a4;
+  --tag-cat-story: #e19a5b;
+  --tag-cat-position: #d66e8d;
+  --tag-cat-source: #7fbf7f;
+  --tag-cat-r34-artist: #e36c6c;
+  --tag-cat-r34-character: #68c76f;
+  --tag-cat-r34-copyright: #d675d6;
+  --tag-cat-r34-metadata: #f5a24a;
+}
+.peach-react [data-tag-cat] { --tag-color: var(--tag-cat-other); }
 .peach-react [data-tag-cat="general"],
-.peach-react [data-tag-cat="r34-general"] { --tag-color: #55a7ff; }
-.peach-react [data-tag-cat="artist"] { --tag-color: #f1a454; }
-.peach-react [data-tag-cat="meta"] { --tag-color: #7f909e; }
-.peach-react [data-tag-cat="relationship"] { --tag-color: #f1a454; }
-.peach-react [data-tag-cat="role"] { --tag-color: #ed78af; }
-.peach-react [data-tag-cat="appearance"] { --tag-color: #a989f5; }
-.peach-react [data-tag-cat="scene"] { --tag-color: #53b8a4; }
-.peach-react [data-tag-cat="story"] { --tag-color: #e19a5b; }
-.peach-react [data-tag-cat="position"] { --tag-color: #d66e8d; }
-.peach-react [data-tag-cat="r34-artist"] { --tag-color: #e36c6c; }
-.peach-react [data-tag-cat="r34-character"] { --tag-color: #68c76f; }
-.peach-react [data-tag-cat="r34-copyright"] { --tag-color: #d675d6; }
-.peach-react [data-tag-cat="r34-metadata"] { --tag-color: #f5a24a; }
+.peach-react [data-tag-cat="r34-general"] { --tag-color: var(--tag-cat-general); }
+.peach-react [data-tag-cat="artist"] { --tag-color: var(--tag-cat-artist); }
+.peach-react [data-tag-cat="meta"] { --tag-color: var(--tag-cat-meta); }
+.peach-react [data-tag-cat="relationship"] { --tag-color: var(--tag-cat-artist); }
+.peach-react [data-tag-cat="role"] { --tag-color: var(--tag-cat-role); }
+.peach-react [data-tag-cat="appearance"] { --tag-color: var(--tag-cat-appearance); }
+.peach-react [data-tag-cat="scene"] { --tag-color: var(--tag-cat-scene); }
+.peach-react [data-tag-cat="story"] { --tag-color: var(--tag-cat-story); }
+.peach-react [data-tag-cat="position"] { --tag-color: var(--tag-cat-position); }
+.peach-react [data-tag-cat="r34-artist"] { --tag-color: var(--tag-cat-r34-artist); }
+.peach-react [data-tag-cat="r34-character"] { --tag-color: var(--tag-cat-r34-character); }
+.peach-react [data-tag-cat="r34-copyright"] { --tag-color: var(--tag-cat-r34-copyright); }
+.peach-react [data-tag-cat="r34-metadata"] { --tag-color: var(--tag-cat-r34-metadata); }
 .peach-react [data-tag-cat="r34-unknown"] { --tag-color: var(--muted); }
 /* 浮层上排的药丸没有「未分类」那一档：「全部」不带类型色，选中时退回主文字色。 */
 .peach-react [data-tag-pill][data-tag-cat="all"] { --tag-color: initial; }
 .peach-react [data-tag-name-combobox] > [role="group"] { border: 1px solid var(--color-border-button-default); }
 .peach-react [data-tag-dot] { background: var(--tag-color, var(--muted)); }
 .peach-react [data-tag-pill][data-tag-cat="all"] [data-tag-dot] {
-  background: linear-gradient(135deg, #55a7ff, #d783ff);
+  background: linear-gradient(135deg, var(--tag-cat-general), #d783ff);
 }
 
 /* 标签云保留类型色边线，悬停使用标签与署名共用的底色，选中使用浮层选中态。
@@ -840,6 +858,11 @@ html:has([data-selection-dock]) {
 .bui-table tbody :is(th, td) {
   @apply px-3 py-2.5 align-middle text-body-medium text-text-primary outline-none;
   transition: padding 200ms ease, font-size 200ms ease;
+}
+/* 选择列的勾选框按块排、在格里居中：行内排会坐在文字基线上，比同行单行文字高 2px。 */
+.bui-table label[data-table-selection] {
+  display: flex;
+  width: fit-content;
 }
 /* Separators sit *between* rows only: the trailing row's boundary is drawn by
  * whatever follows the table (the container's bottom edge, or the pagination

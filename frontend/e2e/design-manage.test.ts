@@ -431,7 +431,7 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
       assert.deepEqual(lifted, ['matrix(1.05, 0, 0, 1.05, 0, -4)', 'matrix(1, 0, 0, 1, 10, -1.8)']);
       // 点点点菜单外宽 172px，同旧卡片菜单。
       await page.locator('#stats [data-playlist-card="1"] [data-playlist-menu]').click();
-      const panel = page.locator(':has(> [role="dialog"][aria-label="播放列表操作：列表1"])');
+      const panel = page.locator(':has(> [role="menu"][aria-label="播放列表操作：列表1"])');
       await panel.waitFor({ timeout: 5_000 });
       assert.equal(await panel.evaluate((element) => getComputedStyle(element).width), '172px');
       assert.deepEqual(opened.problems, []);
@@ -560,20 +560,20 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       const trigger = page.locator('[data-playlist-card="1"] [data-playlist-menu]');
       await trigger.click();
-      const menu = page.getByRole('dialog', { name: '播放列表操作：列表1' });
-      await menu.getByRole('button', { name: '编辑名称' }).hover();
+      const menu = page.getByRole('menu', { name: '播放列表操作：列表1' });
+      await menu.getByRole('menuitem', { name: '编辑名称' }).hover();
       const pane = menu.locator('[data-moving-surface]');
       await pane.waitFor();
-      await menu.getByRole('button', { name: '删除播放列表' }).hover();
+      await menu.getByRole('menuitem', { name: '删除播放列表' }).hover();
       await page.waitForFunction(() => {
         const host = document.querySelector('[data-surface-host="hover"]')!;
         const pane = host.querySelector('[data-moving-surface]')!.getBoundingClientRect();
-        const button = [...host.querySelectorAll('button')].at(-1)!.getBoundingClientRect();
-        return Math.abs(pane.y - button.y) < 1;
+        const row = [...host.querySelectorAll('[role="menuitem"]')].at(-1)!.getBoundingClientRect();
+        return Math.abs(pane.y - row.y) < 1;
       });
-      await page.keyboard.press('Tab');
+      await page.keyboard.press('ArrowDown');
       assert.equal(await pane.isVisible(), false);
-      await menu.getByRole('button', { name: '编辑名称' }).click();
+      await menu.getByRole('menuitem', { name: '编辑名称' }).click();
       const modal = page.locator('[data-modal-motion]');
       await modal.waitFor();
       await modal.getByRole('textbox', { name: '名称' }).waitFor();
@@ -582,7 +582,7 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
       await modal.locator('form').getByRole('button', { name: '取消', exact: true }).click();
       await modal.waitFor({ state: 'detached' });
       await trigger.click();
-      await menu.getByRole('button', { name: '编辑名称' }).focus();
+      await menu.getByRole('menuitem', { name: '编辑名称' }).focus();
       await page.keyboard.press('Enter');
       await modal.waitFor();
       assert.equal(await modal.getAttribute('data-motion-instant'), 'true');

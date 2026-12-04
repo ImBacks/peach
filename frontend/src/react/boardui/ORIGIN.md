@@ -104,7 +104,7 @@
 | 选文件 | FileDropField 复用 File Upload 的拖放、选择和拒绝状态，已封装在 Peach 组件层 | 选择 Cookie 后先本地读取，保存时按实际 JSON 请求体上报进度 |
 | 分区标题旁的次要内容 | `../settings/section.tsx` 的 `Section` 收一个 `aside`，标题占剩下的宽度、它靠右（来源站点的站标与登录地址） | `SettingsSectionLabel` 只画标题；把外链塞进标题里会进无障碍名称 |
 | 站点标识 | `../components/site-mark.tsx` 的 `SiteMark` 读取本站缓存与静态站标，失败时显示通用站点字形；来源凭据与诊断页共用 | `../settings/section.tsx` 的 `SourceMark` 只认雪碧图字形与内嵌 PNG，采集来源的图标是一条服务端地址 |
-| 主键带下拉 | `../library-processing/processing-actions.tsx` 的 `ProcessingActions`：扫描与缺图补全共用，触发键是一颗 `iconOnly` 的 `Button`，面板用 React Aria 的 `Popover` + `MenuDialog`，行的外观取 `components/base/dropdown/menu-styles.ts` | `dropdown` 条目的 `DropdownTrigger` 自己就是那颗按钮、外观全由 `className` 给，`@shadcn/lint` 的 `no-restyle` 只放行布局类，套不进 `Button` 的档位 |
+| 主键带下拉与按钮触发的动作菜单 | `../components/action-menu.tsx` 的 `ActionMenu`：React Aria 的 `MenuTrigger` + `Menu`，触发键经 `Pressable` 接 BoardUI `Button` 或原生按钮，面板与行取 `components/base/dropdown/menu-styles.ts`，指针悬停沿用短菜单的滑动面；扫描与缺图补全（`ProcessingActions`）、播放列表卡片、口味页读取记录、导航排序重置共用 | `dropdown` 条目的 `DropdownTrigger` 自己就是那颗按钮、外观全由 `className` 给，`@shadcn/lint` 的 `no-restyle` 只放行布局类，套不进 `Button` 的档位 |
 | 常驻处理任务 | `../library-processing/library-processing-notice.tsx` 与 `library-processing-dock.tsx` 组合进度、折叠正文、估时和直接控制，Sonner 按目标栈管理位置与持久停留 | 用户要求参考公开 Agent Progress 自行实现，任务由服务端真实阶段推进；取证与领域差异见 `docs/reference-snapshots/processing-task-controls.md` |
 | 进度环 | `../components/progress-ring.tsx` 的 `ProgressRing` 使用 `ProgressCircle`，按图标位或前导位设置尺寸 | 更新横幅与扫描采集通知卡共用。总量未知时由任务宿主显示当前阶段的语义动画 |
 | 三档处理强度 | `../library-processing/processing-effort.tsx` 基于 React Aria Slider 和已登记的 Button、Popover 组合，最高档 SVG 流光读取强调色色阶 | 用户要求参考 Composer Panel Effort 公开演示重建，六档适配低占用、标准、全速；流光绘制为 Peach 重建方案 |
@@ -115,6 +115,6 @@
 | 径向图 | EvilRadialChart 与可聚焦图例共享高亮 | 渲染真实馆藏分类，沿用 BoardUI 配色 |
 | 排行 | 按公开 Leaderboard 示例使用数量、名次和可展开的条目 | 保留作品与实体跳转 |
 | 两套证据的切换 | `../taste/taste-page.tsx` 顶上用 React Aria 的 `Tabs`／`TabList`／`Tab` 整块切浏览器记录与 Peach 内部，选中态取 `background-tertiary-default` | 浏览器记录与 Peach 内部记录使用两个独立的内容面板 |
-| 雷达图与排行条 | TasteRadar 与 RankedBars 用 EvilCharts 渲染口味数据 | 沿用 BoardUI 图表的语义文字和浮层 |
-| 热力图 | ActivityHeat 的热格、坐标轴与读数联动，键盘和指针共用一个浮层 | 统计、口味共用真实数据与漫游焦点 |
-| 流向图 | CreatorSankey 用 d3-sankey 计算真实节点和流量 | 按公开 Sankey 示例保留来源与创作者之间的关系 |
+| 雷达图与排行条 | TasteRadar 用 EvilCharts 渲染口味数据；RankedBars 与统计、口味的各榜共用 `../components/bar-list.tsx` 的横条排行 | 横条排行按 Bar List Card 公开页面实测的行结构重建，见 `docs/reference-snapshots/boardui-pages-measured.md` |
+| 热力图 | ActivityHeat 的热格、坐标轴与读数联动，键盘和指针共用一个浮层；指到一格时同行同列留亮、两条轴上对应的名字加粗，每日那张一周一列 | 统计、口味共用真实数据与漫游焦点；结构参照 Heatmap 与 Contributions 的公开页面 |
+| 流向图 | CreatorSankey 用 d3-sankey 计算真实节点和流量，节点下面写线索数，创作者另写占比 | 按公开 Sankey 示例保留来源与创作者之间的关系与节点数值 |

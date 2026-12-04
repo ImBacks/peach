@@ -20,7 +20,7 @@ afterEach(() => queryClient.clear());
 const item = (id: number, extra: Partial<MediaItem> = {}): MediaItem => ({ id, location: 'local', ...extra });
 const prompt = (ids = [7, 8], onComplete = vi.fn()) =>
   <QueryClientProvider client={queryClient}><LibraryCompletionPrompt assetIds={ids} onComplete={onComplete} /></QueryClientProvider>;
-const menuItem = (label: string) => [...document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')]
+const menuItem = (label: string) => [...document.querySelectorAll<HTMLElement>('[role="menu"] [role="menuitem"]')]
   .find(button => button.querySelector('span > span')?.textContent === label);
 
 it('缺图提示只选择没有可用卡面且可以补全的影片：免费网盘也能抽帧，流量保护的只补封面', () => {
@@ -66,9 +66,9 @@ it('两批合成一条：主按钮「同步这些影片」在最右，流量保�
 it('关闭视频预览生成时保留资料同步，并禁用单独抽帧', async () => {
   vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({ status: 'idle', metadata_only: true }) })));
   const host = await mount(prompt());
-  await click(host.querySelector('[aria-haspopup="dialog"]'));
-  expect(menuItem('仅补全预览图')?.disabled).toBe(true);
-  expect(menuItem('仅补全影片资料')?.disabled).toBe(false);
+  await click(host.querySelector('[aria-haspopup="true"]'));
+  expect(menuItem('仅补全预览图')?.getAttribute('aria-disabled')).toBe('true');
+  expect(menuItem('仅补全影片资料')?.getAttribute('aria-disabled')).not.toBe('true');
 });
 
 it('关闭钮写本机偏好，同页的几条一起收起；设置里再打开就回来', async () => {
@@ -103,8 +103,8 @@ it('默认补全与下拉分项都只提交当前缺图影片，菜单仅包含�
   expect(host.textContent).toContain('2 部暂无预览');
   await click(buttonNamed('同步这些影片', host));
   for (const label of ['仅补全预览图', '仅补全影片资料']) {
-    await click(host.querySelector('[aria-haspopup="dialog"]'));
-    const menu = document.querySelector('[role="dialog"]')!;
+    await click(host.querySelector('[aria-haspopup="true"]'));
+    const menu = document.querySelector('[role="menu"]')!;
     expect(buttonNamed('同步这些影片', menu)).toBeNull();
     await click(menuItem(label));
   }
@@ -132,7 +132,7 @@ it('启动等待期间不重复提交，结束后刷新馆藏并给出封面与�
   const primary = buttonNamed('同步这些影片', host)!;
   await click(primary);
   expect(primary.getAttribute('aria-busy')).toBe('true');
-  const more = host.querySelector<HTMLButtonElement>('[aria-haspopup="dialog"]')!;
+  const more = host.querySelector<HTMLButtonElement>('[aria-haspopup="true"]')!;
   await click(more);
   expect(more.getAttribute('aria-expanded')).toBe('false');
   await click(primary);
@@ -147,7 +147,7 @@ it('启动等待期间不重复提交，结束后刷新馆藏并给出封面与�
   expect(host.textContent).toContain('取得 1 张封面，生成 2 部视频预览');
   expect(queryClient.getQueryState(['catalog-grid', 'catalog', 'sample', 1])?.isInvalidated).toBe(true);
   expect(onComplete).toHaveBeenCalledTimes(1);
-  const nextMore = host.querySelector<HTMLButtonElement>('[aria-haspopup="dialog"]')!;
+  const nextMore = host.querySelector<HTMLButtonElement>('[aria-haspopup="true"]')!;
   await click(nextMore);
   expect(nextMore.getAttribute('aria-expanded')).toBe('true');
 });

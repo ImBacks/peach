@@ -1,3 +1,4 @@
+import { cx } from '@/utils/cx';
 import { Textarea } from '@/components/base/textarea/textarea';
 /* 作品详情（ADR-0031）：舞台里那一整块——播放区、右侧队列、侧栏与下方的「接着看」。
  *
@@ -329,7 +330,7 @@ function Queue({ queue, itemId, helpers, actions }: {
       {queue.items.map((row) => {
         // 版本字样放第二行、拆成几枚，第一行整行留给番号与标题；第二行接着是署名，写法同「接着看」卡。
         const chips = queue.kind === 'editions' ? editionChips(row).map((chip) => (
-          <i key={chip.text} className={`javedition ${chip.edition ? EDITION_TONE[row.edition ?? ''] || 'censored' : 'censored'}`}
+          <i key={chip.text} className={cx('javedition', chip.edition ? EDITION_TONE[row.edition ?? ''] || 'censored' : 'censored')}
             data-queue-edition="">{chip.text}</i>)) : [];
         const named = javTitleParts(row);
         const heading = named.code ? [named.code, named.title].filter(Boolean).join(' ') : '';

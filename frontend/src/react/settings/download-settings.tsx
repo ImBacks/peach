@@ -11,6 +11,7 @@
  * 令牌与密码只往本机凭据文件写，读接口只回「存没存过」，所以令牌框保存后清空、提示改成
  * 「已保存，留空不改」。PikPak 要人机验证时服务端回一个验证页地址，这里给出链接让用户在浏览器
  * 里完成，Peach 不替他过验证。 */
+import { cx } from '@/utils/cx';
 import { useEffect, useRef, useState, type FormEvent, type MouseEventHandler, type ReactNode } from 'react';
 
 import { Button } from '@/components/base/buttons/button';
@@ -337,7 +338,7 @@ function EditionPreferences({ values, disabled, onChange }: {
         <Help>{t(values.length ? 'settings:cloudDownload.editionPreferencesHelp' : 'settings:cloudDownload.editionPreferencesDefault')}</Help>
       </div>
       <NavigationOrderRows order={order} labels={labels} fixed={disabled ? keys : []} reset={false}
-        render={(key) => <small className={`javedition ${EDITION_TONE[key]}`}>{labels[key]}</small>} />
+        render={(key) => <small className={cx('javedition', EDITION_TONE[key])}>{labels[key]}</small>} />
       {values.length ? <Button type="button" variant="secondary" size="small" className="self-start"
         disabled={disabled} onClick={() => onChange([])}>{t('settings:cloudDownload.resetEditionPreferences')}</Button> : null}
     </div>

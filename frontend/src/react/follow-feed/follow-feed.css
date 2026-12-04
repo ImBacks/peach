@@ -170,13 +170,13 @@
   background: var(--glass-control-selected);
 }
 .peach-react [data-follow-provider] > img { width: 18px; height: 18px; margin: 0; border-radius: var(--badge-radius); object-fit: contain; }
-/* 标签药丸按来源的类型着色，没记类型的按 general 那一档蓝。 */
+/* 标签药丸按来源的类型着色，没记类型的按 general 那一档蓝；色值是 `../styles.css` 的 `--tag-cat-*`。 */
 /* 名字与计数之间 6px，同遗留层 `.pill .n` 的左外边距。 */
-.peach-react [data-follow-filter-glass] [data-follow-tag] { --tag-color: #55a7ff; gap: 6px; color: var(--glass-text); }
-.peach-react [data-follow-filter-glass] [data-follow-tag]:is([data-tag-cat="r34-artist"]) { --tag-color: #e36c6c; }
-.peach-react [data-follow-filter-glass] [data-follow-tag]:is([data-tag-cat="r34-character"]) { --tag-color: #68c76f; }
-.peach-react [data-follow-filter-glass] [data-follow-tag]:is([data-tag-cat="r34-copyright"]) { --tag-color: #d675d6; }
-.peach-react [data-follow-filter-glass] [data-follow-tag]:is([data-tag-cat="r34-metadata"]) { --tag-color: #f5a24a; }
+.peach-react [data-follow-filter-glass] [data-follow-tag] { --tag-color: var(--tag-cat-general); gap: 6px; color: var(--glass-text); }
+.peach-react [data-follow-filter-glass] [data-follow-tag]:is([data-tag-cat="r34-artist"]) { --tag-color: var(--tag-cat-r34-artist); }
+.peach-react [data-follow-filter-glass] [data-follow-tag]:is([data-tag-cat="r34-character"]) { --tag-color: var(--tag-cat-r34-character); }
+.peach-react [data-follow-filter-glass] [data-follow-tag]:is([data-tag-cat="r34-copyright"]) { --tag-color: var(--tag-cat-r34-copyright); }
+.peach-react [data-follow-filter-glass] [data-follow-tag]:is([data-tag-cat="r34-metadata"]) { --tag-color: var(--tag-cat-r34-metadata); }
 .peach-react [data-follow-filter-glass] [data-follow-tag]:hover { border-color: var(--field-ring); }
 .peach-react [data-follow-filter-glass] [data-follow-tag][aria-pressed="true"] {
   border-style: solid;
