@@ -1,4 +1,4 @@
-<!-- translated-from: docs/zh-CN/dev/UI_COMPONENT_CONTRACTS.md sha256:7364918c5445 -->
+<!-- translated-from: docs/zh-CN/dev/UI_COMPONENT_CONTRACTS.md sha256:c8ccea991c78 -->
 
 # Interface component contracts
 
@@ -166,7 +166,7 @@ A type step is a set of font size, line height, and font weight, taken from Boar
 
 ## Empty states
 
-- When a page has no data, tell the user where to go next instead of writing only "Nothing here". React uses `EmptyState`, and the legacy layer uses `emptyStateHtml`; the title, description, and actions are in the same component, with actions below the description, centered, and allowed to wrap on narrow screens. Full-page empty states keep 16px from the toolbar above and aren't wrapped in another empty card.
+- When a page has no data, tell the user where to go next instead of writing only "Nothing here". Use the React `EmptyState`; the title, description, and actions are in the same component, with actions below the description, centered, and allowed to wrap on narrow screens. Full-page empty states keep 16px from the toolbar above and aren't wrapped in another empty card.
 - Empty states of the follow list and follow updates provide an "Add follow" primary button; follow entries in the collection, tags, and entity indexes go directly to `/subscriptions?tab=add`. When the collection already has an "Add content" primary button, the follow entry is a secondary button.
 - Stats empty states provide the corresponding entries: content tags and tag sources go to library tools to fill in metadata, watch history goes to the collection, and storage sources go to configuration to add media directories; actions in stats sections use secondary buttons.
 - No results from filtering keeps the existing entry for restoring filters. Empty task records, HD upgrade targets, no duplicate files, no review candidates, junk files, and trash are normal states and don't ask the user to start a task or create content. Partial empty results in source search, detail recommendations, and charts keep their descriptions.
