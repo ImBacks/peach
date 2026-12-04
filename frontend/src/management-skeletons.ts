@@ -84,20 +84,20 @@ export function duplicatesSkeleton(view: 'pending' | 'kept' = 'pending'): string
   const row = `<div class="duplicate-row items-center gap-3 border-t border-separator-border px-5 py-4 max-compact:p-4">
     <span class="${placeholder} row-span-2 inline-grid aspect-16/10 w-full rounded-2lg"></span>
     <span class="flex min-w-0 items-start gap-2 max-duplicate-narrow:col-start-2 max-duplicate-narrow:-col-end-1">
-      ${pending ? check() : ''}
-      <span class="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
-        <span class="text-body-regular">${text('6rem')}</span>
+      ${pending ? `<span class="flex h-6 shrink-0 items-center">${check()}</span>` : ''}
+      <span class="flex min-h-6 min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
+        <span class="py-0.5 text-body-regular">${text('6rem')}</span>
         <span class="${placeholder} h-6 w-9 rounded-sm"></span>
         ${pending ? islandButton({ variant: 'secondary', size: 'xs', label: keepLabel, attrs: wait }) : ''}
       </span>
     </span>
-    ${Array.from({ length: 3 }, () => `<span class="font-mono text-caption-1-regular leading-5">${text('3em')}</span>`).join('')}
-    <span class="col-start-2 -col-end-1 min-w-0 pt-0.5 font-mono text-caption-1-regular leading-5 max-duplicate-narrow:col-span-full">${text('75%')}</span>
+    ${Array.from({ length: 3 }, () => `<span class="font-mono text-caption-1-regular">${text('3em')}</span>`).join('')}
+    <span class="col-start-2 -col-end-1 min-w-0 pt-0.5 font-mono text-caption-1-regular max-duplicate-narrow:col-span-full">${text('75%')}</span>
   </div>`;
   const group = `<section class="mb-6 overflow-hidden rounded-surface bg-background-secondary-default dark:bg-background-primary-default" data-duplicate-group>
     <div class="flex flex-wrap items-center gap-3 bg-background-tertiary-default p-5 max-compact:p-4 dark:bg-background-secondary-default">
-      ${check()}<b class="text-title-2-medium">${text('5em')}</b><span class="font-mono text-caption-1-regular leading-5">${text('8em')}</span>
-      <span class="rounded-sm px-2 py-0.5 text-caption-1-regular leading-5">${text('4em')}</span>
+      ${check()}<b class="text-title-2-medium">${text('5em')}</b><span class="font-mono text-caption-1-regular">${text('8em')}</span>
+      <span class="rounded-sm px-2 py-0.5 text-caption-1-regular">${text('4em')}</span>
       <span class="ml-auto flex flex-wrap gap-2 max-compact:ml-0 max-compact:w-full">${islandButton({ variant: 'secondary', size: 'small', label: t('cleanup:duplicates.trashSelectedFiles', { count: 0 }), attrs: wait })}${[t('cleanup:duplicates.keepLargest'), t('cleanup:duplicates.keepLongest'), t('cleanup:duplicates.keepAll'), t('cleanup:duplicates.trashGroup')].map(label => islandButton({ variant: 'secondary', size: 'small', label, attrs: wait })).join('')}</span>
     </div>${row.repeat(2)}</section>`;
   return `<div class="peach-react"><div class="mx-auto w-full max-w-board pb-10.5">
