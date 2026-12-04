@@ -6,7 +6,7 @@ export { growCollapse, setCollapseOpen, setCollapseRegionOpen, wireCollapse } fr
 export { closeAnchoredMenu, dismissMenu, presentMenu, scrollMovesAnchor, wireAnchoredMenu } from './anchored-menu';
 export { MEDIA_SOURCE_ICONS } from './media-source-icons';
 export {
-  badgeHtml, boardTabsHtml, checkboxHtml, collectionHeaderHtml, LOAD_MORE_STATUS, noteHtml,
+  badgeHtml, boardTabsHtml, collectionHeaderHtml, LOAD_MORE_STATUS, noteHtml,
   spinnerHtml,
 } from './markup';
 export { activityMotionHtml, activityStatusHtml, type ActivityKind, type ActivitySize } from './activity-motion';
@@ -21,5 +21,5 @@ export {
   observeScrollRegions, wireOverlayScrollbars, wireScrollers,
 } from './scroll';
 export { iconSwitchHtml, setActionBusy, wireBusyActions, wireContextCard } from './controls';
-export { confirmModal, formModal } from './modal';
+export { confirmModal, provideConfirmModal, type ConfirmChoice, type ConfirmModalOptions, type ConfirmModalResult } from './modal';
 export { attachHoldToConfirm } from './hold-to-confirm';

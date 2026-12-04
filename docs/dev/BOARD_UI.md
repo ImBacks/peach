@@ -1,4 +1,4 @@
-<!-- translated-from: docs/zh-CN/dev/BOARD_UI.md sha256:4b922e1e6c78 -->
+<!-- translated-from: docs/zh-CN/dev/BOARD_UI.md sha256:03f35e45c91c -->
 
 # BoardUI mapping
 
@@ -45,7 +45,7 @@ Adoption modes: **As is** = the verbatim-copied BoardUI entry is used directly; 
 | BoardUI `Switch`; legacy Toggle | Switch | As is; restyled (legacy layer) | Keeps checkbox and switch semantics | [Registry record](../reference-snapshots/boardui-registry-measured.md) |
 | `SegmentedRadioGroup`; legacy Switch (radio segments) | Segmented Control | Restyled | The dark-theme thumb is one step brighter than the track: Peach's dark pages are deeper, and the upstream value would match the track; uses the compact tier when in the same row as the sort button | [Page comparison](../reference-snapshots/boardui-pages-measured.md), [Settings and tabs](../reference-snapshots/boardui-settings-tabs.md) |
 | `Select` (`frontend/src/react/components/select.tsx`) | Select | As is, plus a prefix | Accepts a text `prefix`, so dropdowns in toolbars show what they select without being opened; the panel's minimum width follows the trigger | `frontend/src/react/boardui/ORIGIN.md` |
-| BoardUI `Checkbox`; legacy `.ui-pcheck` | Checkbox | As is; restyled (legacy layer) | The unchecked border in dark theme is raised one step, or the box can't be seen in dark theme; the legacy layer uses the sprite to simulate the stroke animation | [Tables and checkboxes](../reference-snapshots/boardui-table-measured.md#checkbox-与-checkbox-card) |
+| BoardUI `Checkbox` | Checkbox | As is; restyled | The unchecked border in dark theme is raised one step, or the box can't be seen in dark theme | [Tables and checkboxes](../reference-snapshots/boardui-table-measured.md#checkbox-与-checkbox-card) |
 | `CheckboxCard` (follow source rows) | Checkbox Card | As is | Checkbox on the left, the right of the row left for action buttons; selected rows get a focus-ring-colored outline | [Tables and checkboxes](../reference-snapshots/boardui-table-measured.md#checkbox-与-checkbox-card) |
 | `RadioCard`, `Radio` (review candidates) | Radio Card, Radio | As is | Expanding the evidence uses collapsible body text outside the radio card, so it doesn't select the source | [Review cards](../reference-snapshots/boardui-review-cards.md) |
 | `BoardTabs`, `PillTabList` (management navigation, page sections, review categories, configuration sections, search autocomplete categories) | Tabs (PillTab) | Restyled | The gray selected surface uses Peach's neutral color; React Aria collections mount the decoration layer through a Portal; Peach's routes, tab semantics, and arrow keys are kept | [Settings and tabs](../reference-snapshots/boardui-settings-tabs.md) |

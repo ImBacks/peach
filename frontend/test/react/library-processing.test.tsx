@@ -24,7 +24,7 @@ import { actionOrder, buttonNamed as textButtonNamed, click, mount, mountRoot, s
 // 取消要过真的确认框：桩里的 `confirmModal` 不画对话框。
 vi.mock('@peach/legacy/ui', async (original) => ({
   ...await original<typeof import('@peach/legacy/ui')>(),
-  confirmModal: (await import('../../src/ui-kit/modal')).confirmModal,
+  confirmModal: (await import('../../src/react/components/confirm-modal')).confirmModal,
 }));
 
 const buttonNamed = (name: string, root: ParentNode = document) =>
@@ -136,7 +136,7 @@ it('媒体库下拉显示图标并将选中范围传入估算与同步', async (
   expect(document.querySelector('[data-processing-scope]')?.textContent).toContain('媒体库一');
   const request = fetcher.mock.calls.find(([url]) => String(url).startsWith('/api/library-processing?'))!;
   expect(new URL(String(request[0]), 'https://peach.test').searchParams.get('library_id')).toBe('library-one');
-  await submit(document.querySelector('dialog form'));
+  await submit(document.querySelector('[data-modal-surface] form'));
   expect(posts()).toEqual([{ incremental: true, library_id: 'library-one' }]);
 });
 const notice = (props: LibraryProcessingProps) => (
@@ -160,7 +160,7 @@ const menuItem = (label: string) =>
 
 const startFrom = async (element: Element | null | undefined) => {
   await click(element);
-  await submit(document.querySelector('dialog form'));
+  await submit(document.querySelector('[data-modal-surface] form'));
 };
 
 it.each([
@@ -180,16 +180,16 @@ it.each([
     await click(host.querySelector('[data-split-button] [aria-haspopup="dialog"]'));
     await click(menuItem(label));
   }
-  expect(document.querySelector('dialog')?.textContent).toContain(title);
+  expect(document.querySelector('[data-modal-surface]')?.textContent).toContain(title);
   expect(document.querySelector('[data-processing-scope]')?.textContent).toBe(`处理范围：所有媒体库 · ${scope}`);
   const requested = fetcher.mock.calls.map(([path]) => String(path)).find(path => path.includes('estimate=1'))!;
   const params = new URL(requested, 'https://peach.test').searchParams;
   expect(Object.fromEntries(params)).toEqual({estimate:'1',...estimate});
-  await submit(document.querySelector('dialog form'));
+  await submit(document.querySelector('[data-modal-surface] form'));
   expect(posts()).toEqual([command]);
 });
 const chooseLow = () => act(async () => {
-  const slider = document.querySelector('dialog input[type="range"]')!;
+  const slider = document.querySelector('[data-modal-surface] input[type="range"]')!;
   slider.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
   slider.dispatchEvent(new KeyboardEvent('keyup', { key: 'Home', bubbles: true }));
 });
@@ -579,16 +579,16 @@ it('日常同步先显示流量预估，确认模式后才启动，取消不启�
   const host = await mount(card({ toast: vi.fn() }));
   await click(buttonNamed('同步新增文件', host));
   expect(served.posts()).toEqual([]);
-  expect(document.querySelector('dialog')?.textContent).toContain('可能让电脑变慢');
-  await click(buttonNamed('取消', document.querySelector('dialog')!));
+  expect(document.querySelector('[data-modal-surface]')?.textContent).toContain('可能让电脑变慢');
+  await click(buttonNamed('取消', document.querySelector('[data-modal-surface]')!));
   expect(served.posts()).toEqual([]);
   await click(buttonNamed('同步新增文件', host));
-  expect(document.querySelector('dialog [aria-label="流量预估"]')?.textContent).toContain('预计流量');
+  expect(document.querySelector('[data-modal-surface] [aria-label="流量预估"]')?.textContent).toContain('预计流量');
   expect(host.querySelector('[data-processing-controls]')).toBeNull();
   await chooseLow();
-  await submit(document.querySelector('dialog form'));
+  await submit(document.querySelector('[data-modal-surface] form'));
   expect(served.posts()).toEqual([{ incremental:true, speed_mode: 'low' }]);
-  expect(document.querySelector('dialog')).toBeNull();
+  expect(document.querySelector('[data-modal-surface]')).toBeNull();
 });
 
 it('暂停与继续使用同一个任务号，暂停不是完成，暂停时仍轮询', async () => {
@@ -719,8 +719,8 @@ it('启动失败时提示弹窗保留模式选择和重试入口', async () => {
   const host = await mount(card({ toast: vi.fn() }));
   await click(buttonNamed('同步新增文件', host));
   await chooseLow();
-  await submit(document.querySelector('dialog form'));
-  expect(document.querySelector('dialog')?.textContent).toContain('媒体目录不可用');
-  expect(document.querySelector<HTMLInputElement>('dialog input[type="range"]')?.value).toBe('0');
+  await submit(document.querySelector('[data-modal-surface] form'));
+  expect(document.querySelector('[data-modal-surface]')?.textContent).toContain('媒体目录不可用');
+  expect(document.querySelector<HTMLInputElement>('[data-modal-surface] input[type="range"]')?.value).toBe('0');
   expect(document.querySelector('[data-modal-confirm]')?.getAttribute('aria-busy')).toBeNull();
 });

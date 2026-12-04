@@ -18,7 +18,7 @@ vi.mock('../../src/react/settings/cloud-proxy-settings', () => ({ CloudProxySett
 vi.mock('@peach/legacy/ui', async (original) => ({
   ...await original<Record<string, unknown>>(),
   MEDIA_SOURCE_ICONS: (await import('../../src/ui-kit/media-source-icons')).MEDIA_SOURCE_ICONS,
-  confirmModal: (await import('../../src/ui-kit/modal')).confirmModal,
+  confirmModal: (await import('../../src/react/components/confirm-modal')).confirmModal,
 }));
 /* 保存前先读一次扫描与采集的状态。单独接住它，各用例的 `fetch` 桩只数配置请求。 */
 const processing = vi.hoisted(() => ({ read: vi.fn(async (): Promise<{ status: string; trigger?: string }> => ({ status: 'idle' })) }));
@@ -355,7 +355,7 @@ describe('保存', () => {
       const host = await open();
       await submit(host.querySelector('form'));
       await settle();
-      const dialog = document.querySelector('dialog');
+      const dialog = document.querySelector<HTMLElement>('[data-confirm-modal]');
       expect(dialog?.textContent).toContain('这个任务由命令行或托盘发起，不受重启影响');
       await click(dialog!.querySelector('[data-modal-cancel]'));
       await settle();

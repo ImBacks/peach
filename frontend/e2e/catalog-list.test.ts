@@ -75,7 +75,7 @@ describe('馆藏卡片与列表', () => {
       });
       assert.deepEqual(visuals, { checkVisible: true, ringOutside: true, followsTheme: true });
       await dock.getByRole('button', { name: '标为已看过' }).click();
-      const confirmation = page.locator('dialog.ui-geist-modal');
+      const confirmation = page.locator('[data-confirm-modal]');
       await confirmation.getByRole('button', { name: '标为已看过', exact: true }).click();
       await confirmation.waitFor({ state: 'detached' });
       await dock.waitFor({ state: 'hidden' });

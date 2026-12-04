@@ -296,7 +296,7 @@ describe('扫描与采集控制', () => {
         await dialog.getByText('JAV 文件 60 个 · 不同番号 40 个', { exact: true }).waitFor();
         const centering = await dialog.locator('.processing-effort-panel').evaluate(el => {
           const panel = el.getBoundingClientRect();
-          const modal = el.closest('dialog')!.getBoundingClientRect();
+          const modal = el.closest('[data-modal-surface]')!.getBoundingClientRect();
           return Math.abs((panel.left + panel.right) / 2 - (modal.left + modal.right) / 2);
         });
         assert.ok(centering < 1, `处理强度面板居中偏差 ${centering}px`);
@@ -313,10 +313,10 @@ describe('扫描与采集控制', () => {
         assert.match(await sources.nth(0).innerText(), /示例网盘 A[\s\S]*代理/);
         assert.match(await sources.nth(1).innerText(), /示例网盘 B[\s\S]*直连/);
         assert.equal(await sources.locator('svg, img').count(), 2);
-        const modalBody = dialog.locator('.ui-geist-modal-body');
+        const modalBody = dialog.locator('[data-modal-body]');
         assert.equal(await modalBody.getAttribute('data-overlay-scrollbar'), 'true');
-        // 外框自己不滚，只有正文滚；外框不裁边（框里的下拉要能伸出去），所以是 visible 而不是 hidden。
-        assert.ok(!['auto', 'scroll'].includes(await dialog.evaluate(el => getComputedStyle(el).overflowY)), '弹窗外框自己不该滚');
+        // 外框放得下标题、正文与操作条时自己不滚，只有正文滚。
+        assert.ok(await dialog.evaluate(el => el.scrollHeight <= el.clientHeight), '弹窗外框自己不该滚');
         assert.equal(await sources.first().evaluate(el => getComputedStyle(el.parentElement!).overflowY), 'visible',
           '确认弹窗明细不应嵌套纵向滚动');
         const frame = () => dialog.locator('[data-modal-header],[data-modal-footer]').evaluateAll(parts =>

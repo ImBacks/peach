@@ -22,7 +22,7 @@ import { PLAYBACK_PROGRESS_EVENT } from '../../src/player/telemetry';
 
 vi.mock('@peach/legacy/ui', async (original) => ({
   ...await original<typeof import('@peach/legacy/ui')>(),
-  confirmModal: (await import('../../src/ui-kit/modal')).confirmModal,
+  confirmModal: (await import('../../src/react/components/confirm-modal')).confirmModal,
 }));
 
 const SMALL: MediaCardLayout = { active: false, size: 'small', portrait: false, javImage: 'cover' };
@@ -643,13 +643,13 @@ describe('作品卡', () => {
     const posts = () => fetcher.mock.calls.filter(([, init]) => init?.method === 'POST');
 
     await click(buttonNamed('补全预览', host));
-    await vi.waitFor(() => expect(document.querySelector('dialog')?.open).toBe(true));
-    await click(document.querySelector('dialog [data-modal-cancel]'));
+    await vi.waitFor(() => expect(document.querySelector<HTMLElement>('[data-confirm-modal]')?.isConnected).toBe(true));
+    await click(document.querySelector('[data-confirm-modal] [data-modal-cancel]'));
     expect(posts()).toEqual([]);
 
     await click(buttonNamed('补全预览', host));
-    await vi.waitFor(() => expect(document.querySelector('dialog')?.open).toBe(true));
-    await click(document.querySelector('dialog [data-modal-confirm]'));
+    await vi.waitFor(() => expect(document.querySelector<HTMLElement>('[data-confirm-modal]')?.isConnected).toBe(true));
+    await click(document.querySelector('[data-confirm-modal] [data-modal-confirm]'));
     await vi.waitFor(() => expect(posts()).toHaveLength(1));
     expect(JSON.parse(String(posts()[0]![1]!.body))).toEqual({ stage: 'previews', asset_ids: [33], allow_metered: true });
     queryClient.removeQueries({ queryKey: ['library-processing'] });
