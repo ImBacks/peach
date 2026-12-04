@@ -6,6 +6,7 @@ import { Menu } from 'react-aria-components';
 import { MENU_ITEMS_CONTAINER, MENU_POPOVER_COMPACT, MENU_POPOVER_SURFACE } from '@/components/base/dropdown/menu-styles';
 import { cx } from '@/utils/cx';
 import { t } from '../../i18n';
+import { Note } from './note';
 
 export interface WorkContextOperation {
   id: string;
@@ -187,7 +188,7 @@ function WorkContextMenu({ target, close, inModal }: { target: Target; close(): 
         {destructive.map(renderItem)}
       </Menu>
       </div>
-      {error ? <p role="alert" className="px-2 pt-2 text-caption-1-regular text-text-error-primary">{error}</p> : null}
+      {error ? <div className="px-1 pt-2"><Note tone="error">{error}</Note></div> : null}
       </div>
     </Overlay>
   </>;

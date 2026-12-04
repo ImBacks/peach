@@ -18,6 +18,7 @@ import { pendingGenres, recordGenre, reloadReview } from './review';
 import { ComparisonText } from './comparison-text';
 import { composingKey } from '../components/ime';
 import { t } from '../../i18n';
+import { Note } from '../components/note';
 
 /** 候选顺带交回来的那些字段在界面上叫什么。表里没有的按原名显示。 */
 const EVIDENCE_LABELS: Record<string, string> = {
@@ -183,7 +184,7 @@ function GenreRow(
       <Button variant="secondary" size="small" disabled={locked || record.isPending}
         onClick={() => { setProblem(''); record.mutate('') }}>{t('manage:reviewCandidate.notContent')}</Button>
       {problem
-        ? <p role="status" className="w-full text-body-2-regular text-text-error-primary">{problem}</p>
+        ? <Note tone="error" className="w-full">{problem}</Note>
         : null}
     </div>
   );

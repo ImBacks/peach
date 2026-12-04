@@ -5,7 +5,7 @@ import { StatusLabel } from '../components/status-label';
 import { QueryErrorNote } from '../components/query-error-note';
 import { Checkbox } from '@/components/base/checkbox/checkbox';
 import { Input } from '@/components/base/input/input';
-import { confirmModal, spinnerHtml } from '@peach/legacy/ui';
+import { confirmModal } from '@peach/legacy/ui';
 import { esc } from '@peach/legacy/core';
 import { ApiError, apiSend, errorMessage } from '../../api';
 import { queryClient } from '../query';
@@ -17,6 +17,7 @@ import { SelectField } from '../components/select-field';
 import { CUSTOM_SOURCES_URL as URL, CUSTOM_SOURCES_KEY as KEY, fetchCustomSources,
   type CustomSource as Source } from './custom-source-data';
 import { t } from '../../i18n';
+import { ActionSpinner } from '../components/action-spinner';
 
 const FIELDS = [['code', t('manage:shared.code')], ['title', t('manage:shared.title')], ['studio', t('manage:customSources.fieldStudio')], ['series', t('manage:shared.series')],
   ['release_date', t('manage:shared.releaseDate')], ['performers', t('manage:customSources.fieldPerformers')], ['tags', t('manage:customSources.fieldTags')]] as const;
@@ -130,7 +131,7 @@ function SourceForm({ initial, cancel, saved }: {
             if (current === revision.current) setPreview(JSON.stringify(result.record, null, 2));
           }, (cause) => { if (current === revision.current) action.setError(errorMessage(cause)) });
       }} />
-      {action.busy === 'preview' ? <Help role="status"><span dangerouslySetInnerHTML={{ __html: spinnerHtml(t('manage:customSources.testing')) }} />{t('manage:customSources.testing')}</Help> : null}
+      {action.busy === 'preview' ? <Help role="status"><span className="inline-flex items-center gap-1.5"><ActionSpinner />{t('manage:customSources.testing')}</span></Help> : null}
       {preview ? <CodeBlock code={preview} language="json" label={t('manage:customSources.response')} /> : null}
       {action.error ? <ErrorText>{action.error}</ErrorText> : null}
     </Stack>

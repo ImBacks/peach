@@ -12,7 +12,7 @@ import { Button } from '@/components/base/buttons/button';
 import { Checkbox } from '@/components/base/checkbox/checkbox';
 
 import { AsyncText } from '../components/async-text';
-import { TabCount } from '../components/board-tabs';
+import { CountBadge } from '../components/status-label';
 import { cardClass } from '../components/card';
 import { FilterGlassRows, FilterSearch, FilterToolbarControls, useFilterScope } from '../components/filter-glass';
 import { GlassSegmentGroup } from '../components/glass-segments';
@@ -113,7 +113,7 @@ export function TagAlphabet({ groups, actions }: { groups: [string, TagEntry[]][
         <section key={letter} data-alpha-group={at}
           className={cardClass({ radius: 'plain', padding: 'none', className: 'px-5 pt-4 pb-3' })}>
           <h3 className="mb-2 flex items-center text-title-2-medium text-text-primary">
-            {letter}<TabCount value={tags.length} />
+            {letter}<CountBadge className="ml-1.5" value={tags.length} />
           </h3>
           <div className="index-tag-list gap-x-4 gap-y-0.5">
             {tags.map((tag) => <AlphaTag key={tag.k} tag={tag} actions={actions} />)}
@@ -251,7 +251,7 @@ export function TagFilters(
               </Radio>
             );
           })}
-        </GlassSegmentGroup>} fields={<FilterDropdown id="index-tag-category" label={t('catalog:tagFilters.tagType')}
+        </GlassSegmentGroup>} fields={<FilterDropdown single id="index-tag-category" label={t('catalog:tagFilters.tagType')}
           active={category !== 'all'} searchable={false}
           choices={categories.map(([id, label]) => ({ id, label, selected: category === id,
             leading: <span className="flex shrink-0 items-center" data-tag-cat={id === 'all' ? 'all' : tagColorKey(online, id)}><Dot /></span> }))}

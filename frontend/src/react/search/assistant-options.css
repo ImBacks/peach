@@ -67,24 +67,12 @@ body:has([data-ai-agent-settings]) [data-feedback-launcher] { visibility: hidden
   }
   [data-ai-avatar-shape][data-off-arc] { transition-property: opacity; }
 }
+/* 行与分隔线是设置行（`../components/settings-row.tsx`）自己的；这里只把字段框的描边撤掉，
+   名称、标签、简介三格直接坐在卡面上。 */
 [data-ai-profile-fields] { --color-border-button-default: transparent; }
-[data-ai-profile-row]:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  inset-inline: calc(var(--spacing) * 3);
-  inset-block-end: 0;
-  height: 1px;
-  background: var(--color-separator-border);
-  pointer-events: none;
-}
-[data-ai-profile-fields] > [data-ai-profile-row] { @apply py-2.5 pe-2.5; }
-[data-ai-profile-fields] > [data-ai-profile-row]::after {
-  inset-inline-end: 0;
-  background: color-mix(in srgb, var(--color-separator-border) 48%, transparent);
-}
 [data-ai-profile-fields] :is(input, textarea) { border: 0; border-radius: var(--radius-xl); box-shadow: none; }
 [data-ai-profile-fields] textarea { @apply min-h-16 py-2.5; }
-[data-ai-profile-row="description"] > :first-child { justify-content: start; padding-block-start: 6px; }
+[data-ai-profile-row="description"] > :first-child { align-self: start; padding-block-start: 6px; }
 [data-ai-avatar-swatch] {
   --avatar-swatch: var(--assistant-avatar-tint, var(--color-foreground-icon-secondary));
   background:

@@ -1,7 +1,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "05036c62-90ee-46ba-b917-e3fc96e7de84", e._sentryDebugIdIdentifier = "sentry-dbid-05036c62-90ee-46ba-b917-e3fc96e7de84");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "2883efff-d1f3-4585-a385-600ad141da60", e._sentryDebugIdIdentifier = "sentry-dbid-2883efff-d1f3-4585-a385-600ad141da60");
 	} catch {}
 })();
 import { Button as e, Chip as t, ColumnFilterAvatar as n, MarkImage as r, Wt as i, __toESM as a, authorAvatar as o, authorInitial as s, authorPortrait as c, errorHeadline as l, isBroken as u, require_jsx_runtime as d, require_react as f, sourceIconUrl as p, statusText as m, t as h } from "./peach-app.js";
@@ -64,36 +64,36 @@ function S({ source: e }) {
 		})]
 	});
 }
-function C({ text: t, prefix: n = "", tone: r = "error" }) {
-	let i = (0, g.useRef)(null), [a, o] = (0, g.useState)(!1), [s, c] = (0, g.useState)(!1), u = l(t);
+function C({ text: t, prefix: n = "" }) {
+	let r = (0, g.useRef)(null), [i, a] = (0, g.useState)(!1), [o, s] = (0, g.useState)(!1), c = l(t);
 	(0, g.useLayoutEffect)(() => {
-		let e = i.current;
-		if (!e || a) return;
-		let t = () => c(e.scrollWidth > e.clientWidth + 1);
+		let e = r.current;
+		if (!e || i) return;
+		let t = () => s(e.scrollWidth > e.clientWidth + 1);
 		t();
 		let n = new ResizeObserver(t);
 		return n.observe(e), () => n.disconnect();
-	}, [u, a]);
-	let d = s || u !== String(t || "").trim();
+	}, [c, i]);
+	let u = o || c !== String(t || "").trim();
 	return /* @__PURE__ */ (0, _.jsxs)("span", {
 		className: "flex min-w-0 max-w-full flex-col items-start gap-0.5",
 		children: [/* @__PURE__ */ (0, _.jsxs)("small", {
-			ref: i,
+			ref: r,
 			"data-error-line": "",
-			className: `max-w-full text-caption-1-regular ${r === "error" ? "text-text-error-primary" : "text-text-secondary"} ${a ? "whitespace-pre-line wrap-anywhere" : "block truncate"}`,
-			children: [n, a ? t : u]
-		}), d ? /* @__PURE__ */ (0, _.jsx)(e, {
+			className: `max-w-full text-caption-1-regular text-text-secondary ${i ? "whitespace-pre-line wrap-anywhere" : "block truncate"}`,
+			children: [n, i ? t : c]
+		}), u ? /* @__PURE__ */ (0, _.jsx)(e, {
 			variant: "ghost",
 			size: "small",
 			"data-error-line-toggle": "",
 			"data-error-details-toggle": "",
-			"aria-expanded": a,
+			"aria-expanded": i,
 			className: "-ml-2",
-			onClick: () => o(!a),
-			children: h(a ? "follow:sourceView.hideDetails" : "follow:sourceView.showDetails")
+			onClick: () => a(!i),
+			children: h(i ? "follow:sourceView.hideDetails" : "follow:sourceView.showDetails")
 		}) : null]
 	});
 }
 export { b as AuthorAvatar, C as ErrorLine, y as FeedPageAlias, v as SourceIcon, S as SourceLink, x as StatusBadge };
 
-//# debugId=05036c62-90ee-46ba-b917-e3fc96e7de84
+//# debugId=2883efff-d1f3-4585-a385-600ad141da60

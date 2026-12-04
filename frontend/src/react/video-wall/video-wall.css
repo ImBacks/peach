@@ -96,6 +96,10 @@ body[data-wall-open] :is(body>header,[data-network-banner],#drawer,#main,#catalo
   box-sizing:border-box; border:var(--wall-sleeve-inset) solid transparent; background:rgba(247,244,238,.08) padding-box;
 }
 .peach-react :is([data-wall-error],[data-wall-empty]) { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(420px,calc(100% - 48px)); z-index:7; }
+/* 空态卡：EmptyState 的卡底取 `--color-background-secondary-default`，墙把它定成了 #161419（给浮层用），
+   空态卡要和墙底同一层近黑，改取墙自己的 `--ground`。墙上的主按钮是米白底（上面 `--gradient-button-primary-*`），
+   主去处的字色跟着换成墙底色，不然白字压米白底看不见。 */
+.peach-react [data-wall-empty] { --color-background-secondary-default:var(--ground); --color-text-white:var(--ground); }
 .peach-react [data-wall-error] { display:flex; flex-direction:column; gap:12px; }
 .peach-react [data-wall-slot] {
   left:var(--wall-left); top:var(--wall-top); width:var(--wall-width); height:var(--wall-height);
@@ -177,11 +181,28 @@ body[data-wall-open] :is(body>header,[data-network-banner],#drawer,#main,#catalo
 }
 .peach-react [data-wall-bar] > [data-wall-search][data-open] { max-width:320px; }
 .peach-react [data-wall-search] [data-wall-round] { flex:none; background:transparent; backdrop-filter:none; }
+/* 输入框是 Board 的 SearchField：外壳的底色与描边让给这条胶囊，放大镜就是左边那枚圆键，SearchField 自己的
+   那枚图标不画。清除键照这排圆键的画法：28px 透明圆键，细 ×（8px 宽、1.25px 线，同 20px 描边图标的线宽），
+   悬停才垫底色；SearchField 自带的实心圆底在这里改掉，Board 副本不动。 */
+.peach-react [data-wall-search] > [data-rac] { flex:1; min-width:0; justify-content:center; }
+.peach-react [data-wall-search] [role="group"] {
+  height:44px; padding:0 8px 0 0; border-radius:0; background:transparent; box-shadow:none;
+}
+.peach-react [data-wall-search] [role="group"] > div > div > span:first-child { display:none; }
+.peach-react [data-wall-search] [role="group"] button {
+  width:28px; height:28px; margin:0; background:transparent; color:var(--muted);
+}
+.peach-react [data-wall-search] [role="group"] button:hover { background:rgba(255,255,255,.1); color:var(--ink); }
+/* CloseButton 的 × 画在 6.8 单位的 viewBox 里：放到 9.6px 显示时两笔跨 8px，线宽按比例折成 .885 单位。 */
+.peach-react [data-wall-search] [role="group"] button svg { width:9.6px; height:9.6px; }
+.peach-react [data-wall-search] [role="group"] button path { stroke-width:.885; }
+/* 候选随输入弹出，空框没有候选可展开：浏览器给 `list` 输入框画的那枚 ▼ 不要。Chrome 的默认样式带
+   `!important`，这里也得带。 */
+.peach-react [data-wall-search] input::-webkit-calendar-picker-indicator { display:none !important; }
 .peach-react [data-wall-search] input {
-  flex:1; min-width:0; height:100%; padding:0 18px 0 2px; border:0; border-radius:0; outline:0; background:transparent; color:var(--ink); font:inherit; font-size:14px;
+  padding:0 2px; color:var(--ink); font:inherit; font-size:14px;
 }
 .peach-react [data-wall-search] input::placeholder { color:var(--muted); }
-.peach-react [data-wall-search] input::-webkit-search-cancel-button { appearance:none; }
 .peach-react [data-wall-search]:has(input:focus-visible) { outline:2px solid var(--ink); outline-offset:3px; }
 @media (prefers-reduced-motion:reduce) { .peach-react [data-wall-bar] > [data-wall-search] { transition:none; } }
 .peach-react [data-wall-footer] { position:absolute; left:24px; bottom:calc(24px + env(safe-area-inset-bottom)); z-index:5; }

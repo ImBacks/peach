@@ -1,4 +1,4 @@
-<!-- translated-from: THIRD_PARTY_NOTICES.zh-CN.md sha256:6e1ce2b620af -->
+<!-- translated-from: THIRD_PARTY_NOTICES.zh-CN.md sha256:9e03efe446c7 -->
 
 # Third-party notices
 
@@ -89,7 +89,6 @@ Runtime dependencies from `frontend/package.json`, bundled into `web/dist/`.
 | react-router | MIT | Browser history and client-side navigation | [remix-run/react-router](https://github.com/remix-run/react-router) |
 | recharts | MIT | Charts on the statistics and taste pages | [recharts/recharts](https://github.com/recharts/recharts) |
 | remark-gfm | MIT | GitHub-flavored Markdown tables in help documents | [remarkjs/remark-gfm](https://github.com/remarkjs/remark-gfm) |
-| skullet | MIT | Skeleton shape measurement | [lochie/skullet](https://github.com/lochie/skullet) |
 | sonner | MIT | Notification stack | [emilkowalski/sonner](https://github.com/emilkowalski/sonner) |
 | tailwind-merge | MIT | Merging utility class names | [dcastil/tailwind-merge](https://github.com/dcastil/tailwind-merge) |
 
@@ -283,7 +282,7 @@ Peach consulted these projects for protocols, data models or algorithms at pinne
 | [LICENSE](LICENSE) | Peach (AGPL-3.0-or-later) |
 | `web/vendor/*-LICENSE.txt` | BoardUI, EvilCharts, loading.dev, d3-sankey, Lucide, Health Icons, Phosphor, Remix Icon |
 | `web/vendor/<package>/<version>/LICENSE` | Video.js (with hls.js and dash.js notices), Swiper, Inter |
-| `resources/licenses/` | hls.js, dash.js and Skullet license texts used when vendoring |
+| `resources/licenses/` | hls.js and dash.js license texts used when vendoring |
 | `docs/licenses/` | pyahocorasick |
 | Desktop packages and corresponding source archives | FFmpeg, x264, dav1d, libvpl, AMF and NVIDIA headers, MinGW-w64 and GCC runtime, untrunc, face models, WebView2 SDK, Sparkle, amane environment |
 | Python and npm packages | The license file inside each package's own distribution (wheel `dist-info`, npm package directory) |

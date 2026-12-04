@@ -864,8 +864,9 @@ describe('设计决定：作品卡、管理页与复核', () => {
       /* BoardUI 的 Button 和 Input 都写死 h-8／h-9，Select 的 trigger 只有内边距，
          自己撑到 28px／38px。三颗并排时那 4px 一眼就看得见。量的是整条筛选条上每一颗
          控件，而不是点名某一颗：这一排以后加什么，都得落在同一档上。 */
+      // 查找框里那枚 16px 的清除键是框自己的零件，不算条上的控件。
       const heights = await opened.page.locator('[data-review-filter]')
-        .evaluate((bar) => [...bar.querySelectorAll('button')]
+        .evaluate((bar) => [...bar.querySelectorAll('button:not([data-filter-search] button)')]
           .map((node) => Math.round(node.getBoundingClientRect().height)));
       assert.ok(heights.length >= 2, `筛选条上只量到 ${heights.length} 颗控件`);
       assert.deepEqual([...new Set(heights)], [heights[0]],
@@ -873,7 +874,7 @@ describe('设计决定：作品卡、管理页与复核', () => {
       await opened.page.setViewportSize({ width: 320, height: 844 });
       const bottom = opened.page.locator('[data-review-filter] [data-filter-row="bottom"]');
       const mobile = await bottom.evaluate((row) => {
-        const buttons = [...row.querySelectorAll('button')].map(button => button.getBoundingClientRect());
+        const buttons = [...row.querySelectorAll('button:not([data-filter-search] button)')].map(button => button.getBoundingClientRect());
         return { aligned: buttons.every(button => Math.abs(button.top - buttons[0]!.top) < 1),
           overflow: document.documentElement.scrollWidth > innerWidth };
       });

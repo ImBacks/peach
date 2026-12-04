@@ -14,6 +14,7 @@ import { SelectionActions } from '../components/selection-actions';
 import { busyProps } from '../settings/use-action';
 import type { ReviewAsset, ReviewRow } from './review';
 import { t } from '../../i18n';
+import { Note } from '../components/note';
 
 /** 只放行 http(s) 与站内绝对路径。候选文件里那一列什么都可能有。 */
 const webUrl = (value = '') => (/^https?:\/\//i.test(value) ? value : '');
@@ -152,7 +153,7 @@ export function IdentityEvidence(
           ))}
         </ul>
       </> : <p className="text-body-2-regular text-text-secondary">{t('manage:reviewEvidence.noLocalSamples')}</p>}
-      {note ? <p role="status" className="text-body-2-regular text-text-error-primary">{note}</p> : null}
+      {note ? <Note tone="error">{note}</Note> : null}
     </section>
   );
 }

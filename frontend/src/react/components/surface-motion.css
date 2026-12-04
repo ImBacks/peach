@@ -56,6 +56,5 @@
 @media (prefers-reduced-motion: reduce) {
   .peach-react [data-modal-side="right"] [data-modal-surface] { transition: none; }
 }
-[data-progress-animated] { transition: transform var(--motion-content); }
 .task-stage-change { animation: task-stage-in var(--motion-content) backwards; }
 @keyframes task-stage-in { from { opacity: .65; } to { opacity: 1; } }

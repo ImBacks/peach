@@ -15,7 +15,7 @@ React 页面使用 BoardUI 的组件、颜色与尺寸（[ADR-0031](../adr/0031-
 | 用户任务 | 交互与实现 | 对应检查 |
 | --- | --- | --- |
 | 从后台提醒找到受影响的下载 | [后台问题](../../../src/peach/background_issues.py)和[任务中心](../../../frontend/src/react/activity/downloads-panel.tsx)使用同一恢复对账条件。刷新时保留当前查询结果。 | [问题汇总](../../../tests/test_background_issues.py)、[下载列表](../../../frontend/test/react/downloads-panel.test.tsx) |
-| 从覆盖数字找到作品 | [统计查询](../../../src/peach/web_stats.py)对汇总与明细使用同一条件。[作品明细](../../../frontend/src/react/stats/stats-work-table.tsx)与首页共用封面和署名，跨页保留框选。最近看过的条目可打开对应的馆藏作品或帖子。 | [统计交互](../../../frontend/test/react/stats.test.tsx) |
+| 从覆盖数字找到作品 | [统计查询](../../../src/peach/web_stats.py)对汇总与明细使用同一条件，部数读数与首页数同一批作品（不含回收站与媒体库目录外的），点读数打开首页的对应筛选。[作品明细](../../../frontend/src/react/stats/stats-work-table.tsx)与首页共用封面和署名，跨页保留框选。最近看过的条目可打开对应的馆藏作品或帖子。 | [统计交互](../../../frontend/test/react/stats.test.tsx) |
 | 在手机上比对资料 | [复核卡片](../../../frontend/src/react/review/review-card.tsx)将当前值、候选与来源放在同一卡片，窄屏时可在正文内展开。 | [复核交互](../../../frontend/test/react/review.test.tsx) |
 | 配置来源或纠正输入 | [来源表单](../../../frontend/src/react/scraping/custom-sources.tsx)在首次配置时说明如何试查。提交时定位首个错误并保留输入。 | [来源配置](../../../frontend/test/react/custom-sources.test.tsx) |
 | 判断助手答复的来源 | [帮助接口](../../../src/peach/web_ai_help.py)区分模型生成的答复和随附指南摘录，[帮助面板](../../../frontend/src/react/search/assistant-help.tsx)在答案旁标明来源。 | [助手查询](../../../tests/test_ai_library.py) |
@@ -128,9 +128,9 @@ React 页面使用 BoardUI 的组件、颜色与尺寸（[ADR-0031](../adr/0031-
 - 只读查询（搜索、筛选）不配提交按钮：回车即执行，忙态落在表单自己身上（`form[aria-busy]` 加前缀原位换 Spinner）。有副作用的提交必须有按钮，回车同样能提交。表单里还有别的字段时浏览器不做隐式提交，回车要自己接管 `requestSubmit()` 并跳过 `isComposing`。判据见 [`vercel-forms-submit-affordance.md`](../../reference-snapshots/vercel-forms-submit-affordance.md)。
 - 数值偏好共用 `NumberSetting`。超出范围时在输入框下方显示错误并阻止保存。单位与输入框通过无障碍说明关联。可选设置重新启用时恢复上次合法值，异步加载后也沿用读取结果。
 - 字段错误替换框下的提示，包在 `role="alert"` 里由 `aria-describedby` 挂在框上，页面上只有一份，框体随 `aria-invalid` 转 danger 色；整表一句与提交失败用 `ErrorText`。
-- 确认弹层一律走 `confirmModal()`：原生 `<dialog>` 承载，标题是陈述句，正文先说后果并点名涉及的两个值，主按钮是与标题同一动词的「动词+名词」，取消键写「取消」，成功 Toast 与主按钮的动词一一对应。写入交给 `onConfirm`，忙态落在主按钮上，失败时弹层不关、原因留在正文下方等重试。危险确认初始聚焦取消键。判据见 [`vercel-geist-modal-measured.md`](../../reference-snapshots/vercel-geist-modal-measured.md)。
+- 确认弹层一律走 `confirmModal()`：BoardUI Modal（`ModalFrame`）承载，标题是陈述句，正文先说后果并点名涉及的两个值，主按钮是与标题同一动词的「动词+名词」，取消键写「取消」，成功 Toast 与主按钮的动词一一对应。写入交给 `onConfirm`，忙态落在主按钮上，失败时弹层不关、原因留在正文下方等重试。危险确认初始聚焦取消键。判据见 [`vercel-geist-modal-measured.md`](../../reference-snapshots/vercel-geist-modal-measured.md)。
 - 单个文件移入回收站用普通单击，成功后提供撤销。批量移入回收站在范围确认弹窗中长按执行。永久删除、整份资料、完整来源及大范围清理的执行键用共用长按控件（`confirmModal` 的 `holdToConfirm`，底层 `attachHoldToConfirm`）：按住时红色填充显示两秒进度，提前松开 200ms 复位，按满两秒才提交；键盘支持按住 Enter 或空格两秒。同一档案的三个删除范围用 `choices`，每项展示后果与长按执行键，取消键在右侧；未提交时点击遮罩或按 Escape 关闭，同时取消长按。取消想要、移除列表成员、单条搜索历史、作品标签、别名、已选项、保存的筛选与未保存的设置行用普通单击。参考见 [长按删除取证](../../reference-snapshots/emil-hold-to-delete.md)。
-- 弹窗共用标题栏、正文与操作栏。标题用 `title-2-medium`；普通弹窗右上用 32px 圆角方形关闭键，设置与同布局的收藏窗口用 BoardUI Settings Modal 的圆形关闭键（`SettingsDialogClose`）。正文单独滚动；内容滚进标题下方时投影，只有固定操作栏遮住尚未滚完的正文时才显示底部阴影，回到对应边缘时阴影立即收起。长表单用间距和语义分组组织内容，分隔线用于表格和列表内部。
+- 弹窗共用标题栏、正文与操作栏。标题用 `title-2-medium`；普通弹窗右上用 32px 圆角方形关闭键，设置与同布局的收藏窗口用 BoardUI Settings Modal 的圆形关闭键（`SettingsDialogClose`）。要填一份表再提交的弹层用 `FormModal`。正文单独滚动；内容滚进标题下方时投影，只有固定操作栏遮住尚未滚完的正文时才显示底部阴影，回到对应边缘时阴影立即收起。长表单用间距和语义分组组织内容，分隔线用于表格和列表内部。
 - 同一浮卡内的设置、批量选择属于子页：标题左侧返回，恢复进入前的主界面状态与焦点；关闭整个浮卡的 `×` 只留在主界面。返回设置不保存草稿，返回批量选择停止后续提交，已提交的任务继续处理；原生 Escape 与返回同义。
 - 全站 `title` 提示由 `frontend/src/board-tooltip.ts` 共用：完整可见的文字不复述，截断原文、图标名称与补充说明可查看；指针可以从触发器移入提示；弹窗里的提示留在对应 dialog 内。
 - 目录筛选条里的选项筛选复用 `FilterDropdown`，表格列筛选用 `TableColumnFilter`，两者的列表共用 `FilterMenuScroll`，内容内边距留在滚动区内。上排从左到右放视图或状态切换与快捷标签；下排默认把下拉筛选放到排序前，统一字阶，竖线放在图标工具与文字控件之间。艺人和厂牌选项复用列筛选的头像与标识。支持筛选的排序项在同一菜单显示筛选条件和升降序。
@@ -164,7 +164,7 @@ React 页面使用 BoardUI 的组件、颜色与尺寸（[ADR-0031](../adr/0031-
 
 ## 空状态
 
-- 页面没有数据时告诉用户下一步去哪，不只写一句「暂无」。React 用 `EmptyState`，遗留层用 `emptyStateHtml`；标题、说明与操作同处组件内，操作位于说明下方、居中排列，窄屏可换行。全页空态与上方工具条统一留 16px，外面不另套空卡片。
+- 页面没有数据时告诉用户下一步去哪，不只写一句「暂无」。统一用 React 的 `EmptyState`；标题、说明与操作同处组件内，操作位于说明下方、居中排列，窄屏可换行。全页空态与上方工具条统一留 16px，外面不另套空卡片。
 - 关注列表与关注更新的空状态提供「添加关注」主按钮；馆藏、标签和实体索引中的关注入口直达 `/subscriptions?tab=add`。馆藏已有「添加内容」主按钮时，关注入口为次按钮。
 - 统计空状态提供对应入口：内容标签和标签来源前往数据管理补全资料，观看记录前往馆藏，存储来源前往配置添加媒体目录；统计分区操作用次按钮。
 - 筛选无结果保留现有筛选恢复入口。任务记录、高清目标、无重复文件、无复核候选、垃圾文件与回收站为空属于正常状态，不要求用户启动任务或制造内容。来源搜索、详情推荐与图表中的局部空结果保留说明。

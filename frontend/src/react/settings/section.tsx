@@ -5,6 +5,7 @@ import { AccordionItem } from '@/components/base/accordion/accordion';
  * 注册表里没有折叠，它用 BoardUI token 组合，差异登记在 `boardui/ORIGIN.md`。
  * 提示与进度条另有页面共用的一份，在 `../components/`。 */
 import { CommandBlock } from '../components/code-block';
+import { Note } from '../components/note';
 import { Fragment, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { ComponentType, FormEvent, MouseEvent, ReactNode } from 'react';
 import { RiArrowRightLine, RiArrowRightSLine, RiExternalLinkLine } from '@remixicon/react';
@@ -95,8 +96,10 @@ export function Help({ role, children }: { role?: 'status'; children: ReactNode 
   return <p role={role} className="text-body-2-regular text-text-secondary">{children}</p>;
 }
 
-export function ErrorText({ children, id }: { children: ReactNode; id?: string }) {
-  return <p id={id} role="alert" className="text-body-2-regular text-text-error-primary">{children}</p>;
+/** 分区里的失败回执：错误语气的 `Note`，自带 `role="alert"`。字段自己的校验错误不用它，
+ *  交给字段的 `isInvalid` 与 `errorMessage`（或 invalid 档的 `hint`）。 */
+export function ErrorText({ children, id, className }: { children: ReactNode; id?: string; className?: string }) {
+  return <Note tone="error" id={id} className={className}>{children}</Note>;
 }
 
 /** 设置页做不了、要在宿主机上照抄执行的几步：每步一句说明加一条命令（容器的迁移与更新）。 */

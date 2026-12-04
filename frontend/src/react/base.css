@@ -271,6 +271,28 @@
   color: var(--color-text-tertiary);
 }
 
+/* BoardUI 的 NumberField 让步进键那一组用 `-me-1` 伸进字段的右内边距，内容层因此横向溢出 4px。
+ * 这里把那 4px 从字段右内边距里扣掉、步进键不再外伸，步进键离框边的距离不变。
+ * 字段内边距 32px 高一档是 6px，36px 高一档是 8px。 */
+.peach-react div[data-rac]:has(> div > span > [slot="increment"]) {
+  padding-inline-end: var(--spacing);
+}
+
+.peach-react div[data-rac][class~="h-8"]:has(> div > span > [slot="increment"]) {
+  padding-inline-end: calc(var(--spacing) * 0.5);
+}
+
+.peach-react div[data-rac] > div > span:has(> [slot="increment"]) {
+  margin-inline-end: 0;
+}
+
+/* BoardUI 的 Input 与 Textarea 聚焦时把占位符提到正文色，空框看着像已经填了值；
+ * 这里让占位符聚焦前后都是同一档浅色。BoardUI 副本不改（ADR-0031）。 */
+.peach-react [data-input-size] input:focus::placeholder,
+.peach-react textarea:focus::placeholder {
+  color: var(--color-text-tertiary);
+}
+
 /* 框下的说明与原因常是服务端原话：长路径和无空格的串就地折行，不撑宽卡片。 */
 .peach-react [data-input-size] > [slot="errorMessage"],
 .peach-react [data-input-size] > [slot="description"] {

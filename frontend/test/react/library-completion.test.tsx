@@ -11,7 +11,7 @@ import { buttonNamed, click, mount, pending } from './render';
 
 vi.mock('@peach/legacy/ui', async (original) => ({
   ...await original<typeof import('@peach/legacy/ui')>(),
-  confirmModal: (await import('../../src/ui-kit/modal')).confirmModal,
+  confirmModal: (await import('../../src/react/components/confirm-modal')).confirmModal,
 }));
 
 notifyManager.setScheduler(notify => notify());
@@ -57,9 +57,9 @@ it('两批合成一条：主按钮「同步这些影片」在最右，流量保�
   expect(labels.indexOf('补全流量保护的 2 部')).toBeLessThan(labels.indexOf('同步这些影片'));
 
   await click(buttonNamed('补全流量保护的 2 部', host));
-  await vi.waitFor(() => expect(document.querySelector('dialog')?.open).toBe(true));
-  expect(document.querySelector('dialog')?.textContent).toContain('这 2 部影片');
-  await click(document.querySelector('dialog [data-modal-confirm]'));
+  await vi.waitFor(() => expect(document.querySelector<HTMLElement>('[data-confirm-modal]')?.isConnected).toBe(true));
+  expect(document.querySelector<HTMLElement>('[data-confirm-modal]')?.textContent).toContain('这 2 部影片');
+  await click(document.querySelector('[data-confirm-modal] [data-modal-confirm]'));
   await vi.waitFor(() => expect(posts).toEqual([{ stage: 'previews', asset_ids: [8, 9], allow_metered: true }]));
 });
 

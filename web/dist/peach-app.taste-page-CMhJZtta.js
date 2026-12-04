@@ -1,20 +1,20 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "99a6f29c-8155-45d4-95f9-6f2f1c1c4c9e", e._sentryDebugIdIdentifier = "sentry-dbid-99a6f29c-8155-45d4-95f9-6f2f1c1c4c9e");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "ac5e2de4-8e7d-423d-96c6-6e8b2c8c8a1b", e._sentryDebugIdIdentifier = "sentry-dbid-ac5e2de4-8e7d-423d-96c6-6e8b2c8c8a1b");
 	} catch {}
 })();
-import { $542a13ca2fa5b484$export$5b6b19405a83ff9d as e, $b4f18e3395fe64d7$export$3d96ec278d3efce4 as t, $b4f18e3395fe64d7$export$3e41faf802a29e71 as n, $b4f18e3395fe64d7$export$b2539bed5023c21c as r, ActivePoints as i, ActivityMotion as a, AnimatedItems as o, Button as s, ButtonLink as c, CHART_CARD as l, CHART_COLORS as u, CartesianLabelListContextProvider as d, CategoryTick as f, ChartBackground as p, ChartContainer as m, ChartHead as h, ChartLegend as g, ChartLegendContent as _, ChartTip as v, ChartTooltip as y, ChartTooltipContent as b, DataLabelColorsContextProvider as x, DataLabelThemeContextProvider as S, DefaultZIndexes as C, DeleteIcon as w, Disclosure as T, Dots as E, E3 as ee, EmptyState as te, EvilBarChart as D, FLOW_LABEL_X as O, FLOW_VIEWBOX as k, FileDropArea as ne, FillObjectDefinition as A, Gg as j, ImageWithFallback as re, Input as M, LEGACY_AVATAR_IMG as ie, LabelListFromLabelProp as ae, Layer as N, LoadingIndicator as oe, MENU_ITEM as se, MENU_ITEM_INTERACTIVE as ce, MENU_POPOVER_SURFACE as le, MenuDialog as ue, Note as P, OV as de, PolarLabelContextProvider as fe, PolarLabelFromLabelProp as pe, Progress as me, RegisterGraphicalItemId as he, Rf as ge, SEGMENT as _e, SEGMENTED_TRACK as ve, STAT_STRIP as ye, SegmentedTabList as be, Select$1 as xe, SelectItem$1 as Se, SetPolarGraphicalItem as Ce, SetPolarLegendPayload as we, SetTooltipEntrySettings as Te, TASTE_REFRESH_KEY as Ee, TASTE_REFRESH_TASK as De, TASTE_WINDOWS as Oe, TaskProgress as ke, Text as Ae, UploadProgress as je, Wt as Me, Xt as Ne, ZIndexLayer as Pe, _8 as Fe, __toESM as Ie, aB as Le, activityKind as Re, adaptEventsOfChild as ze, addRadiusAxis as Be, arrayTooltipSearcher as Ve, avatarInner as He, busyProps as F, cB as Ue, cardClass as We, categoryAxisWidth as Ge, clsx as Ke, cn as qe, codedText as I, configureTasteBrowser as Je, confirmModal as Ye, createSelector as L, cx as Xe, defaultPolarRadiusAxisProps as Ze, errorMessage as R, f1 as Qe, fetchTaste as $e, fetchTasteJob as et, firstGrapheme as tt, fitLabel as nt, flowGraph as rt, flowLabel as it, fmtSize as at, g4 as ot, getAxisTypeBasedOnLayout as st, getBandSizeOfAxis as ct, getClassNameFromUnknown as lt, getColorsCount as ut, getDotSymbol as dt, getFillUrl as ft, getLegendPayloadDot as pt, getPercentValue as mt, getSeriesFillId as ht, getTooltipNameProp as gt, getValueByDataKey as _t, historySpan as vt, identity as yt, importTasteExport as bt, interpolate as xt, isArrayLike as St, isCategoricalAxis as Ct, isNullish as wt, iteratee as Tt, jobText as Et, joinList as Dt, keepPreviousData as Ot, mM as kt, matchAnimationItems as At, matchByIndex as jt, noop as Mt, polarToCartesian as z, pv as Nt, queryClient as B, r2 as Pt, radarRows as Ft, rankDetail as It, rankShares as Lt, removeRadiusAxis as Rt, removeTasteSource as zt, require_jsx_runtime as Bt, require_react as Vt, resolveDefaultProps as Ht, selectAngleAxis as Ut, selectAngleAxisRangeWithReversed as Wt, selectChartDataAndAlwaysIgnoreIndexes as Gt, selectChartLayout as Kt, selectPolarViewBox as qt, selectRadiusAxis as Jt, serverLabel as Yt, serverLabelList as Xt, siteMarkUrl as Zt, splitFill as Qt, startTasteRefresh as $t, svgPropertiesAndEvents as en, svgPropertiesNoEvents as V, svgPropertiesNoEventsFromUnknown as tn, t as H, tasteDate as nn, tasteDimensions as rn, tasteHours as an, tasteKey as on, tasteRefetchInterval as sn, tasteSkeleton as cn, tasteTime as ln, tone as un, topScores as dn, uo as fn, useAnimationCallbacks as pn, useAnimationStartSnapshot as mn, useAppDispatch as hn, useAppSelector as U, useBackgroundJob as gn, useBackwardsCompatibleTheme as _n, useEffectiveDataKey as vn, useFillPaint as yn, useGraphicalItemIdentity as bn, useGraphicalItemThemeFill as xn, useIsPanorama as Sn, useMutation as Cn, usePolarChartLayout as wn, useQuery as Tn, useRechartsTheme as En, useSeriesDataLabelColors as Dn, useSeriesLabelThemeResolver as On, useThemeFillObject as kn, useThemedActiveStyles as An, useUnthemedColors as jn, withFillColor as Mn } from "./peach-app.js";
-import { SnapshotStat as Nn } from "./peach-app.snapshot-stat-BAMk35Rf.js";
-import { ActivityHeat as Pn, BAR_DOMAIN as Fn, ExpandableRanking as In, PolarAngleAxis as Ln, Polygon as Rn, barLabel as zn, selectPolarAngleAxisTicks as Bn, selectPolarAxisScale as Vn, selectPolarAxisTicks as Hn } from "./peach-app.expandable-ranking-BJ_4tsz0.js";
-import { Page as Un } from "./peach-app.page-QAncjzM1.js";
-import { PolarChart as Wn, defaultPolarChartProps as Gn, selectUnfilteredPolarItems as Kn } from "./peach-app.PolarChart-CeCYLBHr.js";
-import { BrowserIcon as qn } from "./peach-app.browser-icon-N9Od-bAf.js";
-var Jn = L([(e, t) => Bn(e, "angleAxis", t, !1)], (e) => {
+import { $542a13ca2fa5b484$export$5b6b19405a83ff9d as e, $7705c033048f6da7$export$353f5b6fc5456de1 as t, $b4f18e3395fe64d7$export$3d96ec278d3efce4 as n, $b4f18e3395fe64d7$export$3e41faf802a29e71 as r, $b4f18e3395fe64d7$export$b2539bed5023c21c as i, $d1116acdf220c2da$export$35a3bebf7ef2d934 as a, ActivePoints as o, ActivityMotion as s, AnimatedItems as c, Button as l, ButtonLink as u, CHART_CARD as d, CHART_COLORS as f, CartesianLabelListContextProvider as p, CategoryTick as m, ChartBackground as h, ChartContainer as g, ChartHead as _, ChartLegend as v, ChartLegendContent as y, ChartTip as b, ChartTooltip as x, ChartTooltipContent as S, DataLabelColorsContextProvider as C, DataLabelThemeContextProvider as w, DefaultZIndexes as T, DeleteIcon as E, Disclosure as D, Dots as ee, E3 as te, EmptyState as ne, EvilBarChart as O, FLOW_LABEL_X as k, FLOW_VIEWBOX as A, FileDropArea as re, FillObjectDefinition as j, Gg as M, ImageWithFallback as ie, Input as N, LEGACY_AVATAR_IMG as ae, LabelListFromLabelProp as oe, Layer as P, LoadingIndicator as se, MENU_ITEM as ce, MENU_ITEM_INTERACTIVE as le, MENU_POPOVER_SURFACE as ue, MenuDialog as de, Note as F, OV as fe, PolarLabelContextProvider as pe, PolarLabelFromLabelProp as me, Progress as he, RegisterGraphicalItemId as ge, Rf as _e, SEGMENT as ve, SEGMENTED_TRACK as ye, STAT_STRIP as be, SegmentedTabList as xe, Select$1 as Se, SelectItem$1 as Ce, SetPolarGraphicalItem as we, SetPolarLegendPayload as Te, SetTooltipEntrySettings as Ee, StatButton as De, TASTE_REFRESH_KEY as Oe, TASTE_REFRESH_TASK as ke, TASTE_WINDOWS as Ae, TaskProgress as je, Text as Me, Tooltip as Ne, TooltipTrigger as Pe, UploadProgress as Fe, Wt as Ie, Xt as Le, ZIndexLayer as Re, _8 as ze, __toESM as Be, aB as Ve, activityKind as He, adaptEventsOfChild as Ue, addRadiusAxis as We, arrayTooltipSearcher as Ge, avatarInner as Ke, busyProps as I, cB as qe, cardClass as Je, categoryAxisWidth as Ye, clsx as Xe, cn as Ze, codedText as L, configureTasteBrowser as Qe, confirmModal as $e, createSelector as R, cx as et, defaultPolarRadiusAxisProps as tt, errorMessage as z, f1 as nt, fetchTaste as rt, fetchTasteJob as it, firstGrapheme as at, fitLabel as ot, flowGraph as st, flowLabel as ct, fmtSize as lt, g4 as ut, getAxisTypeBasedOnLayout as dt, getBandSizeOfAxis as ft, getClassNameFromUnknown as pt, getColorsCount as mt, getDotSymbol as ht, getFillUrl as gt, getLegendPayloadDot as _t, getPercentValue as vt, getSeriesFillId as yt, getTooltipNameProp as bt, getValueByDataKey as xt, historySpan as St, identity as Ct, importTasteExport as wt, interpolate as Tt, isArrayLike as Et, isCategoricalAxis as Dt, isNullish as Ot, iteratee as kt, jobText as At, joinList as jt, keepPreviousData as Mt, mM as Nt, matchAnimationItems as Pt, matchByIndex as Ft, noop as It, polarToCartesian as B, pv as Lt, queryClient as Rt, r2 as zt, radarRows as Bt, rankDetail as Vt, rankShares as Ht, removeRadiusAxis as Ut, removeTasteSource as Wt, require_jsx_runtime as Gt, require_react as Kt, resolveDefaultProps as qt, selectAngleAxis as Jt, selectAngleAxisRangeWithReversed as Yt, selectChartDataAndAlwaysIgnoreIndexes as Xt, selectChartLayout as Zt, selectPolarViewBox as Qt, selectRadiusAxis as $t, serverLabel as en, serverLabelList as tn, siteMarkUrl as nn, splitFill as rn, startTasteRefresh as an, svgPropertiesAndEvents as on, svgPropertiesNoEvents as V, svgPropertiesNoEventsFromUnknown as sn, t as H, tasteDate as cn, tasteDimensions as ln, tasteHours as un, tasteKey as dn, tasteMetricsSkeleton as fn, tasteRefetchInterval as pn, tasteSkeleton as mn, tasteTime as hn, tone as gn, topScores as _n, uo as vn, useAnimationCallbacks as yn, useAnimationStartSnapshot as bn, useAppDispatch as xn, useAppSelector as U, useBackgroundJob as Sn, useBackwardsCompatibleTheme as Cn, useEffectiveDataKey as wn, useFillPaint as Tn, useGraphicalItemIdentity as En, useGraphicalItemThemeFill as Dn, useIsPanorama as On, useMutation as kn, usePolarChartLayout as An, useQuery as jn, useRechartsTheme as Mn, useSeriesDataLabelColors as Nn, useSeriesLabelThemeResolver as Pn, useThemeFillObject as Fn, useThemedActiveStyles as In, useUnthemedColors as Ln, withFillColor as Rn } from "./peach-app.js";
+import { SnapshotStat as zn } from "./peach-app.snapshot-stat-DUcHhH00.js";
+import { ActivityHeat as Bn, BAR_DOMAIN as Vn, ExpandableRanking as Hn, PolarAngleAxis as Un, Polygon as Wn, barLabel as Gn, selectPolarAngleAxisTicks as Kn, selectPolarAxisScale as qn, selectPolarAxisTicks as Jn } from "./peach-app.expandable-ranking-C7fLvC66.js";
+import { Page as Yn } from "./peach-app.page-QAncjzM1.js";
+import { PolarChart as Xn, defaultPolarChartProps as Zn, selectUnfilteredPolarItems as Qn } from "./peach-app.PolarChart-CeCYLBHr.js";
+import { BrowserIcon as $n } from "./peach-app.browser-icon-N9Od-bAf.js";
+var er = R([(e, t) => Kn(e, "angleAxis", t, !1)], (e) => {
 	if (e) return e.map((e) => e.coordinate);
-}), Yn = L([(e, t) => Hn(e, "radiusAxis", t, !1)], (e) => {
+}), tr = R([(e, t) => Jn(e, "radiusAxis", t, !1)], (e) => {
 	if (e) return e.map((e) => e.coordinate);
-}), W = /* @__PURE__ */ Ie(Vt()), Xn = [
+}), W = /* @__PURE__ */ Be(Kt()), nr = [
 	"gridType",
 	"radialLines",
 	"angleAxisId",
@@ -27,16 +27,16 @@ var Jn = L([(e, t) => Bn(e, "angleAxis", t, !1)], (e) => {
 	"polarRadius",
 	"zIndex"
 ];
-function Zn(e, t) {
+function rr(e, t) {
 	if (e == null) return {};
-	var n, r, i = Qn(e, t);
+	var n, r, i = ir(e, t);
 	if (Object.getOwnPropertySymbols) {
 		var a = Object.getOwnPropertySymbols(e);
 		for (r = 0; r < a.length; r++) n = a[r], t.indexOf(n) === -1 && {}.propertyIsEnumerable.call(e, n) && (i[n] = e[n]);
 	}
 	return i;
 }
-function Qn(e, t) {
+function ir(e, t) {
 	if (e == null) return {};
 	var n = {};
 	for (var r in e) if ({}.hasOwnProperty.call(e, r)) {
@@ -54,7 +54,7 @@ function G() {
 		return e;
 	}, G.apply(null, arguments);
 }
-function $n(e, t) {
+function ar(e, t) {
 	var n = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var r = Object.getOwnPropertySymbols(e);
@@ -67,27 +67,27 @@ function $n(e, t) {
 function K(e) {
 	for (var t = 1; t < arguments.length; t++) {
 		var n = arguments[t] == null ? {} : arguments[t];
-		t % 2 ? $n(Object(n), !0).forEach(function(t) {
-			er(e, t, n[t]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : $n(Object(n)).forEach(function(t) {
+		t % 2 ? ar(Object(n), !0).forEach(function(t) {
+			or(e, t, n[t]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : ar(Object(n)).forEach(function(t) {
 			Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(n, t));
 		});
 	}
 	return e;
 }
-function er(e, t, n) {
-	return (t = tr(t)) in e ? Object.defineProperty(e, t, {
+function or(e, t, n) {
+	return (t = sr(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function tr(e) {
-	var t = nr(e, "string");
+function sr(e) {
+	var t = cr(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function nr(e, t) {
+function cr(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n = e[Symbol.toPrimitive];
 	if (n !== void 0) {
@@ -97,18 +97,18 @@ function nr(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-var rr = (e, t, n, r) => {
+var lr = (e, t, n, r) => {
 	var i = "";
 	return r.forEach((r, a) => {
-		var o = z(t, n, e, r);
+		var o = B(t, n, e, r);
 		i += a ? `L ${o.x},${o.y}` : `M ${o.x},${o.y}`;
 	}), i += "Z", i;
-}, ir = (e) => {
+}, ur = (e) => {
 	var t = e.cx, n = e.cy, r = e.innerRadius, i = e.outerRadius, a = e.polarAngles, o = e.radialLines;
 	if (!a || !a.length || !o) return null;
 	var s = K({}, V(e));
 	return /*#__PURE__*/ W.createElement("g", { className: "recharts-polar-grid-angle" }, a.map((e) => {
-		var a = z(t, n, r, e), o = z(t, n, i, e);
+		var a = B(t, n, r, e), o = B(t, n, i, e);
 		return /*#__PURE__*/ W.createElement("line", G({ key: `line-${e}` }, s, {
 			x1: a.x,
 			y1: a.y,
@@ -116,50 +116,50 @@ var rr = (e, t, n, r) => {
 			y2: o.y
 		}));
 	}));
-}, ar = (e) => {
+}, dr = (e) => {
 	var t = e.cx, n = e.cy, r = e.radius, i = K({}, V(e));
 	return /*#__PURE__*/ W.createElement("circle", G({}, i, {
-		className: Ke("recharts-polar-grid-concentric-circle", e.className),
+		className: Xe("recharts-polar-grid-concentric-circle", e.className),
 		cx: t,
 		cy: n,
 		r
 	}));
-}, or = (e) => {
+}, fr = (e) => {
 	var t = e.radius, n = K({}, V(e));
 	return /*#__PURE__*/ W.createElement("path", G({}, n, {
-		className: Ke("recharts-polar-grid-concentric-polygon", e.className),
-		d: rr(t, e.cx, e.cy, e.polarAngles)
+		className: Xe("recharts-polar-grid-concentric-polygon", e.className),
+		d: lr(t, e.cx, e.cy, e.polarAngles)
 	}));
-}, sr = (e) => {
+}, pr = (e) => {
 	var t = e.polarRadius, n = e.gridType;
 	if (!t || !t.length) return null;
 	var r = Math.max(...t), i = e.fill && e.fill !== "none";
-	return /*#__PURE__*/ W.createElement("g", { className: "recharts-polar-grid-concentric" }, i && n === "circle" && /*#__PURE__*/ W.createElement(ar, G({}, e, { radius: r })), i && n !== "circle" && /*#__PURE__*/ W.createElement(or, G({}, e, { radius: r })), t.map((t, r) => {
+	return /*#__PURE__*/ W.createElement("g", { className: "recharts-polar-grid-concentric" }, i && n === "circle" && /*#__PURE__*/ W.createElement(dr, G({}, e, { radius: r })), i && n !== "circle" && /*#__PURE__*/ W.createElement(fr, G({}, e, { radius: r })), t.map((t, r) => {
 		var i = r;
-		return n === "circle" ? /*#__PURE__*/ W.createElement(ar, G({ key: i }, e, {
+		return n === "circle" ? /*#__PURE__*/ W.createElement(dr, G({ key: i }, e, {
 			fill: "none",
 			radius: t
-		})) : /*#__PURE__*/ W.createElement(or, G({ key: i }, e, {
+		})) : /*#__PURE__*/ W.createElement(fr, G({ key: i }, e, {
 			fill: "none",
 			radius: t
 		}));
 	}));
-}, cr = {
+}, mr = {
 	stroke: "#ccc",
 	strokeWidth: 1,
 	fill: "none"
-}, lr = {
+}, hr = {
 	angleAxisId: 0,
 	radiusAxisId: 0,
 	gridType: "polygon",
 	radialLines: !0,
-	zIndex: C.grid
-}, ur = (e) => {
-	var t = K(K({}, e), {}, { fill: Qt(e.fill).color }), n = _n((e) => Mn(e.grid), t, cr), r = kn((e) => e.grid), i = yn(e.fill ?? r, n.fill, "recharts-polar-grid-fill"), a = K(K(K({}, t), n), {}, { fill: i.paint }), o = Ht(a, lr), s = o.gridType, c = o.radialLines, l = o.angleAxisId, u = o.radiusAxisId, d = o.cx, f = o.cy, p = o.innerRadius, m = o.outerRadius, h = o.polarAngles, g = o.polarRadius, _ = o.zIndex, v = Zn(o, Xn), y = U(qt), b = U((e) => Jn(e, l)), x = U((e) => Yn(e, u)), S = Array.isArray(h) ? h : b, C = Array.isArray(g) ? g : x;
+	zIndex: T.grid
+}, gr = (e) => {
+	var t = K(K({}, e), {}, { fill: rn(e.fill).color }), n = Cn((e) => Rn(e.grid), t, mr), r = Fn((e) => e.grid), i = Tn(e.fill ?? r, n.fill, "recharts-polar-grid-fill"), a = K(K(K({}, t), n), {}, { fill: i.paint }), o = qt(a, hr), s = o.gridType, c = o.radialLines, l = o.angleAxisId, u = o.radiusAxisId, d = o.cx, f = o.cy, p = o.innerRadius, m = o.outerRadius, h = o.polarAngles, g = o.polarRadius, _ = o.zIndex, v = rr(o, nr), y = U(Qt), b = U((e) => er(e, l)), x = U((e) => tr(e, u)), S = Array.isArray(h) ? h : b, C = Array.isArray(g) ? g : x;
 	if (S == null || C == null) return null;
 	var w = y?.outerRadius ?? m ?? 0;
 	if (w <= 0) return null;
-	var T = C.map((e) => mt(e, w)), E = K({
+	var T = C.map((e) => vt(e, w)), E = K({
 		cx: y?.cx ?? d ?? 0,
 		cy: y?.cy ?? f ?? 0,
 		innerRadius: y?.innerRadius ?? p ?? 0,
@@ -168,13 +168,13 @@ var rr = (e, t, n, r) => {
 		polarRadius: T,
 		zIndex: _
 	}, v);
-	return /*#__PURE__*/ W.createElement(Pe, { zIndex: E.zIndex }, /*#__PURE__*/ W.createElement("g", { className: "recharts-polar-grid" }, i.definition != null && /*#__PURE__*/ W.createElement("defs", null, i.definition), /*#__PURE__*/ W.createElement(sr, G({
+	return /*#__PURE__*/ W.createElement(Re, { zIndex: E.zIndex }, /*#__PURE__*/ W.createElement("g", { className: "recharts-polar-grid" }, i.definition != null && /*#__PURE__*/ W.createElement("defs", null, i.definition), /*#__PURE__*/ W.createElement(pr, G({
 		gridType: s,
 		radialLines: c
 	}, E, {
 		polarAngles: S,
 		polarRadius: T
-	})), /*#__PURE__*/ W.createElement(ir, G({
+	})), /*#__PURE__*/ W.createElement(ur, G({
 		gridType: s,
 		radialLines: c
 	}, E, {
@@ -182,17 +182,17 @@ var rr = (e, t, n, r) => {
 		polarRadius: T
 	}))));
 };
-ur.displayName = "PolarGrid";
+gr.displayName = "PolarGrid";
 // node_modules/es-toolkit/dist/compat/_internal/toArray.mjs
-function dr(e) {
+function _r(e) {
 	return Array.isArray(e) ? e : Array.from(e);
 }
 // node_modules/es-toolkit/dist/compat/math/maxBy.mjs
-function fr(e, t = yt) {
+function vr(e, t = Ct) {
 	if (e == null) return;
-	let n = dr(e);
+	let n = _r(e);
 	if (n.length === 0) return;
-	let r = Tt(t), i, a;
+	let r = kt(t), i, a;
 	for (let e = 0; e < n.length; e++) {
 		let t = n[e], o = r(t, e, n);
 		o == null || Number.isNaN(o) || typeof o == "symbol" || (a === void 0 || o > a) && (a = o, i = t);
@@ -200,11 +200,11 @@ function fr(e, t = yt) {
 	return i;
 }
 // node_modules/es-toolkit/dist/compat/math/minBy.mjs
-function pr(e, t = yt) {
+function yr(e, t = Ct) {
 	if (e == null) return;
-	let n = dr(e);
+	let n = _r(e);
 	if (n.length === 0) return;
-	let r = Tt(t), i, a;
+	let r = kt(t), i, a;
 	for (let e = 0; e < n.length; e++) {
 		let t = n[e], o = r(t, e, n);
 		o == null || Number.isNaN(o) || typeof o == "symbol" || (a === void 0 || o < a) && (a = o, i = t);
@@ -212,27 +212,27 @@ function pr(e, t = yt) {
 	return i;
 }
 // node_modules/recharts/es6/polar/PolarRadiusAxis.js
-var mr = ["type"], hr = [
+var br = ["type"], xr = [
 	"cx",
 	"cy",
 	"angle",
 	"axisLine"
-], gr = [
+], Sr = [
 	"angle",
 	"tickFormatter",
 	"stroke",
 	"tick"
 ];
-function _r() {
-	return _r = Object.assign ? Object.assign.bind() : function(e) {
+function q() {
+	return q = Object.assign ? Object.assign.bind() : function(e) {
 		for (var t = 1; t < arguments.length; t++) {
 			var n = arguments[t];
 			for (var r in n) ({}).hasOwnProperty.call(n, r) && (e[r] = n[r]);
 		}
 		return e;
-	}, _r.apply(null, arguments);
+	}, q.apply(null, arguments);
 }
-function vr(e, t) {
+function Cr(e, t) {
 	var n = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var r = Object.getOwnPropertySymbols(e);
@@ -242,30 +242,30 @@ function vr(e, t) {
 	}
 	return n;
 }
-function q(e) {
+function J(e) {
 	for (var t = 1; t < arguments.length; t++) {
 		var n = arguments[t] == null ? {} : arguments[t];
-		t % 2 ? vr(Object(n), !0).forEach(function(t) {
-			yr(e, t, n[t]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : vr(Object(n)).forEach(function(t) {
+		t % 2 ? Cr(Object(n), !0).forEach(function(t) {
+			wr(e, t, n[t]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : Cr(Object(n)).forEach(function(t) {
 			Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(n, t));
 		});
 	}
 	return e;
 }
-function yr(e, t, n) {
-	return (t = br(t)) in e ? Object.defineProperty(e, t, {
+function wr(e, t, n) {
+	return (t = Tr(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function br(e) {
-	var t = xr(e, "string");
+function Tr(e) {
+	var t = Er(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function xr(e, t) {
+function Er(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n = e[Symbol.toPrimitive];
 	if (n !== void 0) {
@@ -275,16 +275,16 @@ function xr(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function Sr(e, t) {
+function Dr(e, t) {
 	if (e == null) return {};
-	var n, r, i = Cr(e, t);
+	var n, r, i = Or(e, t);
 	if (Object.getOwnPropertySymbols) {
 		var a = Object.getOwnPropertySymbols(e);
 		for (r = 0; r < a.length; r++) n = a[r], t.indexOf(n) === -1 && {}.propertyIsEnumerable.call(e, n) && (i[n] = e[n]);
 	}
 	return i;
 }
-function Cr(e, t) {
+function Or(e, t) {
 	if (e == null) return {};
 	var n = {};
 	for (var r in e) if ({}.hasOwnProperty.call(e, r)) {
@@ -293,20 +293,20 @@ function Cr(e, t) {
 	}
 	return n;
 }
-var wr = "radiusAxis", Tr = { stroke: "#ccc" };
-function Er(e) {
-	var t = hn(), n = wn(), r = (0, W.useMemo)(() => {
-		var t = e.type, r = Sr(e, mr), i = st(n, "radiusAxis", t);
-		if (i != null) return q(q({}, r), {}, { type: i });
+var kr = "radiusAxis", Ar = { stroke: "#ccc" };
+function jr(e) {
+	var t = xn(), n = An(), r = (0, W.useMemo)(() => {
+		var t = e.type, r = Dr(e, br), i = dt(n, "radiusAxis", t);
+		if (i != null) return J(J({}, r), {}, { type: i });
 	}, [e, n]);
-	return (0, W.useEffect)(() => r == null ? Mt : (t(Be(r)), () => {
-		t(Rt(r));
+	return (0, W.useEffect)(() => r == null ? It : (t(We(r)), () => {
+		t(Ut(r));
 	}), [t, r]), null;
 }
-var Dr = (e, t, n, r) => {
+var Mr = (e, t, n, r) => {
 	var i = e.coordinate;
-	return z(n, r, i, t);
-}, Or = (e) => {
+	return B(n, r, i, t);
+}, Nr = (e) => {
 	var t;
 	switch (e) {
 		case "left":
@@ -318,54 +318,54 @@ var Dr = (e, t, n, r) => {
 		default: t = "middle";
 	}
 	return t;
-}, kr = (e, t, n, r) => {
-	var i = fr(r, (e) => e.coordinate || 0);
+}, Pr = (e, t, n, r) => {
+	var i = vr(r, (e) => e.coordinate || 0);
 	return {
 		cx: t,
 		cy: n,
 		startAngle: e,
 		endAngle: e,
-		innerRadius: pr(r, (e) => e.coordinate || 0)?.coordinate || 0,
+		innerRadius: yr(r, (e) => e.coordinate || 0)?.coordinate || 0,
 		outerRadius: i?.coordinate || 0,
 		clockWise: !1
 	};
-}, Ar = (e, t) => {
-	var n = e.cx, r = e.cy, i = e.angle, a = e.axisLine, o = Sr(e, hr), s = t.reduce((e, t) => [Math.min(e[0], t.coordinate), Math.max(e[1], t.coordinate)], [1e400, -1e400]), c = z(n, r, s[0], i), l = z(n, r, s[1], i), u = q(q(q({}, V(o)), {}, { fill: "none" }, V(a)), {}, {
+}, Fr = (e, t) => {
+	var n = e.cx, r = e.cy, i = e.angle, a = e.axisLine, o = Dr(e, xr), s = t.reduce((e, t) => [Math.min(e[0], t.coordinate), Math.max(e[1], t.coordinate)], [1e400, -1e400]), c = B(n, r, s[0], i), l = B(n, r, s[1], i), u = J(J(J({}, V(o)), {}, { fill: "none" }, V(a)), {}, {
 		x1: c.x,
 		y1: c.y,
 		x2: l.x,
 		y2: l.y
 	});
-	return /*#__PURE__*/ W.createElement("line", _r({ className: "recharts-polar-radius-axis-line" }, u));
-}, jr = (e, t, n) => /*#__PURE__*/ W.isValidElement(e) ? /*#__PURE__*/ W.cloneElement(e, t) : typeof e == "function" ? e(t) : /*#__PURE__*/ W.createElement(Ae, _r({}, t, { className: "recharts-polar-radius-axis-tick-value" }), n), Mr = (e, t) => {
-	var n = e.angle, r = e.tickFormatter, i = e.stroke, a = e.tick, o = Sr(e, gr), s = Or(e.orientation), c = V(o), l = tn(a), u = t.map((t, o) => {
-		var u = Dr(t, e.angle, e.cx, e.cy), d = q(q(q(q({
+	return /*#__PURE__*/ W.createElement("line", q({ className: "recharts-polar-radius-axis-line" }, u));
+}, Ir = (e, t, n) => /*#__PURE__*/ W.isValidElement(e) ? /*#__PURE__*/ W.cloneElement(e, t) : typeof e == "function" ? e(t) : /*#__PURE__*/ W.createElement(Me, q({}, t, { className: "recharts-polar-radius-axis-tick-value" }), n), Lr = (e, t) => {
+	var n = e.angle, r = e.tickFormatter, i = e.stroke, a = e.tick, o = Dr(e, Sr), s = Nr(e.orientation), c = V(o), l = sn(a), u = t.map((t, o) => {
+		var u = Mr(t, e.angle, e.cx, e.cy), d = J(J(J(J({
 			textAnchor: s,
 			transform: `rotate(${90 - n}, ${u.x}, ${u.y})`
 		}, c), {}, {
 			stroke: "none",
 			fill: i
 		}, l), {}, { index: o }, u), {}, { payload: t });
-		return /*#__PURE__*/ W.createElement(N, _r({
-			className: Ke("recharts-polar-radius-axis-tick", lt(a)),
+		return /*#__PURE__*/ W.createElement(P, q({
+			className: Xe("recharts-polar-radius-axis-tick", pt(a)),
 			key: `tick-${t.coordinate}`
-		}, ze(e, t, o)), jr(a, d, r ? r(t.value, o) : t.value));
+		}, Ue(e, t, o)), Ir(a, d, r ? r(t.value, o) : t.value));
 	});
-	return /*#__PURE__*/ W.createElement(N, { className: "recharts-polar-radius-axis-ticks" }, u);
-}, Nr = (e) => {
-	var t = e.radiusAxisId, n = _n((e) => e.axis, {
+	return /*#__PURE__*/ W.createElement(P, { className: "recharts-polar-radius-axis-ticks" }, u);
+}, Rr = (e) => {
+	var t = e.radiusAxisId, n = Cn((e) => e.axis, {
 		stroke: e.stroke,
 		strokeWidth: e.strokeWidth,
 		strokeOpacity: e.strokeOpacity,
 		strokeDasharray: e.strokeDasharray
-	}, Tr), r = U(qt), i = U((e) => Vn(e, "radiusAxis", t)), a = U((e) => Hn(e, "radiusAxis", t, !1));
+	}, Ar), r = U(Qt), i = U((e) => qn(e, "radiusAxis", t)), a = U((e) => Jn(e, "radiusAxis", t, !1));
 	if (r == null || !a || !a.length || i == null) return null;
-	var o = q(q(q({}, e), n), {}, { scale: i }, r), s = o.tick, c = o.axisLine;
-	return /*#__PURE__*/ W.createElement(Pe, { zIndex: o.zIndex }, /*#__PURE__*/ W.createElement(N, { className: Ke("recharts-polar-radius-axis", wr, o.className) }, c && Ar(o, a), s && Mr(o, a), /*#__PURE__*/ W.createElement(fe, kr(o.angle, o.cx, o.cy, a), /*#__PURE__*/ W.createElement(pe, { label: o.label }), o.children)));
+	var o = J(J(J({}, e), n), {}, { scale: i }, r), s = o.tick, c = o.axisLine;
+	return /*#__PURE__*/ W.createElement(Re, { zIndex: o.zIndex }, /*#__PURE__*/ W.createElement(P, { className: Xe("recharts-polar-radius-axis", kr, o.className) }, c && Fr(o, a), s && Lr(o, a), /*#__PURE__*/ W.createElement(pe, Pr(o.angle, o.cx, o.cy, a), /*#__PURE__*/ W.createElement(me, { label: o.label }), o.children)));
 };
-function Pr(e) {
-	var t = Ht(e, Ze);
-	return /*#__PURE__*/ W.createElement(W.Fragment, null, /*#__PURE__*/ W.createElement(Er, {
+function zr(e) {
+	var t = qt(e, tt);
+	return /*#__PURE__*/ W.createElement(W.Fragment, null, /*#__PURE__*/ W.createElement(jr, {
 		domain: t.domain,
 		id: t.radiusAxisId,
 		scale: t.scale,
@@ -382,19 +382,19 @@ function Pr(e) {
 		ticks: t.ticks,
 		tickCount: t.tickCount,
 		tick: t.tick
-	}), /*#__PURE__*/ W.createElement(Nr, t));
+	}), /*#__PURE__*/ W.createElement(Rr, t));
 }
-Pr.displayName = "PolarRadiusAxis";
+zr.displayName = "PolarRadiusAxis";
 // node_modules/es-toolkit/dist/array/last.mjs
-function Fr(e) {
+function Br(e) {
 	return e[e.length - 1];
 }
 // node_modules/es-toolkit/dist/compat/array/last.mjs
-function Ir(e) {
-	if (St(e) && e.length !== 0) return Fr(dr(e));
+function Vr(e) {
+	if (Et(e) && e.length !== 0) return Br(_r(e));
 }
 // node_modules/recharts/es6/state/selectors/radarSelectors.js
-function Lr(e, t) {
+function Hr(e, t) {
 	var n = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var r = Object.getOwnPropertySymbols(e);
@@ -404,30 +404,30 @@ function Lr(e, t) {
 	}
 	return n;
 }
-function Rr(e) {
+function Ur(e) {
 	for (var t = 1; t < arguments.length; t++) {
 		var n = arguments[t] == null ? {} : arguments[t];
-		t % 2 ? Lr(Object(n), !0).forEach(function(t) {
-			zr(e, t, n[t]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : Lr(Object(n)).forEach(function(t) {
+		t % 2 ? Hr(Object(n), !0).forEach(function(t) {
+			Wr(e, t, n[t]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : Hr(Object(n)).forEach(function(t) {
 			Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(n, t));
 		});
 	}
 	return e;
 }
-function zr(e, t, n) {
-	return (t = Br(t)) in e ? Object.defineProperty(e, t, {
+function Wr(e, t, n) {
+	return (t = Gr(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function Br(e) {
-	var t = Vr(e, "string");
+function Gr(e) {
+	var t = Kr(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function Vr(e, t) {
+function Kr(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n = e[Symbol.toPrimitive];
 	if (n !== void 0) {
@@ -437,17 +437,17 @@ function Vr(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-var Hr = (e, t) => Vn(e, "radiusAxis", t), Ur = L([Hr], (e) => {
+var qr = (e, t) => qn(e, "radiusAxis", t), Jr = R([qr], (e) => {
 	if (e != null) return { scale: e };
-}), Wr = L([Jt, Hr], (e, t) => {
-	if (e != null && t != null) return Rr(Rr({}, e), {}, { scale: t });
-}), Gr = (e, t, n, r) => Hn(e, "radiusAxis", t, r), Kr = (e, t, n) => Ut(e, n), qr = (e, t, n) => Vn(e, "angleAxis", n), Jr = L([Kr, qr], (e, t) => {
-	if (e != null && t != null) return Rr(Rr({}, e), {}, { scale: t });
-}), Yr = (e, t, n, r) => Hn(e, "angleAxis", n, r), Xr = L([
-	Kr,
-	qr,
-	qt,
-	(e, t, n) => Wt(e, n)
+}), Yr = R([$t, qr], (e, t) => {
+	if (e != null && t != null) return Ur(Ur({}, e), {}, { scale: t });
+}), Xr = (e, t, n, r) => Jn(e, "radiusAxis", t, r), Zr = (e, t, n) => Jt(e, n), Qr = (e, t, n) => qn(e, "angleAxis", n), $r = R([Zr, Qr], (e, t) => {
+	if (e != null && t != null) return Ur(Ur({}, e), {}, { scale: t });
+}), ei = (e, t, n, r) => Jn(e, "angleAxis", n, r), ti = R([
+	Zr,
+	Qr,
+	Qt,
+	(e, t, n) => Yt(e, n)
 ], (e, t, n, r) => {
 	if (n != null && t != null && r != null) return {
 		scale: t,
@@ -457,50 +457,50 @@ var Hr = (e, t) => Vn(e, "radiusAxis", t), Ur = L([Hr], (e) => {
 		cy: n.cy,
 		range: r
 	};
-}), Zr = (e, t, n, r, i) => i, Qr = L([
-	Kt,
-	Wr,
-	Gr,
-	Jr,
-	Yr
-], (e, t, n, r, i) => Ct(e, "radiusAxis") ? ct(t, n, !1) : ct(r, i, !1)), $r = L([Kn, Zr], (e, t) => {
-	if (e != null) return e.find((e) => e.type === "radar" && t === e.id)?.dataKey;
-}), ei = L([
-	Ur,
+}), ni = (e, t, n, r, i) => i, ri = R([
+	Zt,
+	Yr,
 	Xr,
-	Gt,
 	$r,
-	Qr
+	ei
+], (e, t, n, r, i) => Dt(e, "radiusAxis") ? ft(t, n, !1) : ft(r, i, !1)), ii = R([Qn, ni], (e, t) => {
+	if (e != null) return e.find((e) => e.type === "radar" && t === e.id)?.dataKey;
+}), ai = R([
+	Jr,
+	ti,
+	Xt,
+	ii,
+	ri
 ], (e, t, n, r, i) => {
 	var a = n.chartData, o = n.dataStartIndex, s = n.dataEndIndex;
-	if (e != null && t != null && a != null && i != null && r != null) return pi({
+	if (e != null && t != null && a != null && i != null && r != null) return yi({
 		radiusAxis: e,
 		angleAxis: t,
 		displayedData: a.slice(o, s + 1),
 		dataKey: r,
 		bandSize: i
 	});
-}), ti = [
+}), oi = [
 	"id",
 	"dotFill",
 	"unthemedColors"
-], ni = [
+], si = [
 	"shape",
 	"isRange",
 	"connectNulls",
 	"dotFill",
 	"fillObject"
 ];
-function ri() {
-	return ri = Object.assign ? Object.assign.bind() : function(e) {
+function ci() {
+	return ci = Object.assign ? Object.assign.bind() : function(e) {
 		for (var t = 1; t < arguments.length; t++) {
 			var n = arguments[t];
 			for (var r in n) ({}).hasOwnProperty.call(n, r) && (e[r] = n[r]);
 		}
 		return e;
-	}, ri.apply(null, arguments);
+	}, ci.apply(null, arguments);
 }
-function ii(e, t) {
+function li(e, t) {
 	var n = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var r = Object.getOwnPropertySymbols(e);
@@ -510,30 +510,30 @@ function ii(e, t) {
 	}
 	return n;
 }
-function J(e) {
+function Y(e) {
 	for (var t = 1; t < arguments.length; t++) {
 		var n = arguments[t] == null ? {} : arguments[t];
-		t % 2 ? ii(Object(n), !0).forEach(function(t) {
-			ai(e, t, n[t]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : ii(Object(n)).forEach(function(t) {
+		t % 2 ? li(Object(n), !0).forEach(function(t) {
+			ui(e, t, n[t]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : li(Object(n)).forEach(function(t) {
 			Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(n, t));
 		});
 	}
 	return e;
 }
-function ai(e, t, n) {
-	return (t = oi(t)) in e ? Object.defineProperty(e, t, {
+function ui(e, t, n) {
+	return (t = di(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function oi(e) {
-	var t = si(e, "string");
+function di(e) {
+	var t = fi(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function si(e, t) {
+function fi(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n = e[Symbol.toPrimitive];
 	if (n !== void 0) {
@@ -543,16 +543,16 @@ function si(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-function ci(e, t) {
+function pi(e, t) {
 	if (e == null) return {};
-	var n, r, i = li(e, t);
+	var n, r, i = mi(e, t);
 	if (Object.getOwnPropertySymbols) {
 		var a = Object.getOwnPropertySymbols(e);
 		for (r = 0; r < a.length; r++) n = a[r], t.indexOf(n) === -1 && {}.propertyIsEnumerable.call(e, n) && (i[n] = e[n]);
 	}
 	return i;
 }
-function li(e, t) {
+function mi(e, t) {
 	if (e == null) return {};
 	var n = {};
 	for (var r in e) if ({}.hasOwnProperty.call(e, r)) {
@@ -561,64 +561,64 @@ function li(e, t) {
 	}
 	return n;
 }
-function Y(e, t) {
+function hi(e, t) {
 	return e && e !== "none" ? e : t;
 }
-var ui = (e, t, n) => {
+var gi = (e, t, n) => {
 	var r = e.dataKey, i = e.name, a = e.stroke, o = e.fill, s = e.legendType, c = e.hide, l = e.dot;
 	return [{
 		inactive: c,
 		dataKey: r,
 		type: s,
-		dot: pt(l, {
+		dot: _t(l, {
 			fill: t ?? o,
 			stroke: a
 		}, !1),
-		color: Y(a, o),
+		color: hi(a, o),
 		fill: n,
-		value: gt(i, r),
+		value: bt(i, r),
 		payload: e
 	}];
-}, di = /*#__PURE__*/ W.memo((e) => {
+}, _i = /*#__PURE__*/ W.memo((e) => {
 	var t = e.dataKey, n = e.stroke, r = e.strokeWidth, i = e.fill, a = e.name, o = e.hide, s = e.tooltipType, c = e.id, l = {
 		dataDefinedOnItem: void 0,
-		getPosition: Mt,
+		getPosition: It,
 		settings: {
 			stroke: n,
 			strokeWidth: r,
 			fill: i,
 			nameKey: void 0,
 			dataKey: t,
-			name: gt(a, t),
+			name: bt(a, t),
 			hide: o,
 			type: s,
-			color: Y(n, i),
+			color: hi(n, i),
 			unit: "",
 			graphicalItemId: c,
 			ignoreDataEntryColors: !0
 		}
 	};
-	return /*#__PURE__*/ W.createElement(Te, { tooltipEntrySettings: l });
+	return /*#__PURE__*/ W.createElement(Ee, { tooltipEntrySettings: l });
 });
-function fi(e) {
+function vi(e) {
 	var t = e.points, n = e.props, r = n.dot, i = n.dataKey;
 	n.id;
-	var a = n.dotFill, o = n.unthemedColors, s = ci(n, ti), c = V(s);
-	return /*#__PURE__*/ W.createElement(E, {
+	var a = n.dotFill, o = n.unthemedColors, s = pi(n, oi), c = V(s);
+	return /*#__PURE__*/ W.createElement(ee, {
 		points: t,
 		dot: r,
 		className: "recharts-radar-dots",
 		dotClassName: "recharts-radar-dot",
 		dataKey: i,
-		baseProps: J(J({}, c), {}, { fill: a ?? c.fill }),
+		baseProps: Y(Y({}, c), {}, { fill: a ?? c.fill }),
 		unthemedColors: o
 	});
 }
-function pi(e) {
+function yi(e) {
 	var t = e.radiusAxis, n = e.angleAxis, r = e.displayedData, i = e.dataKey, a = e.bandSize, o = n.cx, s = n.cy, c = !1, l = [], u = n.range[0] > n.range[1], d = n.type !== "number" && u ? a ?? 0 : 0;
 	r.forEach((e, r) => {
-		var a = _t(e, n.dataKey, r), u = _t(e, i), f = (n.scale.map(a) ?? 0) + d, p = Array.isArray(u) ? Ir(u) : u, m = wt(p) ? NaN : t.scale.map(p) ?? 0;
-		Array.isArray(u) && u.length >= 2 && (c = !0), l.push(J(J({}, z(o, s, m, f)), {}, {
+		var a = xt(e, n.dataKey, r), u = xt(e, i), f = (n.scale.map(a) ?? 0) + d, p = Array.isArray(u) ? Vr(u) : u, m = Ot(p) ? NaN : t.scale.map(p) ?? 0;
+		Array.isArray(u) && u.length >= 2 && (c = !0), l.push(Y(Y({}, B(o, s, m, f)), {}, {
 			name: a,
 			value: u,
 			cx: o,
@@ -631,8 +631,8 @@ function pi(e) {
 	var f = [];
 	return c && l.forEach((e) => {
 		if (Array.isArray(e.value)) {
-			var n = e.value[0], r = wt(n) ? NaN : t.scale.map(n) ?? 0;
-			f.push(J(J({}, e), {}, { radius: r }, z(o, s, r, e.angle)));
+			var n = e.value[0], r = Ot(n) ? NaN : t.scale.map(n) ?? 0;
+			f.push(Y(Y({}, e), {}, { radius: r }, B(o, s, r, e.angle)));
 		} else f.push(e);
 	}), {
 		points: l,
@@ -640,7 +640,7 @@ function pi(e) {
 		baseLinePoints: f
 	};
 }
-function mi(e) {
+function bi(e) {
 	var t = e.showLabels, n = e.points, r = e.children, i = n.map((e) => {
 		var t = {
 			x: e.x,
@@ -650,7 +650,7 @@ function mi(e) {
 			upperWidth: 0,
 			height: 0
 		};
-		return J(J({}, t), {}, {
+		return Y(Y({}, t), {}, {
 			value: e.value ?? "",
 			payload: e.payload,
 			parentViewBox: void 0,
@@ -658,20 +658,20 @@ function mi(e) {
 			fill: void 0
 		});
 	});
-	return /*#__PURE__*/ W.createElement(d, { value: t ? i : void 0 }, r);
+	return /*#__PURE__*/ W.createElement(p, { value: t ? i : void 0 }, r);
 }
-function hi(e) {
+function xi(e) {
 	var t = e.points, n = e.baseLinePoints, r = e.props;
 	if (t == null) return null;
 	var i = r.shape, a = r.isRange, o = r.connectNulls;
 	r.dotFill;
-	var s = r.fillObject, c = ci(r, ni), l = s == null ? r.fill : ft(ht(r.id)), u = /*#__PURE__*/ W.isValidElement(i) ? /*#__PURE__*/ W.cloneElement(i, J(J({}, c), {}, {
+	var s = r.fillObject, c = pi(r, si), l = s == null ? r.fill : gt(yt(r.id)), u = /*#__PURE__*/ W.isValidElement(i) ? /*#__PURE__*/ W.cloneElement(i, Y(Y({}, c), {}, {
 		fill: l,
 		points: t
-	})) : typeof i == "function" ? i(J(J({}, c), {}, {
+	})) : typeof i == "function" ? i(Y(Y({}, c), {}, {
 		fill: l,
 		points: t
-	})) : /*#__PURE__*/ W.createElement(Rn, ri({}, en(r), {
+	})) : /*#__PURE__*/ W.createElement(Wn, ci({}, on(r), {
 		fill: l,
 		onMouseEnter: (e) => {
 			var t = r.onMouseEnter;
@@ -685,30 +685,30 @@ function hi(e) {
 		baseLinePoints: a ? n : void 0,
 		connectNulls: o
 	}));
-	return /*#__PURE__*/ W.createElement(N, { className: "recharts-radar-polygon" }, u, /*#__PURE__*/ W.createElement(fi, {
+	return /*#__PURE__*/ W.createElement(P, { className: "recharts-radar-polygon" }, u, /*#__PURE__*/ W.createElement(vi, {
 		props: r,
 		points: t
 	}));
 }
-var gi = (e, t) => e == null ? [] : t === 1 ? e.flatMap((e) => e.status === "removed" ? [] : [e.next]) : e.flatMap((e) => e.status === "removed" ? [] : e.status === "matched" ? [J(J({}, e.next), {}, {
-	x: xt(e.prev.x, e.next.x, t),
-	y: xt(e.prev.y, e.next.y, t)
-})] : [J(J({}, e.next), {}, {
-	x: xt(e.next.cx, e.next.x, t),
-	y: xt(e.next.cy, e.next.y, t)
+var Si = (e, t) => e == null ? [] : t === 1 ? e.flatMap((e) => e.status === "removed" ? [] : [e.next]) : e.flatMap((e) => e.status === "removed" ? [] : e.status === "matched" ? [Y(Y({}, e.next), {}, {
+	x: Tt(e.prev.x, e.next.x, t),
+	y: Tt(e.prev.y, e.next.y, t)
+})] : [Y(Y({}, e.next), {}, {
+	x: Tt(e.next.cx, e.next.x, t),
+	y: Tt(e.next.cy, e.next.y, t)
 })]);
-function _i(e) {
-	var t = e.props, n = e.previousPointsRef, r = e.previousBaseLinePointsRef, i = t.points, a = t.baseLinePoints, s = t.isAnimationActive, c = t.animationBegin, l = t.animationDuration, u = t.animationEasing, d = t.animationMatchBy, f = t.animationInterpolateFn, p = t.onAnimationStart, m = t.onAnimationEnd, h = mn(t, r), g = h.startValue, _ = At(g ?? null, a, d), v = pn(p, m), y = v.isAnimating, b = v.handleAnimationStart, x = v.handleAnimationEnd, S = wn();
-	return S == null ? null : /*#__PURE__*/ W.createElement(mi, {
+function Ci(e) {
+	var t = e.props, n = e.previousPointsRef, r = e.previousBaseLinePointsRef, i = t.points, a = t.baseLinePoints, o = t.isAnimationActive, s = t.animationBegin, l = t.animationDuration, u = t.animationEasing, d = t.animationMatchBy, f = t.animationInterpolateFn, p = t.onAnimationStart, m = t.onAnimationEnd, h = bn(t, r), g = h.startValue, _ = Pt(g ?? null, a, d), v = yn(p, m), y = v.isAnimating, b = v.handleAnimationStart, x = v.handleAnimationEnd, S = An();
+	return S == null ? null : /*#__PURE__*/ W.createElement(bi, {
 		showLabels: !y,
 		points: i
-	}, /*#__PURE__*/ W.createElement(o, {
+	}, /*#__PURE__*/ W.createElement(c, {
 		animationInput: t,
 		animationIdPrefix: "recharts-radar-",
 		items: i,
 		previousItemsRef: n,
-		isAnimationActive: s,
-		animationBegin: c,
+		isAnimationActive: o,
+		animationBegin: s,
 		animationDuration: l,
 		animationEasing: u,
 		onAnimationStart: b,
@@ -718,81 +718,81 @@ function _i(e) {
 		layout: S
 	}, (e, n) => {
 		var r = n === 1 ? a : f(_, n, S);
-		return h.syncStepValue(r, n), /*#__PURE__*/ W.createElement(hi, {
+		return h.syncStepValue(r, n), /*#__PURE__*/ W.createElement(xi, {
 			points: e,
 			baseLinePoints: r,
 			props: t
 		});
-	}), /*#__PURE__*/ W.createElement(ae, { label: t.label }), t.children);
+	}), /*#__PURE__*/ W.createElement(oe, { label: t.label }), t.children);
 }
-function vi(e) {
+function wi(e) {
 	var t = (0, W.useRef)(void 0), n = (0, W.useRef)(void 0);
-	return /*#__PURE__*/ W.createElement(_i, {
+	return /*#__PURE__*/ W.createElement(Ci, {
 		props: e,
 		previousPointsRef: t,
 		previousBaseLinePointsRef: n
 	});
 }
-var yi = {
+var Ti = {
 	activeDot: !0,
 	angleAxisId: 0,
 	animationBegin: 0,
 	animationDuration: 1500,
 	animationEasing: "ease",
-	animationMatchBy: jt,
-	animationInterpolateFn: gi,
+	animationMatchBy: Ft,
+	animationInterpolateFn: Si,
 	dot: !1,
 	hide: !1,
 	isAnimationActive: "auto",
 	label: !1,
 	legendType: "rect",
 	radiusAxisId: 0,
-	zIndex: C.area
+	zIndex: T.area
 };
-function bi(e) {
+function Ei(e) {
 	var t = e.hide, n = e.className, r = e.points;
 	if (t) return null;
-	var a = Ke("recharts-radar", n);
-	return /*#__PURE__*/ W.createElement(Pe, { zIndex: e.zIndex }, /*#__PURE__*/ W.createElement(N, { className: a }, e.fillObject != null && /*#__PURE__*/ W.createElement("defs", null, /*#__PURE__*/ W.createElement(A, {
-		id: ht(e.id),
+	var i = Xe("recharts-radar", n);
+	return /*#__PURE__*/ W.createElement(Re, { zIndex: e.zIndex }, /*#__PURE__*/ W.createElement(P, { className: i }, e.fillObject != null && /*#__PURE__*/ W.createElement("defs", null, /*#__PURE__*/ W.createElement(j, {
+		id: yt(e.id),
 		fillObject: e.fillObject,
 		color: e.fill
-	})), /*#__PURE__*/ W.createElement(vi, e)), /*#__PURE__*/ W.createElement(i, {
+	})), /*#__PURE__*/ W.createElement(wi, e)), /*#__PURE__*/ W.createElement(o, {
 		points: r,
-		mainColor: Y(e.stroke, e.fill),
+		mainColor: hi(e.stroke, e.fill),
 		itemDataKey: e.dataKey,
 		activeDot: e.activeDot,
 		themedActiveStyles: e.themedActiveStyles
 	}));
 }
-function xi(e) {
-	var t = Sn(), n = U((n) => ei(n, e.radiusAxisId, e.angleAxisId, t, e.id));
-	return n?.points == null ? null : /*#__PURE__*/ W.createElement(bi, ri({}, e, {
+function Di(e) {
+	var t = On(), n = U((n) => ai(n, e.radiusAxisId, e.angleAxisId, t, e.id));
+	return n?.points == null ? null : /*#__PURE__*/ W.createElement(Ei, ci({}, e, {
 		points: n?.points,
 		baseLinePoints: n?.baseLinePoints,
 		isRange: n?.isRange
 	}));
 }
-function Si(e) {
-	var t = Qt(e.fill), n = t.color, r = t.fillObject, i = J(J({}, e), {}, { fill: n }), a = En(), o = vn({
+function Oi(e) {
+	var t = rn(e.fill), n = t.color, r = t.fillObject, i = Y(Y({}, e), {}, { fill: n }), a = Mn(), o = wn({
 		dataKey: i.dataKey,
-		angleAxisId: i.angleAxisId ?? yi.angleAxisId,
-		radiusAxisId: i.radiusAxisId ?? yi.radiusAxisId
-	}), s = bn(o, i), c = xn(o, i), l = r ?? c, u = On(s), d = _n(s, i, void 0), f = d?.strokeDasharray, p = jn(i), m = An(s, i), h = J(J({}, i), {}, {
+		angleAxisId: i.angleAxisId ?? Ti.angleAxisId,
+		radiusAxisId: i.radiusAxisId ?? Ti.radiusAxisId
+	}), s = En(o, i), c = Dn(o, i), l = r ?? c, u = Pn(s), d = Cn(s, i, void 0), f = d?.strokeDasharray, p = Ln(i), m = In(s, i), h = Y(Y({}, i), {}, {
 		dataKey: o,
 		activeDot: i.activeDot,
-		legendType: i.legendType ?? dt(i.dot),
+		legendType: i.legendType ?? ht(i.dot),
 		fill: i.fill ?? d?.fill,
 		fillOpacity: i.fillOpacity ?? d?.fillOpacity,
 		stroke: i.stroke ?? d?.stroke,
 		strokeOpacity: i.strokeOpacity ?? d?.strokeOpacity,
 		strokeWidth: i.strokeWidth ?? d?.strokeWidth,
 		strokeDasharray: i.strokeDasharray ?? (Array.isArray(f) ? f.join(",") : f)
-	}), g = Ht(h, yi), _ = i.fill ?? (a == null ? g.fill : Y(g.stroke, d?.fill)), v = Dn(Y(g.stroke, g.fill));
-	return /*#__PURE__*/ W.createElement(he, {
+	}), g = qt(h, Ti), _ = i.fill ?? (a == null ? g.fill : hi(g.stroke, d?.fill)), v = Nn(hi(g.stroke, g.fill));
+	return /*#__PURE__*/ W.createElement(ge, {
 		id: g.id,
 		type: "radar"
-	}, (e) => /*#__PURE__*/ W.createElement(W.Fragment, null, /*#__PURE__*/ W.createElement(Ce, {
+	}, (e) => /*#__PURE__*/ W.createElement(W.Fragment, null, /*#__PURE__*/ W.createElement(we, {
 		type: "radar",
 		id: e,
 		data: void 0,
@@ -800,7 +800,7 @@ function Si(e) {
 		hide: g.hide,
 		angleAxisId: g.angleAxisId,
 		radiusAxisId: g.radiusAxisId
-	}), /*#__PURE__*/ W.createElement(we, { legendPayload: ui(g, _, l) }), /*#__PURE__*/ W.createElement(di, {
+	}), /*#__PURE__*/ W.createElement(Te, { legendPayload: gi(g, _, l) }), /*#__PURE__*/ W.createElement(_i, {
 		dataKey: g.dataKey,
 		stroke: g.stroke,
 		strokeWidth: g.strokeWidth,
@@ -809,7 +809,7 @@ function Si(e) {
 		hide: g.hide,
 		tooltipType: g.tooltipType,
 		id: e
-	}), /*#__PURE__*/ W.createElement(S, { value: u }, /*#__PURE__*/ W.createElement(x, { value: v }, /*#__PURE__*/ W.createElement(xi, ri({}, g, {
+	}), /*#__PURE__*/ W.createElement(w, { value: u }, /*#__PURE__*/ W.createElement(C, { value: v }, /*#__PURE__*/ W.createElement(Di, ci({}, g, {
 		id: e,
 		dotFill: _,
 		fillObject: l,
@@ -817,9 +817,9 @@ function Si(e) {
 		themedActiveStyles: m
 	}))))));
 }
-Si.displayName = "Radar";
+Oi.displayName = "Radar";
 // node_modules/recharts/es6/chart/RadarChart.js
-function Ci(e, t) {
+function ki(e, t) {
 	var n = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var r = Object.getOwnPropertySymbols(e);
@@ -829,30 +829,30 @@ function Ci(e, t) {
 	}
 	return n;
 }
-function wi(e) {
+function Ai(e) {
 	for (var t = 1; t < arguments.length; t++) {
 		var n = arguments[t] == null ? {} : arguments[t];
-		t % 2 ? Ci(Object(n), !0).forEach(function(t) {
-			Ti(e, t, n[t]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : Ci(Object(n)).forEach(function(t) {
+		t % 2 ? ki(Object(n), !0).forEach(function(t) {
+			ji(e, t, n[t]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : ki(Object(n)).forEach(function(t) {
 			Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(n, t));
 		});
 	}
 	return e;
 }
-function Ti(e, t, n) {
-	return (t = Ei(t)) in e ? Object.defineProperty(e, t, {
+function ji(e, t, n) {
+	return (t = Mi(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function Ei(e) {
-	var t = Di(e, "string");
+function Mi(e) {
+	var t = Ni(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function Di(e, t) {
+function Ni(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n = e[Symbol.toPrimitive];
 	if (n !== void 0) {
@@ -862,25 +862,25 @@ function Di(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-var Oi = ["axis"], ki = wi(wi({}, Gn), {}, {
+var Pi = ["axis"], Fi = Ai(Ai({}, Zn), {}, {
 	layout: "centric",
 	startAngle: 90,
 	endAngle: -270
-}), Ai = /*#__PURE__*/ (0, W.forwardRef)((e, t) => {
-	var n = Ht(e, ki);
-	return /*#__PURE__*/ W.createElement(Wn, {
+}), Ii = /*#__PURE__*/ (0, W.forwardRef)((e, t) => {
+	var n = qt(e, Fi);
+	return /*#__PURE__*/ W.createElement(Xn, {
 		chartName: "RadarChart",
 		defaultTooltipEventType: "axis",
-		validateTooltipEventTypes: Oi,
-		tooltipPayloadSearcher: Ve,
+		validateTooltipEventTypes: Pi,
+		tooltipPayloadSearcher: Ge,
 		categoricalChartProps: n,
 		ref: t
 	});
-}), X = Bt(), ji = W.memo(function({ cx: e, cy: t, dataKey: n, chartId: r, className: i, fillOpacity: a = 1, type: o = "default", maskId: s }) {
+}), X = Gt(), Li = W.memo(function({ cx: e, cy: t, dataKey: n, chartId: r, className: i, fillOpacity: a = 1, type: o = "default", maskId: s }) {
 	let c = W.useId().replace(/:/g, ""), l = `url(#${r}-colors-${String(n)})`;
 	if (e === void 0 || t === void 0) return null;
 	switch (o) {
-		case "border": return /* @__PURE__ */ (0, X.jsx)(Ni, {
+		case "border": return /* @__PURE__ */ (0, X.jsx)(zi, {
 			cx: e,
 			cy: t,
 			dotId: c,
@@ -889,7 +889,7 @@ var Oi = ["axis"], ki = wi(wi({}, Gn), {}, {
 			className: i,
 			maskId: s
 		});
-		case "colored-border": return /* @__PURE__ */ (0, X.jsx)(Pi, {
+		case "colored-border": return /* @__PURE__ */ (0, X.jsx)(Bi, {
 			cx: e,
 			cy: t,
 			dotId: c,
@@ -898,7 +898,7 @@ var Oi = ["axis"], ki = wi(wi({}, Gn), {}, {
 			className: i,
 			maskId: s
 		});
-		default: return /* @__PURE__ */ (0, X.jsx)(Mi, {
+		default: return /* @__PURE__ */ (0, X.jsx)(Ri, {
 			cx: e,
 			cy: t,
 			dotId: c,
@@ -908,7 +908,7 @@ var Oi = ["axis"], ki = wi(wi({}, Gn), {}, {
 			maskId: s
 		});
 	}
-}), Mi = W.memo(({ cx: e, cy: t, dotId: n, fillOpacity: r, gradientUrl: i, className: a, maskId: o }) => /* @__PURE__ */ (0, X.jsxs)("g", {
+}), Ri = W.memo(({ cx: e, cy: t, dotId: n, fillOpacity: r, gradientUrl: i, className: a, maskId: o }) => /* @__PURE__ */ (0, X.jsxs)("g", {
 	className: a,
 	mask: o ? `url(#${o})` : void 0,
 	children: [/* @__PURE__ */ (0, X.jsx)("defs", { children: /* @__PURE__ */ (0, X.jsx)("clipPath", {
@@ -928,9 +928,9 @@ var Oi = ["axis"], ki = wi(wi({}, Gn), {}, {
 		clipPath: `url(#dot-clip-${n})`
 	})]
 }));
-Mi.displayName = "DefaultDot";
-var Ni = W.memo(({ cx: e, cy: t, dotId: n, fillOpacity: r, gradientUrl: i, className: a, maskId: o }) => /* @__PURE__ */ (0, X.jsxs)("g", {
-	className: qe(a, "text-background"),
+Ri.displayName = "DefaultDot";
+var zi = W.memo(({ cx: e, cy: t, dotId: n, fillOpacity: r, gradientUrl: i, className: a, maskId: o }) => /* @__PURE__ */ (0, X.jsxs)("g", {
+	className: Ze(a, "text-background"),
 	mask: o ? `url(#${o})` : void 0,
 	children: [
 		/* @__PURE__ */ (0, X.jsx)("defs", { children: /* @__PURE__ */ (0, X.jsx)("clipPath", {
@@ -966,9 +966,9 @@ var Ni = W.memo(({ cx: e, cy: t, dotId: n, fillOpacity: r, gradientUrl: i, class
 		}) })
 	]
 }));
-Ni.displayName = "PrimaryBorderDot";
-var Pi = W.memo(({ cx: e, cy: t, dotId: n, fillOpacity: r, gradientUrl: i, className: a, maskId: o }) => /* @__PURE__ */ (0, X.jsxs)("g", {
-	className: qe(a, "text-background"),
+zi.displayName = "PrimaryBorderDot";
+var Bi = W.memo(({ cx: e, cy: t, dotId: n, fillOpacity: r, gradientUrl: i, className: a, maskId: o }) => /* @__PURE__ */ (0, X.jsxs)("g", {
+	className: Ze(a, "text-background"),
 	mask: o ? `url(#${o})` : void 0,
 	children: [
 		/* @__PURE__ */ (0, X.jsx)("defs", { children: /* @__PURE__ */ (0, X.jsx)("clipPath", {
@@ -996,62 +996,62 @@ var Pi = W.memo(({ cx: e, cy: t, dotId: n, fillOpacity: r, gradientUrl: i, class
 		})
 	]
 }));
-Pi.displayName = "ColoredBorderDot";
+Bi.displayName = "ColoredBorderDot";
 // src/react/evilcharts/registry/charts/recharts-radar-chart.tsx
-var Fi = 1, Ii = .3, Li = 6, Ri = 1500, zi = "value", Bi = (0, W.createContext)(null);
-function Z() {
-	let e = (0, W.use)(Bi);
+var Vi = 1, Hi = .3, Ui = 6, Wi = 1500, Gi = "value", Ki = (0, W.createContext)(null);
+function qi() {
+	let e = (0, W.use)(Ki);
 	if (!e) throw Error("Radar chart parts (<Radar />, <PolarAngleAxis />, …) must be used within <EvilRadarChart />");
 	return e;
 }
-function Q({ config: e, data: t, children: n, className: r, chartProps: i, backgroundVariant: a, defaultSelectedDataKey: o = null, onSelectionChange: s, isLoading: c = !1, loadingPoints: l }) {
-	let u = (0, W.useId)().replace(/:/g, ""), [d, f] = (0, W.useState)(o), h = Xi(c, l), g = (0, W.useCallback)((e) => {
+function Z({ config: e, data: t, children: n, className: r, chartProps: i, backgroundVariant: a, defaultSelectedDataKey: o = null, onSelectionChange: s, isLoading: c = !1, loadingPoints: l }) {
+	let u = (0, W.useId)().replace(/:/g, ""), [d, f] = (0, W.useState)(o), p = ra(c, l), m = (0, W.useCallback)((e) => {
 		f(e), s?.(e);
 	}, [s]), _ = (0, W.useMemo)(() => ({
 		config: e,
 		isLoading: c,
 		selectedDataKey: d,
-		selectDataKey: g
+		selectDataKey: m
 	}), [
 		e,
 		c,
 		d,
-		g
+		m
 	]);
-	return /* @__PURE__ */ (0, X.jsx)(Bi, {
+	return /* @__PURE__ */ (0, X.jsx)(Ki, {
 		value: _,
-		children: /* @__PURE__ */ (0, X.jsxs)(m, {
+		children: /* @__PURE__ */ (0, X.jsxs)(g, {
 			className: r,
 			config: e,
-			children: [/* @__PURE__ */ (0, X.jsx)(oe, { isLoading: c }), /* @__PURE__ */ (0, X.jsxs)(Ai, {
+			children: [/* @__PURE__ */ (0, X.jsx)(se, { isLoading: c }), /* @__PURE__ */ (0, X.jsxs)(Ii, {
 				id: u,
-				data: c ? h : t,
+				data: c ? p : t,
 				...i,
 				children: [
-					a && /* @__PURE__ */ (0, X.jsx)(p, { variant: a }),
+					a && /* @__PURE__ */ (0, X.jsx)(h, { variant: a }),
 					n,
-					c && /* @__PURE__ */ (0, X.jsx)(Zi, {})
+					c && /* @__PURE__ */ (0, X.jsx)(ia, {})
 				]
 			})]
 		})
 	});
 }
-var Vi = () => null, Hi = () => null, Ui = (e, t, n, r) => {
+var Ji = () => null, Yi = () => null, Xi = (e, t, n, r) => {
 	let i = !1, a = !1;
 	return W.Children.forEach(e, (e) => {
 		if ((0, W.isValidElement)(e)) {
-			if (e.type === Vi) {
+			if (e.type === Ji) {
 				let { variant: a } = e.props;
-				i = /* @__PURE__ */ (0, X.jsx)(ji, {
+				i = /* @__PURE__ */ (0, X.jsx)(Li, {
 					type: a,
 					dataKey: n,
 					chartId: t,
 					fillOpacity: r
 				});
 			}
-			if (e.type === Hi) {
+			if (e.type === Yi) {
 				let { variant: i } = e.props;
-				a = /* @__PURE__ */ (0, X.jsx)(ji, {
+				a = /* @__PURE__ */ (0, X.jsx)(Li, {
 					type: i,
 					dataKey: n,
 					chartId: t,
@@ -1063,7 +1063,7 @@ var Vi = () => null, Hi = () => null, Ui = (e, t, n, r) => {
 		dot: i,
 		activeDot: a
 	};
-}, Wi = ({ dataKey: e, colorsCount: t, opacities: n }) => t === 1 ? /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [/* @__PURE__ */ (0, X.jsx)("stop", {
+}, Zi = ({ dataKey: e, colorsCount: t, opacities: n }) => t === 1 ? /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [/* @__PURE__ */ (0, X.jsx)("stop", {
 	offset: "0%",
 	stopColor: `var(--color-${e}-0)`,
 	stopOpacity: n?.[0]
@@ -1078,46 +1078,46 @@ var Vi = () => null, Hi = () => null, Ui = (e, t, n, r) => {
 		stopColor: `var(--color-${e}-${i}, var(--color-${e}-0))`,
 		stopOpacity: n?.[i]
 	}, a);
-}) }), Gi = ({ id: e, dataKey: t, config: n }) => {
-	let r = ut(n[t] ?? {});
+}) }), Qi = ({ id: e, dataKey: t, config: n }) => {
+	let r = mt(n[t] ?? {});
 	return /* @__PURE__ */ (0, X.jsx)("linearGradient", {
 		id: `${e}-colors-${t}`,
 		x1: "0",
 		y1: "0",
 		x2: "1",
 		y2: "0",
-		children: /* @__PURE__ */ (0, X.jsx)(Wi, {
+		children: /* @__PURE__ */ (0, X.jsx)(Zi, {
 			dataKey: t,
 			colorsCount: r
 		})
 	});
-}, Ki = ({ id: e, dataKey: t, config: n }) => {
-	let r = ut(n[t] ?? {});
+}, $i = ({ id: e, dataKey: t, config: n }) => {
+	let r = mt(n[t] ?? {});
 	return /* @__PURE__ */ (0, X.jsx)("linearGradient", {
 		id: `${e}-radar-stroke-${t}`,
 		x1: "0",
 		y1: "0",
 		x2: "1",
 		y2: "1",
-		children: /* @__PURE__ */ (0, X.jsx)(Wi, {
+		children: /* @__PURE__ */ (0, X.jsx)(Zi, {
 			dataKey: t,
 			colorsCount: r
 		})
 	});
-}, qi = ({ id: e, dataKey: t, config: n }) => {
-	let r = ut(n[t] ?? {}), i = r === 1 ? [.8, .3] : Array.from({ length: r }, (e, t) => t === 0 ? .8 : .3);
+}, ea = ({ id: e, dataKey: t, config: n }) => {
+	let r = mt(n[t] ?? {}), i = r === 1 ? [.8, .3] : Array.from({ length: r }, (e, t) => t === 0 ? .8 : .3);
 	return /* @__PURE__ */ (0, X.jsx)("radialGradient", {
 		id: `${e}-radar-fill-${t}`,
 		cx: "50%",
 		cy: "50%",
 		r: "50%",
-		children: /* @__PURE__ */ (0, X.jsx)(Wi, {
+		children: /* @__PURE__ */ (0, X.jsx)(Zi, {
 			dataKey: t,
 			colorsCount: r,
 			opacities: i
 		})
 	});
-}, Ji = ({ id: e, dataKey: t }) => /* @__PURE__ */ (0, X.jsxs)("filter", {
+}, ta = ({ id: e, dataKey: t }) => /* @__PURE__ */ (0, X.jsxs)("filter", {
 	id: `${e}-radar-glow-${t}`,
 	x: "-50%",
 	y: "-50%",
@@ -1137,7 +1137,7 @@ var Vi = () => null, Hi = () => null, Ui = (e, t, n, r) => {
 		}),
 		/* @__PURE__ */ (0, X.jsxs)("feMerge", { children: [/* @__PURE__ */ (0, X.jsx)("feMergeNode", { in: "glow" }), /* @__PURE__ */ (0, X.jsx)("feMergeNode", { in: "SourceGraphic" })] })
 	]
-}), Yi = (e) => [
+}), na = (e) => [
 	"A",
 	"B",
 	"C",
@@ -1146,20 +1146,20 @@ var Vi = () => null, Hi = () => null, Ui = (e, t, n, r) => {
 	"F"
 ].slice(0, e).map((e) => ({
 	skill: e,
-	[zi]: 30 + Math.random() * 70
+	[Gi]: 30 + Math.random() * 70
 }));
-function Xi(e, t = Li) {
+function ra(e, t = Ui) {
 	let [n, r] = (0, W.useState)(0);
 	return (0, W.useEffect)(() => {
 		if (!e) return;
 		let t = setInterval(() => {
 			r((e) => e + 1);
-		}, Ri);
+		}, Wi);
 		return () => clearInterval(t);
-	}, [e]), (0, W.useMemo)(() => Yi(t), [t, n]);
+	}, [e]), (0, W.useMemo)(() => na(t), [t, n]);
 }
-var Zi = () => /* @__PURE__ */ (0, X.jsx)(Si, {
-	dataKey: zi,
+var ia = () => /* @__PURE__ */ (0, X.jsx)(Oi, {
+	dataKey: Gi,
 	stroke: "currentColor",
 	strokeOpacity: .3,
 	strokeWidth: 2,
@@ -1167,22 +1167,22 @@ var Zi = () => /* @__PURE__ */ (0, X.jsx)(Si, {
 	fillOpacity: .1,
 	dot: !1,
 	isAnimationActive: !0,
-	animationDuration: Ri,
+	animationDuration: Wi,
 	animationEasing: "ease-in-out"
 });
-Q.Radar = function({ dataKey: e, variant: t = "filled", fillOpacity: n = Ii, isGlowing: r = !1, isClickable: i = !1, children: a, radarProps: o }) {
-	let { config: s, isLoading: c, selectedDataKey: l, selectDataKey: u } = Z(), d = (0, W.useId)().replace(/:/g, "");
+Z.Radar = function({ dataKey: e, variant: t = "filled", fillOpacity: n = Hi, isGlowing: r = !1, isClickable: i = !1, children: a, radarProps: o }) {
+	let { config: s, isLoading: c, selectedDataKey: l, selectDataKey: u } = qi(), d = (0, W.useId)().replace(/:/g, "");
 	if (c) return null;
 	let f = i && l !== null && l !== e, p = {
 		stroke: f ? .2 : 1,
 		fill: f ? .1 : 1,
 		dot: f ? .2 : 1
-	}, m = t === "filled", { dot: h, activeDot: g } = Ui(a, d, e, p.dot);
-	return /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [/* @__PURE__ */ (0, X.jsx)(Si, {
+	}, m = t === "filled", { dot: h, activeDot: g } = Xi(a, d, e, p.dot);
+	return /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [/* @__PURE__ */ (0, X.jsx)(Oi, {
 		dataKey: e,
 		stroke: `url(#${d}-radar-stroke-${e})`,
 		strokeOpacity: p.stroke,
-		strokeWidth: Fi,
+		strokeWidth: Vi,
 		fill: m ? `url(#${d}-radar-fill-${e})` : "none",
 		fillOpacity: m ? n * p.fill : 0,
 		dot: h,
@@ -1195,72 +1195,72 @@ Q.Radar = function({ dataKey: e, variant: t = "filled", fillOpacity: n = Ii, isG
 		},
 		...o
 	}), /* @__PURE__ */ (0, X.jsxs)("defs", { children: [
-		/* @__PURE__ */ (0, X.jsx)(Gi, {
+		/* @__PURE__ */ (0, X.jsx)(Qi, {
 			id: d,
 			dataKey: e,
 			config: s
 		}),
-		/* @__PURE__ */ (0, X.jsx)(Ki, {
+		/* @__PURE__ */ (0, X.jsx)($i, {
 			id: d,
 			dataKey: e,
 			config: s
 		}),
-		m && /* @__PURE__ */ (0, X.jsx)(qi, {
+		m && /* @__PURE__ */ (0, X.jsx)(ea, {
 			id: d,
 			dataKey: e,
 			config: s
 		}),
-		r && /* @__PURE__ */ (0, X.jsx)(Ji, {
+		r && /* @__PURE__ */ (0, X.jsx)(ta, {
 			id: d,
 			dataKey: e
 		})
 	] })] });
-}, Q.Dot = Vi, Q.ActiveDot = Hi, Q.PolarGrid = function({ gridType: e = "polygon", stroke: t = "currentColor", strokeOpacity: n = .2, strokeDasharray: r = "3 4", ...i }) {
-	return /* @__PURE__ */ (0, X.jsx)(ur, {
+}, Z.Dot = Ji, Z.ActiveDot = Yi, Z.PolarGrid = function({ gridType: e = "polygon", stroke: t = "currentColor", strokeOpacity: n = .2, strokeDasharray: r = "3 4", ...i }) {
+	return /* @__PURE__ */ (0, X.jsx)(gr, {
 		gridType: e,
 		stroke: t,
 		strokeOpacity: n,
 		strokeDasharray: r,
 		...i
 	});
-}, Q.PolarAngleAxis = function({ tick: e = {
+}, Z.PolarAngleAxis = function({ tick: e = {
 	fill: "currentColor",
 	fontSize: 12
 }, tickLine: t = !1, ...n }) {
-	let { isLoading: r } = Z();
-	return r ? null : /* @__PURE__ */ (0, X.jsx)(Ln, {
+	let { isLoading: r } = qi();
+	return r ? null : /* @__PURE__ */ (0, X.jsx)(Un, {
 		tick: e,
 		tickLine: t,
 		...n
 	});
-}, Q.PolarRadiusAxis = function({ tick: e = {
+}, Z.PolarRadiusAxis = function({ tick: e = {
 	fill: "currentColor",
 	fontSize: 10
 }, tickLine: t = !1, axisLine: n = !1, ...r }) {
-	let { isLoading: i } = Z();
-	return i ? null : /* @__PURE__ */ (0, X.jsx)(Pr, {
+	let { isLoading: i } = qi();
+	return i ? null : /* @__PURE__ */ (0, X.jsx)(zr, {
 		tick: e,
 		tickLine: t,
 		axisLine: n,
 		...r
 	});
-}, Q.Tooltip = function({ variant: e, roundness: t, defaultIndex: n }) {
-	let { isLoading: r, selectedDataKey: i } = Z();
-	return r ? null : /* @__PURE__ */ (0, X.jsx)(y, {
+}, Z.Tooltip = function({ variant: e, roundness: t, defaultIndex: n }) {
+	let { isLoading: r, selectedDataKey: i } = qi();
+	return r ? null : /* @__PURE__ */ (0, X.jsx)(x, {
 		defaultIndex: n,
 		cursor: !1,
-		content: /* @__PURE__ */ (0, X.jsx)(b, {
+		content: /* @__PURE__ */ (0, X.jsx)(S, {
 			selected: i,
 			roundness: t,
 			variant: e
 		})
 	});
-}, Q.Legend = function({ variant: e, align: t = "center", verticalAlign: n = "bottom", isClickable: r = !1 }) {
-	let { isLoading: i, selectedDataKey: a, selectDataKey: o } = Z();
-	return i ? null : /* @__PURE__ */ (0, X.jsx)(g, {
+}, Z.Legend = function({ variant: e, align: t = "center", verticalAlign: n = "bottom", isClickable: r = !1 }) {
+	let { isLoading: i, selectedDataKey: a, selectDataKey: o } = qi();
+	return i ? null : /* @__PURE__ */ (0, X.jsx)(v, {
 		verticalAlign: n,
 		align: t,
-		content: /* @__PURE__ */ (0, X.jsx)(_, {
+		content: /* @__PURE__ */ (0, X.jsx)(y, {
 			selected: a,
 			onSelectChange: o,
 			isClickable: r,
@@ -1269,35 +1269,35 @@ Q.Radar = function({ dataKey: e, variant: t = "filled", fillOpacity: n = Ii, isG
 	});
 };
 // src/react/taste/charts.tsx
-function Qi(e) {
+function aa(e) {
 	let { x: t = 0, cx: n, textAnchor: r, payload: i, ...a } = e, o = String(i?.value ?? ""), s = typeof n == "number" ? n * 2 : 0, c = s ? r === "start" ? s - t : r === "end" ? t : 2 * Math.min(t, s - t) : 56;
-	return /* @__PURE__ */ (0, X.jsxs)("g", { children: [/* @__PURE__ */ (0, X.jsx)("title", { children: o }), /* @__PURE__ */ (0, X.jsx)(Ae, {
+	return /* @__PURE__ */ (0, X.jsxs)("g", { children: [/* @__PURE__ */ (0, X.jsx)("title", { children: o }), /* @__PURE__ */ (0, X.jsx)(Me, {
 		...a,
 		x: t,
 		textAnchor: r,
 		fill: "currentColor",
 		fontSize: 12,
-		children: nt(o, c - 4)
+		children: ot(o, c - 4)
 	})] });
 }
-var $i = [
+var oa = [
 	"stroke-chart-1",
 	"stroke-chart-2",
 	"stroke-chart-3",
 	"stroke-chart-4",
 	"stroke-chart-5",
 	"stroke-chart-6"
-], ea = [
+], sa = [
 	"fill-chart-1",
 	"fill-chart-2",
 	"fill-chart-3",
 	"fill-chart-4",
 	"fill-chart-5",
 	"fill-chart-6"
-], ta = { value: {
+], ca = { value: {
 	label: H("manage:tasteCharts.tagOccurrences"),
-	colors: un(u[3])
-} }, na = [
+	colors: gn(f[3])
+} }, la = [
 	"min-h-24",
 	"min-h-24",
 	"min-h-24",
@@ -1307,54 +1307,54 @@ var $i = [
 	"min-h-52",
 	"min-h-60",
 	"min-h-64"
-], ra = 26, ia = { radius: ta.value }, aa = (e, t) => Math.sqrt(e / t);
-function oa({ rows: e, label: t }) {
-	let n = Ft(e);
+], ua = 26, da = { radius: ca.value }, fa = (e, t) => Math.sqrt(e / t);
+function pa({ rows: e, label: t }) {
+	let n = Bt(e);
 	if (!n.length) return null;
 	let r = n[0].value, i = n.map((e) => ({
 		...e,
-		radius: aa(e.value, r)
+		radius: fa(e.value, r)
 	}));
 	return /* @__PURE__ */ (0, X.jsx)("div", {
 		role: "img",
 		"aria-label": H("manage:tasteCharts.radarSummary", {
 			label: t,
-			items: Dt(i.map((e) => e.name))
+			items: jt(i.map((e) => e.name))
 		}),
-		children: /* @__PURE__ */ (0, X.jsxs)(Q, {
+		children: /* @__PURE__ */ (0, X.jsxs)(Z, {
 			data: i,
-			config: ia,
+			config: da,
 			chartProps: { outerRadius: "58%" },
 			className: "aspect-auto h-70 text-text-secondary",
 			children: [
-				/* @__PURE__ */ (0, X.jsx)(Q.PolarGrid, {}),
-				/* @__PURE__ */ (0, X.jsx)(Q.PolarAngleAxis, {
+				/* @__PURE__ */ (0, X.jsx)(Z.PolarGrid, {}),
+				/* @__PURE__ */ (0, X.jsx)(Z.PolarAngleAxis, {
 					dataKey: "name",
-					tick: /* @__PURE__ */ (0, X.jsx)(Qi, {})
+					tick: /* @__PURE__ */ (0, X.jsx)(aa, {})
 				}),
-				/* @__PURE__ */ (0, X.jsx)(Q.PolarRadiusAxis, {
+				/* @__PURE__ */ (0, X.jsx)(Z.PolarRadiusAxis, {
 					domain: [0, 1],
 					allowDecimals: !0,
 					tick: !1
 				}),
-				/* @__PURE__ */ (0, X.jsx)(Q.Radar, { dataKey: "radius" }),
-				/* @__PURE__ */ (0, X.jsx)(v, { valueKey: "value" })
+				/* @__PURE__ */ (0, X.jsx)(Z.Radar, { dataKey: "radius" }),
+				/* @__PURE__ */ (0, X.jsx)(b, { valueKey: "value" })
 			]
 		})
 	});
 }
-function sa({ rows: e, label: t }) {
-	let n = dn(e, 8);
+function ma({ rows: e, label: t }) {
+	let n = _n(e, 8);
 	return n.length ? /* @__PURE__ */ (0, X.jsx)("section", {
 		"aria-label": t,
-		className: `flex grow flex-col ${na[n.length]}`,
-		children: /* @__PURE__ */ (0, X.jsxs)(D, {
+		className: `flex grow flex-col ${la[n.length]}`,
+		children: /* @__PURE__ */ (0, X.jsxs)(O, {
 			data: n,
-			config: ta,
+			config: ca,
 			layout: "horizontal",
 			barRadius: 4,
 			chartProps: {
-				maxBarSize: ra,
+				maxBarSize: ua,
 				margin: {
 					top: 5,
 					right: 56,
@@ -1364,37 +1364,37 @@ function sa({ rows: e, label: t }) {
 			},
 			className: "aspect-auto text-text-secondary",
 			children: [
-				/* @__PURE__ */ (0, X.jsx)(D.YAxis, {
+				/* @__PURE__ */ (0, X.jsx)(O.YAxis, {
 					dataKey: "name",
 					interval: 0,
-					tick: /* @__PURE__ */ (0, X.jsx)(f, { along: "y" }),
-					width: Ge(n.map((e) => e.name))
+					tick: /* @__PURE__ */ (0, X.jsx)(m, { along: "y" }),
+					width: Ye(n.map((e) => e.name))
 				}),
-				/* @__PURE__ */ (0, X.jsx)(D.XAxis, {
+				/* @__PURE__ */ (0, X.jsx)(O.XAxis, {
 					hide: !0,
-					domain: Fn
+					domain: Vn
 				}),
-				/* @__PURE__ */ (0, X.jsx)(D.Bar, {
+				/* @__PURE__ */ (0, X.jsx)(O.Bar, {
 					dataKey: "value",
 					enableHoverHighlight: !0,
 					barProps: {
 						dataKey: "value",
-						label: zn("right")
+						label: Gn("right")
 					}
 				}),
-				/* @__PURE__ */ (0, X.jsx)(v, {})
+				/* @__PURE__ */ (0, X.jsx)(b, {})
 			]
 		})
 	}) : null;
 }
-function ca({ flows: e }) {
-	let [t, n] = (0, W.useState)(null), r = rt(e);
+function ha({ flows: e }) {
+	let [t, n] = (0, W.useState)(null), r = st(e);
 	if (!r) return null;
 	let i = t?.node ?? null, a = (e, n) => t ? i === null ? t.label === n : e.source === i || e.target === i : !0;
 	return /* @__PURE__ */ (0, X.jsxs)("section", {
-		className: l,
+		className: d,
 		children: [
-			/* @__PURE__ */ (0, X.jsx)(h, {
+			/* @__PURE__ */ (0, X.jsx)(_, {
 				title: H("manage:tasteCharts.creatorLeadSources"),
 				figure: (t ? t.value : r.total).toLocaleString(),
 				note: t ? t.label : H("manage:tasteCharts.leadsUnit", { count: r.total })
@@ -1416,7 +1416,7 @@ function ca({ flows: e }) {
 			/* @__PURE__ */ (0, X.jsx)("div", {
 				className: "min-w-0 max-sm:hidden",
 				children: /* @__PURE__ */ (0, X.jsxs)("svg", {
-					viewBox: `0 0 ${k.width} ${r.height}`,
+					viewBox: `0 0 ${A.width} ${r.height}`,
 					fill: "none",
 					role: "img",
 					"aria-label": H("manage:tasteCharts.sitesAndCreatorLeads"),
@@ -1433,7 +1433,7 @@ function ca({ flows: e }) {
 						}),
 						fillOpacity: 0,
 						strokeOpacity: a(e, e.label) ? .55 : .08,
-						className: Xe("outline-none transition-opacity", $i[e.color]),
+						className: et("outline-none transition-opacity", oa[e.color]),
 						onPointerEnter: () => n({
 							value: e.value,
 							label: e.label,
@@ -1470,15 +1470,15 @@ function ca({ flows: e }) {
 							width: 10,
 							height: e.height,
 							rx: 5,
-							className: e.side === "source" ? ea[e.color] : "fill-text-secondary"
+							className: e.side === "source" ? sa[e.color] : "fill-text-secondary"
 						}), /* @__PURE__ */ (0, X.jsxs)("text", {
-							x: O[e.side],
+							x: k[e.side],
 							y: e.y + e.height / 2,
 							textAnchor: e.side === "source" ? "end" : "start",
 							dominantBaseline: "middle",
 							className: t?.node === e.index ? "fill-text-primary text-caption-1-medium" : "fill-text-secondary text-caption-1-regular",
-							children: [it(e.name), /* @__PURE__ */ (0, X.jsx)("tspan", {
-								x: O[e.side],
+							children: [ct(e.name), /* @__PURE__ */ (0, X.jsx)("tspan", {
+								x: k[e.side],
 								dy: 15,
 								children: e.side === "source" ? e.value.toLocaleString() : `${e.share.toFixed(1)}%`
 							})]
@@ -1494,16 +1494,16 @@ function ca({ flows: e }) {
 	});
 }
 // src/react/taste/browser-sources.tsx
-var la = "flex min-w-0 items-center gap-3 rounded-xl bg-background-primary-default p-3";
-function ua({ browsers: e, sources: t, range: n, children: r }) {
-	let [i, a] = (0, W.useState)(!1), [o, c] = (0, W.useState)(""), [l, u] = (0, W.useState)(""), d = Cn({
-		mutationFn: (e) => Je(e, n),
+var ga = "flex min-w-0 items-center gap-3 rounded-xl bg-background-primary-default p-3";
+function _a({ browsers: e, sources: t, range: n, children: r }) {
+	let [i, a] = (0, W.useState)(!1), [o, s] = (0, W.useState)(""), [c, u] = (0, W.useState)(""), d = kn({
+		mutationFn: (e) => Qe(e, n),
 		onSuccess: (e) => {
-			B.setQueryData(on(n), e.dashboard), a(!1), c(""), u("");
+			Rt.setQueryData(dn(n), e.dashboard), a(!1), s(""), u("");
 		}
 	});
 	return /* @__PURE__ */ (0, X.jsxs)("section", {
-		className: `${We()} flex flex-col gap-4`,
+		className: `${Je()} flex flex-col gap-4`,
 		"aria-label": H("manage:tasteSources.dataSources"),
 		children: [
 			/* @__PURE__ */ (0, X.jsxs)("div", {
@@ -1511,16 +1511,16 @@ function ua({ browsers: e, sources: t, range: n, children: r }) {
 				children: [/* @__PURE__ */ (0, X.jsx)("h3", {
 					className: "text-title-2-medium text-text-primary",
 					children: H("manage:tasteSources.dataSources")
-				}), /* @__PURE__ */ (0, X.jsx)(s, {
+				}), /* @__PURE__ */ (0, X.jsx)(l, {
 					variant: "secondary",
 					onClick: () => a(!0),
 					disabled: i,
 					children: H("manage:tasteSources.addBrowser")
 				})]
 			}),
-			d.error ? /* @__PURE__ */ (0, X.jsx)(P, {
+			d.error ? /* @__PURE__ */ (0, X.jsx)(F, {
 				tone: "error",
-				children: R(d.error)
+				children: z(d.error)
 			}) : null,
 			i ? /* @__PURE__ */ (0, X.jsxs)("form", {
 				className: "flex flex-col gap-3",
@@ -1528,21 +1528,21 @@ function ua({ browsers: e, sources: t, range: n, children: r }) {
 					e.preventDefault(), d.isPending || d.mutate({
 						operation: "add",
 						name: o,
-						path: l
+						path: c
 					});
 				},
 				children: [
-					/* @__PURE__ */ (0, X.jsx)(M, {
+					/* @__PURE__ */ (0, X.jsx)(N, {
 						label: H("manage:tasteSources.browserName"),
 						value: o,
-						onChange: c,
+						onChange: s,
 						maxLength: 80,
 						isRequired: !0,
 						isDisabled: d.isPending
 					}),
-					/* @__PURE__ */ (0, X.jsx)(M, {
+					/* @__PURE__ */ (0, X.jsx)(N, {
 						label: H("manage:tasteSources.profilePath"),
-						value: l,
+						value: c,
 						onChange: u,
 						maxLength: 1024,
 						isRequired: !0,
@@ -1551,18 +1551,18 @@ function ua({ browsers: e, sources: t, range: n, children: r }) {
 					}),
 					/* @__PURE__ */ (0, X.jsxs)("div", {
 						className: "flex gap-2",
-						children: [/* @__PURE__ */ (0, X.jsx)(s, {
+						children: [/* @__PURE__ */ (0, X.jsx)(l, {
 							variant: "ghost",
 							disabled: d.isPending,
 							onClick: () => {
 								a(!1), d.reset();
 							},
 							children: H("manage:shared.cancel")
-						}), /* @__PURE__ */ (0, X.jsx)(s, {
+						}), /* @__PURE__ */ (0, X.jsx)(l, {
 							type: "submit",
 							variant: "secondary",
-							disabled: !o.trim() || !l.trim(),
-							...F(d.isPending),
+							disabled: !o.trim() || !c.trim(),
+							...I(d.isPending),
 							children: H("manage:shared.add")
 						})]
 					})
@@ -1574,11 +1574,11 @@ function ua({ browsers: e, sources: t, range: n, children: r }) {
 					let n = t.filter((t) => e.source_keys?.includes(t.source_key)), r = n.reduce((e, t) => e + (t.visits || 0), 0), i = n.reduce((e, t) => e + (t.bookmarks || 0), 0);
 					return /* @__PURE__ */ (0, X.jsxs)("div", {
 						"data-taste-source": "browser",
-						className: la,
+						className: ga,
 						children: [
 							/* @__PURE__ */ (0, X.jsx)("span", {
 								className: "inline-grid size-8 shrink-0 place-items-center rounded-lg text-text-secondary",
-								children: /* @__PURE__ */ (0, X.jsx)(qn, { name: e.name })
+								children: /* @__PURE__ */ (0, X.jsx)($n, { name: e.name })
 							}),
 							/* @__PURE__ */ (0, X.jsxs)("div", {
 								className: "flex min-w-0 grow flex-col gap-0.5",
@@ -1607,15 +1607,15 @@ function ua({ browsers: e, sources: t, range: n, children: r }) {
 							}),
 							/* @__PURE__ */ (0, X.jsxs)("span", {
 								className: "flex shrink-0 gap-1",
-								children: [/* @__PURE__ */ (0, X.jsx)(s, {
+								children: [/* @__PURE__ */ (0, X.jsx)(l, {
 									variant: "secondary",
 									size: "small",
-									...F(d.isPending),
+									...I(d.isPending),
 									iconOnly: !0,
-									leadingIcon: e.enabled ? de : j,
+									leadingIcon: e.enabled ? fe : M,
 									"aria-label": `${e.enabled ? H("manage:tasteSources.stopReading") : H("manage:customSources.enable")} ${e.name}`,
 									onClick: () => {
-										e.enabled ? Ye({
+										e.enabled ? $e({
 											title: H("manage:tasteSources.stopReadingTitle", { browser: e.name }),
 											body: H("manage:tasteSources.stopReadingBody"),
 											confirmLabel: H("manage:tasteSources.stopReading"),
@@ -1628,15 +1628,15 @@ function ua({ browsers: e, sources: t, range: n, children: r }) {
 											id: e.id
 										});
 									}
-								}), /* @__PURE__ */ (0, X.jsx)(s, {
+								}), /* @__PURE__ */ (0, X.jsx)(l, {
 									variant: "secondary",
 									size: "small",
 									iconOnly: !0,
-									leadingIcon: w,
-									...F(d.isPending),
+									leadingIcon: E,
+									...I(d.isPending),
 									"aria-label": H("manage:tasteSources.deleteBrowserTitle", { browser: e.name }),
 									onClick: () => {
-										Ye({
+										$e({
 											title: H("manage:tasteSources.deleteBrowserTitle", { browser: e.name }),
 											body: H("manage:tasteSources.deleteBrowserBody"),
 											confirmLabel: H("manage:tasteSources.deleteBrowser"),
@@ -1658,36 +1658,52 @@ function ua({ browsers: e, sources: t, range: n, children: r }) {
 	});
 }
 // src/react/taste/taste-page.tsx
-var da = 10, fa = Xe(se, ce, "text-body-2-medium"), pa = `${We()} flex flex-col gap-4`, ma = "rounded-xl bg-background-primary-default p-3", ha = H("manage:taste.readHistoryTooltip"), ga = H("manage:taste.noSourceHint"), _a = H("manage:taste.noLeadHint"), va = H("manage:taste.noCategoryHint"), ya = H("manage:taste.gapHint"), ba = H("manage:taste.noBrowserTagHint"), xa = H("manage:taste.noBrowserCreatorHint"), Sa = H("manage:taste.noDomainHint"), Ca = H("manage:taste.noPeachTagHint"), wa = H("manage:taste.noPeachCreatorHint"), Ta = H("manage:taste.noPeachActressHint"), Ea = H("manage:taste.guideLocal"), Da = H("manage:taste.guideRemote"), Oa = H("manage:taste.guideRefresh"), ka = H("manage:taste.removeSourceBody"), Aa = "peach-taste-guide-dismissed", ja = "\0", Ma = (e, t) => {
-	let [n = "", r = ""] = e.split(ja);
+var va = 10, ya = et(ce, le, "text-body-2-medium"), ba = `${Je()} flex flex-col gap-4`, xa = "rounded-xl bg-background-primary-default p-3", Sa = H("manage:taste.readHistoryTooltip"), Ca = H("manage:taste.noSourceHint"), wa = H("manage:taste.noLeadHint"), Ta = H("manage:taste.noCategoryHint"), Ea = H("manage:taste.gapHint"), Da = H("manage:taste.noBrowserTagHint"), Oa = H("manage:taste.noBrowserCreatorHint"), ka = H("manage:taste.noDomainHint"), Aa = H("manage:taste.noPeachTagHint"), ja = H("manage:taste.noPeachCreatorHint"), Ma = H("manage:taste.noPeachActressHint"), Na = H("manage:taste.guideLocal"), Pa = H("manage:taste.guideRemote"), Fa = H("manage:taste.guideRefresh"), Ia = H("manage:taste.removeSourceBody"), La = "peach-taste-guide-dismissed", Ra = "\0", za = (e, t) => {
+	let [n = "", r = ""] = e.split(Ra);
 	return /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [
 		n,
 		t,
 		r
 	] });
-}, Na = (0, W.createContext)(/* @__PURE__ */ (0, X.jsx)(c, {
+}, Ba = (0, W.createContext)(/* @__PURE__ */ (0, X.jsx)(u, {
 	size: "small",
 	href: "/",
 	children: H("manage:shared.browseCollection")
 }));
-function Pa() {
-	return (0, W.useContext)(Na);
+function Va() {
+	return (0, W.useContext)(Ba);
 }
-function $({ icon: e, term: t, figure: n, detail: r, detailTitle: i, accent: a }) {
-	return /* @__PURE__ */ (0, X.jsx)(Nn, {
+function Q({ icon: e, term: t, figure: n, detail: r, accent: i, onOpen: a }) {
+	let o = /* @__PURE__ */ (0, X.jsx)(zn, {
 		icon: e,
 		label: t,
 		figure: n,
-		accent: a,
-		meta: r,
-		hint: i && i !== r ? i : void 0
+		accent: i,
+		meta: r
 	});
+	return a ? /* @__PURE__ */ (0, X.jsx)(De, {
+		onPress: a,
+		children: o
+	}) : o;
 }
-function Fa({ name: e, domain: t }) {
+var Ha = "scroll-mt-20 outline-none";
+function $(e) {
+	let t = document.getElementById(e);
+	if (!t) return;
+	let n = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	t.scrollIntoView({
+		behavior: n ? "auto" : "smooth",
+		block: "start"
+	}), t.hasAttribute("tabindex") || t.setAttribute("tabindex", "-1"), t.focus({ preventScroll: !0 });
+}
+function Ua(e) {
+	return e.slice(0, 3).map((e) => e.name).filter(Boolean).join(H("shell:format.listSeparator"));
+}
+function Wa({ name: e, domain: t }) {
 	return /* @__PURE__ */ (0, X.jsxs)("span", {
 		className: "relative inline-grid size-8 shrink-0 place-items-center overflow-hidden rounded-lg bg-background-tertiary-default text-caption-1-medium text-text-secondary",
-		children: [tt(e).toUpperCase(), /* @__PURE__ */ (0, X.jsx)(re, {
-			src: Zt({ domain: t }),
+		children: [at(e).toUpperCase(), /* @__PURE__ */ (0, X.jsx)(ie, {
+			src: nn({ domain: t }),
 			alt: "",
 			loading: "lazy",
 			width: 20,
@@ -1696,23 +1712,23 @@ function Fa({ name: e, domain: t }) {
 		})]
 	});
 }
-function Ia({ html: e }) {
+function Ga({ html: e }) {
 	return /* @__PURE__ */ (0, X.jsx)("span", {
-		className: `relative inline-grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-media-placeholder text-caption-1-medium text-text-secondary ${ie}`,
+		className: `relative inline-grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-media-placeholder text-caption-1-medium text-text-secondary ${ae}`,
 		dangerouslySetInnerHTML: { __html: e }
 	});
 }
-function La({ rows: e, kind: t, visual: n, empty: r, onSignal: i }) {
-	if (!e.length) return /* @__PURE__ */ (0, X.jsx)(te, {
+function Ka({ rows: e, kind: t, visual: n, empty: r, onSignal: i }) {
+	if (!e.length) return /* @__PURE__ */ (0, X.jsx)(ne, {
 		size: "compact",
-		icon: Nt,
+		icon: Lt,
 		title: H("manage:taste.notEnoughData"),
-		actions: /* @__PURE__ */ (0, X.jsx)(Pa, {}),
+		actions: /* @__PURE__ */ (0, X.jsx)(Va, {}),
 		children: r
 	});
-	let a = Lt(e);
-	return /* @__PURE__ */ (0, X.jsx)(In, {
-		previewCount: da,
+	let a = Ht(e);
+	return /* @__PURE__ */ (0, X.jsx)(Hn, {
+		previewCount: va,
 		className: "inline-grid w-full gap-x-7 gap-y-2 sm:grid-cols-2",
 		children: e.map((e, r) => {
 			let o = !!t && !!e.peach_items, s = String(e.source_domain || ""), c = /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [
@@ -1731,15 +1747,15 @@ function La({ rows: e, kind: t, visual: n, empty: r, onSignal: i }) {
 					className: "w-6 shrink-0 text-caption-1-regular tabular-nums text-text-secondary",
 					children: r + 1
 				}),
-				n === "domain" ? /* @__PURE__ */ (0, X.jsx)(Fa, {
+				n === "domain" ? /* @__PURE__ */ (0, X.jsx)(Wa, {
 					name: e.name,
 					domain: e.name
 				}) : null,
-				n === "creator" && !e.entity_id && !e.has_avatar && s ? /* @__PURE__ */ (0, X.jsx)(Fa, {
+				n === "creator" && !e.entity_id && !e.has_avatar && s ? /* @__PURE__ */ (0, X.jsx)(Wa, {
 					name: e.name,
 					domain: s
 				}) : null,
-				n !== "none" && n !== "domain" && (e.entity_id || e.has_avatar || !s) ? /* @__PURE__ */ (0, X.jsx)(Ia, { html: He(e.name, e.entity_id ? {
+				n !== "none" && n !== "domain" && (e.entity_id || e.has_avatar || !s) ? /* @__PURE__ */ (0, X.jsx)(Ga, { html: Ke(e.name, e.entity_id ? {
 					id: e.entity_id,
 					has_image: !!e.has_image,
 					image_version: e.image_version,
@@ -1753,10 +1769,10 @@ function La({ rows: e, kind: t, visual: n, empty: r, onSignal: i }) {
 						children: e.name
 					}), /* @__PURE__ */ (0, X.jsx)("small", {
 						className: "text-caption-1-regular text-text-secondary",
-						children: It(e)
+						children: Vt(e)
 					})]
 				}),
-				o ? /* @__PURE__ */ (0, X.jsx)(Pt, {
+				o ? /* @__PURE__ */ (0, X.jsx)(zt, {
 					"aria-hidden": !0,
 					className: "size-4 shrink-0 text-text-tertiary"
 				}) : null
@@ -1776,46 +1792,49 @@ function La({ rows: e, kind: t, visual: n, empty: r, onSignal: i }) {
 		})
 	});
 }
-function Ra({ label: e, panels: i, onSignal: a }) {
-	return /* @__PURE__ */ (0, X.jsxs)(r, {
-		className: `${We({ padding: "none" })} flex flex-col`,
+function qa({ label: e, panels: t, onSignal: a, id: o, selected: s, onSelect: c }) {
+	return /* @__PURE__ */ (0, X.jsxs)(i, {
+		id: o,
+		selectedKey: s,
+		onSelectionChange: c ? (e) => c(String(e)) : void 0,
+		className: et(Je({ padding: "none" }), "flex flex-col", o && Ha),
 		children: [/* @__PURE__ */ (0, X.jsx)("div", {
 			className: "px-4 pt-3",
-			children: /* @__PURE__ */ (0, X.jsx)(be, {
+			children: /* @__PURE__ */ (0, X.jsx)(xe, {
 				"aria-label": e,
-				className: ve,
-				children: i.map((e) => /* @__PURE__ */ (0, X.jsx)(n, {
+				className: ye,
+				children: t.map((e) => /* @__PURE__ */ (0, X.jsx)(r, {
 					id: e.id,
-					className: _e,
+					className: ve,
 					children: e.name
 				}, e.id))
 			})
-		}), i.map((e) => /* @__PURE__ */ (0, X.jsx)(t, {
+		}), t.map((e) => /* @__PURE__ */ (0, X.jsx)(n, {
 			id: e.id,
 			className: "px-4 pt-3.5 pb-4",
-			children: /* @__PURE__ */ (0, X.jsx)(La, {
+			children: /* @__PURE__ */ (0, X.jsx)(Ka, {
 				...e.props,
 				onSignal: a
 			})
 		}, e.id))]
 	});
 }
-function za({ data: e, onSignal: t, navigate: n }) {
-	let r = e.analysis;
-	if (!r?.headline) return null;
-	let i = r.confidence || {}, a = [...(r.explore || []).map((e) => ({
+function Ja({ data: e, onSignal: n, navigate: r }) {
+	let i = e.analysis;
+	if (!i?.headline) return null;
+	let a = i.confidence || {}, o = [...(i.explore || []).map((e) => ({
 		key: `tag:${e.tag}`,
-		title: I(e, "title"),
-		detail: I(e, "detail"),
-		act: () => t("tag", e.tag)
-	})), ...(r.next_steps || []).map((e) => ({
+		title: L(e, "title"),
+		detail: L(e, "detail"),
+		act: () => n("tag", e.tag)
+	})), ...(i.next_steps || []).map((e) => ({
 		key: `route:${e.route}`,
-		title: I(e, "title"),
-		detail: I(e, "detail"),
-		act: () => n(e.route)
+		title: L(e, "title"),
+		detail: L(e, "detail"),
+		act: () => r(e.route)
 	}))];
 	return /* @__PURE__ */ (0, X.jsxs)("section", {
-		className: pa,
+		className: ba,
 		"aria-label": H("manage:taste.summary"),
 		children: [
 			/* @__PURE__ */ (0, X.jsxs)("header", {
@@ -1827,39 +1846,58 @@ function za({ data: e, onSignal: t, navigate: n }) {
 					}),
 					/* @__PURE__ */ (0, X.jsx)("p", {
 						className: "max-w-prose text-title-2-regular wrap-anywhere text-text-primary",
-						children: I(r, "headline")
+						children: L(i, "headline")
 					}),
 					/* @__PURE__ */ (0, X.jsxs)("p", {
 						className: "flex flex-wrap items-center gap-2 text-body-2-regular text-text-secondary",
 						children: [/* @__PURE__ */ (0, X.jsx)("i", {
 							"aria-hidden": !0,
-							className: `size-2 shrink-0 rounded-full ${i.level === "high" ? "bg-status-lime-text" : i.level === "medium" ? "bg-status-yellow-text" : "bg-text-tertiary"}`
+							className: `size-2 shrink-0 rounded-full ${a.level === "high" ? "bg-status-lime-text" : a.level === "medium" ? "bg-status-yellow-text" : "bg-text-tertiary"}`
 						}), /* @__PURE__ */ (0, X.jsx)("span", {
 							className: "min-w-0 wrap-anywhere",
-							children: I(i, "label") || H("manage:taste.stillLearning")
+							children: L(a, "label") || H("manage:taste.stillLearning")
 						})]
 					})
 				]
 			}),
-			r.points?.length ? /* @__PURE__ */ (0, X.jsx)("div", {
+			i.points?.length ? /* @__PURE__ */ (0, X.jsx)("div", {
 				className: "inline-grid w-full gap-3 sm:grid-cols-2",
-				children: r.points.map((e) => /* @__PURE__ */ (0, X.jsxs)("div", {
-					className: `flex min-w-0 flex-col gap-1 ${ma}`,
+				children: i.points.map((e) => /* @__PURE__ */ (0, X.jsxs)("div", {
+					className: `flex min-w-0 flex-col gap-1 ${xa}`,
 					children: [/* @__PURE__ */ (0, X.jsx)("span", {
 						className: "text-caption-1-regular text-text-secondary",
-						children: I(e, "label")
-					}), /* @__PURE__ */ (0, X.jsx)("b", {
-						className: "text-body-2-medium break-words text-text-primary",
-						children: I(e, "text")
+						children: L(e, "label")
+					}), e.items?.length ? /* @__PURE__ */ (0, X.jsx)("ul", {
+						className: "flex flex-wrap gap-1.5",
+						"aria-label": L(e, "label"),
+						children: e.items.map((e) => /* @__PURE__ */ (0, X.jsx)("li", {
+							className: "min-w-0",
+							children: /* @__PURE__ */ (0, X.jsxs)(t, {
+								"data-media-tag": "",
+								"data-tag": e.name,
+								"aria-label": H("manage:taste.openPreferredTag", {
+									tag: e.name,
+									count: e.count
+								}),
+								onPress: () => n("tag", e.name),
+								children: [e.name, /* @__PURE__ */ (0, X.jsx)("span", {
+									className: "ms-1 tabular-nums opacity-60",
+									children: e.count.toLocaleString()
+								})]
+							})
+						}, e.name))
+					}) : /* @__PURE__ */ (0, X.jsx)("span", {
+						className: "text-body-2-regular break-words text-text-primary",
+						children: L(e, "text")
 					})]
 				}, e.label))
 			}) : null,
-			a.length ? /* @__PURE__ */ (0, X.jsx)("div", {
+			o.length ? /* @__PURE__ */ (0, X.jsx)("div", {
 				className: "flex flex-col gap-2",
-				children: a.map((e) => /* @__PURE__ */ (0, X.jsxs)("button", {
+				children: o.map((e) => /* @__PURE__ */ (0, X.jsxs)("button", {
 					type: "button",
 					onClick: e.act,
-					className: `flex w-full min-w-0 cursor-pointer items-center gap-3 ${ma} text-left outline-none hover:bg-background-primary-hover focus-visible:ring-2 focus-visible:ring-border-focus-ring`,
+					className: `flex w-full min-w-0 cursor-pointer items-center gap-3 ${xa} text-left outline-none hover:bg-background-primary-hover focus-visible:ring-2 focus-visible:ring-border-focus-ring`,
 					children: [/* @__PURE__ */ (0, X.jsxs)("span", {
 						className: "flex min-w-0 grow flex-col gap-1",
 						children: [/* @__PURE__ */ (0, X.jsx)("b", {
@@ -1869,29 +1907,29 @@ function za({ data: e, onSignal: t, navigate: n }) {
 							className: "text-caption-1-regular wrap-anywhere text-text-secondary",
 							children: e.detail
 						})]
-					}), /* @__PURE__ */ (0, X.jsx)(Pt, {
+					}), /* @__PURE__ */ (0, X.jsx)(zt, {
 						"aria-hidden": !0,
 						className: "size-4 shrink-0 text-text-tertiary"
 					})]
 				}, e.key))
-			}) : /* @__PURE__ */ (0, X.jsx)(te, {
+			}) : /* @__PURE__ */ (0, X.jsx)(ne, {
 				size: "compact",
-				icon: Nt,
+				icon: Lt,
 				title: H("manage:taste.nothingToExplore"),
-				actions: /* @__PURE__ */ (0, X.jsx)(c, {
+				actions: /* @__PURE__ */ (0, X.jsx)(u, {
 					size: "small",
 					href: "/",
 					children: H("manage:shared.browseCollection")
 				}),
-				children: _a
+				children: wa
 			})
 		]
 	});
 }
-function Ba({ onboarding: e, done: t }) {
+function Ya({ onboarding: e, done: t }) {
 	let [n, r] = (0, W.useState)(() => {
 		try {
-			return localStorage.getItem(Aa) === "1";
+			return localStorage.getItem(La) === "1";
 		} catch {
 			return !1;
 		}
@@ -1899,36 +1937,36 @@ function Ba({ onboarding: e, done: t }) {
 	return t || n ? null : /* @__PURE__ */ (0, X.jsx)("div", {
 		"data-history-guide": "",
 		className: "min-w-0 [&_summary]:min-h-9 [&_summary]:w-fit [&_summary]:gap-2",
-		children: /* @__PURE__ */ (0, X.jsxs)(T, {
+		children: /* @__PURE__ */ (0, X.jsxs)(D, {
 			trailing: !0,
 			summary: H("manage:taste.importGuide"),
 			defaultOpen: e,
 			children: [
 				/* @__PURE__ */ (0, X.jsx)("p", {
 					className: "text-body-2-regular text-text-secondary",
-					children: Ea
+					children: Na
 				}),
 				/* @__PURE__ */ (0, X.jsx)("p", {
 					className: "text-body-2-regular text-text-secondary",
-					children: Da
+					children: Pa
 				}),
 				/* @__PURE__ */ (0, X.jsxs)("ul", {
 					className: "flex list-disc flex-col gap-1 pl-5 text-body-2-regular text-text-secondary",
-					children: [/* @__PURE__ */ (0, X.jsx)("li", { children: Ma(H("manage:taste.guideChrome", { link: ja }), /* @__PURE__ */ (0, X.jsxs)("a", {
+					children: [/* @__PURE__ */ (0, X.jsx)("li", { children: za(H("manage:taste.guideChrome", { link: Ra }), /* @__PURE__ */ (0, X.jsxs)("a", {
 						href: "https://takeout.google.com/",
 						target: "_blank",
 						rel: "noopener noreferrer",
 						className: "text-text-primary underline-offset-4 hover:underline",
-						children: ["Google Takeout", /* @__PURE__ */ (0, X.jsx)(Me, {
+						children: ["Google Takeout", /* @__PURE__ */ (0, X.jsx)(Ie, {
 							"aria-hidden": !0,
 							className: "size-(--icon-inline) shrink-0"
 						})]
-					})) }), /* @__PURE__ */ (0, X.jsx)("li", { children: Ma(H("manage:taste.guideOther", { link: ja }), /* @__PURE__ */ (0, X.jsxs)("a", {
+					})) }), /* @__PURE__ */ (0, X.jsx)("li", { children: za(H("manage:taste.guideOther", { link: Ra }), /* @__PURE__ */ (0, X.jsxs)("a", {
 						href: "https://github.com/purarue/browserexport",
 						target: "_blank",
 						rel: "noopener noreferrer",
 						className: "text-text-primary underline-offset-4 hover:underline",
-						children: ["browserexport", /* @__PURE__ */ (0, X.jsx)(Me, {
+						children: ["browserexport", /* @__PURE__ */ (0, X.jsx)(Ie, {
 							"aria-hidden": !0,
 							className: "size-(--icon-inline) shrink-0"
 						})]
@@ -1936,16 +1974,16 @@ function Ba({ onboarding: e, done: t }) {
 				}),
 				/* @__PURE__ */ (0, X.jsx)("p", {
 					className: "text-body-2-regular text-text-secondary",
-					children: Oa
+					children: Fa
 				}),
 				/* @__PURE__ */ (0, X.jsx)("span", {
 					className: "self-start",
-					children: /* @__PURE__ */ (0, X.jsx)(s, {
+					children: /* @__PURE__ */ (0, X.jsx)(l, {
 						variant: "secondary",
 						size: "small",
 						onClick: () => {
 							try {
-								localStorage.setItem(Aa, "1");
+								localStorage.setItem(La, "1");
 							} catch {}
 							r(!0);
 						},
@@ -1956,8 +1994,8 @@ function Ba({ onboarding: e, done: t }) {
 		})
 	});
 }
-function Va({ busy: t, onRefresh: n, onImport: r, onImportBookmarks: i }) {
-	let a = (0, W.useRef)(null), [o, c] = (0, W.useState)(!1), l = (e) => {
+function Xa({ busy: t, onRefresh: n, onImport: r, onImportBookmarks: i }) {
+	let o = (0, W.useRef)(null), [s, c] = (0, W.useState)(!1), u = (e) => {
 		c(!1), e();
 	};
 	return /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [/* @__PURE__ */ (0, X.jsxs)("span", {
@@ -1966,60 +2004,62 @@ function Va({ busy: t, onRefresh: n, onImport: r, onImportBookmarks: i }) {
 		"data-button-group": !0,
 		"data-split-button": !0,
 		"data-variant": "primary",
-		children: [/* @__PURE__ */ (0, X.jsx)(s, {
+		children: [/* @__PURE__ */ (0, X.jsxs)(Pe, { children: [/* @__PURE__ */ (0, X.jsx)(a, { children: /* @__PURE__ */ (0, X.jsx)(l, {
 			size: "small",
-			leadingIcon: ee,
-			title: ha,
+			leadingIcon: te,
 			onClick: n,
-			...F(t),
+			...I(t),
 			children: H("manage:taste.readBrowserHistory")
-		}), /* @__PURE__ */ (0, X.jsx)(s, {
+		}) }), /* @__PURE__ */ (0, X.jsx)(Ne, {
+			size: "md",
+			children: Sa
+		})] }), /* @__PURE__ */ (0, X.jsx)(l, {
 			size: "small",
-			ref: a,
+			ref: o,
 			iconOnly: !0,
-			leadingIcon: Qe,
+			leadingIcon: nt,
 			"aria-label": H("manage:taste.moreHistoryOptions"),
 			"aria-haspopup": "dialog",
-			"aria-expanded": o,
-			...F(t),
+			"aria-expanded": s,
+			...I(t),
 			onClick: () => {
 				t || c(!0);
 			}
 		})]
 	}), /* @__PURE__ */ (0, X.jsx)(e, {
-		triggerRef: a,
-		isOpen: o,
+		triggerRef: o,
+		isOpen: s,
 		onOpenChange: c,
 		placement: "bottom end",
 		offset: 4,
-		className: le,
-		children: /* @__PURE__ */ (0, X.jsxs)(ue, {
+		className: ue,
+		children: /* @__PURE__ */ (0, X.jsxs)(de, {
 			"aria-label": H("manage:taste.moreHistoryOptions"),
 			className: "flex w-52 flex-col gap-1 outline-none",
 			children: [
 				/* @__PURE__ */ (0, X.jsxs)("button", {
 					type: "button",
-					className: fa,
-					onClick: () => l(n),
-					children: [/* @__PURE__ */ (0, X.jsx)(ee, {
+					className: ya,
+					onClick: () => u(n),
+					children: [/* @__PURE__ */ (0, X.jsx)(te, {
 						"aria-hidden": !0,
 						className: "size-4 shrink-0"
 					}), H("manage:taste.readBrowserHistory")]
 				}),
 				/* @__PURE__ */ (0, X.jsxs)("button", {
 					type: "button",
-					className: fa,
-					onClick: () => l(r),
-					children: [/* @__PURE__ */ (0, X.jsx)(ge, {
+					className: ya,
+					onClick: () => u(r),
+					children: [/* @__PURE__ */ (0, X.jsx)(_e, {
 						"aria-hidden": !0,
 						className: "size-4 shrink-0"
 					}), H("manage:taste.importHistoryFile")]
 				}),
 				/* @__PURE__ */ (0, X.jsxs)("button", {
 					type: "button",
-					className: fa,
-					onClick: () => l(i),
-					children: [/* @__PURE__ */ (0, X.jsx)(ot, {
+					className: ya,
+					onClick: () => u(i),
+					children: [/* @__PURE__ */ (0, X.jsx)(ut, {
 						"aria-hidden": !0,
 						className: "size-4 shrink-0"
 					}), H("manage:taste.importBookmarksFile")]
@@ -2028,33 +2068,33 @@ function Va({ busy: t, onRefresh: n, onImport: r, onImportBookmarks: i }) {
 		})
 	})] });
 }
-function Ha({ sources: e, browsers: t, window: n, toast: r, emptyActions: i }) {
-	let a = Cn({
-		mutationFn: (e) => zt(e, n),
+function Za({ sources: e, browsers: t, window: n, toast: r, emptyActions: i }) {
+	let a = kn({
+		mutationFn: (e) => Wt(e, n),
 		onSuccess: (e) => {
-			B.setQueryData(on(n), e.dashboard), r(H("manage:taste.sourceRemoved"));
+			Rt.setQueryData(dn(n), e.dashboard), r(H("manage:taste.sourceRemoved"));
 		}
 	});
-	return /* @__PURE__ */ (0, X.jsxs)(ua, {
+	return /* @__PURE__ */ (0, X.jsxs)(_a, {
 		browsers: t,
 		sources: e,
 		range: n,
 		children: [a.error ? /* @__PURE__ */ (0, X.jsx)("div", {
 			className: "sm:col-span-2",
-			children: /* @__PURE__ */ (0, X.jsx)(P, {
+			children: /* @__PURE__ */ (0, X.jsx)(F, {
 				tone: "error",
-				children: R(a.error)
+				children: z(a.error)
 			})
 		}) : null, e.length ? /* @__PURE__ */ (0, X.jsx)(X.Fragment, { children: e.filter((e) => !t.some((t) => t.source_keys?.includes(e.source_key))).map((e) => /* @__PURE__ */ (0, X.jsxs)("div", {
 			"data-taste-source": "import",
-			className: la,
+			className: ga,
 			children: [
 				/* @__PURE__ */ (0, X.jsx)("span", {
 					className: "inline-grid size-8 shrink-0 place-items-center rounded-lg text-text-secondary",
-					children: e.browser === "browserexport" ? /* @__PURE__ */ (0, X.jsx)(ge, {
+					children: e.browser === "browserexport" ? /* @__PURE__ */ (0, X.jsx)(_e, {
 						"aria-hidden": !0,
 						className: "size-4"
-					}) : /* @__PURE__ */ (0, X.jsx)(Fe, {
+					}) : /* @__PURE__ */ (0, X.jsx)(ze, {
 						"aria-hidden": !0,
 						className: "size-4"
 					})
@@ -2072,18 +2112,18 @@ function Ha({ sources: e, browsers: t, window: n, toast: r, emptyActions: i }) {
 						})
 					})]
 				}),
-				/* @__PURE__ */ (0, X.jsx)(s, {
+				/* @__PURE__ */ (0, X.jsx)(l, {
 					variant: "secondary",
 					size: "small",
 					"aria-label": H("manage:taste.removeSourceLabel", { source: e.profile }),
 					className: "shrink-0",
 					iconOnly: !0,
-					leadingIcon: w,
-					...F(a.isPending),
+					leadingIcon: E,
+					...I(a.isPending),
 					onClick: () => {
-						a.isPending || Ye({
+						a.isPending || $e({
 							title: H("manage:taste.removeSource"),
-							body: ka,
+							body: Ia,
 							confirmLabel: H("manage:taste.removeSource"),
 							holdToConfirm: !0,
 							onConfirm: () => a.mutateAsync(e.source_key)
@@ -2091,335 +2131,340 @@ function Ha({ sources: e, browsers: t, window: n, toast: r, emptyActions: i }) {
 					}
 				})
 			]
-		}, e.source_key)) }) : t.length ? null : /* @__PURE__ */ (0, X.jsx)(te, {
+		}, e.source_key)) }) : t.length ? null : /* @__PURE__ */ (0, X.jsx)(ne, {
 			size: "compact",
-			icon: Fe,
+			icon: ze,
 			title: H("manage:taste.noSourcesTitle"),
 			actions: i,
-			children: ga
+			children: Ca
 		})]
 	});
 }
-function Ua(e) {
-	let { onSignal: i, navigate: o, toast: l, onboarding: u } = e, [d, f] = (0, W.useState)("all"), [p, m] = (0, W.useState)("browser"), h = (0, W.useRef)(null), g = (0, W.useRef)(null), _ = Tn({
-		queryKey: on(d),
-		queryFn: ({ signal: e }) => $e(d, e),
-		placeholderData: Ot,
-		refetchInterval: sn
-	}), { job: v, running: y, outcome: b, start: x } = gn({
-		queryKey: Ee,
-		queryFn: ({ signal: e }) => et(e),
-		start: () => $t(d),
-		taskKey: De,
+function Qa(e) {
+	let { onSignal: t, navigate: a, toast: o, onboarding: c } = e, [d, f] = (0, W.useState)("all"), [p, m] = (0, W.useState)("browser"), [h, g] = (0, W.useState)("tags"), _ = (0, W.useRef)(null), v = (0, W.useRef)(null), y = jn({
+		queryKey: dn(d),
+		queryFn: ({ signal: e }) => rt(d, e),
+		placeholderData: Mt,
+		refetchInterval: pn
+	}), { job: b, running: x, outcome: S, start: C } = Sn({
+		queryKey: Oe,
+		queryFn: ({ signal: e }) => it(e),
+		start: () => an(d),
+		taskKey: ke,
 		onFinish: (e) => {
-			e.status !== "failed" && (B.invalidateQueries({ queryKey: ["taste"] }), l(e.warnings?.length ? H("manage:taste.partialHistory") : H("manage:taste.analysisUpdated")));
+			e.status !== "failed" && (Rt.invalidateQueries({ queryKey: ["taste"] }), o(e.warnings?.length ? H("manage:taste.partialHistory") : H("manage:taste.analysisUpdated")));
 		}
-	}), S = Cn({
-		mutationFn: (e) => $e(e, void 0, !0),
+	}), w = kn({
+		mutationFn: (e) => rt(e, void 0, !0),
 		onSuccess: (e, t) => {
-			B.setQueryData(on(t), e);
+			Rt.setQueryData(dn(t), e);
 		}
-	}), [C, w] = (0, W.useState)(null), T = Cn({
-		mutationFn: (e) => bt(e, w),
+	}), [T, E] = (0, W.useState)(null), D = kn({
+		mutationFn: (e) => wt(e, E),
 		onSuccess: (e) => {
-			B.setQueryData(on("all"), e.dashboard), f("all"), l(H("manage:taste.dataImported"));
+			Rt.setQueryData(dn("all"), e.dashboard), f("all"), o(H("manage:taste.dataImported"));
 		}
-	}), E = (e) => {
-		T.isPending || (T.reset(), w(null), T.mutate(e));
-	}, ee = (e) => {
+	}), ee = (e) => {
+		D.isPending || (D.reset(), E(null), D.mutate(e));
+	}, te = (e) => {
 		let t = e.currentTarget.files?.[0];
-		e.currentTarget.value = "", t && E(t);
-	}, D = () => {
-		y || x.isPending || (x.reset(), x.mutate());
-	}, O = _.data;
-	if (_.isPending) return /* @__PURE__ */ (0, X.jsx)("div", {
+		e.currentTarget.value = "", t && ee(t);
+	}, O = () => {
+		x || C.isPending || (C.reset(), C.mutate());
+	}, k = y.data;
+	if (y.isPending) return /* @__PURE__ */ (0, X.jsx)("div", {
 		role: "status",
 		"aria-label": H("shell:spinner.loading"),
-		dangerouslySetInnerHTML: { __html: cn() }
+		dangerouslySetInnerHTML: { __html: mn() }
 	});
-	if (!O) return /* @__PURE__ */ (0, X.jsx)(Un, { children: /* @__PURE__ */ (0, X.jsx)(P, {
+	if (!k) return /* @__PURE__ */ (0, X.jsx)(Yn, { children: /* @__PURE__ */ (0, X.jsx)(F, {
 		tone: "error",
 		title: H("manage:taste.loadFailedTitle"),
-		children: _.error ? R(_.error) : H("manage:taste.loadFailedBody")
+		children: y.error ? z(y.error) : H("manage:taste.loadFailedBody")
 	}) });
-	let k = O.summary || {}, A = O.coverage || {}, j = O.rankings || {}, re = O.storage || {}, M = rn(j.browser_categories || []), ie = Ft(M).length > 0, ae = O.gaps || [], N = A.tagged || 0, oe = A.identified || 0, se = x.error ? R(x.error) : T.error ? R(T.error) : S.error ? R(S.error) : b?.status === "failed" ? Et(b, "error") || H("manage:taste.readNotFound") : "", ce = /* @__PURE__ */ (0, X.jsxs)("div", {
+	let A = k.summary || {}, j = k.coverage || {}, M = k.rankings || {}, ie = k.storage || {}, N = ln(M.browser_categories || []), ae = Bt(N).length > 0, oe = k.gaps || [], P = j.tagged || 0, se = j.identified || 0, ce = C.error ? z(C.error) : D.error ? z(D.error) : w.error ? z(w.error) : S?.status === "failed" ? At(S, "error") || H("manage:taste.readNotFound") : "", le = /* @__PURE__ */ (0, X.jsxs)("div", {
 		className: "flex flex-wrap justify-center gap-2",
-		children: [/* @__PURE__ */ (0, X.jsx)(s, {
+		children: [/* @__PURE__ */ (0, X.jsx)(l, {
 			variant: "secondary",
-			...F(y || x.isPending || T.isPending),
-			onClick: D,
+			...I(x || C.isPending || D.isPending),
+			onClick: O,
 			children: H("manage:taste.readBrowserHistory")
-		}), /* @__PURE__ */ (0, X.jsx)(s, {
+		}), /* @__PURE__ */ (0, X.jsx)(l, {
 			variant: "secondary",
-			...F(T.isPending),
-			onClick: () => h.current?.click(),
+			...I(D.isPending),
+			onClick: () => _.current?.click(),
 			children: H("manage:taste.importHistoryFile")
 		})]
 	});
-	return /* @__PURE__ */ (0, X.jsx)(Un, { children: /* @__PURE__ */ (0, X.jsxs)(Na, {
-		value: d === "all" ? p === "peach" ? /* @__PURE__ */ (0, X.jsx)(c, {
+	return /* @__PURE__ */ (0, X.jsx)(Yn, { children: /* @__PURE__ */ (0, X.jsxs)(Ba, {
+		value: d === "all" ? p === "peach" ? /* @__PURE__ */ (0, X.jsx)(u, {
 			size: "small",
 			variant: "secondary",
 			href: "/",
 			children: H("manage:shared.browseCollection")
-		}) : ce : /* @__PURE__ */ (0, X.jsx)(s, {
+		}) : le : /* @__PURE__ */ (0, X.jsx)(l, {
 			size: "small",
 			variant: "secondary",
 			onClick: () => f("all"),
 			children: H("manage:taste.viewAllTime")
 		}),
 		children: [
-			/* @__PURE__ */ (0, X.jsxs)(r, {
+			/* @__PURE__ */ (0, X.jsxs)(i, {
 				selectedKey: p,
 				onSelectionChange: (e) => m(String(e)),
 				className: "flex flex-col gap-5",
 				children: [
 					/* @__PURE__ */ (0, X.jsxs)("div", {
 						className: "flex flex-wrap items-center justify-between gap-3",
-						children: [/* @__PURE__ */ (0, X.jsxs)(be, {
+						children: [/* @__PURE__ */ (0, X.jsxs)(xe, {
 							"aria-label": H("manage:taste.evidenceLabel"),
-							className: ve,
-							children: [/* @__PURE__ */ (0, X.jsx)(n, {
+							className: ye,
+							children: [/* @__PURE__ */ (0, X.jsx)(r, {
 								id: "peach",
-								className: _e,
+								className: ve,
 								children: H("manage:taste.peachActivity")
-							}), /* @__PURE__ */ (0, X.jsx)(n, {
+							}), /* @__PURE__ */ (0, X.jsx)(r, {
 								id: "browser",
-								className: _e,
+								className: ve,
 								children: H("manage:taste.browserHistory")
 							})]
 						}), /* @__PURE__ */ (0, X.jsxs)("div", {
 							className: "flex flex-wrap items-center gap-2",
-							children: [/* @__PURE__ */ (0, X.jsx)(xe, {
+							children: [/* @__PURE__ */ (0, X.jsx)(Se, {
 								"aria-label": H("manage:taste.rangeLabel"),
 								selectedKey: d,
 								onSelectionChange: (e) => {
 									e !== null && f(String(e));
 								},
-								children: Oe.map(([e, t]) => /* @__PURE__ */ (0, X.jsx)(Se, {
+								children: Ae.map(([e, t]) => /* @__PURE__ */ (0, X.jsx)(Ce, {
 									id: e,
 									children: t
 								}, e))
-							}), /* @__PURE__ */ (0, X.jsxs)(ne, {
+							}), /* @__PURE__ */ (0, X.jsxs)(re, {
 								label: H("manage:taste.importHistoryFile"),
-								disabled: T.isPending || y || x.isPending,
+								disabled: D.isPending || x || C.isPending,
 								compact: !0,
-								onFile: E,
+								onFile: ee,
 								children: [
-									/* @__PURE__ */ (0, X.jsx)(Va, {
-										busy: y || x.isPending || T.isPending,
-										onRefresh: D,
-										onImport: () => h.current?.click(),
-										onImportBookmarks: () => g.current?.click()
+									/* @__PURE__ */ (0, X.jsx)(Xa, {
+										busy: x || C.isPending || D.isPending,
+										onRefresh: O,
+										onImport: () => _.current?.click(),
+										onImportBookmarks: () => v.current?.click()
 									}),
 									/* @__PURE__ */ (0, X.jsx)("input", {
-										ref: h,
+										ref: _,
 										type: "file",
 										tabIndex: -1,
 										"aria-hidden": !0,
 										className: "hidden",
-										onChange: ee
+										onChange: te
 									}),
 									/* @__PURE__ */ (0, X.jsx)("input", {
-										ref: g,
+										ref: v,
 										type: "file",
 										tabIndex: -1,
 										"aria-hidden": !0,
 										className: "hidden",
 										"data-bookmark-import": !0,
-										onChange: ee
+										onChange: te
 									})
 								]
 							})]
 						})]
 					}),
-					/* @__PURE__ */ (0, X.jsx)(Ba, {
-						onboarding: u,
-						done: !!(k.history_sources || O.updated_at)
+					/* @__PURE__ */ (0, X.jsx)(Ya, {
+						onboarding: c,
+						done: !!(A.history_sources || k.updated_at)
 					}),
 					/* @__PURE__ */ (0, X.jsxs)("div", {
 						"aria-live": "polite",
 						className: "flex flex-col gap-3 empty:hidden",
 						children: [
-							y ? /* @__PURE__ */ (0, X.jsx)(ke, {
-								kind: Re("taste-refresh"),
-								label: Et(v, "message") || H("manage:taste.refreshing"),
-								value: v?.checked,
-								total: v?.total
+							x ? /* @__PURE__ */ (0, X.jsx)(je, {
+								kind: He("taste-refresh"),
+								label: At(b, "message") || H("manage:taste.refreshing"),
+								value: b?.checked,
+								total: b?.total
 							}) : null,
-							T.isPending && (C?.sent ? /* @__PURE__ */ (0, X.jsx)(ke, {
+							D.isPending && (T?.sent ? /* @__PURE__ */ (0, X.jsx)(je, {
 								kind: "gather",
 								label: H("manage:taste.importing")
 							}) : /* @__PURE__ */ (0, X.jsx)("div", {
 								className: "rounded-2lg bg-background-tertiary-default px-4 py-3",
-								children: /* @__PURE__ */ (0, X.jsx)(je, {
-									reading: C,
+								children: /* @__PURE__ */ (0, X.jsx)(Fe, {
+									reading: T,
 									label: /* @__PURE__ */ (0, X.jsxs)("span", {
 										className: "inline-flex items-center gap-2",
-										children: [/* @__PURE__ */ (0, X.jsx)(a, { kind: "linear-dots" }), H("manage:taste.uploading")]
+										children: [/* @__PURE__ */ (0, X.jsx)(s, { kind: "linear-dots" }), H("manage:taste.uploading")]
 									})
 								})
 							})),
-							!_.isPlaceholderData && O.stale && O.error ? /* @__PURE__ */ (0, X.jsx)(P, {
+							!y.isPlaceholderData && k.stale && k.error ? /* @__PURE__ */ (0, X.jsx)(F, {
 								tone: "error",
-								action: /* @__PURE__ */ (0, X.jsx)(s, {
+								action: /* @__PURE__ */ (0, X.jsx)(l, {
 									variant: "secondary",
 									size: "small",
-									...F(S.isPending),
-									onClick: () => S.mutate(d),
+									...I(w.isPending),
+									onClick: () => w.mutate(d),
 									children: H("manage:shared.retryNow")
 								}),
 								children: H("manage:taste.updateFailedStale", {
-									time: ln(O.computed_at),
-									error: Yt(O.message_code ?? "", O.error, O.message_params)
+									time: hn(k.computed_at),
+									error: en(k.message_code ?? "", k.error, k.message_params)
 								})
-							}) : !_.isPlaceholderData && O.stale ? /* @__PURE__ */ (0, X.jsx)(ke, {
-								kind: Re("taste-refresh"),
-								label: H("manage:taste.updatingStale", { time: ln(O.computed_at) })
+							}) : !y.isPlaceholderData && k.stale ? /* @__PURE__ */ (0, X.jsx)(je, {
+								kind: He("taste-refresh"),
+								label: H("manage:taste.updatingStale", { time: hn(k.computed_at) })
 							}) : null,
-							se ? /* @__PURE__ */ (0, X.jsx)(P, {
+							ce ? /* @__PURE__ */ (0, X.jsx)(F, {
 								tone: "error",
-								children: se
+								children: ce
 							}) : null,
-							b?.warnings?.length ? /* @__PURE__ */ (0, X.jsx)(P, {
+							S?.warnings?.length ? /* @__PURE__ */ (0, X.jsx)(F, {
 								tone: "warning",
-								children: Xt(b.warnings, b.warning_codes, b.warning_params).join(H("shell:format.semicolonSeparator"))
+								children: tn(S.warnings, S.warning_codes, S.warning_params).join(H("shell:format.semicolonSeparator"))
 							}) : null
 						]
 					}),
-					_.isPlaceholderData ? /* @__PURE__ */ (0, X.jsx)(t, {
+					y.isPlaceholderData ? /* @__PURE__ */ (0, X.jsx)(n, {
 						id: p,
 						children: /* @__PURE__ */ (0, X.jsx)("div", {
 							role: "status",
 							"aria-label": H("shell:spinner.loading"),
 							"aria-busy": "true",
-							className: ye,
-							children: [
-								0,
-								1,
-								2,
-								3
-							].map((e) => /* @__PURE__ */ (0, X.jsx)("div", {
-								"aria-hidden": "true",
-								className: "skeleton-sheen h-28 rounded-2xl"
-							}, e))
+							className: be,
+							dangerouslySetInnerHTML: { __html: fn(p === "peach" ? "peach" : "browser") }
 						})
-					}) : /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [/* @__PURE__ */ (0, X.jsxs)(t, {
+					}) : /* @__PURE__ */ (0, X.jsxs)(X.Fragment, { children: [/* @__PURE__ */ (0, X.jsxs)(n, {
 						id: "browser",
 						className: "flex flex-col gap-5",
 						children: [
 							/* @__PURE__ */ (0, X.jsxs)("div", {
-								className: ye,
+								className: be,
 								children: [
-									/* @__PURE__ */ (0, X.jsx)($, {
+									/* @__PURE__ */ (0, X.jsx)(Q, {
 										accent: 0,
-										icon: fn,
+										icon: vn,
 										term: H("manage:tasteSkeleton.browsingHistory"),
-										figure: Number(k.history_visits || 0).toLocaleString(),
-										detail: vt(k),
-										detailTitle: k.range_start && k.range_end ? `${nn(k.range_start)}—${nn(k.range_end)}` : void 0
+										figure: Number(A.history_visits || 0).toLocaleString(),
+										detail: St(A),
+										onOpen: () => $("taste-browser-activity")
 									}),
-									/* @__PURE__ */ (0, X.jsx)($, {
+									/* @__PURE__ */ (0, X.jsx)(Q, {
 										accent: 1,
-										icon: kt,
-										term: H("manage:tasteSkeleton.tasteDimensions"),
-										figure: M.length.toLocaleString(),
-										detail: M[0]?.name || H("manage:taste.noTopDimension")
-									}),
-									/* @__PURE__ */ (0, X.jsx)($, {
-										accent: 2,
 										icon: Nt,
-										term: H("manage:tasteSkeleton.browsingLeads"),
-										figure: ae.length.toLocaleString(),
-										detail: ae[0]?.name || H("manage:taste.noBrowsingLeads")
+										term: H("manage:tasteSkeleton.tasteDimensions"),
+										figure: N.length.toLocaleString(),
+										detail: Ua(N) || H("manage:taste.noTopDimension"),
+										onOpen: () => $("taste-browser-profile")
 									}),
-									/* @__PURE__ */ (0, X.jsx)($, {
+									/* @__PURE__ */ (0, X.jsx)(Q, {
+										accent: 2,
+										icon: Lt,
+										term: H("manage:tasteSkeleton.browsingLeads"),
+										figure: oe.length.toLocaleString(),
+										detail: Ua(oe) || H("manage:taste.noBrowsingLeads"),
+										onOpen: () => {
+											g("gaps"), $("taste-browser-dimensions");
+										}
+									}),
+									/* @__PURE__ */ (0, X.jsx)(Q, {
 										accent: 3,
-										icon: ot,
+										icon: ut,
 										term: H("manage:taste.bookmarks"),
-										figure: Number(k.bookmarks || 0).toLocaleString(),
+										figure: Number(A.bookmarks || 0).toLocaleString(),
 										detail: H("manage:taste.privateExports", {
-											count: Number(re.exports || 0),
-											size: at(re.bytes || 0)
-										})
+											count: Number(ie.exports || 0),
+											size: lt(ie.bytes || 0)
+										}),
+										onOpen: () => $("taste-sources")
 									})
 								]
 							}),
 							/* @__PURE__ */ (0, X.jsxs)("section", {
-								className: ie ? `${pa} md:flex-row md:gap-6` : pa,
+								id: "taste-browser-profile",
+								className: et(ae ? `${ba} md:flex-row md:gap-6` : ba, Ha),
 								"aria-label": H("manage:taste.browsingProfile"),
 								children: [/* @__PURE__ */ (0, X.jsxs)("div", {
-									className: ie ? "flex shrink-0 flex-col gap-2 pb-5 md:w-80 md:pr-6 md:pb-0" : "flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1",
+									className: ae ? "flex shrink-0 flex-col gap-2 pb-5 md:w-80 md:pr-6 md:pb-0" : "flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1",
 									children: [
 										/* @__PURE__ */ (0, X.jsx)("span", {
 											className: "text-caption-1-regular text-text-secondary",
 											children: H("manage:taste.browsingProfile")
 										}),
-										ie ? /* @__PURE__ */ (0, X.jsx)(oa, {
-											rows: M,
+										ae ? /* @__PURE__ */ (0, X.jsx)(pa, {
+											rows: N,
 											label: H("manage:taste.topDimensions")
 										}) : null,
 										/* @__PURE__ */ (0, X.jsx)("small", {
 											className: "text-caption-1-regular text-text-secondary",
-											children: O.updated_at ? H("manage:taste.updatedAt", { date: nn(O.updated_at) }) : H("manage:taste.historyNotFetched")
+											children: k.updated_at ? H("manage:taste.updatedAt", { date: cn(k.updated_at) }) : H("manage:taste.historyNotFetched")
 										})
 									]
 								}), /* @__PURE__ */ (0, X.jsx)("div", {
 									className: "flex min-w-0 grow flex-col",
-									children: M.length ? /* @__PURE__ */ (0, X.jsx)(sa, {
-										rows: M,
+									children: N.length ? /* @__PURE__ */ (0, X.jsx)(ma, {
+										rows: N,
 										label: H("manage:taste.dimensionRanking")
-									}) : /* @__PURE__ */ (0, X.jsx)(te, {
+									}) : /* @__PURE__ */ (0, X.jsx)(ne, {
 										size: "compact",
-										icon: Nt,
+										icon: Lt,
 										title: H("manage:taste.noDimensions"),
-										actions: /* @__PURE__ */ (0, X.jsx)(Pa, {}),
-										children: va
+										actions: /* @__PURE__ */ (0, X.jsx)(Va, {}),
+										children: Ta
 									})
 								})]
 							}),
-							/* @__PURE__ */ (0, X.jsx)(Pn, {
-								activity: O.activity,
-								title: H("manage:taste.browsingActivity"),
-								dailyTitle: H("manage:taste.dailyActivity"),
-								words: {
-									unit: (e) => H("manage:taste.siteVisitsUnit", { count: e }),
-									series: H("manage:taste.visitsSeries"),
-									cell: (e) => H("manage:taste.visitsCell", { count: e })
-								},
-								tone: 4,
-								empty: H("manage:taste.noVisitsHint")
+							/* @__PURE__ */ (0, X.jsx)("div", {
+								id: "taste-browser-activity",
+								className: Ha,
+								children: /* @__PURE__ */ (0, X.jsx)(Bn, {
+									activity: k.activity,
+									title: H("manage:taste.browsingActivity"),
+									dailyTitle: H("manage:taste.dailyActivity"),
+									words: {
+										unit: (e) => H("manage:taste.siteVisitsUnit", { count: e }),
+										series: H("manage:taste.visitsSeries"),
+										cell: (e) => H("manage:taste.visitsCell", { count: e })
+									},
+									tone: 4,
+									empty: H("manage:taste.noVisitsHint")
+								})
 							}),
-							/* @__PURE__ */ (0, X.jsx)(ca, { flows: O.creator_flows }),
-							/* @__PURE__ */ (0, X.jsx)(Ra, {
+							/* @__PURE__ */ (0, X.jsx)(ha, { flows: k.creator_flows }),
+							/* @__PURE__ */ (0, X.jsx)(qa, {
 								label: H("manage:taste.browserDimensions"),
-								onSignal: i,
+								onSignal: t,
+								id: "taste-browser-dimensions",
+								selected: h,
+								onSelect: g,
 								panels: [
 									{
 										id: "tags",
 										name: H("manage:shared.tags"),
 										props: {
-											rows: j.browser_tags || [],
+											rows: M.browser_tags || [],
 											kind: "tag",
 											visual: "none",
-											empty: ba
+											empty: Da
 										}
 									},
 									{
 										id: "creators",
 										name: H("manage:shared.creators"),
 										props: {
-											rows: j.browser_creators || [],
+											rows: M.browser_creators || [],
 											kind: "creator",
 											visual: "creator",
-											empty: xa
+											empty: Oa
 										}
 									},
 									{
 										id: "performers",
 										name: H("manage:shared.actresses"),
 										props: {
-											rows: j.browser_performers || [],
+											rows: M.browser_performers || [],
 											kind: "performer",
 											visual: "entity",
 											empty: H("manage:taste.noActressHistory")
@@ -2429,61 +2474,64 @@ function Ua(e) {
 										id: "domains",
 										name: H("manage:taste.topSites"),
 										props: {
-											rows: j.domains || [],
+											rows: M.domains || [],
 											kind: "",
 											visual: "domain",
-											empty: Sa
+											empty: ka
 										}
 									},
 									{
 										id: "gaps",
 										name: H("manage:tasteSkeleton.browsingLeads"),
 										props: {
-											rows: ae,
+											rows: oe,
 											kind: "",
 											visual: "none",
-											empty: ya
+											empty: Ea
 										}
 									}
 								]
 							})
 						]
-					}), /* @__PURE__ */ (0, X.jsxs)(t, {
+					}), /* @__PURE__ */ (0, X.jsxs)(n, {
 						id: "peach",
 						className: "flex flex-col gap-5",
 						children: [
 							/* @__PURE__ */ (0, X.jsxs)("div", {
-								className: ye,
+								className: be,
 								children: [
-									/* @__PURE__ */ (0, X.jsx)($, {
+									/* @__PURE__ */ (0, X.jsx)(Q, {
 										accent: 0,
-										icon: Ne,
-										term: H("manage:taste.watchedInPeach"),
-										figure: Number(k.peach_items || 0).toLocaleString(),
-										detail: an(k.peach_seconds || 0)
-									}),
-									/* @__PURE__ */ (0, X.jsx)($, {
-										accent: 1,
 										icon: Le,
+										term: H("manage:taste.watchedInPeach"),
+										figure: Number(A.peach_items || 0).toLocaleString(),
+										detail: un(A.peach_seconds || 0),
+										onOpen: () => $("taste-peach-viewing")
+									}),
+									/* @__PURE__ */ (0, X.jsx)(Q, {
+										accent: 1,
+										icon: Ve,
 										term: H("manage:shared.like"),
-										figure: Number(k.liked || 0).toLocaleString()
+										figure: Number(A.liked || 0).toLocaleString()
 									}),
-									/* @__PURE__ */ (0, X.jsx)($, {
+									/* @__PURE__ */ (0, X.jsx)(Q, {
 										accent: 2,
-										icon: Ue,
+										icon: qe,
 										term: H("manage:taste.disliked"),
-										figure: Number(k.disliked || 0).toLocaleString()
+										figure: Number(A.disliked || 0).toLocaleString()
 									}),
-									/* @__PURE__ */ (0, X.jsx)($, {
+									/* @__PURE__ */ (0, X.jsx)(Q, {
 										accent: 3,
-										icon: kt,
+										icon: Nt,
 										term: H("manage:taste.tagged"),
-										figure: N.toLocaleString()
+										figure: P.toLocaleString(),
+										onOpen: () => $("taste-peach-viewing")
 									})
 								]
 							}),
 							/* @__PURE__ */ (0, X.jsxs)("section", {
-								className: `${pa} md:flex-row md:gap-6`,
+								id: "taste-peach-viewing",
+								className: et(`${ba} md:flex-row md:gap-6`, Ha),
 								"aria-label": H("manage:taste.peachViewing"),
 								children: [/* @__PURE__ */ (0, X.jsxs)("div", {
 									className: "flex shrink-0 flex-col gap-0.5 pb-5 md:w-72 md:pr-6 md:pb-0",
@@ -2494,58 +2542,58 @@ function Ua(e) {
 										}),
 										/* @__PURE__ */ (0, X.jsx)("b", {
 											className: "text-display-4-medium tabular-nums text-text-primary",
-											children: Number(k.peach_items || 0).toLocaleString()
+											children: Number(A.peach_items || 0).toLocaleString()
 										}),
 										/* @__PURE__ */ (0, X.jsx)("span", {
 											className: "text-body-2-regular text-text-secondary",
-											children: H("manage:taste.watchedOrRatedUnit", { count: Number(k.peach_items || 0) })
+											children: H("manage:taste.watchedOrRatedUnit", { count: Number(A.peach_items || 0) })
 										})
 									]
 								}), /* @__PURE__ */ (0, X.jsxs)("div", {
 									className: "flex min-w-0 grow flex-col",
-									children: [/* @__PURE__ */ (0, X.jsx)(Wa, {
+									children: [/* @__PURE__ */ (0, X.jsx)($a, {
 										term: H("manage:taste.tagged"),
-										value: N,
-										rest: A.untagged || 0
-									}), /* @__PURE__ */ (0, X.jsx)(Wa, {
+										value: P,
+										rest: j.untagged || 0
+									}), /* @__PURE__ */ (0, X.jsx)($a, {
 										term: H("manage:taste.identified"),
-										value: oe,
-										rest: A.unidentified || 0
+										value: se,
+										rest: j.unidentified || 0
 									})]
 								})]
 							}),
-							/* @__PURE__ */ (0, X.jsx)(Ra, {
+							/* @__PURE__ */ (0, X.jsx)(qa, {
 								label: H("manage:taste.peachDimensions"),
-								onSignal: i,
+								onSignal: t,
 								panels: [
 									{
 										id: "tags",
 										name: H("manage:shared.tags"),
 										props: {
-											rows: j.peach_tags || [],
+											rows: M.peach_tags || [],
 											kind: "tag",
 											visual: "none",
-											empty: Ca
+											empty: Aa
 										}
 									},
 									{
 										id: "creators",
 										name: H("manage:shared.creators"),
 										props: {
-											rows: j.peach_creators || [],
+											rows: M.peach_creators || [],
 											kind: "creator",
 											visual: "creator",
-											empty: wa
+											empty: ja
 										}
 									},
 									{
 										id: "performers",
 										name: H("manage:shared.actresses"),
 										props: {
-											rows: j.peach_performers || [],
+											rows: M.peach_performers || [],
 											kind: "performer",
 											visual: "entity",
-											empty: Ta
+											empty: Ma
 										}
 									}
 								]
@@ -2554,22 +2602,26 @@ function Ua(e) {
 					})] })
 				]
 			}),
-			/* @__PURE__ */ (0, X.jsx)(za, {
-				data: O,
-				onSignal: i,
-				navigate: o
+			/* @__PURE__ */ (0, X.jsx)(Ja, {
+				data: k,
+				onSignal: t,
+				navigate: a
 			}),
-			/* @__PURE__ */ (0, X.jsx)(Ha, {
-				sources: O.sources || [],
-				browsers: O.browsers || [],
-				window: d,
-				toast: l,
-				emptyActions: ce
+			/* @__PURE__ */ (0, X.jsx)("div", {
+				id: "taste-sources",
+				className: Ha,
+				children: /* @__PURE__ */ (0, X.jsx)(Za, {
+					sources: k.sources || [],
+					browsers: k.browsers || [],
+					window: d,
+					toast: o,
+					emptyActions: le
+				})
 			})
 		]
 	}) });
 }
-function Wa({ term: e, value: t, rest: n }) {
+function $a({ term: e, value: t, rest: n }) {
 	let r = Math.max(t + n, 1);
 	return /* @__PURE__ */ (0, X.jsxs)("div", {
 		className: "flex flex-col gap-1.5 border-b border-separator-border py-3 last:border-b-0",
@@ -2582,7 +2634,7 @@ function Wa({ term: e, value: t, rest: n }) {
 					children: H("manage:taste.remainingCount", { count: n })
 				})]
 			})]
-		}), /* @__PURE__ */ (0, X.jsx)(me, {
+		}), /* @__PURE__ */ (0, X.jsx)(he, {
 			meter: !0,
 			label: H("manage:shared.termProgress", {
 				term: e,
@@ -2594,6 +2646,6 @@ function Wa({ term: e, value: t, rest: n }) {
 		})]
 	});
 }
-export { Aa as TASTE_GUIDE_KEY, Ua as TastePage };
+export { La as TASTE_GUIDE_KEY, Qa as TastePage };
 
-//# debugId=99a6f29c-8155-45d4-95f9-6f2f1c1c4c9e
+//# debugId=ac5e2de4-8e7d-423d-96c6-6e8b2c8c8a1b

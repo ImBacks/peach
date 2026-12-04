@@ -445,6 +445,20 @@ it('口味总结那几条各走各的出口：探索交信号，下一步交路�
   expect(props.navigate.mock.calls).toEqual([['/review']]);
 });
 
+it('口味总结里的 Peach 偏好标签逐个可点，点了按标签交信号；没有结构化标签时照读拼好的一句', async () => {
+  const points = [
+    { label: '主维度', text: '维度甲' },
+    { label: 'Peach 偏好', text: '标签丁、标签戊', items: [{ name: '标签丁', count: 4 }, { name: '标签戊', count: 2 }] },
+  ];
+  const base = payload();
+  const { props, host } = await open({ taste: [payload({ analysis: { ...base.analysis, points } })] });
+  const tags = host.querySelector('ul[aria-label="Peach 偏好"]')!;
+  expect([...tags.querySelectorAll('button')].map((button) => button.textContent)).toEqual(['标签丁4', '标签戊2']);
+  await click(tags.querySelector('[aria-label="按标签「标签戊」浏览，2 部作品有观看或评价记录"]'));
+  expect(props.onSignal.mock.calls).toEqual([['tag', '标签戊']]);
+  expect(host.textContent).toContain('维度甲');
+});
+
 it('卸载之后不再敲库：后台那一趟的轮询跟着这棵根走', async () => {
   vi.useFakeTimers();
   const { fetcher, unmount } = await open();

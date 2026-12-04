@@ -15,6 +15,7 @@ import { QueryErrorNote } from '../components/query-error-note';
 import { ACCOUNT_DASHBOARDS, useAccountUsage } from '../settings/ai-account-usage';
 import { Disclosure, ExternalLink, Help, SourceMark } from '../settings/section';
 import { assistantCopy as copy } from './assistant-workspace';
+import { Chip } from '@/components/base/badges/chip';
 
 export type TokenUsage = { input_tokens: number; output_tokens: number };
 export type ConversationUsage = TokenUsage & { requests: number; measured: number };
@@ -85,10 +86,10 @@ export function ConversationUsagePopover({ usage, demo = false, pending = false,
       <MenuDialog aria-label={label} data-copy-choice-host="" className="flex min-w-0 flex-col gap-3 outline-none">
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
           <p className="text-body-2-medium text-text-primary" data-copy-key="catalog.libraryAssistant.conversationUsage">{copy('conversationUsage')}</p>
-          {usage.requests ? <dl className="flex items-baseline gap-1 rounded-full bg-background-tertiary-default px-2 py-0.5 text-caption-1-regular text-text-secondary">
-            <dt data-copy-key="catalog.libraryAssistant.usageRequests">{copy('usageRequests')}</dt>
-            <dd className="text-text-primary tabular-nums">{numbers.format(usage.requests)}</dd>
-          </dl> : null}
+          {usage.requests ? <Chip variant="caption" color="neutral"><span className="inline-flex gap-1">
+            <span data-copy-key="catalog.libraryAssistant.usageRequests">{copy('usageRequests')}</span>
+            <span className="text-text-primary tabular-nums">{numbers.format(usage.requests)}</span>
+          </span></Chip> : null}
         </div>
         {usage.measured ? <>
           <dl>

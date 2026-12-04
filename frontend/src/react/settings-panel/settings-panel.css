@@ -80,6 +80,8 @@
    不影响。 */
 [data-settings-panel] [data-glow-field][hidden],[data-settings-panel] [data-glow-group][hidden]{display:none}
 [data-settings-panel] [data-glow-field-label]{flex:none;width:84px;color:var(--muted);font-size:var(--fs-xs);font-weight:400;white-space:nowrap}
+/* 读数同灯箱缩放条的「100%」（`[data-photo-zoom-readout]`）：等宽数字、右对齐，宽度放得下「300%」。 */
+[data-settings-panel] [data-glow-field-value]{flex:none;width:38px;color:var(--ink-2);font-family:"Cascadia Mono",Consolas,ui-monospace,"Microsoft YaHei UI","PingFang SC",monospace;font-size:var(--fs-xs);font-variant-numeric:tabular-nums;text-align:right}
 /* 颜色行与设置行共用左侧内缩、右侧通栏的分隔线。 */
 [data-settings-panel] [data-glow-stops]{display:grid;min-width:0}
 [data-settings-panel] [data-glow-colour-card]{overflow:hidden}
@@ -98,10 +100,7 @@
 [data-settings-panel] [data-glow-stop-pop]{display:flex;flex-direction:column;gap:0;overflow:hidden}
 [data-settings-panel] [data-glow-pills]{display:flex;flex:none;gap:6px;padding:8px;border-bottom:1px solid var(--line-soft);overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none}
 [data-settings-panel] [data-glow-pills]::-webkit-scrollbar{display:none}
-[data-settings-panel] [data-glow-pill]{flex:none;padding:5px 13px;border:0;border-radius:var(--pill-radius);background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink-2);font-size:var(--fs-xs);font-weight:500;cursor:pointer}
-[data-settings-panel] [data-glow-pill][aria-pressed="true"]{background:var(--hover);color:var(--ink)}
-[data-settings-panel] [data-glow-pill]:not([aria-pressed="true"]):hover{color:var(--ink)}
-[data-settings-panel] [data-glow-pill]:focus-visible{outline:2px solid var(--tungsten);outline-offset:2px}
+[data-settings-panel] [data-glow-pill-dot]{width:10px;height:10px;flex:none;border-radius:50%;background:var(--glow-swatch);box-shadow:0 0 0 1px var(--border-15)}
 [data-settings-panel] [data-glow-palette-frame]{position:relative;display:flex;flex-direction:column;min-height:0;overflow:hidden}
 [data-settings-panel] [data-glow-palette]{display:grid;flex:1;min-height:0;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:8px 9px;max-height:218px;padding:10px;overflow-y:auto;overscroll-behavior:contain}
 [data-settings-panel] [data-glow-swatch]{width:34px;height:34px;padding:0;border:1px solid var(--border-15);border-radius:50%;background:var(--glow-swatch);box-shadow:inset 0 1px 1px var(--frost-light);cursor:pointer;transition:transform .12s ease}
@@ -125,7 +124,6 @@
 @media (max-width:600px){[data-settings-panel] [data-settings-scroll]{padding:0 17px 17px}}
 @media (max-width:600px){[data-settings-panel] [data-settings-head]{padding:17px 17px 14px}}
 @media (max-width:600px){[data-settings-panel] [data-setting-row] [data-choice-field]{width:100%;min-width:0}}
-@media (max-width:600px){[data-settings-panel] [data-setting-row] [class~=ui-pcheck]{justify-self:start}}
 
 
 /* ── Board 外观 ──
@@ -265,12 +263,16 @@ html[data-theme-snapshot] [data-settings-panel] :is([data-settings-glide],[data-
 html[class~=board-high-contrast] [data-settings-panel] [data-settings-card][data-settings-card]{background:var(--page)}
 html[class~=board-high-contrast] [data-settings-panel] [data-settings-card][data-settings-card]>[data-settings-nav]{background:var(--ground);animation:none}
 [data-settings-panel] [data-settings-head]{gap:12px}
-[data-settings-panel] [data-settings-save-status]{display:inline-flex;align-items:center;gap:4px;margin-inline-start:auto;min-width:0;color:var(--color-text-secondary);font:var(--board-compact)}
-[data-settings-panel] [data-settings-save-status="saved"]{color:var(--color-notification-success-foreground)}
-[data-settings-panel] [data-settings-save-status="failed"]{color:var(--color-notification-error-foreground)}
-[data-settings-panel] [data-setting-row] [data-setting-save-error]{color:var(--color-notification-error-foreground)}
-[data-settings-panel] [data-settings-save-status] span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-[data-settings-panel] [data-settings-save-status] svg{width:14px;height:14px;flex:none}
+[data-settings-panel] [data-settings-save-status]{display:inline-flex;align-items:center;margin-inline-start:auto;min-width:0}
+[data-settings-panel] [data-settings-save-status]>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 雪碧图的线条字形靠描边成形。全站给字形的 `stroke:currentColor;fill:none` 进不了 `.peach-react`
+   里的分段键和保存回执，浏览器就按默认填充把它们画成实心色块，这里补回描边写法。 */
+[data-settings-panel] :is([data-settings-save-status],[data-preference-choice]) svg:has(>use[href^="#i-"]){fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* 主题三键：透明底胶囊加一圈 1px 环，每键是正圆，选中项由 Board 分段控件的滑块给，这里把它也裁成圆。
+   尺寸同侧栏底部的明暗键 `[data-theme-toggle]`（`web/board.css`）：外框 4px 内边距、键取行内档。 */
+[data-settings-panel] #themeSetting>div{gap:4px;padding:4px;border-radius:var(--pill-radius);background:transparent;box-shadow:inset 0 0 0 1px var(--border-15)}
+[data-settings-panel] #themeSetting>div>span[aria-hidden]{border-radius:50%}
+[data-settings-panel] #themeSetting [data-preference-choice]{width:var(--control-h-inline);height:var(--control-h-inline);padding:0;border-radius:50%}
 [data-settings-panel] [data-setting-row] b{font:var(--board-body)}
 [data-settings-panel] [data-setting-row] small{font:var(--board-compact)}
 @media (max-width:760px){[data-settings-panel] [data-settings-card][data-settings-card] [data-settings-scroll]{padding-top:16px}}

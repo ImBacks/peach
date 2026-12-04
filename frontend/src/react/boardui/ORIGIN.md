@@ -72,7 +72,8 @@
 | Notification Center | `../components/board-notification-center.tsx` 采用上游分段筛选、计数、未读和卡片结构，留在 Peach 组件目录适配分类、本地化、通知动作、媒体库玻璃浮层与右对齐重试 | 上游通知类别与文案固定，Peach 统一处理续播、系统问题和任务回执。来源见 `docs/reference-sources.json` 的 `boardui-notification-center` |
 | PillTabList | `../components/pill-tab.tsx` 从公开 `tabs` 条目适配，保留上游测量与 300ms 过渡，增加外部集合宿主的 Portal；`pill-aria-tab-list.tsx` 对接 React Aria，灰色面、行高与焦点沿用 Peach 语义样式 | React Aria 的集合只接收选项；装饰层通过 Portal 加入同一宿主，不参与集合。来源、原始 SHA-256 与消费范围见 `docs/reference-snapshots/boardui-settings-tabs.md` |
 | 设置行分隔线 | 配置页与设置弹层沿用 `SettingsCard` 的左侧 12px 内缩、右侧通到卡片边缘；`../settings/section.tsx` 的行组标记由 `configuration-page.css` 连接相邻行组 | 设置项由独立组件组合时，组与组之间仍保留一条分隔线；底部操作栏使用通栏线 |
-| 闲时任务开关 | `../settings/background-work-settings.tsx` 以设置行的布局和 `Switch` 绑定文字编辑键 | 注册表的 `SettingsRow` 只接受字符串 |
+| 分段控件分工 | 表单、设置行与弹层里的取值切换用上游 `SegmentedControl`（单选语义，测量滑块）；`../components/segmented.tsx` 只留三种上游给不了的：切换页签面板的 `SegmentedTabList`（Tab 语义）、窄屏要在轨道内横滚的页面工具条 `SegmentedRadioGroup`，以及筛选玻璃上不带轨道的 `GlassSegmentGroup`／`SEGMENT_GLASS`。筛选玻璃上那几排文字与雪碧图键（观看状态、视图、范围）仍是自绘按钮，由 `../components/radio-keys.ts` 给单选语义与方向键 | 上游件建在 `ToggleButtonGroup` 上，没有 Tab 语义，轨道不横滚，也没有玻璃那一档；那几排玻璃键的滑动玻璃由 `use-view-glide.ts` 按 `aria-checked` 落位，挂不进上游的滑块 |
+| 设置行 | `../components/settings-row.tsx` 的 `SettingsRow` 沿用上游设置行的行距、分隔线与字级，标签与说明收 `ReactNode`，多一个行首图标位；只要行距和分隔线的自排行取它的 `SETTINGS_ROW` | 注册表的 `SettingsRow` 只收字符串，放不下原位编辑键（`data-copy-key`）、浏览器标志、状态行和终端图标；副本不改，扩展放在副本外 |
 | `globals`（`693885494e6f229637fe118852efbfb3df820dd8d174a2a7e47f65dadfcd96bf`） | 不复制整份；用到的 `check-draw` 动画、根元素的字体平滑和 `.bui-table` 规则（区分列头和正文行头）移入 `../styles.css`，作用域是 `.peach-react` | 整份 `@import "tailwindcss"` 会把 Preflight 和 `html`、`body` 的底色铺到整页，未迁移页面仍由旧样式表绘制。`table` 条目的外观全在 `globals.css` 里（React Aria 的集合组件包不进自定义组件），不搬就只剩一张没有边线和字阶的裸表 |
 | `data-table`（`7bb73a6cd099b9b16390e5fe00f8ba2d55b5ef96c1e8f90a056168cd2e3235e6`） | 采用示例的 BoardUI Table 与 TanStack Table，列定义、排序、框选和分页由 Peach 各数据页接入 | Avatar、SegmentedControl 和 StatusDot 已登记，用于对应的单元格与工具栏 |
 | Modal | `../components/modal-frame.tsx` 组合 React Aria，过渡取公开 `modal` 条目 | Peach 保留尺寸、遮罩色、Portal 与键盘瞬时关闭。版本见 `docs/reference-sources.json` 的 `boardui-modal` |
@@ -90,7 +91,7 @@
 | 行内字形 | 带字的 `Button`、`ButtonLink` 与 `LinkButton` 的字形由 `../styles.css` 按结构改取 `--icon-inline`（1.2em）；目录树的文件夹字形经 `TreeViewItem` 的 `iconClassName` 传 `size-(--icon-inline)` | 字形与同行文字按字号一起缩放，各档文字字号不同，上游按档位写死的 20、18、14px 在小字号上显大 |
 | 提交键忙态 | Button 配合 ActionSpinner 和 aria-busy | SpinnerGlyph 使用官方 spinner 条目 |
 | 行内提示 | `../components/note.tsx` 的 `Note` 按语气取 `status-yellow`、`background-tertiary-error`、`notification-*` token 组合；正文与动作按内容宽度换行，`below` 将动作固定在下方 | 注册表里没有行内 Note 组件；`notification` 条目是带关闭键和动效的浮动通知 |
-| 静态指标 | 口味汇总和资源同步使用 StatCards 的 footer 档；时间范围与来源说明显示在卡底 | 当前快照没有同期差值，隐藏比较徽标。可切换页签的统计指标仍由宿主维护操作语义 |
+| 读数卡 | 口味、统计、数据管理与资源同步都用 StatCards 的 footer 档；时间范围与来源说明显示在卡底 | 当前快照没有同期差值，隐藏比较徽标；不传 hint。统计页签与数据管理入口由宿主（`statHostClass`）维护点击、焦点与选中描边，卡面底色让给宿主 |
 | 文件拖放 | Cookie、封面、头像、历史和书签、反馈、AI 附件、字幕使用统一文件拖放区域或共用拖放事件 | 图片多选、单附件与字幕校验由各入口维护，传输阶段读取请求体字节 |
 | 进度条 | 普通任务与读数使用 ProgressBar、ProgressCircle、Meter；带阈值刻度的读数、特殊底色和已有连续动效由 Progress 适配 | 上传采用浏览器字节事件；发完请求体后改为等待处理回执 |
 | 空态 | `../components/empty-state.tsx` 用一圈 `separator-border` 框住图标、标题与说明 | 注册表里没有空态组件 |

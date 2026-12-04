@@ -137,6 +137,7 @@ export function ReleaseNotice({ navigate }: { navigate(path: string): void }) {
         description={<span data-copy-key={`server.${releaseNoteKey(data.current)}.headline`}>{notice.headline}</span>}
         closeLabel={t('shell:releaseNotice.close')} onClose={() => setOpen(false)} />
       <div data-modal-body="footer" data-modal-content="" className="flex flex-1 flex-col gap-4 overflow-y-auto">
+        {error ? <Note tone="error">{error}</Note> : null}
         {notice.attention.map(item => (
           <Note key={item.title} tone="warning" title={item.title}
             action={item.route ? <Button size="small" variant="secondary" onClick={() => go(item.route!)}>{t('shell:releaseNotice.goToSettings')}</Button> : undefined}>
@@ -165,7 +166,6 @@ export function ReleaseNotice({ navigate }: { navigate(path: string): void }) {
       <footer data-modal-footer="spread">
         <ExternalLink href={data.release_url}>{t('shell:releaseNotice.changelog')}</ExternalLink>
         <div className="flex items-center gap-3">
-          {error ? <p role="alert" className="text-body-2-regular text-text-error-primary">{error}</p> : null}
           <Button onClick={done}>{t('shell:releaseNotice.dismiss')}</Button>
         </div>
       </footer>

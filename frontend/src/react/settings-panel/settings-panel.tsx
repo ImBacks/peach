@@ -58,6 +58,7 @@ import { NavigationOrderPreferences } from './navigation-order-preferences';
 import { useSidebarReorder } from '../sidebar/use-sidebar-reorder';
 import { SettingsDialogClose } from '../components/settings-dialog-close';
 import { browserNoticePermission } from '../browser-notifications';
+import { StatusLabel } from '../components/status-label';
 
 /* 左栏的分区，顺序即右边各组的顺序。字形按条目自己的名字取：整列取自 Remix，一家画的笔画
    才一样粗。 */
@@ -419,14 +420,12 @@ function SettingsPanel({ host: current, view: shown }: { host: SettingsPanelHost
         <div data-settings-head="" data-modal-header="" ref={head}>
           <h2 id="settingsTitle" data-modal-title="">{SECTIONS[shown.tab].title}</h2>
           <span data-settings-save-status={receiptState ?? ''} role="status" aria-live="polite" aria-atomic="true">
-            {receiptState ? <>
-              {receiptState !== 'saving' ? <Icon name={receiptState === 'saved' ? 'check' : 'circle-alert'} /> : null}
-              <span key={`${receipt?.id}:${receiptState}`} data-copy-key={`settings.preferencesPanel.${receiptCopy}`}>
-                {receiptState === 'saving' ? t('settings:preferencesPanel.saving')
-                  : receiptState === 'saved' ? t('settings:preferencesPanel.saveConfirmed')
-                  : receiptState === 'local' ? t('settings:preferencesPanel.saveLocalOnly') : t('settings:preferencesPanel.saveUnavailable')}
-              </span>
-            </> : null}
+            {receiptState ? <StatusLabel key={`${receipt?.id}:${receiptState}`} data-copy-key={`settings.preferencesPanel.${receiptCopy}`}
+              tone={receiptState === 'saving' ? 'progress' : receiptState === 'saved' ? 'success' : receiptState === 'local' ? 'warning' : 'error'}>
+              {receiptState === 'saving' ? t('settings:preferencesPanel.saving')
+                : receiptState === 'saved' ? t('settings:preferencesPanel.saveConfirmed')
+                : receiptState === 'local' ? t('settings:preferencesPanel.saveLocalOnly') : t('settings:preferencesPanel.saveUnavailable')}
+            </StatusLabel> : null}
           </span>
             <SettingsDialogClose id="settingsClose" label={t('settings:preferencesPanel.close')} onPress={() => close()} />
         </div>
@@ -934,7 +933,7 @@ function SearchHistoryRow({ host: current, epoch }: { host: SettingsEditorHost; 
   return (
     <Row title={t('settings:preferencesPanel.searchHistoryLimit')} description={<>
       <small>{t('settings:preferencesPanel.searchHistoryLimitHelp')}</small>
-      {save.isError ? <small role="alert" data-setting-save-error="">{errorMessage(save.error)}</small> : null}
+      {save.isError ? <span data-setting-save-error="" className="mt-2 block"><Note tone="error">{errorMessage(save.error)}</Note></span> : null}
     </>}>
       <div id="searchHistoryLimitSetting">
         <NumberSetting key={`${epoch}:${save.failureCount}`} id="searchHistoryLimitSetting" label={t('settings:preferencesPanel.searchHistoryInput')}

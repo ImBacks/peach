@@ -26,6 +26,7 @@ Entries are written for users to scan: one sentence each, saying where something
 
 ### Changed / 变更
 
+- **Interface**: Empty pages, connection and filter notices, and the sidebar library menu and theme switch use the shared Board UI components (#987). / **界面**：空页面、网络与筛选提示、侧栏媒体库菜单与明暗切换改用统一的 Board UI 组件（#987）。
 - **Interface**: Sorting menus mark the selected direction and separate adjacent options. / **界面**：排序菜单用勾标出当前方向，选项之间留出间距。
 - **Interface**: Open cached work details directly from the cover and show a skeleton while new details load. / **界面**：点封面时，已缓存的详情直接打开；首次读取详情时显示骨架。
 - **Interface**: Select another poster while wall details are open, with an enlarged cover and a disc that fits its dimensions (#967). / **界面**：海报墙展开详情时可点选另一张海报，放大封面随之切换，光盘直径随封面宽高调整（#967）。
@@ -38,9 +39,16 @@ Entries are written for users to scan: one sentence each, saying where something
 - **Updates**: Serve macOS incremental updates from GitHub Releases and keep a Cloudflare backup (#911). / **更新**：macOS 增量包从 GitHub Release 下载，Cloudflare 保留备份（#911）。
 - **Library**: Open performer and author profiles from search suggestions and expand stacked avatars for works with multiple performers. / **馆藏**：可从搜索建议打开艺人和作者资料，并展开共演作品的堆叠头像。
 - **Interface**: Processing options show sample time and resource costs. Settings and empty states use shorter instructions (#958). / **界面**：处理选项就地说明样例耗时和资源占用，精简设置与空状态的重复提示（#958）。
+- **Interface**: Error messages, loading indicators, progress bars, and status labels look the same on every page, and field errors appear under their field (#984). / **界面**：各页面的错误提示、加载转圈、进度条和状态标签样式统一，字段错误显示在对应字段下方（#984）。
+- **Interface**: Status cards show failures as clickable counts, stats cards open details, and both follow views share one table frame (#989). / **界面**：卡片的失败数可点开查看，读数卡可展开详情，关注列表两种视图共用同一表格外框（#989）。
+- **Interface**: Edition queues show the code and title on one line, with edition and quality badges below (#989). / **界面**：版次队列首行显示番号和标题，下一行分列版次与规格徽章（#989）。
+- **Interface**: Search boxes, number fields, and sliders use the standard controls, with steppers in number fields and the subscription hint as a tooltip (#995). / **界面**：查找框、数字框和滑块改用统一控件，数字框带步进键，订阅说明改为提示气泡（#995）。
+- **Interface**: Glow color families show a color dot before each name, and single-choice filter buttons move with arrow keys (#996). / **界面**：光晕色系名前显示代表色点，单选筛选键可用方向键切换（#996）。
+- **Interface**: Confirmation and form dialogs share the Board UI dialog, and placeholders stay muted while a field is focused (#997). / **界面**：确认框与表单弹层统一为 Board UI 对话框，输入框聚焦时占位符保持浅色（#997）。
 
 ### Fixed / 修复
 
+- **Settings**: Theme buttons, glow sliders, and line icons in the settings panel look as before, and the sidebar filter list no longer scrolls inside the panel (#999). / **配置**：设置面板的主题键、光晕滑杆和线条图标恢复原样，侧栏筛选列表不再在面板内单独滚动（#999）。
 - **Updates**: Updates no longer stop at "Can't read the task protection state" after an interrupted task, and the message names the file to remove (#961). / **更新**：任务中断后升级不再卡在「任务保护状态无法读取」，读不出时提示要删除的文件（#961）。
 - **Interface**: AI help opens the matching Chinese or English manual section for the running version, including offline help references. / **界面**：AI 帮助按运行版本打开对应的中英文手册章节，离线说明也可查看对应来源。
 - **Desktop**: Open Peach from the macOS menu bar in your default browser (#896). / **桌面**：从 macOS 菜单栏在系统默认浏览器中打开 Peach（#896）。

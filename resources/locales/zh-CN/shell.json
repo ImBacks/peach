@@ -1,7 +1,4 @@
 {
-  "snapshotStat": {
-    "about": "{{label}}说明"
-  },
   "fileTransfer": {
     "dropHere": "将文件拖到这里",
     "oneFile": "请每次选择一个文件",

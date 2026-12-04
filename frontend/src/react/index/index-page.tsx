@@ -13,7 +13,7 @@ import { Radio } from 'react-aria-components';
 
 import { refitNativeImages } from '@peach/card-art';
 import { requestErrorMessage } from '@peach/legacy/core';
-import { indexSkeletonHtml, spinnerHtml } from '@peach/legacy/ui';
+import { indexSkeletonHtml } from '@peach/legacy/ui';
 
 import { Button, ButtonLink } from '@/components/base/buttons/button';
 import { IndexTablePanel } from './index-list';
@@ -38,6 +38,7 @@ import { SkeletonContent } from '../components/skeleton-content';
 import { pageNavigationReady } from '../../history/page-navigation';
 import { SEGMENTED_TRACK, SEGMENT_ICON, SegmentedRadioGroup as RadioGroup } from '../components/segmented';
 import { spriteGlyph } from '../components/sprite-glyph';
+import { radioGroupKeys, radioKey } from '../components/radio-keys';
 import type { OnlineAuthor, OnlineTag } from '../follow/online-vocab';
 import {
   INDEX_TITLES, IDENTITY_CATEGORIES, ONLINE_TAG_CATEGORIES, TAG_CATEGORIES, countText, flatItems, indexOrder, indexQuery, indexRoute, indexSource, isCompany,
@@ -53,6 +54,7 @@ import { NewCatalogProfile } from './catalog-membership';
 import { TagEditor, useTagStatusCounts } from './tag-operations';
 import { FilterActionButton } from '../components/filter-glass';
 import { t } from '../../i18n';
+import { ActionSpinner } from '../components/action-spinner';
 
 /* 厂牌与事务所是两种实体，不是同一份数据的两种筛选：厂牌出片，事务所出人。所以这个开关切的
    是地址。场记板归厂牌，公文包归事务所，字形各说各的那一件事。 */
@@ -188,8 +190,8 @@ export function IndexPage(props: IndexProps) {
   const hiddenCount = result.data?.pages[0]?.hidden ?? 0;
   const hiddenView = category === 'hidden';
   const hiddenButton = rosterKind && (hiddenCount > 0 || hiddenView) ? (
-    <Button variant={hiddenView ? 'primary' : 'secondary'} size="small" aria-pressed={hiddenView} data-roster-hidden=""
-      onClick={() => go({ category: hiddenView ? 'all' : 'hidden' })}>{t('catalog:rosterActions.hiddenView', { count: hiddenCount })}</Button>
+    <Button variant={hiddenView ? 'primary' : 'secondary'} size="small" {...radioKey(hiddenView)} data-roster-hidden=""
+      onClick={() => { if (!hiddenView) go({ category: 'hidden' }) }}>{t('catalog:rosterActions.hiddenView', { count: hiddenCount })}</Button>
   ) : null;
   /* 「已隐藏」里的都恢复了就回到全部，不停在一页空结果上。 */
   useEffect(() => {
@@ -315,16 +317,17 @@ export function IndexPage(props: IndexProps) {
         onCategory={next => go({ category: next })} onView={next => go({ view: next })}
         onJump={at => root.current?.querySelector(`[data-alpha-group="${at}"]`)?.scrollIntoView({ block: 'start', behavior: 'smooth' })} /> : <>
       {kind === 'performers' && scope === 'local' ? (
-        <div aria-label={t('catalog:peopleIndex.identityCategory')} className={IDENTITY_ROW_CLASS}>
+        <div role="radiogroup" aria-label={t('catalog:peopleIndex.identityCategory')} className={IDENTITY_ROW_CLASS} onKeyDown={radioGroupKeys}>
           {IDENTITY_CATEGORIES.filter((entry) => entry[0] === category || hasEntries(entry)).map(([key, label]) => (
             <Button key={key} variant={category === key ? 'primary' : 'secondary'} size="small"
-              aria-pressed={category === key} onClick={() => go({ category: key })}>{label}</Button>
+              {...radioKey(category === key)} onClick={() => go({ category: key })}>{label}</Button>
           ))}
           {hiddenButton}
         </div>
       ) : hiddenButton ? (
-        <div className={IDENTITY_ROW_CLASS}>
-          <Button variant={hiddenView ? 'secondary' : 'primary'} size="small" aria-pressed={!hiddenView}
+        <div role="radiogroup" aria-label={t('catalog:peopleIndex.filterTitle', { title: INDEX_NOUNS[kind] })} className={IDENTITY_ROW_CLASS}
+          onKeyDown={radioGroupKeys}>
+          <Button variant={hiddenView ? 'secondary' : 'primary'} size="small" {...radioKey(!hiddenView)}
             onClick={() => go({ category: 'all' })}>{t('catalog:shared.all')}</Button>
           {hiddenButton}
         </div>
@@ -360,9 +363,8 @@ export function IndexPage(props: IndexProps) {
               说不出「还在走」和「点了没反应」的区别。用户按下的键走 Spinner（同播放墙的「载入更多」），
               键上的字不变，键宽留够放下转圈，下面的内容不跟着跳。 */}
           <Button variant="secondary" data-index-more="" className="min-w-31"
-            {...busyProps(result.isFetchingNextPage)}
+            {...busyProps(result.isFetchingNextPage)} leadingIcon={result.isFetchingNextPage ? ActionSpinner : undefined}
             onClick={() => { if (!result.isFetchingNextPage) void result.fetchNextPage({ cancelRefetch: false }) }}>
-            {result.isFetchingNextPage ? <span className="contents" dangerouslySetInnerHTML={{ __html: spinnerHtml(t('catalog:peopleIndex.loadingNext')) }} /> : null}
             {t(nextPageError ? 'catalog:shared.retryNow' : 'catalog:shared.loadMore')}
           </Button>
           {nextPageError ? <Note tone="error">{requestErrorMessage(result.error)}</Note> : null}

@@ -30,6 +30,7 @@ import { LibraryShortcuts } from '../library-shortcuts/shortcut-controls';
 import { Segments, SortKeys } from '../entity-filter/entity-filter-page';
 import { outsideTableDateBound, TableRangeFields } from '../components/table-column-range';
 import { useViewGlide } from '../components/use-view-glide';
+import { radioGroupKeys, radioKey } from '../components/radio-keys';
 import { useHorizontalScroller } from '../components/use-horizontal-scroller';
 import { TaskProgress } from '../components/task-progress';
 import { activityKind } from '../../activity-kinds';
@@ -123,7 +124,7 @@ function Discover({ readOnly, receipt, resource, query, navigate, clearText }: {
   const scopeRow = useRef<HTMLDivElement>(null);
   const peopleRow = useHorizontalScroller<HTMLDivElement>();
   const studioRow = useHorizontalScroller<HTMLDivElement>();
-  const scopeGlide = useViewGlide(scopePane, scopeRow, '[aria-pressed="true"]', scope);
+  const scopeGlide = useViewGlide(scopePane, scopeRow, '[aria-checked="true"]', scope);
   const section = useRef<HTMLElement>(null);
   useEffect(() => {
     const rows = section.current?.querySelectorAll('[data-catalog-scroll],[data-filter-row="bottom"]');
@@ -275,10 +276,11 @@ function Discover({ readOnly, receipt, resource, query, navigate, clearText }: {
       busy={waiting} topClassName="gap-1.5 overflow-visible" bottomClassName="min-h-12"
       panes={<span ref={scopePane} data-view-glide="" aria-hidden="true" />}
       top={<div data-catalog-scroll="">
-        <div ref={scopeRow} role="group" aria-label={t('catalog:javDiscover.scopeLabel')} data-catalog-views="" onPointerLeave={scopeGlide.leave}>
+        <div ref={scopeRow} role="radiogroup" aria-label={t('catalog:javDiscover.scopeLabel')} data-catalog-views="" onPointerLeave={scopeGlide.leave}
+          onKeyDown={radioGroupKeys}>
           {([['external', t('catalog:javDiscover.external')], ['library', t('catalog:javDiscover.library')]] as const).map(([key, label]) =>
             <button key={key} type="button" data-catalog-view={key} data-entity-press=""
-              aria-pressed={scope === key} onPointerEnter={scopeGlide.hover} onClick={() => setScope(key)}>{label}</button>)}
+              {...radioKey(scope === key)} onPointerEnter={scopeGlide.hover} onClick={() => setScope(key)}>{label}</button>)}
           {tagsPending || tagChoices.length ? <span data-entity-sep="" aria-hidden="true" /> : null}
         </div>
         {tagsPending ? <div data-filter-tag-strip="" data-skeleton={JAV_TAG_STRIP_SKELETON} data-loading="" aria-hidden

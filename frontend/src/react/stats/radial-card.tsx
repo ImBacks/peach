@@ -11,6 +11,9 @@ import { Sector, type SectorProps } from 'recharts';
 
 import { fmtSize } from '@peach/legacy/core';
 
+import { RiArrowRightLine } from '@remixicon/react';
+
+import { ButtonLink } from '@/components/base/buttons/button';
 import { EvilRadialChart } from '@/registry/charts/recharts-radial-chart';
 
 import { type CountUnit } from '../charts/bar-card';
@@ -49,6 +52,8 @@ export function RadialCard(
   const focus = hovered >= 0 ? hovered : pinned;
   const total = slices.reduce((sum, row) => sum + row.value, 0);
   const shown = slices[focus];
+  /* 钉住一段才给去首页的链接：扫过去只是看一眼，链接跟着指针闪会点错。 */
+  const opened = slices[pinned]?.href ? slices[pinned] : undefined;
   const toggle = (index: number) => setPinned((at) => (at === index ? -1 : index));
   const ceiling = radialCeiling(slices.map((row) => row.value));
   /* 原始数放 `count` 列，不叫 `value`：Recharts 算扇区时把这一行展开后又写一遍 `value`，填的是
@@ -58,16 +63,23 @@ export function RadialCard(
 
   return (
     <section className={CHART_CARD}>
-      <header className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-        <span className="flex min-w-0 flex-col gap-1">
-          <h3 className="flex items-center gap-1.5 text-title-2-medium wrap-anywhere text-text-primary">
+      {/* 读数卡的排法：标题一行，右上角放去处；大数后面紧跟单位。去处是次级小按钮带箭头，
+          钉住一段才出现，标题行留够按钮的高度，出现时下面不跳。 */}
+      <header className="flex min-w-0 flex-col gap-1">
+        <span className="flex min-h-8 items-center justify-between gap-3">
+          <h3 className="flex min-w-0 items-center gap-1.5 text-title-2-medium wrap-anywhere text-text-primary">
             {shown?.mark ? <SourceMark mark={shown.mark} /> : null}{shown ? shown.name : title}
           </h3>
+          {opened ? <ButtonLink href={opened.href} variant="secondary" size="small" trailingIcon={RiArrowRightLine}
+            className="shrink-0" aria-label={t('manage:radialCard.openInCatalog', { name: opened.name })} data-radial-open="">
+            {t('manage:radialCard.openInCatalogShort')}</ButtonLink> : null}
+        </span>
+        <span className="flex items-baseline gap-1.5">
           <b className="text-display-4-medium tabular-nums text-text-primary">
             {(shown ? shown.value : total).toLocaleString()}
           </b>
+          <small className="text-body-2-regular text-text-secondary">{unit(shown ? shown.value : total)}</small>
         </span>
-        <small className="text-caption-1-regular text-text-secondary">{unit(shown ? shown.value : total)}</small>
       </header>
       <div role="img" aria-label={title} onPointerLeave={() => setHovered(-1)}>
         <EvilRadialChart data={data} nameKey="slice" config={sliceConfig(slices.map((row) => row.name))}
