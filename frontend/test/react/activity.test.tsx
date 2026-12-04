@@ -780,6 +780,29 @@ it('做完的几批派发并成一张卡，摘要说一共处理了几项、失�
   expect(card.querySelector('[data-followup-key]')?.getAttribute('data-status')).toBe('failed');
 });
 
+it('点摘要里的「其中 M 项失败」展开任务明细，滚过去并把焦点移进明细', async () => {
+  const batch = (id: number, minute: number) => run({
+    id, task_key: 'upgrade-repairs', task_label: '自动修复', trigger: 'scheduled', status: 'succeeded',
+    progress_total: null, finished_at: `2026-10-28T08:${minute}:00Z`, result_summary: { outcome: '已安排 64 项处理' } });
+  const child = (id: number, parent: number, status: string) => followup(parent, {
+    id, task_key: 'upgrade-library', task_label: '资料自动修复', status,
+    result_summary: { outcome: '影片升级补全完成', name: `ABC-${id}` }, followup_key: `upgrade-library:x:${id}` });
+  const { host } = await open(payload({
+    finished: [batch(2, 42), batch(1, 41), child(21, 2, 'failed'), child(11, 1, 'succeeded')],
+    followup_counts: { 1: { succeeded: 64 }, 2: { succeeded: 62, failed: 2 } },
+  }));
+  const card = host.querySelector('[data-task-key=upgrade-repairs]')!;
+  const toggle = card.querySelector('summary')!;
+  const detail = card.querySelector<HTMLElement>('#run-2-followups')!;
+  const scrolled = detail.scrollIntoView = vi.fn();
+  expect(toggle.getAttribute('aria-expanded')).toBe('false');
+  await click(card.querySelector('button[aria-label="其中 2 项失败，展开任务明细查看"]'));
+  await act(() => new Promise<void>((done) => requestAnimationFrame(() => done())));
+  expect(toggle.getAttribute('aria-expanded')).toBe('true');
+  expect(scrolled).toHaveBeenCalledTimes(1);
+  expect(document.activeElement).toBe(detail);
+});
+
 it('派出几十条后继的几批合成一张进行中的卡，进度按计数，正在跑的排最前，排队的不给空的技术详情', async () => {
   const parent = (id: number, finished_at: string) => run({
     id, task_key: 'upgrade-repairs', task_label: '自动修复', trigger: 'scheduled', status: 'succeeded',

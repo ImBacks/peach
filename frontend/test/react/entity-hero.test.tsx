@@ -268,6 +268,24 @@ describe('画出什么', () => {
     expect(performerLine).not.toContain('事务所');
   });
 
+  it('公司页的名册计数在有名册时可点，点了交给页面切到名册；没有名册时只是文字', async () => {
+    const openRoster = vi.fn();
+    const labels = [{ k: 'S1 NO.1 STYLE', n: 40 }, { k: 'S1 GIRLS', n: 8 }];
+    const studio = await open(props({ kind: 'studio', name: 'S1', actions: actions({ openRoster }), entity: {
+      id: 3, canonical_name: 'S1', asset_count: 9, labels,
+    } }));
+    const count = studio.querySelector('[data-hero-roster]')!;
+    expect(count.textContent).toBe('2 个厂牌');
+    expect(count.getAttribute('aria-label')).toBe('查看旗下 2 个厂牌');
+    await click(count);
+    expect(openRoster).toHaveBeenCalledTimes(1);
+    const plain = await open(props({ kind: 'agency', name: 'NAX', entity: {
+      id: 4, canonical_name: 'NAX', asset_count: 30, member_count: 0,
+    } }));
+    expect(plain.querySelector('[data-hero-roster]')).toBeNull();
+    expect(plain.querySelector('[data-entity-alias]')?.textContent).toContain('0 位艺人');
+  });
+
   it('公司别名先列三个，余下的收进「+N」，浮层里一个名字一行', async () => {
     const names = Array.from({ length: 30 }, (_, at) => `旧レーベル${at + 1}`);
     const host = await open(props({ kind: 'studio', name: 'S1', entity: {

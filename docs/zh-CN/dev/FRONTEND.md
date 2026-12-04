@@ -273,7 +273,6 @@ npm --prefix frontend run build:agentation   # 在要用它的那份检出里构
 | `diff` | 复核页逐字比较两段文字 |
 | `react-markdown`、`remark-gfm` | 渲染帮助文档片段 |
 | `@zumer/snapdom` | 反馈时截取页面画面 |
-| `skullet` | 关注管理页读数的等待态占位 |
 | `i18next` | 界面文字翻译 |
 
 `frontend/package.json` 的开发依赖：

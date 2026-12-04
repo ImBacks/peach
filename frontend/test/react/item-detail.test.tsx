@@ -721,7 +721,7 @@ describe('侧栏怎么读', () => {
     expect(glyph(playlist.host.querySelector('[data-edit-playlist]'))).toBe('#i-playlist');
   });
 
-  it('版次队列每一行带版次徽章，按版次上色', async () => {
+  it('版次队列每一行把版次和规格拆成各自的徽章，版次按版次上色', async () => {
     serve();
     queryClient.setQueryData(queueKey({ kind: 'editions', seedId: 1 }), queue('editions', [1, 2], {
       items: [
@@ -732,7 +732,7 @@ describe('侧栏怎么读', () => {
     }));
     const { host } = await show(item(1), { queue: { kind: 'editions', seedId: 1 } });
     expect([...host.querySelectorAll('[data-queue-edition]')].map((badge) => [badge.textContent, badge.className])).toEqual([
-      ['中字 · 1080p', 'javedition subtitle'], ['无码', 'javedition uncensored'],
+      ['中字', 'javedition subtitle'], ['1080p', 'javedition censored'], ['无码', 'javedition uncensored'],
     ]);
   });
 

@@ -819,7 +819,7 @@ describe('设计决定：设置、口味、统计与筛选玻璃', () => {
       const shown = await tab.evaluate((element) => {
         const card = getComputedStyle(element);
         const after = getComputedStyle(element, '::after');
-        const footer = element.querySelector('small')!;
+        const footer = element.querySelector('section > div:last-child')!;
         const other = document.querySelector('#stats [role="tab"]:not([data-selected])')!;
         // `shadow-none` 是五层透明的 0px，不是字面的 none：看有没有一层带颜色。
         const shadowVisible = [...card.boxShadow.matchAll(/rgba?\([^)]*\)/g)]

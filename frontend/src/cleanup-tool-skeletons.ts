@@ -7,6 +7,7 @@ import { followCheck, SORT_MARK } from './board-skeleton';
 import { islandButton, islandGlyph, islandSearchInput, islandSelect } from './island-skeleton';
 import type { CleanupToolKey } from './cleanup-tools';
 import { cardClass } from './react/components/card';
+import { statSkeletonHtml } from './react/components/stat-card';
 import { FIELDSET_BODY, FIELDSET_FOOT, fieldsetClass } from './react/components/fieldset-layout';
 import { repairCardSkeletonHtml } from './management';
 import { t } from './i18n';
@@ -74,9 +75,7 @@ const links = () => `<section class="flex min-w-0 scroll-mt-20 flex-col gap-4">
     ${islandButton({ glyph: 'link', label: t('cleanup:links.checkLinks'), attrs: WAITING })}
   </header>
   <div class="${LINK_OVERVIEW_LAYOUT}">
-    <div class="${LINK_SUMMARY_WIDTH}"><div class="${cardClass({ className: 'flex min-h-40 flex-col items-start justify-between gap-2' })}">
-      ${block(40, 40)}<span>${t('cleanup:links.totalLinks')}</span>${text('3em')}${text('8em')}
-    </div></div>
+    <div class="${LINK_SUMMARY_WIDTH}">${statSkeletonHtml(t('cleanup:links.totalLinks'), text)}</div>
     <div class="${cardClass({ className: 'flex min-w-0 flex-1 flex-col justify-center gap-3' })}">
       <div>${t('cleanup:links.types')}</div>${text('60%')}
       <div>${t('cleanup:links.topSites')}</div>${text('66%')}

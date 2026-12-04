@@ -1,4 +1,4 @@
-<!-- translated-from: docs/zh-CN/dev/FRONTEND.md sha256:b1e7fac1346c -->
+<!-- translated-from: docs/zh-CN/dev/FRONTEND.md sha256:b86a815f7f3b -->
 
 # Frontend structure and development
 
@@ -275,7 +275,6 @@ Runtime dependencies in `frontend/package.json`:
 | `diff` | Character-level comparison of two pieces of text on the review page |
 | `react-markdown`, `remark-gfm` | Rendering help document snippets |
 | `@zumer/snapdom` | Capturing the page when sending feedback |
-| `skullet` | Waiting-state placeholders for readings on the follow management page |
 | `i18next` | Interface text translation |
 
 Development dependencies in `frontend/package.json`:

@@ -301,12 +301,6 @@ body{background:var(--page)}
    按钮——它就是那一页的入口，读数下面那行 Caption 是同一份 payload 里的分项。五张在 1120 内一行摆下，窄了折两列、
    再折一列。上游的卡不可点也没有悬停；悬停抬主文字色 6% 底是 Peach 自己加的，告诉人这张卡按得下去。
    骨架里那一排与 React 共用 `react/components/stat-card.tsx` 的 `PLAIN_STAT_STRIP`。 ── */
-.board-plain-stat{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;min-height:132px;margin:0;padding:16px;border:0;border-radius:16px;background:var(--color-background-secondary-default);color:var(--color-text-primary);font:var(--board-body);text-align:left;cursor:pointer;transition:background-color .15s ease}
-.board-plain-stat:hover{background:color-mix(in srgb,var(--color-text-primary) 6%,var(--color-background-secondary-default))}
-.board-plain-stat:disabled{cursor:default}
-.board-plain-stat:focus-visible{outline:2px solid var(--color-border-focus-ring);outline-offset:2px}
-.board-plain-stat>strong{display:block;margin:auto 0 0;font:var(--board-figure);letter-spacing:-.02em;color:var(--color-text-primary);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.board-plain-stat .skeleton{height:1em;max-width:60%}
 /* 读数下面那两张是要做的事，各占一行，与扫描卡同一个左说明右按钮的形状。 */
 .resourcesyncbox[data-cleanup-task]{border:1px solid var(--color-separator-border);border-radius:16px;background:var(--color-background-secondary-default);box-shadow:var(--elevation-card)}
 .resourcesyncbox[data-cleanup-task]{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
@@ -551,9 +545,7 @@ button,input,select,textarea{font-family:inherit}
 @media(min-width:761px){[data-sidebar-drawer]:not(.open) .board-sidebar-foot{flex-direction:column;padding:12px 10px}[data-sidebar-drawer]:not(.open) [data-sidebar-foot-actions]{flex-direction:column}[data-sidebar-drawer]:not(.open) [data-theme-toggle]{background:transparent}[data-sidebar-drawer]:not(.open) [data-theme-toggle] button[aria-pressed=true],[data-sidebar-drawer]:not(.open) [data-theme-thumb]{display:none}}
 @media(prefers-reduced-motion:reduce){[data-theme-thumb]{transition:none}}
 [data-library-avatar] svg{width:20px;height:20px;stroke-width:2}[data-library-avatar]{background:none;border-radius:0}
-.metricstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row;gap:16px;overflow:visible;border:0;background:none}
-.tastesummary{display:flex;flex-direction:column;min-width:0;padding:16px 0 0;border:0;border-radius:16px;background:var(--ground);overflow:hidden;text-align:left;box-shadow:0 1px 2px #00000008}
-.insightcopy{border:0}@media(max-width:1000px){.metricstrip{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.insightcopy{border:0}
 
 /* 数据按阅读目的分组，标题与内容共享边缘。 */
 .configfieldset{border:0}.configfieldset>.geist-fieldset-footer{border:0}
@@ -623,8 +615,6 @@ body,.disp{font-family:var(--board-font)}body{letter-spacing:0}body{font:var(--b
 
 /* 每类骨架保留实际内容的列宽、轮廓和留白。 */
 .board-page-skeleton{max-width:var(--board-content);width:100%;margin:auto}
-.board-page-skeleton .tastesummary{height:152px}
-.board-page-skeleton .tastesummary>b .skeleton{height:34px}
 .board-page-skeleton .pic{height:auto}
 .board-page-skeleton .mav{width:38px;height:38px;border-radius:50%}
 .follow-content-skeleton>.followphotowall .skeletoncard i{aspect-ratio:4/3}
@@ -746,7 +736,6 @@ body a[target=_blank]:not(:has([data-link-icon])):not(.cardlink):where(:not([dat
 [data-button-group]>button:is(:hover,[aria-pressed=true],[aria-selected=true]):not(.primary){background:var(--control-hover);color:var(--color-text-primary)}
 [data-button-group]>button:focus-visible{position:relative;z-index:1;outline:2px solid var(--color-border-focus-ring);outline-offset:-2px}
 @media(max-width:1000px){.resourcesyncbox[data-cleanup-task]{grid-template-columns:1fr}}
-.metricstrip>button[aria-selected=true]{background:var(--color-background-primary-default);box-shadow:none}.metricstrip>button[aria-selected=true]::after{box-sizing:border-box}
 body .popmenu [aria-checked=true]{background:color-mix(in srgb,var(--color-text-primary) 10%,var(--color-background-primary-default));color:var(--color-text-primary)}
 .insightswitch{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--color-background-primary-default);box-shadow:var(--elevation-xs)}.insightswitch label>span{display:flex;align-items:center;min-height:28px;padding:4px 10px;border-radius:7px;color:var(--color-text-secondary);font:var(--board-body-medium)}.insightswitch label:has(input:checked)>span{background:var(--color-background-primary-hover);color:var(--color-text-primary);box-shadow:var(--elevation-xs)}
 [data-board-tabs]{position:relative!important}

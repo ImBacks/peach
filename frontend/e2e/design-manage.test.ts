@@ -46,7 +46,7 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
         }
         const below = actions.top >= heading.bottom - 1;
         if (below) {
-          assert.ok(Math.abs(actions.left - toolbar.left) < 1, `${width}px 换行操作区未左对齐`);
+          assert.ok(Math.abs(actions.left - heading.left) < 1, `${width}px 换行操作区未与标题左对齐`);
         } else {
           assert.ok(actions.left >= heading.right, `${width}px 操作区与标题重叠`);
           assert.ok(Math.max(...buttons.map((b) => b.top)) - Math.min(...buttons.map((b) => b.top)) < 2,
@@ -55,9 +55,9 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
         if (width === 1698) assert.equal(below, false);
         if (width <= 650) assert.equal(below, true);
         const authorButtons = await page.locator('[data-follow-author-controls]').evaluateAll(groups => groups.map(group =>
-          [...group.querySelectorAll(':scope > span:last-child > button')].map(button => button.getBoundingClientRect().top)));
+          [...group.querySelectorAll(':scope > button')].map(button => button.getBoundingClientRect().top)));
         assert.ok(authorButtons.every(tops => tops.length === 2 && Math.abs(tops[0]! - tops[1]!) < 1),
-          `${width}px 创作者卡的全选与收起按钮被拆行`);
+          `${width}px 创作者卡的检查与收起按钮被拆行`);
       }
       assert.deepEqual(opened.problems, []);
     } finally {
@@ -1144,21 +1144,22 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
         ],
       });
       try {
-        await opened.page.waitForFunction(() => {
+        const FIGURE = '[data-snapshot-stat] section > div:nth-child(2) p:last-child';
+        await opened.page.waitForFunction((figure) => {
           const card = document.querySelector('[data-measured-reading="updates"]');
-          const value = card?.querySelector('[skullet-pane]:not([skullet-exiting]) [data-follow-reading]');
-          return !!card && !card.querySelector('[aria-busy="true"]') && value?.textContent?.includes('1,284,000');
-        });
-        const spill = await opened.page.evaluate(() => {
+          return !!card && card.getAttribute('aria-busy') !== 'true' && !!card.querySelector(figure)?.textContent?.includes('1,284,000');
+        }, FIGURE);
+        const spill = await opened.page.evaluate((figure) => {
           const out = (node: Element, frame: Element) => node.getBoundingClientRect().right > frame.getBoundingClientRect().right + 1;
-          const values = [...document.querySelectorAll('[data-measured-reading] [data-follow-reading]')]
-            .filter(node => !node.closest('[aria-hidden="true"], [inert], [skullet-exiting]'));
+          const values = [...document.querySelectorAll(`[data-measured-reading] ${figure}`)];
           const readings = values
-            .filter((node) => [...node.children].some((part) => out(part, node.parentElement!)))
+            .filter((node) => out(node, node.closest('section')!) || node.scrollWidth > node.clientWidth + 1)
             .map((node) => node.textContent);
+          // 大数和单位是同一个文本节点：折行就会多出一个行框。
           const wrapped = values.filter((node) => {
-            const [figure, unit] = [...node.children].map((part) => part.getBoundingClientRect());
-            return unit!.top >= figure!.bottom - 1;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            return new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size > 1;
           }).map((node) => node.textContent);
           const rows = [...document.querySelectorAll('[data-follow-source-row]')];
           const spilled = rows
@@ -1173,8 +1174,8 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
             return middle < name.top - 1 || middle > name.bottom + 1;
           }).map((row) => row.textContent);
           return { readings, wrapped, spilled, split, rows: rows.length, values: values.length,
-            text: document.querySelector('[data-measured-reading="updates"] [skullet-pane]:not([skullet-exiting]) [data-follow-reading]')?.textContent };
-        });
+            text: document.querySelector(`[data-measured-reading="updates"] ${figure}`)?.textContent };
+        }, FIGURE);
         assert.ok(spill.text?.includes('1,284,000'), `读数没有用上七位数：${spill.text}`);
         assert.equal(spill.values, 6, '应测量六个已显示的真实读数，不包含隐藏样本');
         assert.equal(spill.rows, 5, '造的五条来源没有全部画出来');
@@ -1183,14 +1184,13 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
         assert.deepEqual(spill.spilled, [], '来源行的控件越出了行');
         if (!viewport.mobile) assert.deepEqual(spill.split, [], '桌面上来源行的操作键掉到了名字下面');
         // 英文名字会折行：把第一张卡的名字拉长到三行，同一排的读数仍压在同一条底线上。
-        const baselines = await opened.page.evaluate(() => {
+        const baselines = await opened.page.evaluate((figure) => {
           const cards = [...document.querySelectorAll('[data-measured-reading]')];
-          cards[0]!.querySelector(':scope > span')!.textContent = 'A deliberately long reading label '.repeat(3);
+          cards[0]!.querySelector('[data-snapshot-stat] section > div:nth-child(2) p:first-child')!.textContent = 'A deliberately long reading label '.repeat(3);
           const top = cards[0]!.getBoundingClientRect().top;
           return cards.filter((card) => Math.abs(card.getBoundingClientRect().top - top) < 1)
-            .map((card) => card.querySelector('[skullet-pane]:not([skullet-exiting]) [data-follow-reading]')!
-              .getBoundingClientRect().bottom);
-        });
+            .map((card) => card.querySelector(figure)!.getBoundingClientRect().bottom);
+        }, FIGURE);
         assert.ok(baselines.length > 1 && Math.max(...baselines) - Math.min(...baselines) <= 1,
           `同一排读数的底边错开了：${baselines.join(', ')}`);
         assert.deepEqual(opened.problems, []);

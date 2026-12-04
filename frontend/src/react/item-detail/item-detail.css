@@ -74,12 +74,19 @@
 .peach-react [data-item-detail] [data-item-gate="offline"] button { cursor: pointer; margin-top: 4px; }
 
 /* ── 队列行 ──
-   徽章和标题同一行，标题那一行自己是 flex 容器：`[data-mix-item-text]` 的 b/span 都是块级的，并排只能靠
-   这一层，`min-width:0` 才让中段省略照旧按剩余宽度算。 */
-.peach-react [data-mix-queue] [data-queue-head] { display: flex; align-items: center; gap: 5px; margin-top: 0; color: var(--ink); }
+   第一行只有番号与标题，`min-width:0` 让中段省略按整行宽度算。第二行是版本字样（每段一枚）加署名，
+   署名的人像字形与字色同「接着看」卡的 `data-media-who`。`[data-mix-item-text]` 下的 span 默认是
+   块级灰字，第二行这几层要压回行内。 */
+.peach-react [data-mix-queue] [data-queue-head] { display: flex; align-items: center; margin-top: 0; color: var(--ink); }
 .peach-react [data-mix-queue] [data-queue-head] b { flex: 1; min-width: 0; }
-/* 版本字样最多占一半：长字样自己省略，番号总留得下。 */
-.peach-react [data-mix-queue] [data-queue-edition] { flex: 0 1 auto; max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-style: normal; }
+.peach-react [data-mix-queue] [data-queue-head] [data-queue-title] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.peach-react [data-mix-queue] [data-queue-meta] { display: flex; align-items: center; gap: 4px; min-width: 0; margin-top: 4px; overflow: hidden; }
+.peach-react [data-mix-queue] [data-queue-meta] > span { flex: 0 1 auto; min-width: 0; margin-top: 0; }
+.peach-react [data-mix-queue] [data-queue-edition] { flex: none; font-style: normal; white-space: nowrap; }
+.peach-react [data-mix-queue] [data-queue-meta] > [data-queue-edition] + span { margin-left: 2px; }
+.peach-react [data-mix-queue] [data-queue-who] { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-2); }
+.peach-react [data-mix-queue] [data-queue-who] > span { display: block; margin-top: 0; color: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.peach-react [data-mix-queue] [data-queue-who] svg { width: var(--icon-inline); height: var(--icon-inline); flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* 播放列表的顺序靠拖，每格右上角只剩抓手和移出，压在缩略图上，深色半透明底。 */
 .peach-react [data-mix-queue] [data-queue-edit] {
   position: absolute;

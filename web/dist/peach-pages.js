@@ -2,7 +2,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "9b04b160-7959-40be-b76e-a80b8508c95f", e._sentryDebugIdIdentifier = "sentry-dbid-9b04b160-7959-40be-b76e-a80b8508c95f");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "cd382b06-1db4-4c09-8a6d-52acf893f745", e._sentryDebugIdIdentifier = "sentry-dbid-cd382b06-1db4-4c09-8a6d-52acf893f745");
 	} catch {}
 })();
 var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t, n) => () => {
@@ -1571,7 +1571,7 @@ var We = "peach.settings.v1", Ge = {
 		machine: "Machine translation · {{language}} · {{model}}",
 		configure: "Configure AI services"
 	},
-	libraryAssistant: /* @__PURE__ */ JSON.parse("{\"title\":\"AI Assistant\",\"welcome\":\"What can Peach help you with?\",\"playMascot\":\"Play with the Peach robot\",\"description\":\"Get help with Peach, find videos, translate titles, suggest tags, or organize your collection.\",\"prompt\":\"Ask about Peach or work with your collection\",\"fixedTasks\":\"Custom tasks\",\"fixedTasksLoadFailed\":\"Could not load custom tasks\",\"manageFixedTasks\":\"Manage custom tasks\",\"fixedTaskInput\":\"Add text to process (optional)\",\"clearFixedTask\":\"Clear selected task\",\"showDemoCases\":\"Show demo examples\",\"hideDemoCases\":\"Hide demo examples\",\"demoDebutTag\":\"Debut\",\"demoCases\":\"Demo examples\",\"workTools\":\"Collection tools\",\"demoSource\":\"What the AI read\",\"demoCatalogueStatus\":\"Real releases with viewing, marking, and translation statuses set for the demo\",\"demoCollection\":\"Demo collection\",\"demoSearchLibrary\":\"Search the demo collection\",\"demoReading\":\"Reading the publisher data\",\"demoAnalyzing\":{\"translate\":\"Translating the title and synopsis\",\"tags\":\"Finding clues in the title and synopsis and excluding existing tags\",\"vision\":\"Analyzing the publisher cover and identifying visual evidence\",\"metadata\":\"Checking the code, release date, and duration against the publisher listing\",\"organize\":\"Comparing catalog records to identify which entries refer to the same release\"},\"demoResult\":\"AI-generated results\",\"demoOfficialCover\":\"Image source: publisher cover\",\"demoOfficialListing\":\"Publisher search result\",\"demoLocalRecord\":\"Demo record\",\"demoMetadataMissing\":\"Missing release date and duration\",\"demoDuration\":\"150 minutes\",\"demoStudioRecord\":\"Publisher listing\",\"demoExistingTags\":\"Existing tags\",\"demoField\":{\"code\":\"Code\",\"releaseDate\":\"Release date\",\"duration\":\"Duration\"},\"demoFieldEmpty\":\"Empty\",\"demoAcceptTranslation\":\"Try this translation\",\"demoTranslationAccepted\":\"Translation accepted in the demo.\",\"demoAcceptSuggestions\":\"Try selected suggestions\",\"demoSuggestionsAccepted_one\":\"Accepted {{count}} suggestion in the demo.\",\"demoSuggestionsAccepted_other\":\"Accepted {{count}} suggestions in the demo.\",\"workTask\":{\"translate\":\"Help me translate a video\",\"tags\":\"Suggest tags from a video’s details\",\"vision\":\"Suggest tags from preview images\",\"metadata\":\"Help me edit a video’s metadata\",\"organize\":\"Show what needs organizing in my collection\"},\"chooseWork\":\"Choose a video\",\"editMetadata\":\"Edit metadata\",\"backToAssistant\":\"Back to AI Assistant\",\"duplicateCount_one\":\"{{count}} duplicate group needs review.\",\"duplicateCount_other\":\"{{count}} duplicate groups need review.\",\"duplicateExact\":\"{{count}} files have identical content. Pick a copy to keep during review\",\"duplicateCompare\":\"Compare duration and versions before deciding which of the {{count}} files to keep\",\"openDuplicates\":\"Review duplicate files\",\"openOrganization\":\"Open file organization\",\"openReview\":\"Open the review queue\",\"exitDemo\":\"Exit demo\",\"replayDemo\":\"Replay demo\",\"usage\":\"AI usage\",\"conversationUsage\":\"Conversation usage\",\"demoUsage\":\"Example usage · No quota used\",\"noUsage\":\"This conversation has not called an AI model yet.\",\"usageRequests\":\"AI requests\",\"usageInput\":\"Input tokens\",\"usageOutput\":\"Output tokens\",\"usageTotal\":\"Total tokens\",\"usagePending\":\"Waiting for usage from this request.\",\"usageIncomplete\":\"Token counts are unavailable for some requests.\",\"usageDetail\":\"Request details\",\"usageAccount\":\"Account usage\",\"usageMeasured\":\"Token counts reported for {{measured}} of {{requests}} requests\",\"demoMode\":\"Demo · No usage\",\"demos\":{\"combined\":{\"prompt\":\"Show me recent additions and a few videos outside my collection\"},\"unwatched\":{\"prompt\":\"Find unwatched videos, newest additions first\"},\"marked\":{\"prompt\":\"Show my flagged videos, newest additions first\"},\"translation\":{\"prompt\":\"Find videos missing English translations, newest releases first\"}},\"checkingCache\":\"Looking for videos outside the collection\",\"cachedExternal\":\"Videos outside the library (demo)\",\"cachedExternalEmpty\":\"No outside videos are available for this demo.\",\"cover\":\"Cover of {{title}}\",\"resultCount_one\":\"{{count}} video\",\"resultCount_other\":\"{{count}} videos\",\"process\":\"Search steps\",\"stepsRemaining_one\":\"{{count}} step left\",\"stepsRemaining_other\":\"{{count}} steps left\",\"stepsCompleted\":\"{{count}} / {{total}} steps complete\",\"sidePanel\":\"Search panel\",\"steps\":{\"fixedTask\":\"Run custom task\",\"help\":\"Looking up Peach help\",\"interpret\":\"Parse the query\",\"library\":\"Search the Peach collection\",\"external\":\"Search JavDB\"},\"stepStates\":{\"waiting\":\"Waiting\",\"running\":\"Running\",\"done\":\"Completed\",\"failed\":\"Failed\",\"stopped\":\"Stopped waiting\"},\"newSearch\":\"New chat\",\"resumeConversation\":\"Continue chat\",\"history\":\"Chat history\",\"openHistory\":\"Open chat history\",\"closeHistory\":\"Collapse chat history\",\"recent\":\"Recent chats\",\"historyEmpty\":\"Chats with submitted messages are saved in this browser.\",\"removeEntry\":\"Remove\",\"stop\":\"Stop waiting\",\"stopped\":\"Stopped waiting.\",\"planning\":\"Preparing search\",\"searching\":\"Searching for videos\",\"scope\":\"Search scope\",\"scopes\":{\"library\":\"Collection\",\"external\":\"Discover outside the collection\",\"both\":\"All\"},\"sendSearch\":\"Send\",\"share\":\"The selected AI service receives your request and relevant chat context or filters. The website receives only a public help topic when needed. Do not enter passwords, tokens, or private URLs.\",\"shareExternal\":\"The selected AI service receives your request and relevant chat context or filters. The website receives only a public help topic. JavDB receives external search terms.\",\"help\":{\"guide\":\"From the Peach guide\",\"model\":\"AI-generated answer\",\"button\":\"Help\",\"search\":\"Search help\",\"title\":\"Peach Help\",\"assistant\":\"Peach Assistant\",\"libraryMode\":\"Collection\",\"backToHelp\":\"Back to Usage Help\",\"backToLibrary\":\"Back to collection assistant\",\"suggestedReplies\":\"Suggested replies\",\"prompt\":\"Ask a question about Peach\",\"suggested\":\"Common questions\",\"bundled\":\"From the official guide included with Peach.\",\"questions\":{\"install\":\"How do I set up Peach with Docker?\",\"mobile\":\"How do I open Peach on my phone?\",\"scraping\":\"What if scraping finds no metadata or cover?\",\"proxy\":\"How do I check the proxy when a source is unreachable?\",\"storage\":\"What should I back up before upgrading?\",\"cloud\":\"How do I add videos from a cloud drive or NAS?\",\"troubleshoot\":\"How do I troubleshoot installation or playback?\"},\"share\":\"Peach checks sources for your version first. If it needs to look up a help topic on the website, it sends only the public topic.\",\"shareModel\":\"Your selected AI service may receive this question, the previous help turn, and public sources. Cloudflare Search receives this question if a website lookup is needed. Leave out passwords, tokens, and private URLs.\",\"attachmentNeedsModel\":\"Connect an AI service first. Images require a model that accepts images.\",\"shareAttachment\":\"Your selected AI service receives the attachment and question and may receive the previous help turn. Website search receives only a help topic. Remove passwords, tokens, and private URLs before sending.\",\"attachmentObservation\":\"Attachment details\",\"openGuide\":\"Open help guide\",\"summaryFailed\":\"The AI service couldn't generate an answer. You can open the sources below.\",\"answerFailed\":\"The AI service couldn't generate an answer. Try again or include the error you saw.\",\"empty\":\"No relevant documentation was found. Rephrase your question or open the help guide.\",\"sources\":\"View sources\",\"source\":{\"manual\":\"Open versioned manual\",\"code\":\"Open source code\",\"issue\":\"Open GitHub issue\",\"discussion\":\"Open GitHub discussion\"},\"openSource\":\"Open source page\",\"backToParagraph\":\"Back to paragraph\"},\"attachment\":{\"add\":\"Add attachment\",\"options\":\"Attachment options\",\"drop\":\"Drop to attach a file\",\"remove\":\"Remove attachment\",\"reading\":\"Reading attachment…\",\"imagePreview\":\"Image preview\",\"imageLimit\":\"Choose a PNG, JPEG, or WebP image up to 4 MB.\",\"videoLimit\":\"Choose a video file up to 50 MB.\",\"oneFile\":\"Choose one file per message.\",\"videoQuestion\":\"Say what you want the model to analyze in the video.\",\"videoConnection\":\"Choose an OpenAI-compatible connection and model with video input, such as a video model through OpenRouter.\",\"textLimit\":\"This log or text file exceeds 64 KB. Choose the content you want to share before sending.\",\"textUnreadable\":\"The attachment needs to contain readable UTF-8 text.\",\"unsupported\":\"Choose an image, video, or UTF-8 text file such as PNG, MP4, LOG, TXT, or JSON.\",\"unreadable\":\"Peach couldn't read the attachment. Select the file again.\",\"needsModel\":\"Connect an AI service first. Images require a model that accepts images.\",\"share\":\"Your chosen AI service receives the attachment and question. When you request an external search, Peach sends search terms to the external source. Remove passwords, tokens, and private URLs before sending.\",\"sent\":\"Attachment sent\"},\"conditions\":\"Search filters\",\"clearConditions\":\"Clear filters\",\"composerExternal\":\"Outside-library search uses the text you enter to prepare a keyword.\",\"modelPicker\":\"Model\",\"modelListTitle\":\"Models\",\"quickModelSearch\":\"Quick Search\",\"closeModelSearch\":\"Close model search\",\"someModelListsUnavailable\":\"Some providers’ model lists couldn’t be loaded.\",\"agentSettings\":\"Assistant settings\",\"profile\":{\"name\":\"Name\",\"tag\":\"Label\",\"description\":\"Description\",\"language\":\"Reply language\",\"auto\":\"Match interface\",\"notifications\":\"Reply notifications\",\"notifyHint\":\"Show a notice in Peach when a reply is ready.\",\"replyReady\":\"Assistant reply is ready\",\"copyReply\":\"Copy reply\",\"replyCopied\":\"Reply copied\",\"copyFailed\":\"Could not copy reply\",\"saveFailed\":\"Assistant settings could not be saved. Check browser storage.\",\"expression\":\"Avatar expression\",\"shape\":\"Avatar shape\",\"color\":\"Avatar color\",\"resetAvatar\":\"Restore default avatar\",\"expressions\":{\"calm\":\"Calm\",\"happy\":\"Happy\",\"curious\":\"Curious\",\"wink\":\"Wink\",\"focused\":\"Focused\",\"sleepy\":\"Sleepy\",\"surprised\":\"Surprised\",\"cheerful\":\"Smiling\",\"puzzled\":\"Puzzled\",\"relieved\":\"Relieved\",\"excited\":\"Excited\",\"worried\":\"Worried\",\"relaxed\":\"Relaxed\",\"playful\":\"Playful\"},\"shapes\":{\"orb\":\"Round\",\"peach\":\"Peach\",\"shield\":\"Shield\",\"square\":\"Rounded square\",\"cloud\":\"Cloud\",\"diamond\":\"Diamond\",\"leaf\":\"Leaf\",\"blob\":\"Soft square\",\"star\":\"Star\",\"hexagon\":\"Hexagon\",\"drop\":\"Droplet\",\"moon\":\"Crescent\"},\"colors\":{\"neutral\":\"Neutral\",\"blue\":\"Blue\",\"teal\":\"Teal\",\"purple\":\"Purple\",\"pink\":\"Pink\",\"red\":\"Red\",\"orange\":\"Orange\",\"cyan\":\"Sky blue\",\"lime\":\"Lime green\",\"green\":\"Green\",\"rainbow\":\"Rainbow\"}},\"effortFaster\":\"Faster\",\"effortDeeper\":\"Deeper\",\"useConfiguredModel\":\"Use search defaults\",\"retryModels\":\"Reload models\",\"filterModels\":\"Search models\",\"noModelsFound\":\"No matching models.\",\"noVisibleModels\":\"No models are visible for this connection. Manage visibility in AI Connections\",\"currentModelHidden\":\"The current model is hidden and remains active in this conversation\",\"adjust\":\"Refine search filters\",\"invalidPeriod\":\"The start date must be on or before the end date.\",\"any\":\"Any\",\"options\":{\"fresh\":\"Unwatched\",\"played\":\"Watched\",\"flagged\":\"Flagged\",\"later\":\"Watch Later\",\"new\":\"Recently added\",\"release\":\"Release date\",\"rating\":\"Rating\",\"dur\":\"Duration\"},\"fields\":{\"q\":\"Collection keyword or code\",\"performer\":\"Performer\",\"studio\":\"Label\",\"tag\":\"Tags\",\"year\":\"Release year\",\"period\":\"Release date\",\"releaseFrom\":\"Start date\",\"releaseTo\":\"End date\",\"state\":\"Watch status\",\"sort\":\"Sort\",\"translation_missing\":\"Missing translation language\",\"outside\":\"JavDB keyword or code\"},\"execute\":\"Search\",\"save\":\"Save preset\",\"saved\":\"Saved\",\"presetStorageFull\":\"The browser storage is full. Remove presets you no longer need, then try saving again.\",\"presetStorageUnavailable\":\"The browser couldn't write to storage. Check this site's storage permissions, then try saving again.\",\"librarySearchFailed\":\"Collection search failed\",\"externalSearchFailed\":\"Outside library search failed\",\"openLibrary\":\"Open in Collection\",\"outsideHelp\":\"Outside-collection search sends only your selected keywords to JavDB and excludes videos already in your collection.\",\"empty\":\"No matching videos in this scope.\",\"presets\":\"Search presets\"}"),
+	libraryAssistant: /* @__PURE__ */ JSON.parse("{\"title\":\"AI Assistant\",\"welcome\":\"What can Peach help you with?\",\"playMascot\":\"Play with the Peach robot\",\"description\":\"Get help with Peach, find videos, translate titles, suggest tags, or organize your collection.\",\"prompt\":\"Ask about Peach or work with your collection\",\"fixedTasks\":\"Custom tasks\",\"fixedTasksLoadFailed\":\"Could not load custom tasks\",\"manageFixedTasks\":\"Manage custom tasks\",\"fixedTaskInput\":\"Add text to process (optional)\",\"clearFixedTask\":\"Clear selected task\",\"showDemoCases\":\"Show demo examples\",\"hideDemoCases\":\"Hide demo examples\",\"demoDebutTag\":\"Debut\",\"demoCases\":\"Demo examples\",\"workTools\":\"Collection tools\",\"demoSource\":\"What the AI read\",\"demoCatalogueStatus\":\"Real releases with viewing, marking, and translation statuses set for the demo\",\"demoCollection\":\"Demo collection\",\"demoSearchLibrary\":\"Search the demo collection\",\"demoReading\":\"Reading the publisher data\",\"demoAnalyzing\":{\"translate\":\"Translating the title and synopsis\",\"tags\":\"Finding clues in the title and synopsis and excluding existing tags\",\"vision\":\"Analyzing the publisher cover and identifying visual evidence\",\"metadata\":\"Checking the code, release date, and duration against the publisher listing\",\"organize\":\"Comparing catalog records to identify which entries refer to the same release\"},\"demoResult\":\"AI-generated results\",\"demoOfficialCover\":\"Image source: publisher cover\",\"demoOfficialListing\":\"Publisher search result\",\"demoLocalRecord\":\"Demo record\",\"demoMetadataMissing\":\"Missing release date and duration\",\"demoDuration\":\"150 minutes\",\"demoStudioRecord\":\"Publisher listing\",\"demoExistingTags\":\"Existing tags\",\"demoField\":{\"code\":\"Code\",\"releaseDate\":\"Release date\",\"duration\":\"Duration\"},\"demoFieldEmpty\":\"Empty\",\"demoAcceptTranslation\":\"Try this translation\",\"demoTranslationAccepted\":\"Translation accepted in the demo.\",\"demoAcceptSuggestions\":\"Try selected suggestions\",\"demoSuggestionsAccepted_one\":\"Accepted {{count}} suggestion in the demo.\",\"demoSuggestionsAccepted_other\":\"Accepted {{count}} suggestions in the demo.\",\"workTask\":{\"translate\":\"Help me translate a video\",\"tags\":\"Suggest tags from a video’s details\",\"vision\":\"Suggest tags from preview images\",\"metadata\":\"Help me edit a video’s metadata\",\"organize\":\"Show what needs organizing in my collection\"},\"chooseWork\":\"Choose a video\",\"editMetadata\":\"Edit metadata\",\"backToAssistant\":\"Back to AI Assistant\",\"duplicateCount_one\":\"{{count}} duplicate group needs review.\",\"duplicateCount_other\":\"{{count}} duplicate groups need review.\",\"duplicateExact\":\"{{count}} files have identical content. Pick a copy to keep during review\",\"duplicateCompare\":\"Compare duration and versions before deciding which of the {{count}} files to keep\",\"openDuplicates\":\"Review duplicate files\",\"openOrganization\":\"Open file organization\",\"openReview\":\"Open the review queue\",\"exitDemo\":\"Exit demo\",\"replayDemo\":\"Replay demo\",\"usage\":\"AI usage\",\"conversationUsage\":\"Conversation usage\",\"demoUsage\":\"Example usage · No quota used\",\"noUsage\":\"This conversation has not called an AI model yet.\",\"usageRequests\":\"AI requests\",\"usageInput\":\"Input tokens\",\"usageOutput\":\"Output tokens\",\"usageTotal\":\"Total tokens\",\"usagePending\":\"Waiting for usage from this request.\",\"usageIncomplete\":\"Token counts are unavailable for some requests.\",\"usageDetail\":\"Request details\",\"usageAccount\":\"Account usage\",\"usageMeasured\":\"Token counts reported for {{measured}} of {{requests}} requests\",\"demoMode\":\"Demo · No usage\",\"demos\":{\"combined\":{\"prompt\":\"Show me recent additions and a few videos outside my collection\"},\"unwatched\":{\"prompt\":\"Find unwatched videos, newest additions first\"},\"marked\":{\"prompt\":\"Show my flagged videos, newest additions first\"},\"translation\":{\"prompt\":\"Find videos missing English translations, newest releases first\"}},\"checkingCache\":\"Looking for videos outside the collection\",\"cachedExternal\":\"Videos outside the library (demo)\",\"cachedExternalEmpty\":\"No outside videos are available for this demo.\",\"cover\":\"Cover of {{title}}\",\"resultCount_one\":\"{{count}} video\",\"resultCount_other\":\"{{count}} videos\",\"process\":\"Search steps\",\"stepsRemaining_one\":\"{{count}} step left\",\"stepsRemaining_other\":\"{{count}} steps left\",\"stepsCompleted\":\"{{count}} / {{total}} steps complete\",\"sidePanel\":\"Search panel\",\"steps\":{\"fixedTask\":\"Run custom task\",\"help\":\"Looking up Peach help\",\"interpret\":\"Parse the query\",\"library\":\"Search the Peach collection\",\"external\":\"Search JavDB\"},\"stepStates\":{\"waiting\":\"Waiting\",\"running\":\"Running\",\"done\":\"Completed\",\"failed\":\"Failed\",\"stopped\":\"Stopped waiting\"},\"newSearch\":\"New chat\",\"resumeConversation\":\"Continue chat\",\"history\":\"Chat history\",\"openHistory\":\"Open chat history\",\"closeHistory\":\"Collapse chat history\",\"recent\":\"Recent chats\",\"historyEmpty\":\"Chats with submitted messages are saved in this browser.\",\"removeEntry\":\"Remove\",\"stop\":\"Stop waiting\",\"stopped\":\"Stopped waiting.\",\"planning\":\"Preparing search\",\"searching\":\"Searching for videos\",\"scope\":\"Search scope\",\"scopes\":{\"library\":\"Collection\",\"external\":\"Discover outside the collection\",\"both\":\"All\"},\"sendSearch\":\"Send\",\"share\":\"The selected AI service receives your request and relevant chat context or filters. The website receives only a public help topic when needed. Do not enter passwords, tokens, or private URLs.\",\"shareExternal\":\"The selected AI service receives your request and relevant chat context or filters. The website receives only a public help topic. JavDB receives external search terms.\",\"help\":{\"guide\":\"From the Peach guide\",\"model\":\"AI-generated answer\",\"button\":\"Help\",\"search\":\"Search help\",\"title\":\"Peach Help\",\"assistant\":\"Peach Assistant\",\"libraryMode\":\"Collection\",\"backToHelp\":\"Back to Usage Help\",\"backToLibrary\":\"Back to collection assistant\",\"suggestedReplies\":\"Suggested replies\",\"prompt\":\"Ask a question about Peach\",\"suggested\":\"Common questions\",\"bundled\":\"From the official guide included with Peach.\",\"questions\":{\"install\":\"How do I set up Peach with Docker?\",\"mobile\":\"How do I open Peach on my phone?\",\"scraping\":\"What if scraping finds no metadata or cover?\",\"proxy\":\"How do I check the proxy when a source is unreachable?\",\"storage\":\"What should I back up before upgrading?\",\"cloud\":\"How do I add videos from a cloud drive or NAS?\",\"troubleshoot\":\"How do I troubleshoot installation or playback?\"},\"share\":\"Peach checks sources for your version first. If it needs to look up a help topic on the website, it sends only the public topic.\",\"shareModel\":\"Your selected AI service may receive this question, the previous help turn, and public sources. Cloudflare Search receives this question if a website lookup is needed. Leave out passwords, tokens, and private URLs.\",\"attachmentNeedsModel\":\"Connect an AI service first. Images require a model that accepts images.\",\"shareAttachment\":\"Your selected AI service receives the attachment and question and may receive the previous help turn. Website search receives only a help topic. Remove passwords, tokens, and private URLs before sending.\",\"attachmentObservation\":\"Attachment details\",\"openGuide\":\"Open help guide\",\"summaryFailed\":\"The AI service couldn't generate an answer. You can open the sources below.\",\"answerFailed\":\"The AI service couldn't generate an answer. Try again or include the error you saw.\",\"empty\":\"No relevant documentation was found. Rephrase your question or open the help guide.\",\"sources\":\"View sources\",\"source\":{\"manual\":\"Open versioned manual\",\"code\":\"Open source code\",\"issue\":\"Open GitHub issue\",\"discussion\":\"Open GitHub discussion\"},\"openSource\":\"Open source page\",\"backToParagraph\":\"Back to paragraph\"},\"attachment\":{\"add\":\"Add attachment\",\"options\":\"Attachment options\",\"drop\":\"Drop to attach a file\",\"remove\":\"Remove attachment\",\"reading\":\"Reading attachment…\",\"imagePreview\":\"Image preview\",\"imageLimit\":\"Choose a PNG, JPEG, or WebP image up to 4 MB.\",\"videoLimit\":\"Choose a video file up to 50 MB.\",\"oneFile\":\"Choose one file per message.\",\"videoQuestion\":\"Say what you want the model to analyze in the video.\",\"videoConnection\":\"Choose an OpenAI-compatible connection and model with video input, such as a video model through OpenRouter.\",\"textLimit\":\"This log or text file exceeds 64 KB. Choose the content you want to share before sending.\",\"textUnreadable\":\"The attachment needs to contain readable UTF-8 text.\",\"unsupported\":\"Choose an image, video, or UTF-8 text file such as PNG, MP4, LOG, TXT, or JSON.\",\"unreadable\":\"Peach couldn't read the attachment. Select the file again.\",\"needsModel\":\"Connect an AI service first. Images require a model that accepts images.\",\"share\":\"Your chosen AI service receives the attachment and question. When you request an external search, Peach sends search terms to the external source. Remove passwords, tokens, and private URLs before sending.\",\"sent\":\"Attachment sent\"},\"conditions\":\"Search filters\",\"clearConditions\":\"Clear filters\",\"composerExternal\":\"Outside-library search uses the text you enter to prepare a keyword.\",\"modelPicker\":\"Model\",\"modelListTitle\":\"Models\",\"quickModelSearch\":\"Quick Search\",\"closeModelSearch\":\"Close model search\",\"someModelListsUnavailable\":\"Some providers’ model lists couldn’t be loaded.\",\"agentSettings\":\"Assistant settings\",\"profile\":{\"name\":\"Name\",\"tag\":\"Label\",\"description\":\"Description\",\"language\":\"Reply language\",\"auto\":\"Match interface\",\"notifications\":\"Reply notifications\",\"notifyHint\":\"Show a notice in Peach when a reply is ready.\",\"replyReady\":\"Assistant reply is ready\",\"copyReply\":\"Copy reply\",\"replyCopied\":\"Reply copied\",\"copyFailed\":\"Could not copy reply\",\"saveFailed\":\"Assistant settings could not be saved. Check browser storage.\",\"expression\":\"Avatar expression\",\"shape\":\"Avatar shape\",\"color\":\"Avatar color\",\"resetAvatar\":\"Restore default avatar\",\"expressions\":{\"calm\":\"Calm\",\"happy\":\"Happy\",\"curious\":\"Curious\",\"wink\":\"Wink\",\"focused\":\"Focused\",\"sleepy\":\"Sleepy\",\"surprised\":\"Surprised\",\"cheerful\":\"Smiling\",\"puzzled\":\"Puzzled\",\"relieved\":\"Relieved\",\"excited\":\"Excited\",\"worried\":\"Worried\",\"relaxed\":\"Relaxed\",\"playful\":\"Playful\"},\"shapes\":{\"orb\":\"Round\",\"peach\":\"Peach\",\"shield\":\"Shield\",\"square\":\"Rounded square\",\"cloud\":\"Cloud\",\"diamond\":\"Diamond\",\"leaf\":\"Leaf\",\"blob\":\"Soft square\",\"star\":\"Star\",\"hexagon\":\"Hexagon\",\"drop\":\"Droplet\",\"moon\":\"Crescent\"},\"colors\":{\"neutral\":\"Neutral\",\"blue\":\"Blue\",\"teal\":\"Teal\",\"purple\":\"Purple\",\"pink\":\"Pink\",\"red\":\"Red\",\"orange\":\"Orange\",\"cyan\":\"Sky blue\",\"lime\":\"Lime green\",\"green\":\"Green\",\"rainbow\":\"Rainbow\"}},\"effortFaster\":\"Faster\",\"effortDeeper\":\"Deeper\",\"useConfiguredModel\":\"Use search defaults\",\"retryModels\":\"Reload models\",\"filterModels\":\"Search models\",\"noModelsFound\":\"No matching models.\",\"noVisibleModels\":\"No models are visible for this connection. Manage visibility in AI Connections\",\"currentModelHidden\":\"The current model is hidden and remains active in this conversation\",\"adjust\":\"Refine search filters\",\"invalidPeriod\":\"The start date must be on or before the end date.\",\"any\":\"Any\",\"options\":{\"fresh\":\"Unwatched\",\"played\":\"Watched\",\"flagged\":\"Flagged\",\"later\":\"Watch Later\",\"new\":\"Recently added\",\"release\":\"Release date\",\"rating\":\"Rating\",\"dur\":\"Duration\",\"liked\":\"Liked\",\"dislike\":\"Disliked\",\"seen\":\"Seen it\"},\"fields\":{\"q\":\"Collection keyword or code\",\"performer\":\"Performer\",\"studio\":\"Label\",\"tag\":\"Tags\",\"year\":\"Release year\",\"period\":\"Release date\",\"releaseFrom\":\"Start date\",\"releaseTo\":\"End date\",\"state\":\"Watch status\",\"sort\":\"Sort\",\"translation_missing\":\"Missing translation language\",\"outside\":\"JavDB keyword or code\"},\"execute\":\"Search\",\"save\":\"Save preset\",\"saved\":\"Saved\",\"presetStorageFull\":\"The browser storage is full. Remove presets you no longer need, then try saving again.\",\"presetStorageUnavailable\":\"The browser couldn't write to storage. Check this site's storage permissions, then try saving again.\",\"librarySearchFailed\":\"Collection search failed\",\"externalSearchFailed\":\"Outside library search failed\",\"openLibrary\":\"Open in Collection\",\"outsideHelp\":\"Outside-collection search sends only your selected keywords to JavDB and excludes videos already in your collection.\",\"empty\":\"No matching videos in this scope.\",\"presets\":\"Search presets\"}"),
 	seedName: {
 		title: "Contribute a Chinese name",
 		save: "Submit candidate",
@@ -1980,6 +1980,10 @@ var We = "peach.settings.v1", Ge = {
 		samePerson: "Same person",
 		samePersonAsk: "{{details}}. Same person as {{name}}?",
 		samePersonIdentity: "Same person: {{name}}",
+		showLabels_one: "Show {{count, number}} label",
+		showLabels_other: "Show {{count, number}} labels",
+		showPerformers_one: "Show {{count, number}} performer",
+		showPerformers_other: "Show {{count, number}} performers",
 		sourceLink: "Source · {{site}}",
 		studio: "Studio",
 		subscribeNewReleases: "Subscribe to new releases",
@@ -3424,15 +3428,16 @@ var We = "peach.settings.v1", Ge = {
 	},
 	overview: {
 		deletionSection: "Deletion",
-		duplicateGroups_one: "{{count, number}} group · {{files}} files",
-		duplicateGroups_other: "{{count, number}} groups · {{files}} files",
+		duplicateFiles: "{{files}} files",
+		duplicateGroups_one: "{{count, number}} group",
+		duplicateGroups_other: "{{count, number}} groups",
 		duplicates: "Duplicates",
 		hdUpgrades: "HD upgrades",
 		junkExcluded_one: "Excluded {{count, number}}",
 		junkExcluded_other: "Excluded {{count, number}}",
 		junkFiles: "Junk files",
-		junkUndecided_one: "{{count, number}} undecided",
-		junkUndecided_other: "{{count, number}} undecided",
+		junkUndecided_one: "{{count, number}} file",
+		junkUndecided_other: "{{count, number}} files",
 		loadFailed: "Couldn't load",
 		loading: "Loading…",
 		maintenanceSection: "Organize and maintain",
@@ -3442,15 +3447,15 @@ var We = "peach.settings.v1", Ge = {
 		review: "Review",
 		reviewOther_one: "Other {{count, number}}",
 		reviewOther_other: "Other {{count, number}}",
-		reviewPending_one: "{{count, number}} to review",
-		reviewPending_other: "{{count, number}} to review",
+		reviewPending_one: "{{count, number}} item",
+		reviewPending_other: "{{count, number}} items",
 		trash: "Trash",
-		trashCount_one: "{{count, number}} item in trash",
-		trashCount_other: "{{count, number}} items in trash",
+		trashCount_one: "{{count, number}} item",
+		trashCount_other: "{{count, number}} items",
 		trashEmptyHint: "View and restore items moved to trash",
 		trashSize: "{{size}} used",
-		upgradesPending_one: "{{count, number}} to upgrade",
-		upgradesPending_other: "{{count, number}} to upgrade"
+		upgradesPending_one: "{{count, number}} item",
+		upgradesPending_other: "{{count, number}} items"
 	},
 	performerDelete: {
 		bodyExamples: "Includes: {{examples}}.",
@@ -4092,6 +4097,8 @@ var We = "peach.settings.v1", Ge = {
 		enterCredentials: "Enter credentials",
 		fromSharedHint: "From shared copy; leave blank to keep",
 		getCredentials: "Get credentials",
+		goToPending_one: "{{count, number}} needs setup, go to that source",
+		goToPending_other: "{{count, number}} need setup, go to the first one",
 		groupNotNeeded: "No credentials needed",
 		groupSupported: "Credentials supported",
 		groupUnsupported: "Not supported yet",
@@ -4170,6 +4177,8 @@ var We = "peach.settings.v1", Ge = {
 		selectPageShort: "Select all on this page",
 		selectedCount_one: "{{count, number}} source selected",
 		selectedCount_other: "{{count, number}} sources selected",
+		showFailedGroup_one: "{{count, number}} failed, expand sources for {{name}}",
+		showFailedGroup_other: "{{count, number}} failed, expand sources for {{name}}",
 		sortLabel: "Sort follow list",
 		sourceCountUnseen_one: "{{count, number}} source · {{unseen, number}} unseen",
 		sourceCountUnseen_other: "{{count, number}} sources · {{unseen, number}} unseen",
@@ -4743,7 +4752,9 @@ var We = "peach.settings.v1", Ge = {
 	},
 	radialCard: {
 		videoUnit_one: "video",
-		videoUnit_other: "videos"
+		videoUnit_other: "videos",
+		openInCatalog: "View {{name}} on Home",
+		openInCatalogShort: "View on Home"
 	},
 	resourceSearch: {
 		openSourceConnection: "Check {{source}} connection",
@@ -5256,7 +5267,9 @@ var We = "peach.settings.v1", Ge = {
 		watchedOnline: "Watched online",
 		watchedReached: "Watched {{watched}}% · Reached {{reached}}%",
 		watchedShare: "Actually watched {{percent}}%",
-		watchedTerm: "Watched"
+		watchedTerm: "Watched",
+		hasContentTags: "Has content tags",
+		missingContentTags: "No content tags"
 	},
 	statsSkeleton: {
 		collection: "Collection",
@@ -5360,6 +5373,8 @@ var We = "peach.settings.v1", Ge = {
 		recentlyCompleted: "Recently completed",
 		runningFor: "Running for {{elapsed}}",
 		search: "Find by task, item, or error",
+		showFailedDetails_one: "{{count, number}} failed, show in task details",
+		showFailedDetails_other: "{{count, number}} failed, show in task details",
 		showingCount_one: "Showing {{count, number}} item",
 		showingCount_other: "Showing {{count, number}} items",
 		skipped: "Skipped",
@@ -5576,6 +5591,8 @@ var We = "peach.settings.v1", Ge = {
 		noVisitsHint: "No taste site visits to analyze yet.",
 		notEnoughData: "Not enough data yet",
 		nothingToExplore: "Nothing to discover yet",
+		openPreferredTag_one: "Browse tag {{tag}}: {{count, number}} video watched or rated",
+		openPreferredTag_other: "Browse tag {{tag}}: {{count, number}} videos watched or rated",
 		otherCreators_one: "{{count, number}} other creator",
 		otherCreators_other: "{{count, number}} other creators",
 		otherSites_one: "{{count, number}} other site",
@@ -7832,6 +7849,7 @@ var We = "peach.settings.v1", Ge = {
 		otherFiles: "Other files",
 		peachData: "Peach data",
 		rest: "Other",
+		showCategory: "{{category}} {{size}}, show details",
 		systemDrive: " (system drive)",
 		underTenthPercent: "Under 0.1%"
 	},
@@ -9183,7 +9201,6 @@ var We = "peach.settings.v1", Ge = {
 		site_home: { excerpt: "If peach.video is blank, refresh once and open the same URL in a private window. If only the official website is unavailable, use the Peach GitHub repository for downloads and documentation. Save the URL and any browser error if it persists." }
 	}
 }, $e = {
-	snapshotStat: { about: "About {{label}}" },
 	fileTransfer: {
 		dropHere: "Drop a file here",
 		oneFile: "Choose one file",
@@ -10399,7 +10416,7 @@ var We = "peach.settings.v1", Ge = {
 		machine: "机翻 · {{language}} · {{model}}",
 		configure: "配置 AI 服务"
 	},
-	libraryAssistant: /* @__PURE__ */ JSON.parse("{\"title\":\"AI 助手\",\"welcome\":\"想让 Peach 帮你做什么？\",\"playMascot\":\"和 Peach 机器人互动\",\"description\":\"查询 Peach 使用问题，也可以找作品、翻译、补标签或整理馆藏。\",\"prompt\":\"问 Peach 使用问题，或处理馆藏\",\"fixedTasks\":\"自定义任务\",\"fixedTasksLoadFailed\":\"无法读取自定义任务\",\"manageFixedTasks\":\"管理自定义任务\",\"fixedTaskInput\":\"补充要处理的内容（可选）\",\"clearFixedTask\":\"取消选择自定义任务\",\"showDemoCases\":\"显示演示案例\",\"hideDemoCases\":\"隐藏演示案例\",\"demoDebutTag\":\"出道作品\",\"demoCases\":\"演示案例\",\"workTools\":\"馆藏工具\",\"demoSource\":\"AI 读取的资料\",\"demoCatalogueStatus\":\"真实发行资料 · 观看、标记和译文状态仅用于演示\",\"demoCollection\":\"演示馆藏\",\"demoSearchLibrary\":\"查询演示馆藏\",\"demoReading\":\"读取厂牌资料\",\"demoAnalyzing\":{\"translate\":\"翻译标题和简介\",\"tags\":\"从标题和简介提取线索并排除已有标签\",\"vision\":\"分析厂牌封面并标注画面依据\",\"metadata\":\"对照厂牌资料，核对番号、发行日期和时长\",\"organize\":\"比对目录记录，判断哪些属于同一部作品\"},\"demoResult\":\"AI 生成的结果\",\"demoOfficialCover\":\"画面来源：厂牌封面\",\"demoOfficialListing\":\"厂牌搜索结果\",\"demoLocalRecord\":\"演示记录\",\"demoMetadataMissing\":\"待补发行日期和时长\",\"demoDuration\":\"150 分钟\",\"demoStudioRecord\":\"厂牌资料\",\"demoExistingTags\":\"现有标签\",\"demoField\":{\"code\":\"番号\",\"releaseDate\":\"发行日期\",\"duration\":\"时长\"},\"demoFieldEmpty\":\"未填写\",\"demoAcceptTranslation\":\"试用这份译文\",\"demoTranslationAccepted\":\"已在演示中采纳译文。\",\"demoAcceptSuggestions\":\"试用所选建议\",\"demoSuggestionsAccepted\":\"已在演示中采纳 {{count}} 项建议。\",\"workTask\":{\"translate\":\"帮我翻译一部作品\",\"tags\":\"根据作品资料推荐标签\",\"vision\":\"根据预览画面推荐标签\",\"metadata\":\"帮我编辑作品元数据\",\"organize\":\"看看馆藏里有哪些需要整理\"},\"chooseWork\":\"选择要处理的作品\",\"editMetadata\":\"编辑元数据\",\"backToAssistant\":\"返回 AI 助手\",\"duplicateCount\":\"有 {{count}} 组重复文件待核对。\",\"duplicateExact\":\"{{count}} 个文件的内容相同，可在复核时选出要保留的一份\",\"duplicateCompare\":\"{{count}} 个文件需要核对，请先比较时长和版本\",\"openDuplicates\":\"核对重复文件\",\"openOrganization\":\"打开文件整理\",\"openReview\":\"打开人工复核\",\"exitDemo\":\"退出演示\",\"replayDemo\":\"重播演示\",\"usage\":\"AI 用量\",\"conversationUsage\":\"本对话用量\",\"demoUsage\":\"示例用量 · 未消耗实际额度\",\"noUsage\":\"此对话尚未调用 AI 模型。\",\"usageRequests\":\"AI 请求\",\"usageInput\":\"输入 Token\",\"usageOutput\":\"输出 Token\",\"usageTotal\":\"合计 Token\",\"usagePending\":\"正在等待此次请求的用量。\",\"usageIncomplete\":\"部分请求没有返回 Token 用量。\",\"usageDetail\":\"请求明细\",\"usageAccount\":\"账户用量\",\"usageMeasured\":\"共 {{requests}} 次请求，{{measured}} 次已取得 Token 用量\",\"demoMode\":\"演示 · 不消耗额度\",\"demos\":{\"combined\":{\"prompt\":\"看看最近入库的作品，再找几部馆藏外的作品\"},\"unwatched\":{\"prompt\":\"找出最近入库、我还没看过的作品\"},\"marked\":{\"prompt\":\"列出我已标记的作品，最近入库的排前面\"},\"translation\":{\"prompt\":\"找出缺少中文译文的作品，按发行日期从新到旧排列\"}},\"checkingCache\":\"查找馆藏外的作品\",\"cachedExternal\":\"馆藏外的作品（演示）\",\"cachedExternalEmpty\":\"暂时没有可用于演示的馆藏外作品。\",\"cover\":\"{{title}}的封面\",\"resultCount\":\"{{count}} 部作品\",\"process\":\"查询过程\",\"stepsRemaining\":\"剩余 {{count}} 步\",\"stepsCompleted\":\"已完成 {{count}} / {{total}} 步\",\"sidePanel\":\"搜索面板\",\"steps\":{\"fixedTask\":\"运行自定义任务\",\"help\":\"正在查找使用说明\",\"interpret\":\"解析查询\",\"library\":\"查询 Peach 馆藏\",\"external\":\"查询 JavDB\"},\"stepStates\":{\"waiting\":\"等待\",\"running\":\"进行中\",\"done\":\"已完成\",\"failed\":\"失败\",\"stopped\":\"已停止等待\"},\"newSearch\":\"新对话\",\"resumeConversation\":\"继续对话\",\"history\":\"对话记录\",\"openHistory\":\"展开对话记录\",\"closeHistory\":\"收起对话记录\",\"recent\":\"最近对话\",\"historyEmpty\":\"已发送消息的对话会保存在此浏览器。\",\"removeEntry\":\"移除\",\"stop\":\"停止等待\",\"stopped\":\"已停止等待。\",\"planning\":\"正在拟定查询\",\"searching\":\"正在搜索作品\",\"scope\":\"搜索范围\",\"scopes\":{\"library\":\"馆藏收藏\",\"external\":\"库外探索\",\"both\":\"全部\"},\"sendSearch\":\"发送\",\"share\":\"选定的 AI 服务会收到请求及相关对话或筛选条件。需要补查官网时，仅发送公开帮助主题。请勿输入密码、令牌或私有网址。\",\"shareExternal\":\"选定的 AI 服务会收到请求及相关对话或筛选条件。仅向官网发送公开帮助主题，库外查询词会发送给 JavDB。\",\"help\":{\"guide\":\"Peach 指南原文\",\"model\":\"AI 生成的回答\",\"button\":\"使用说明\",\"search\":\"查使用说明\",\"title\":\"Peach 使用帮助\",\"assistant\":\"Peach 助手\",\"libraryMode\":\"馆藏\",\"backToHelp\":\"返回使用说明\",\"backToLibrary\":\"返回馆藏助手\",\"suggestedReplies\":\"推荐回复\",\"prompt\":\"输入 Peach 使用问题\",\"suggested\":\"常见问题\",\"bundled\":\"摘自 Peach 自带的官方说明。\",\"questions\":{\"install\":\"如何用 Docker 部署 Peach？\",\"mobile\":\"手机怎么打开 Peach？\",\"scraping\":\"刮削后没有资料或封面怎么办？\",\"proxy\":\"资料来源连不上，怎么检查代理？\",\"storage\":\"升级时需要备份哪些数据？\",\"cloud\":\"怎么添加网盘或 NAS 的影片？\",\"troubleshoot\":\"安装或播放失败怎么排查？\"},\"share\":\"使用问题优先查当前版本资料，需要补查官网时仅发送公开帮助主题。\",\"shareModel\":\"所选 AI 服务可能收到本次问题、上一条帮助问答和公开资料。补查官网时，Cloudflare 搜索会收到本次问题。请勿输入密码、令牌或私有网址。\",\"attachmentNeedsModel\":\"先连接 AI 服务。图片需要支持图片输入的模型。\",\"shareAttachment\":\"所选 AI 服务会收到附件和问题，也可能收到上一条帮助问答。官网搜索只接收帮助主题。发送前请移除密码、令牌和私有网址。\",\"attachmentObservation\":\"附件识别结果\",\"openGuide\":\"打开使用帮助\",\"summaryFailed\":\"AI 未能生成回答，可以直接查看找到的资料。\",\"answerFailed\":\"AI 未能生成回答。可以重试或补充你看到的报错。\",\"empty\":\"未找到相关说明。可以换个问法，或直接打开使用帮助。\",\"sources\":\"查看来源\",\"source\":{\"manual\":\"查看版本文档\",\"code\":\"查看源码\",\"issue\":\"查看 GitHub Issue\",\"discussion\":\"查看 GitHub Discussion\"},\"openSource\":\"打开原文\",\"backToParagraph\":\"返回引用段落\"},\"attachment\":{\"add\":\"添加附件\",\"options\":\"附件选项\",\"drop\":\"松开以添加附件\",\"remove\":\"移除附件\",\"reading\":\"正在读取附件…\",\"imagePreview\":\"图片预览\",\"imageLimit\":\"请选择不超过 4 MB 的 PNG、JPEG 或 WebP 图片。\",\"videoLimit\":\"请选择不超过 50 MB 的视频文件。\",\"oneFile\":\"每条消息支持一个附件，请选择一个文件。\",\"videoQuestion\":\"请说明你想让模型分析视频里的什么内容。\",\"videoConnection\":\"请选用支持视频输入的 OpenAI 兼容连接与模型，例如通过 OpenRouter 接入的视频模型。\",\"textLimit\":\"日志或文本文件超过 64 KB。请自行选择要分享的内容后再发送。\",\"textUnreadable\":\"附件需要包含可读的 UTF-8 文本。\",\"unsupported\":\"请选择图片、视频或 UTF-8 文本文件，例如 PNG、MP4、LOG、TXT 或 JSON。\",\"unreadable\":\"未能读取附件。请重新选择文件。\",\"needsModel\":\"先连接 AI 服务。图片需要支持图片输入的模型。\",\"share\":\"附件和问题会发送给所选 AI 服务。要求库外搜索时，查询词会发送给外部来源。发送前请移除密码、令牌和私有网址。\",\"sent\":\"已发送附件\"},\"conditions\":\"查询条件\",\"clearConditions\":\"清除筛选条件\",\"composerExternal\":\"库外搜索使用输入框里的文字生成关键词。\",\"modelPicker\":\"模型\",\"modelListTitle\":\"模型\",\"quickModelSearch\":\"快速搜索\",\"closeModelSearch\":\"关闭模型搜索\",\"someModelListsUnavailable\":\"部分供应商的模型列表加载失败。\",\"agentSettings\":\"助手设置\",\"profile\":{\"name\":\"名称\",\"tag\":\"标签\",\"description\":\"描述\",\"language\":\"回复语言\",\"auto\":\"跟随界面\",\"notifications\":\"回复通知\",\"notifyHint\":\"回复就绪后在 Peach 中提示。\",\"replyReady\":\"助手回复已就绪\",\"copyReply\":\"复制回复\",\"replyCopied\":\"已复制回复\",\"copyFailed\":\"无法复制回复\",\"saveFailed\":\"无法保存助手设置，请检查浏览器存储。\",\"expression\":\"头像表情\",\"shape\":\"头像形状\",\"color\":\"头像颜色\",\"resetAvatar\":\"恢复默认头像\",\"expressions\":{\"calm\":\"平静\",\"happy\":\"开心\",\"curious\":\"好奇\",\"wink\":\"眨眼\",\"focused\":\"专注\",\"sleepy\":\"困倦\",\"surprised\":\"惊讶\",\"cheerful\":\"微笑\",\"puzzled\":\"困惑\",\"relieved\":\"松口气\",\"excited\":\"兴奋\",\"worried\":\"担心\",\"relaxed\":\"放松\",\"playful\":\"俏皮\"},\"shapes\":{\"orb\":\"圆形\",\"peach\":\"桃形\",\"shield\":\"盾形\",\"square\":\"圆角方形\",\"cloud\":\"云形\",\"diamond\":\"菱形\",\"leaf\":\"叶形\",\"blob\":\"软方形\",\"star\":\"星形\",\"hexagon\":\"六边形\",\"drop\":\"水滴形\",\"moon\":\"月牙形\"},\"colors\":{\"neutral\":\"中性色\",\"blue\":\"蓝色\",\"teal\":\"青绿色\",\"purple\":\"紫色\",\"pink\":\"粉色\",\"red\":\"红色\",\"orange\":\"橙色\",\"cyan\":\"浅蓝色\",\"lime\":\"黄绿色\",\"green\":\"绿色\",\"rainbow\":\"彩虹色\"}},\"effortFaster\":\"响应更快\",\"effortDeeper\":\"思考更深\",\"useConfiguredModel\":\"沿用搜索默认配置\",\"retryModels\":\"重新读取模型\",\"filterModels\":\"搜索模型\",\"noModelsFound\":\"没有匹配的模型。\",\"noVisibleModels\":\"此连接没有可见模型。可在 AI 接入中调整\",\"currentModelHidden\":\"当前模型已隐藏，仍用于此对话\",\"adjust\":\"调整查询条件\",\"invalidPeriod\":\"起始日期须早于或等于结束日期。\",\"any\":\"不限\",\"options\":{\"fresh\":\"未看\",\"played\":\"已看\",\"flagged\":\"已标记\",\"later\":\"稍后看\",\"new\":\"最近入库\",\"release\":\"发行日期\",\"rating\":\"评分\",\"dur\":\"时长\"},\"fields\":{\"q\":\"馆藏关键词或番号\",\"performer\":\"艺人\",\"studio\":\"厂牌\",\"tag\":\"标签\",\"year\":\"发行年份\",\"period\":\"发行日期\",\"releaseFrom\":\"起始日期\",\"releaseTo\":\"结束日期\",\"state\":\"观看状态\",\"sort\":\"排序\",\"translation_missing\":\"缺少译文的语言\",\"outside\":\"JavDB 关键词或番号\"},\"execute\":\"搜索作品\",\"save\":\"保存为预设\",\"saved\":\"已保存\",\"presetStorageFull\":\"浏览器存储空间不足，查询预设未保存。移除不需要的预设后再试。\",\"presetStorageUnavailable\":\"无法写入浏览器存储，查询预设未保存。请检查此站点的存储权限后再试。\",\"librarySearchFailed\":\"馆藏查询失败\",\"externalSearchFailed\":\"库外查询失败\",\"openLibrary\":\"在馆藏中打开\",\"outsideHelp\":\"库外搜索仅向 JavDB 发送搜索词，并排除已入库的作品。\",\"empty\":\"这个范围没有符合条件的作品。\",\"presets\":\"查询预设\"}"),
+	libraryAssistant: /* @__PURE__ */ JSON.parse("{\"title\":\"AI 助手\",\"welcome\":\"想让 Peach 帮你做什么？\",\"playMascot\":\"和 Peach 机器人互动\",\"description\":\"查询 Peach 使用问题，也可以找作品、翻译、补标签或整理馆藏。\",\"prompt\":\"问 Peach 使用问题，或处理馆藏\",\"fixedTasks\":\"自定义任务\",\"fixedTasksLoadFailed\":\"无法读取自定义任务\",\"manageFixedTasks\":\"管理自定义任务\",\"fixedTaskInput\":\"补充要处理的内容（可选）\",\"clearFixedTask\":\"取消选择自定义任务\",\"showDemoCases\":\"显示演示案例\",\"hideDemoCases\":\"隐藏演示案例\",\"demoDebutTag\":\"出道作品\",\"demoCases\":\"演示案例\",\"workTools\":\"馆藏工具\",\"demoSource\":\"AI 读取的资料\",\"demoCatalogueStatus\":\"真实发行资料 · 观看、标记和译文状态仅用于演示\",\"demoCollection\":\"演示馆藏\",\"demoSearchLibrary\":\"查询演示馆藏\",\"demoReading\":\"读取厂牌资料\",\"demoAnalyzing\":{\"translate\":\"翻译标题和简介\",\"tags\":\"从标题和简介提取线索并排除已有标签\",\"vision\":\"分析厂牌封面并标注画面依据\",\"metadata\":\"对照厂牌资料，核对番号、发行日期和时长\",\"organize\":\"比对目录记录，判断哪些属于同一部作品\"},\"demoResult\":\"AI 生成的结果\",\"demoOfficialCover\":\"画面来源：厂牌封面\",\"demoOfficialListing\":\"厂牌搜索结果\",\"demoLocalRecord\":\"演示记录\",\"demoMetadataMissing\":\"待补发行日期和时长\",\"demoDuration\":\"150 分钟\",\"demoStudioRecord\":\"厂牌资料\",\"demoExistingTags\":\"现有标签\",\"demoField\":{\"code\":\"番号\",\"releaseDate\":\"发行日期\",\"duration\":\"时长\"},\"demoFieldEmpty\":\"未填写\",\"demoAcceptTranslation\":\"试用这份译文\",\"demoTranslationAccepted\":\"已在演示中采纳译文。\",\"demoAcceptSuggestions\":\"试用所选建议\",\"demoSuggestionsAccepted\":\"已在演示中采纳 {{count}} 项建议。\",\"workTask\":{\"translate\":\"帮我翻译一部作品\",\"tags\":\"根据作品资料推荐标签\",\"vision\":\"根据预览画面推荐标签\",\"metadata\":\"帮我编辑作品元数据\",\"organize\":\"看看馆藏里有哪些需要整理\"},\"chooseWork\":\"选择要处理的作品\",\"editMetadata\":\"编辑元数据\",\"backToAssistant\":\"返回 AI 助手\",\"duplicateCount\":\"有 {{count}} 组重复文件待核对。\",\"duplicateExact\":\"{{count}} 个文件的内容相同，可在复核时选出要保留的一份\",\"duplicateCompare\":\"{{count}} 个文件需要核对，请先比较时长和版本\",\"openDuplicates\":\"核对重复文件\",\"openOrganization\":\"打开文件整理\",\"openReview\":\"打开人工复核\",\"exitDemo\":\"退出演示\",\"replayDemo\":\"重播演示\",\"usage\":\"AI 用量\",\"conversationUsage\":\"本对话用量\",\"demoUsage\":\"示例用量 · 未消耗实际额度\",\"noUsage\":\"此对话尚未调用 AI 模型。\",\"usageRequests\":\"AI 请求\",\"usageInput\":\"输入 Token\",\"usageOutput\":\"输出 Token\",\"usageTotal\":\"合计 Token\",\"usagePending\":\"正在等待此次请求的用量。\",\"usageIncomplete\":\"部分请求没有返回 Token 用量。\",\"usageDetail\":\"请求明细\",\"usageAccount\":\"账户用量\",\"usageMeasured\":\"共 {{requests}} 次请求，{{measured}} 次已取得 Token 用量\",\"demoMode\":\"演示 · 不消耗额度\",\"demos\":{\"combined\":{\"prompt\":\"看看最近入库的作品，再找几部馆藏外的作品\"},\"unwatched\":{\"prompt\":\"找出最近入库、我还没看过的作品\"},\"marked\":{\"prompt\":\"列出我已标记的作品，最近入库的排前面\"},\"translation\":{\"prompt\":\"找出缺少中文译文的作品，按发行日期从新到旧排列\"}},\"checkingCache\":\"查找馆藏外的作品\",\"cachedExternal\":\"馆藏外的作品（演示）\",\"cachedExternalEmpty\":\"暂时没有可用于演示的馆藏外作品。\",\"cover\":\"{{title}}的封面\",\"resultCount\":\"{{count}} 部作品\",\"process\":\"查询过程\",\"stepsRemaining\":\"剩余 {{count}} 步\",\"stepsCompleted\":\"已完成 {{count}} / {{total}} 步\",\"sidePanel\":\"搜索面板\",\"steps\":{\"fixedTask\":\"运行自定义任务\",\"help\":\"正在查找使用说明\",\"interpret\":\"解析查询\",\"library\":\"查询 Peach 馆藏\",\"external\":\"查询 JavDB\"},\"stepStates\":{\"waiting\":\"等待\",\"running\":\"进行中\",\"done\":\"已完成\",\"failed\":\"失败\",\"stopped\":\"已停止等待\"},\"newSearch\":\"新对话\",\"resumeConversation\":\"继续对话\",\"history\":\"对话记录\",\"openHistory\":\"展开对话记录\",\"closeHistory\":\"收起对话记录\",\"recent\":\"最近对话\",\"historyEmpty\":\"已发送消息的对话会保存在此浏览器。\",\"removeEntry\":\"移除\",\"stop\":\"停止等待\",\"stopped\":\"已停止等待。\",\"planning\":\"正在拟定查询\",\"searching\":\"正在搜索作品\",\"scope\":\"搜索范围\",\"scopes\":{\"library\":\"馆藏收藏\",\"external\":\"库外探索\",\"both\":\"全部\"},\"sendSearch\":\"发送\",\"share\":\"选定的 AI 服务会收到请求及相关对话或筛选条件。需要补查官网时，仅发送公开帮助主题。请勿输入密码、令牌或私有网址。\",\"shareExternal\":\"选定的 AI 服务会收到请求及相关对话或筛选条件。仅向官网发送公开帮助主题，库外查询词会发送给 JavDB。\",\"help\":{\"guide\":\"Peach 指南原文\",\"model\":\"AI 生成的回答\",\"button\":\"使用说明\",\"search\":\"查使用说明\",\"title\":\"Peach 使用帮助\",\"assistant\":\"Peach 助手\",\"libraryMode\":\"馆藏\",\"backToHelp\":\"返回使用说明\",\"backToLibrary\":\"返回馆藏助手\",\"suggestedReplies\":\"推荐回复\",\"prompt\":\"输入 Peach 使用问题\",\"suggested\":\"常见问题\",\"bundled\":\"摘自 Peach 自带的官方说明。\",\"questions\":{\"install\":\"如何用 Docker 部署 Peach？\",\"mobile\":\"手机怎么打开 Peach？\",\"scraping\":\"刮削后没有资料或封面怎么办？\",\"proxy\":\"资料来源连不上，怎么检查代理？\",\"storage\":\"升级时需要备份哪些数据？\",\"cloud\":\"怎么添加网盘或 NAS 的影片？\",\"troubleshoot\":\"安装或播放失败怎么排查？\"},\"share\":\"使用问题优先查当前版本资料，需要补查官网时仅发送公开帮助主题。\",\"shareModel\":\"所选 AI 服务可能收到本次问题、上一条帮助问答和公开资料。补查官网时，Cloudflare 搜索会收到本次问题。请勿输入密码、令牌或私有网址。\",\"attachmentNeedsModel\":\"先连接 AI 服务。图片需要支持图片输入的模型。\",\"shareAttachment\":\"所选 AI 服务会收到附件和问题，也可能收到上一条帮助问答。官网搜索只接收帮助主题。发送前请移除密码、令牌和私有网址。\",\"attachmentObservation\":\"附件识别结果\",\"openGuide\":\"打开使用帮助\",\"summaryFailed\":\"AI 未能生成回答，可以直接查看找到的资料。\",\"answerFailed\":\"AI 未能生成回答。可以重试或补充你看到的报错。\",\"empty\":\"未找到相关说明。可以换个问法，或直接打开使用帮助。\",\"sources\":\"查看来源\",\"source\":{\"manual\":\"查看版本文档\",\"code\":\"查看源码\",\"issue\":\"查看 GitHub Issue\",\"discussion\":\"查看 GitHub Discussion\"},\"openSource\":\"打开原文\",\"backToParagraph\":\"返回引用段落\"},\"attachment\":{\"add\":\"添加附件\",\"options\":\"附件选项\",\"drop\":\"松开以添加附件\",\"remove\":\"移除附件\",\"reading\":\"正在读取附件…\",\"imagePreview\":\"图片预览\",\"imageLimit\":\"请选择不超过 4 MB 的 PNG、JPEG 或 WebP 图片。\",\"videoLimit\":\"请选择不超过 50 MB 的视频文件。\",\"oneFile\":\"每条消息支持一个附件，请选择一个文件。\",\"videoQuestion\":\"请说明你想让模型分析视频里的什么内容。\",\"videoConnection\":\"请选用支持视频输入的 OpenAI 兼容连接与模型，例如通过 OpenRouter 接入的视频模型。\",\"textLimit\":\"日志或文本文件超过 64 KB。请自行选择要分享的内容后再发送。\",\"textUnreadable\":\"附件需要包含可读的 UTF-8 文本。\",\"unsupported\":\"请选择图片、视频或 UTF-8 文本文件，例如 PNG、MP4、LOG、TXT 或 JSON。\",\"unreadable\":\"未能读取附件。请重新选择文件。\",\"needsModel\":\"先连接 AI 服务。图片需要支持图片输入的模型。\",\"share\":\"附件和问题会发送给所选 AI 服务。要求库外搜索时，查询词会发送给外部来源。发送前请移除密码、令牌和私有网址。\",\"sent\":\"已发送附件\"},\"conditions\":\"查询条件\",\"clearConditions\":\"清除筛选条件\",\"composerExternal\":\"库外搜索使用输入框里的文字生成关键词。\",\"modelPicker\":\"模型\",\"modelListTitle\":\"模型\",\"quickModelSearch\":\"快速搜索\",\"closeModelSearch\":\"关闭模型搜索\",\"someModelListsUnavailable\":\"部分供应商的模型列表加载失败。\",\"agentSettings\":\"助手设置\",\"profile\":{\"name\":\"名称\",\"tag\":\"标签\",\"description\":\"描述\",\"language\":\"回复语言\",\"auto\":\"跟随界面\",\"notifications\":\"回复通知\",\"notifyHint\":\"回复就绪后在 Peach 中提示。\",\"replyReady\":\"助手回复已就绪\",\"copyReply\":\"复制回复\",\"replyCopied\":\"已复制回复\",\"copyFailed\":\"无法复制回复\",\"saveFailed\":\"无法保存助手设置，请检查浏览器存储。\",\"expression\":\"头像表情\",\"shape\":\"头像形状\",\"color\":\"头像颜色\",\"resetAvatar\":\"恢复默认头像\",\"expressions\":{\"calm\":\"平静\",\"happy\":\"开心\",\"curious\":\"好奇\",\"wink\":\"眨眼\",\"focused\":\"专注\",\"sleepy\":\"困倦\",\"surprised\":\"惊讶\",\"cheerful\":\"微笑\",\"puzzled\":\"困惑\",\"relieved\":\"松口气\",\"excited\":\"兴奋\",\"worried\":\"担心\",\"relaxed\":\"放松\",\"playful\":\"俏皮\"},\"shapes\":{\"orb\":\"圆形\",\"peach\":\"桃形\",\"shield\":\"盾形\",\"square\":\"圆角方形\",\"cloud\":\"云形\",\"diamond\":\"菱形\",\"leaf\":\"叶形\",\"blob\":\"软方形\",\"star\":\"星形\",\"hexagon\":\"六边形\",\"drop\":\"水滴形\",\"moon\":\"月牙形\"},\"colors\":{\"neutral\":\"中性色\",\"blue\":\"蓝色\",\"teal\":\"青绿色\",\"purple\":\"紫色\",\"pink\":\"粉色\",\"red\":\"红色\",\"orange\":\"橙色\",\"cyan\":\"浅蓝色\",\"lime\":\"黄绿色\",\"green\":\"绿色\",\"rainbow\":\"彩虹色\"}},\"effortFaster\":\"响应更快\",\"effortDeeper\":\"思考更深\",\"useConfiguredModel\":\"沿用搜索默认配置\",\"retryModels\":\"重新读取模型\",\"filterModels\":\"搜索模型\",\"noModelsFound\":\"没有匹配的模型。\",\"noVisibleModels\":\"此连接没有可见模型。可在 AI 接入中调整\",\"currentModelHidden\":\"当前模型已隐藏，仍用于此对话\",\"adjust\":\"调整查询条件\",\"invalidPeriod\":\"起始日期须早于或等于结束日期。\",\"any\":\"不限\",\"options\":{\"fresh\":\"未看\",\"played\":\"已看\",\"flagged\":\"已标记\",\"later\":\"稍后看\",\"new\":\"最近入库\",\"release\":\"发行日期\",\"rating\":\"评分\",\"dur\":\"时长\",\"liked\":\"喜欢\",\"dislike\":\"不喜欢\",\"seen\":\"看过了\"},\"fields\":{\"q\":\"馆藏关键词或番号\",\"performer\":\"艺人\",\"studio\":\"厂牌\",\"tag\":\"标签\",\"year\":\"发行年份\",\"period\":\"发行日期\",\"releaseFrom\":\"起始日期\",\"releaseTo\":\"结束日期\",\"state\":\"观看状态\",\"sort\":\"排序\",\"translation_missing\":\"缺少译文的语言\",\"outside\":\"JavDB 关键词或番号\"},\"execute\":\"搜索作品\",\"save\":\"保存为预设\",\"saved\":\"已保存\",\"presetStorageFull\":\"浏览器存储空间不足，查询预设未保存。移除不需要的预设后再试。\",\"presetStorageUnavailable\":\"无法写入浏览器存储，查询预设未保存。请检查此站点的存储权限后再试。\",\"librarySearchFailed\":\"馆藏查询失败\",\"externalSearchFailed\":\"库外查询失败\",\"openLibrary\":\"在馆藏中打开\",\"outsideHelp\":\"库外搜索仅向 JavDB 发送搜索词，并排除已入库的作品。\",\"empty\":\"这个范围没有符合条件的作品。\",\"presets\":\"查询预设\"}"),
 	seedName: {
 		title: "贡献中文名",
 		save: "提交候选",
@@ -10789,6 +10806,8 @@ var We = "peach.settings.v1", Ge = {
 		samePerson: "是同一个人",
 		samePersonAsk: "{{details}}。和 {{name}} 是同一个人吗？",
 		samePersonIdentity: "同一人：{{name}}",
+		showLabels: "查看旗下 {{count, number}} 个厂牌",
+		showPerformers: "查看旗下 {{count, number}} 位艺人",
 		sourceLink: "来源 · {{site}}",
 		studio: "片商",
 		subscribeNewReleases: "订阅新作",
@@ -12113,12 +12132,13 @@ var We = "peach.settings.v1", Ge = {
 	},
 	overview: {
 		deletionSection: "清理与删除",
-		duplicateGroups: "{{count, number}} 组 · {{files}} 个文件",
+		duplicateFiles: "{{files}} 个文件",
+		duplicateGroups: "{{count, number}} 组",
 		duplicates: "重复文件",
 		hdUpgrades: "高清版",
 		junkExcluded: "已忽略 {{count, number}}",
 		junkFiles: "垃圾文件",
-		junkUndecided: "{{count, number}} 个待判断",
+		junkUndecided: "{{count, number}} 个",
 		loadFailed: "读取失败",
 		loading: "正在读取…",
 		maintenanceSection: "整理与维护",
@@ -12127,12 +12147,12 @@ var We = "peach.settings.v1", Ge = {
 		reclaimable: "可回收 {{size}}",
 		review: "人工复核",
 		reviewOther: "其余 {{count, number}}",
-		reviewPending: "{{count, number}} 条待复核",
+		reviewPending: "{{count, number}} 条",
 		trash: "回收站",
-		trashCount: "{{count, number}} 项在回收站",
+		trashCount: "{{count, number}} 项",
 		trashEmptyHint: "查看和还原已移入回收站的内容",
 		trashSize: "占用 {{size}}",
-		upgradesPending: "{{count, number}} 个待升级"
+		upgradesPending: "{{count, number}} 个"
 	},
 	performerDelete: {
 		bodyExamples: "涉及：{{examples}}。",
@@ -12693,6 +12713,7 @@ var We = "peach.settings.v1", Ge = {
 		enterCredentials: "填写凭据",
 		fromSharedHint: "来自共享，留空表示不改",
 		getCredentials: "获取凭据",
+		goToPending: "{{count, number}} 个待配置，前往第一个待配置的来源",
 		groupNotNeeded: "不需要凭据",
 		groupSupported: "可配置凭据",
 		groupUnsupported: "暂不支持",
@@ -12756,6 +12777,7 @@ var We = "peach.settings.v1", Ge = {
 		selectPage: "全选本页来源",
 		selectPageShort: "全选本页",
 		selectedCount: "已选 {{count, number}} 个来源",
+		showFailedGroup: "{{count, number}} 个失败，展开 {{name}} 的来源",
 		sortLabel: "关注列表排序",
 		sourceCount: "{{count, number}} 个来源",
 		sourceCountUnseen: "{{count, number}} 个来源 · {{unseen, number}} 条未看",
@@ -13281,7 +13303,11 @@ var We = "peach.settings.v1", Ge = {
 		volumeFree: "{{path}} 剩余 {{size}}",
 		volumeFreeUnknown: "{{path}} 剩余空间未知"
 	},
-	radialCard: { videoUnit: "个视频" },
+	radialCard: {
+		videoUnit: "个视频",
+		openInCatalog: "在首页查看{{name}}",
+		openInCatalogShort: "在首页查看"
+	},
 	resourceSearch: {
 		openSourceConnection: "检查 {{source}} 连接",
 		retrySource: "重试此来源",
@@ -13745,7 +13771,9 @@ var We = "peach.settings.v1", Ge = {
 		watchedOnline: "在线直接观看",
 		watchedReached: "真实 {{watched}}% · 到达 {{reached}}%",
 		watchedShare: "真实观看 {{percent}}%",
-		watchedTerm: "观看"
+		watchedTerm: "观看",
+		hasContentTags: "有内容标签",
+		missingContentTags: "无内容标签"
 	},
 	statsSkeleton: {
 		collection: "馆藏视频",
@@ -13841,6 +13869,7 @@ var We = "peach.settings.v1", Ge = {
 		recentlyCompleted: "最近完成",
 		runningFor: "已跑 {{elapsed}}",
 		search: "按任务名、条目或报错查找",
+		showFailedDetails: "其中 {{count, number}} 项失败，展开任务明细查看",
 		showingCount: "列出其中 {{count, number}} 项",
 		skipped: "本次未执行",
 		someFollowupsCanceled: "部分后续任务已取消",
@@ -14050,6 +14079,7 @@ var We = "peach.settings.v1", Ge = {
 		noVisitsHint: "还没有可用于分析的口味网站访问记录。",
 		notEnoughData: "记录还不够",
 		nothingToExplore: "还没有可探索的入口",
+		openPreferredTag: "按标签「{{tag}}」浏览，{{count, number}} 部作品有观看或评价记录",
 		otherCreators: "其余 {{count, number}} 位创作者",
 		otherSites: "其余 {{count, number}} 个网站",
 		partialHistory: "部分浏览记录读取失败",
@@ -16263,6 +16293,7 @@ var We = "peach.settings.v1", Ge = {
 		otherFiles: "其他文件",
 		peachData: "Peach 数据",
 		rest: "其余",
+		showCategory: "{{category}} {{size}}，查看这一类明细",
 		systemDrive: "（系统盘）",
 		underTenthPercent: "不到 0.1%"
 	},
@@ -17607,7 +17638,6 @@ var We = "peach.settings.v1", Ge = {
 		site_home: { excerpt: "如果 peach.video 官网首页空白，可以刷新一次，再用无痕窗口打开同一个网址。如果只有官网打不开，下载和文档也可从 Peach 的 GitHub 仓库进入。仍然空白时，可记录访问网址和浏览器报错。" }
 	}
 }, ct = {
-	snapshotStat: { about: "{{label}}说明" },
 	fileTransfer: {
 		dropHere: "将文件拖到这里",
 		oneFile: "请每次选择一个文件",
@@ -41424,19 +41454,23 @@ function Rv({ command: e }) {
 	});
 }
 // src/react/components/note.tsx
-function zv({ tone: e, title: t, action: n, extra: r, children: i, actionLayout: a = "inline", className: o }) {
-	let s = /* @__PURE__ */ (0, G.jsxs)(G.Fragment, { children: [/* @__PURE__ */ (0, G.jsxs)("div", {
+function zv({ tone: e, title: t, action: n, extra: r, detail: i, children: a, actionLayout: o = "inline", className: s }) {
+	let c = /* @__PURE__ */ (0, G.jsxs)(G.Fragment, { children: [/* @__PURE__ */ (0, G.jsxs)("div", {
 		"data-note-layout": "",
-		className: W("flex gap-3", a === "inline" ? "flex-wrap items-center justify-between" : "flex-col items-start"),
+		className: W("flex gap-3", o === "inline" ? "flex-wrap items-center justify-between" : "flex-col items-start"),
 		children: [/* @__PURE__ */ (0, G.jsxs)("div", {
-			className: W("flex min-w-0 flex-auto flex-col justify-center gap-0.5", a === "below" && "w-full"),
-			children: [t ? /* @__PURE__ */ (0, G.jsx)("p", {
-				className: "text-body-medium wrap-anywhere",
-				children: t
-			}) : null, /* @__PURE__ */ (0, G.jsx)("p", {
-				className: "whitespace-pre-line text-body-2-regular wrap-anywhere",
-				children: i
-			})]
+			className: W("flex min-w-0 flex-auto flex-col justify-center gap-0.5", o === "below" && "w-full"),
+			children: [
+				t ? /* @__PURE__ */ (0, G.jsx)("p", {
+					className: "text-body-medium wrap-anywhere",
+					children: t
+				}) : null,
+				/* @__PURE__ */ (0, G.jsx)("p", {
+					className: "whitespace-pre-line text-body-2-regular wrap-anywhere",
+					children: a
+				}),
+				i
+			]
 		}), n ? /* @__PURE__ */ (0, G.jsx)("div", {
 			"data-note-action": "",
 			className: "max-w-full shrink-0",
@@ -41446,28 +41480,28 @@ function zv({ tone: e, title: t, action: n, extra: r, children: i, actionLayout:
 	switch (e) {
 		case "info": return /* @__PURE__ */ (0, G.jsx)("div", {
 			role: "status",
-			className: W("@container flex flex-col gap-2 rounded-2lg bg-notification-information-background px-3 py-2 text-notification-information-foreground", o),
-			children: s
+			className: W("@container flex flex-col gap-2 rounded-2lg bg-notification-information-background px-3 py-2 text-notification-information-foreground", s),
+			children: c
 		});
 		case "success": return /* @__PURE__ */ (0, G.jsx)("div", {
 			role: "status",
-			className: W("@container flex flex-col gap-2 rounded-2lg bg-notification-success-background px-3 py-2 text-notification-success-foreground", o),
-			children: s
+			className: W("@container flex flex-col gap-2 rounded-2lg bg-notification-success-background px-3 py-2 text-notification-success-foreground", s),
+			children: c
 		});
 		case "warning": return /* @__PURE__ */ (0, G.jsx)("div", {
 			role: "note",
-			className: W("@container flex flex-col gap-2 rounded-2lg bg-status-yellow-background px-3 py-2 text-status-yellow-text", o),
-			children: s
+			className: W("@container flex flex-col gap-2 rounded-2lg bg-status-yellow-background px-3 py-2 text-status-yellow-text", s),
+			children: c
 		});
 		case "error": return /* @__PURE__ */ (0, G.jsx)("div", {
 			role: "alert",
-			className: W("@container flex flex-col gap-2 rounded-2lg bg-background-tertiary-error px-3 py-2 text-text-error-primary", o),
-			children: s
+			className: W("@container flex flex-col gap-2 rounded-2lg bg-background-tertiary-error px-3 py-2 text-text-error-primary", s),
+			children: c
 		});
 		default: return /* @__PURE__ */ (0, G.jsx)("div", {
 			role: "note",
-			className: W("@container flex flex-col gap-2 rounded-2lg bg-background-tertiary-default px-3 py-2 text-text-secondary", o),
-			children: s
+			className: W("@container flex flex-col gap-2 rounded-2lg bg-background-tertiary-default px-3 py-2 text-text-secondary", s),
+			children: c
 		});
 	}
 }
@@ -61778,4 +61812,4 @@ Rt(), gI();
 var vI = document.getElementById("peach-page"), yI = vI ? _I[vI.dataset.page ?? ""] : void 0;
 vI && yI && (0, qt.createRoot)(vI).render(/* @__PURE__ */ (0, G.jsx)(u6, { children: /* @__PURE__ */ (0, G.jsx)(yI, { data: { ...vI.dataset } }) }));
 
-//# debugId=9b04b160-7959-40be-b76e-a80b8508c95f
+//# debugId=cd382b06-1db4-4c09-8a6d-52acf893f745

@@ -309,7 +309,10 @@
       "new": "最近入库",
       "release": "发行日期",
       "rating": "评分",
-      "dur": "时长"
+      "dur": "时长",
+      "liked": "喜欢",
+      "dislike": "不喜欢",
+      "seen": "看过了"
     },
     "fields": {
       "q": "馆藏关键词或番号",
@@ -730,6 +733,8 @@
     "samePerson": "是同一个人",
     "samePersonAsk": "{{details}}。和 {{name}} 是同一个人吗？",
     "samePersonIdentity": "同一人：{{name}}",
+    "showLabels": "查看旗下 {{count, number}} 个厂牌",
+    "showPerformers": "查看旗下 {{count, number}} 位艺人",
     "sourceLink": "来源 · {{site}}",
     "studio": "片商",
     "subscribeNewReleases": "订阅新作",

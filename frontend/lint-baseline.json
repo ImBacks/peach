@@ -50,7 +50,6 @@
     "src/react/components/sort-controls.tsx": 1,
     "src/react/cover-crop/cover-crop-page.tsx": 1,
     "src/react/data-cleanup/cleanup-entry-card.tsx": 1,
-    "src/react/data-cleanup/data-cleanup-page.tsx": 1,
     "src/react/duplicates/duplicates-page.tsx": 1,
     "src/react/entity-body/entity-body-page.tsx": 1,
     "src/react/entity-filter/entity-filter-page.tsx": 7,
@@ -101,6 +100,5 @@
   "no-theme-overrides": {
     "src/react/avatar-picker/avatar-picker-page.tsx": 1,
     "src/react/duplicates/duplicates-page.tsx": 1
-  },
-  "semantic-tokens-only": {}
+  }
 }

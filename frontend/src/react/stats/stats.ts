@@ -29,10 +29,11 @@ export type Count = number | null;
 
 /** 视频的资料归属：分母是 `videos`，其余几项是已经有那一项的条数。 */
 export interface Attribution {
-  videos: number; creator: Count; code: Count; studio: Count; thumb: Count; duration: Count;
+  videos: number; tags: Count; creator: Count; code: Count; studio: Count; thumb: Count; duration: Count;
 }
 
 export const COVERAGE_LABELS = {
+  tags: ['manage:stats.hasContentTags', 'manage:stats.missingContentTags'],
   thumb: ['manage:stats.framesExtracted', 'manage:stats.missingFrames'],
   creator: ['manage:stats.hasCreator', 'manage:stats.missingCreator'],
   code: ['manage:stats.hasCode', 'manage:stats.missingCode'],
@@ -42,6 +43,11 @@ export const COVERAGE_LABELS = {
 
 export type CoverageField = keyof typeof COVERAGE_LABELS;
 export type CoverageState = 'present' | 'missing';
+
+/** 统计读数点进首页的地址：来源不设限、不只看有预览图的，首页数出的部数和这里的读数是同一批。 */
+export function catalogHref(filters: Record<string, string>): string {
+  return `/?${new URLSearchParams({ loc: '', thumb: '0', ...filters })}`;
+}
 
 export function statsPath(search: string, changes: Record<string, string | null>): string {
   const params = new URLSearchParams(search);
@@ -205,7 +211,8 @@ export const playedItemUrl = (row: RecentPlay): string =>
   `${row.kind === 'online' ? '/posts/' : '/assets/'}${row.id}`;
 
 /** 径向图里的一段。`bytes` 是这一段占的体积，图例格子里读成它的大小。 */
-export interface RadialSlice { name: string; value: number; bytes?: number; mark?: string }
+/** `href` 是这一段在首页的筛选地址；尾部并成的「其余 N 项」没有。 */
+export interface RadialSlice { name: string; value: number; bytes?: number; mark?: string; href?: string }
 
 /** 一张径向图最多画几圈：图表色只有六档，第七圈起颜色就和前面的重了。 */
 export const RADIAL_MAX = 6;

@@ -20,7 +20,9 @@ import { confirmModal } from '@peach/legacy/ui';
 
 import { apiGet, apiSend } from '../../api';
 import { codedText } from '../../core/server-text';
-import { EDITION_TONE } from '../../core/jav-title';
+import { EDITION_TONE, javTitleParts } from '../../core/jav-title';
+import { entityDisplayName } from '../../core/entity-names';
+import { WhoLabel } from '../components/card-meta';
 import { Button } from '@/components/base/buttons/button';
 import { Note } from '../components/note';
 import { RiSubtractLine } from '@remixicon/react';
@@ -56,7 +58,7 @@ import { LibraryCompletionPrompt, missingPreviewIds } from '../library-processin
 import {
   CAST_SHOWN, FEEDBACK_URL, PLAYLIST_URL, PREFERENCE_URL, QUALITY_GOAL_URL,
   RELATED_URL, WATCH_LATER_URL, chooseItem, clampRating, detailTags, feedbackReceipt, fetchItem, fetchQueue,
-  identityGroups, isVanished, itemKey, mediaGate, nextRating, editionLabel, partLabel, partLabelHtml, playlistQueue,
+  identityGroups, isVanished, itemKey, mediaGate, nextRating, editionChips, partLabel, partLabelHtml, playlistQueue,
   queueCopy, queueKey, queueNext, ratingStars, ratingText, realWatched, relatedKey, sameOrder,
   withPartLabel,
   type DetailEntityRef, type DetailItem, type DetailQueue, type ItemDetailActions,
@@ -325,8 +327,17 @@ function Queue({ queue, itemId, helpers, actions }: {
         'data-reordering': drag.picked ? '' : undefined, onClickCapture: drag.clickCapture,
       } : undefined}>
       {queue.items.map((row) => {
-        const edition = queue.kind === 'editions' && row.edition_label
-          ? <i className={`javedition ${EDITION_TONE[row.edition ?? ''] || 'censored'}`} data-queue-edition="">{editionLabel(row)}</i> : null;
+        // 版本字样放第二行、拆成几枚，第一行整行留给番号与标题；第二行接着是署名，写法同「接着看」卡。
+        const chips = queue.kind === 'editions' ? editionChips(row).map((chip) => (
+          <i key={chip.text} className={`javedition ${chip.edition ? EDITION_TONE[row.edition ?? ''] || 'censored' : 'censored'}`}
+            data-queue-edition="">{chip.text}</i>)) : [];
+        const named = javTitleParts(row);
+        const heading = named.code ? [named.code, named.title].filter(Boolean).join(' ') : '';
+        const performer = (row.performers || [])[0];
+        // 署名的取法同 `mixLabel`：JAV 先取女优，其余先取创作者，再退回女优。
+        const credit = row.is_jav && performer ? entityDisplayName('performer', performer)
+          : row.creator ? entityDisplayName('creator', row.creator) : performer ? entityDisplayName('performer', performer) : '';
+        const part = queue.kind === 'parts' || (queue.kind === 'editions' && row.part_label) ? partLabel(row) : '';
         // 已消失的条目照旧列在播放列表里、能移出，但文件不在盘上，这一行不能点开去播放。
         const gone = queue.kind === 'playlist' && isVanished(row);
         const open = () => actions.openQueueItem(ref, row.id);
@@ -362,10 +373,17 @@ function Queue({ queue, itemId, helpers, actions }: {
                   onClick={remove}><Glyph name="x" /></button>
               </span>
             ) : null}>
-            <span data-queue-head="">{edition}<b className="text-body-medium" data-middle-truncate="">{helpers.displayName(row)}</b></span>
-            <span data-truncate-end="">{gone ? t('catalog:detailQueue.gone')
-              : queue.kind === 'parts' || (queue.kind === 'editions' && row.part_label)
-                ? partLabel(row) : mixLabel(row, helpers.tagLabel)}</span>
+            {/* 有番号时第一行是「番号 标题」、从尾部省略，番号总是完整；没有番号的文件名照旧从中间省略。 */}
+            <span data-queue-head="">{heading
+              ? <b className="text-body-medium" data-queue-title="" title={heading}>{heading}</b>
+              : <b className="text-body-medium" data-middle-truncate="">{helpers.displayName(row)}</b>}</span>
+            <span data-queue-meta="">
+              {chips}
+              {part ? <i className="javedition censored" data-queue-edition="">{part}</i> : null}
+              {gone ? <span data-truncate-end="">{t('catalog:detailQueue.gone')}</span>
+                : credit ? <span data-queue-who=""><WhoLabel name={credit} /></span>
+                  : part ? null : <span data-truncate-end="">{mixLabel(row, helpers.tagLabel)}</span>}
+            </span>
           </MixQueueRow>
         );
       })}

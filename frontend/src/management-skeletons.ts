@@ -1,6 +1,7 @@
 import { islandButton, islandGlassRows, islandSelect } from './island-skeleton';
 import { queueContentSkeletonHtml, queueControlsSkeletonHtml } from './queue-skeleton';
 import { RESULT_PANEL, RESULT_SECTION } from './react/components/fieldset';
+import { statSkeletonHtml } from './react/components/stat-card';
 import { t } from './i18n';
 import { filterSearchSkeletonHtml } from './filter-controls-skeleton';
 
@@ -17,12 +18,8 @@ const filterAction = (label: string) => islandButton({ label, size: 'small', var
 
 /** 统计首屏与 StatsPage 的读数卡、双列库存图和三列分布图共用布局。 */
 export function statsSkeleton(): string {
-  const metrics = [t('manage:statsSkeleton.collection'), t('manage:shared.watched'), t('manage:statsSkeleton.contentTags'), t('manage:statsSkeleton.spaceUsed')].map((label, index) => `
-    <div class="min-w-0 rounded-2xl shadow-card flex flex-col overflow-hidden pt-4 text-left ${index === 0 ? 'ring-2 ring-border-focus-ring bg-background-primary-default' : 'bg-background-secondary-default'}">
-      <span class="flex min-w-0 items-center gap-2 px-4 text-body-regular text-text-secondary max-sm:gap-1.5 max-sm:px-3"><i class="${placeholder} size-7 max-sm:size-6"></i>${label}</span>
-      <b class="px-4 pt-3 pb-4 text-title-1-medium max-sm:px-3 max-sm:pb-3 max-sm:text-title-3-medium">${text('4em')}</b>
-      <small class="mt-auto block min-h-9.5 bg-card-footer px-4 py-2.5 text-caption-1-regular max-sm:px-3 max-sm:py-2">${text('6em')}</small>
-    </div>`).join('');
+  const metrics = [t('manage:statsSkeleton.collection'), t('manage:shared.watched'), t('manage:statsSkeleton.contentTags'), t('manage:statsSkeleton.spaceUsed')]
+    .map((label, index) => statSkeletonHtml(label, text, index === 0)).join('');
   const radial = (title: string) => `<section class="${chart}" data-stats-chart>
     <header class="flex flex-wrap items-end justify-between gap-x-4 gap-y-1"><span class="flex min-w-0 flex-col gap-1"><h3 class="text-title-2-medium text-text-primary">${title}</h3><b class="text-display-4-medium">${text('4em')}</b></span><small class="text-caption-1-regular text-text-secondary">${t('manage:radialCard.videoUnit', { count: 0 })}</small></header>
     <svg class="h-75 w-full max-sm:h-65 text-background-tertiary-default" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="12">${[76, 54, 32].map(r => `<circle cx="100" cy="100" r="${r}"/>`).join('')}</svg>
@@ -41,17 +38,20 @@ export function statsSkeleton(): string {
   </div></div>`;
 }
 
+/** 口味页读数带的四张占位卡。首屏骨架和换分析范围时的占位共用这一份，名字与真卡一致。 */
+export function tasteMetricsSkeleton(evidence: 'browser' | 'peach'): string {
+  const labels = evidence === 'peach'
+    ? [t('manage:taste.watchedInPeach'), t('manage:shared.like'), t('manage:taste.disliked'), t('manage:taste.tagged')]
+    : [t('manage:tasteSkeleton.browsingHistory'), t('manage:tasteSkeleton.tasteDimensions'), t('manage:tasteSkeleton.browsingLeads'), t('manage:taste.bookmarks')];
+  return labels.map(label => statSkeletonHtml(label, text)).join('');
+}
+
 /** 口味页首屏，按 TastePage 默认那一页（浏览器记录）排：工具行、读数带、画像卡、两张热力图、
  *  流向图与维度面板。分段、范围框与读取键取 React 那侧渲染出的同一串类名，只有读数与图画占位。 */
 export function tasteSkeleton(): string {
   const segment = 'flex min-h-7 flex-none items-center gap-1.5 rounded-md px-2.5 py-1 text-body-medium whitespace-nowrap text-text-secondary data-selected:bg-background-primary-default data-selected:text-text-primary data-selected:shadow-card dark:data-selected:bg-background-primary-hover';
   const track = (labels: string[], selected = 0) => `<div class="inline-flex w-max max-w-full items-center gap-0.5 overflow-x-auto rounded-2lg bg-background-tertiary-default p-1" data-taste-segments>${labels.map((label, index) => `<span class="${segment}"${index === selected ? ' data-selected="true"' : ''}>${label}</span>`).join('')}</div>`;
-  const metrics = [t('manage:tasteSkeleton.browsingHistory'), t('manage:tasteSkeleton.tasteDimensions'), t('manage:tasteSkeleton.browsingLeads'), t('manage:taste.bookmarks')].map(label => `
-    <div class="min-w-0 rounded-2xl shadow-card bg-background-secondary-default flex flex-col overflow-hidden pt-4 text-left">
-      <span class="flex min-w-0 items-center gap-2 px-4 text-body-regular text-text-secondary max-sm:gap-1.5 max-sm:px-3"><i class="${placeholder} size-7 max-sm:size-6"></i>${label}</span>
-      <b class="px-4 pt-3 pb-4 text-title-1-medium max-sm:px-3 max-sm:pb-3">${text('4em')}</b>
-      <small class="mt-auto block min-h-9.5 bg-card-footer px-4 py-2.5 text-caption-1-regular max-sm:px-3 max-sm:py-2">${text('6em')}</small>
-    </div>`).join('');
+  const metrics = tasteMetricsSkeleton('browser');
   const card = 'min-w-0 bg-background-secondary-default rounded-2xl shadow-card p-5 flex flex-col gap-4';
   const bars = Array.from({ length: 6 }, () => `<div class="${placeholder} h-6"></div>`).join('');
   const heat = (title: string) => `<section class="${chart}"><h3 class="text-title-2-medium text-text-primary">${title}</h3><div class="${placeholder} h-40"></div></section>`;

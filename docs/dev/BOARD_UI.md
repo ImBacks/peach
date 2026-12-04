@@ -1,4 +1,4 @@
-<!-- translated-from: docs/zh-CN/dev/BOARD_UI.md sha256:ffca1e5d8099 -->
+<!-- translated-from: docs/zh-CN/dev/BOARD_UI.md sha256:4b922e1e6c78 -->
 
 # BoardUI mapping
 
@@ -65,7 +65,7 @@ Adoption modes: **As is** = the verbatim-copied BoardUI entry is used directly; 
 | `Chip`; tags on the filter bar | Chip, Badge | As is (Chip); Peach-written (tags) | Active filters are based on the tags in the details panel, with a remove button: each one must be removable in place and recognizable as the same term across pages | [Page comparison](../reference-snapshots/boardui-pages-measured.md) |
 | BoardUI `Avatar`; identity avatars | Avatar | As is, plus a dark-theme exception | Image-less avatars don't use the upstream dark default background, which matches the card surface | [Page comparison](../reference-snapshots/boardui-pages-measured.md) |
 | Sidebar and switcher | Sidebar | Restyled | The database identifier goes into a disc, and hover and expanded states share the same ring; mobile uses a backdrop | [Page comparison](../reference-snapshots/boardui-pages-measured.md#排名列表批量条与侧栏切换器2026-09-08) |
-| `StatCard`, `PlainStat`, `SnapshotStat` | Stat Cards | As is for static readings, with Peach compositions | Taste summaries and resource sync use the footer to show the source or scope. Interactive cards keep their actions. Change badges appear only when a comparison is available | [Page comparison](../reference-snapshots/boardui-pages-measured.md#首页两排复核分页与数据管理页2026-09-09) |
+| `SnapshotStat`, `statHostClass` | Stat Cards | As is (footer variant), with a Peach host | Taste, Stats, Data management, Follow management and resource sync share one card, with the source or scope in the footer. Cards that lead somewhere are clickable as a whole (tabs, entries, a jump to the detail on the page, or a link to the related page); the host carries click, focus and the selected outline. The figure scales down to fit the card width. No info glyph; change badges appear only when a comparison is available | [Page comparison](../reference-snapshots/boardui-pages-measured.md#首页两排复核分页与数据管理页2026-09-09) |
 | `ExpandableRanking` and ranking bars | Bar List (Pro not obtained) | Peach-written | Keeps the bottom fade and expansion height transition; shows final values directly, with no entrance animation | [Page comparison](../reference-snapshots/boardui-pages-measured.md) |
 | Stats and taste charts (radial, radar, heatmap, flow) | Radial, Radar, Heatmap, Sankey (Pro not obtained) | Peach-written | Implemented from the public documentation; the radar is drawn only with at least three valid dimensions; implementation and dependencies are in ORIGIN | [Registry record](../reference-snapshots/boardui-registry-measured.md#charts-公开行为) |
 | Folder tree and breadcrumbs | Tree View, Breadcrumb, Direction | As is | Breadcrumb buttons use Peach navigation; Next.js isn't introduced | [Page comparison](../reference-snapshots/boardui-pages-measured.md#目录浏览2026-10-17) |

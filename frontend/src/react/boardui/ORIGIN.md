@@ -90,7 +90,7 @@
 | 行内字形 | 带字的 `Button`、`ButtonLink` 与 `LinkButton` 的字形由 `../styles.css` 按结构改取 `--icon-inline`（1.2em）；目录树的文件夹字形经 `TreeViewItem` 的 `iconClassName` 传 `size-(--icon-inline)` | 字形与同行文字按字号一起缩放，各档文字字号不同，上游按档位写死的 20、18、14px 在小字号上显大 |
 | 提交键忙态 | Button 配合 ActionSpinner 和 aria-busy | SpinnerGlyph 使用官方 spinner 条目 |
 | 行内提示 | `../components/note.tsx` 的 `Note` 按语气取 `status-yellow`、`background-tertiary-error`、`notification-*` token 组合；正文与动作按内容宽度换行，`below` 将动作固定在下方 | 注册表里没有行内 Note 组件；`notification` 条目是带关闭键和动效的浮动通知 |
-| 静态指标 | 口味汇总和资源同步使用 StatCards 的 footer 档；时间范围与来源说明显示在卡底 | 当前快照没有同期差值，隐藏比较徽标。可切换页签的统计指标仍由宿主维护操作语义 |
+| 读数卡 | 口味、统计、数据管理与资源同步都用 StatCards 的 footer 档；时间范围与来源说明显示在卡底 | 当前快照没有同期差值，隐藏比较徽标；不传 hint。统计页签与数据管理入口由宿主（`statHostClass`）维护点击、焦点与选中描边，卡面底色让给宿主 |
 | 文件拖放 | Cookie、封面、头像、历史和书签、反馈、AI 附件、字幕使用统一文件拖放区域或共用拖放事件 | 图片多选、单附件与字幕校验由各入口维护，传输阶段读取请求体字节 |
 | 进度条 | 普通任务与读数使用 ProgressBar、ProgressCircle、Meter；带阈值刻度的读数、特殊底色和已有连续动效由 Progress 适配 | 上传采用浏览器字节事件；发完请求体后改为等待处理回执 |
 | 空态 | `../components/empty-state.tsx` 用一圈 `separator-border` 框住图标、标题与说明 | 注册表里没有空态组件 |

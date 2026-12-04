@@ -261,8 +261,16 @@ function EntityLoaded(props: EntityPageProps & { entity: EntityPageData }) {
     void refreshEntity();
     actions.openEntity(kind, done.target.canonical_name, true);
   }, [actions, helpers, kind, refreshEntity]);
+  /* 按下去那一下视图键就换过去，玻璃跟着滑，不等换视图的活干完。资料卡上的名册计数也走这里。 */
+  const setView = useCallback((next: EntityView) => {
+    if (next === view && !mediaNow.set) return;
+    setRosterView(next === 'people' ? 'people' : 'videos');
+    actions.route(filters, next === 'photos' || next === 'online' ? { media: next, set: 0 } : EMPTY_MEDIA);
+  }, [actions, filters, mediaNow.set, view]);
+  const hasRoster = roster.length > 0;
   const heroActions = useMemo<EntityHeroActions>(() => ({
     openEntity: actions.openEntity,
+    ...(hasRoster ? { openRoster: () => setView('people') } : {}),
     ...(kind === 'performer' ? { contributeName: () => setContributingName(true) } : {}),
     ...(MERGE_KINDS.has(kind) && entityId ? { mergeDuplicate: () => setMerging(true) } : {}),
     ...(MERGE_KINDS.has(kind) && entityId ? { deleteProfile: () => {
@@ -321,7 +329,7 @@ function EntityLoaded(props: EntityPageProps & { entity: EntityPageData }) {
       helpers.receipt(t('catalog:entityPage.followedCreatorLinked', { author, name: entity.canonical_name }));
       await refreshEntity();
     },
-  }), [actions, bindFollow, entity, entityId, filters, follow, followKey, helpers, kind, name, refreshEntity]);
+  }), [actions, bindFollow, entity, entityId, filters, follow, followKey, hasRoster, helpers, kind, name, refreshEntity, setView]);
   const heroHelpers = useMemo<EntityHeroHelpers>(() => ({
     portraitImg: () => helpers.portraitImg(kind, entity),
     wireScroller: helpers.wireDrag,
@@ -331,12 +339,7 @@ function EntityLoaded(props: EntityPageProps & { entity: EntityPageData }) {
 
   /* ── 浮层 ── */
   const filterActions = useMemo<EntityFilterActions>(() => ({
-    /* 按下去那一下视图键就换过去，玻璃跟着滑，不等换视图的活干完。 */
-    setView: (next) => {
-      if (next === view && !mediaNow.set) return;
-      setRosterView(next === 'people' ? 'people' : 'videos');
-      actions.route(filters, next === 'photos' || next === 'online' ? { media: next, set: 0 } : EMPTY_MEDIA);
-    },
+    setView,
     setState: (value) => actions.route({ ...filters, state: value }, EMPTY_MEDIA),
     toggleTag: actions.toggleTag,
     setQuery: (q) => actions.route({ ...filters, q }, EMPTY_MEDIA),
@@ -368,7 +371,7 @@ function EntityLoaded(props: EntityPageProps & { entity: EntityPageData }) {
     setPhotoLayout: actions.setPhotoLayout,
     photoBack: () => actions.route(filters, { media: 'photos', set: 0 }),
     ...online.actions,
-  }), [actions, filters, kind, mediaNow.set, name, online.actions, props.jav, props.revision, view, wallSet]);
+  }), [actions, filters, kind, name, online.actions, props.jav, props.revision, setView, view, wallSet]);
   const filterHelpers = useMemo<EntityFilterHelpers>(() => ({
     wireDrag: helpers.wireDrag,
     wireScroller: helpers.wireScroller,
