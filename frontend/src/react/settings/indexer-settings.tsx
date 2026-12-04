@@ -1,7 +1,7 @@
 /* 用户自配索引器；地址和 API key 分开保存，读取时只返回凭据是否存在。 */
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { RiDeleteBinLine } from '@remixicon/react';
+import { DeleteIcon } from '../components/action-icons';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/base/buttons/button';
 import { Checkbox } from '@/components/base/checkbox/checkbox';
@@ -14,7 +14,7 @@ import { serverLabel } from '../../core/server-text';
 import { Disclosure, ErrorText, ExternalLink, Footer, Help, Section, SectionSkeleton, Stack } from './section';
 import { QueryErrorNote } from '../components/query-error-note';
 import { busyProps, useAction } from './use-action';
-import { t } from '../../i18n';
+import { repositoryDocument, t } from '../../i18n';
 import { useFieldValidation } from './field-validation';
 
 const URL = '/api/configuration/indexers';
@@ -113,7 +113,7 @@ function IndexerForm({ initial, receipt }: { initial: State; receipt(message: st
       <Stack>
         <div className="flex min-w-0 flex-col gap-4">
         <Disclosure summary={t('settings:indexers.connectHelp')}><Help>{t('settings:indexers.helpText')}{' '}
-          <ExternalLink href="https://github.com/peach-mitao/peach/blob/master/docs/guide/RESOURCE_SEARCH.md">{t('settings:indexers.setupGuide')}</ExternalLink></Help>
+          <ExternalLink href={repositoryDocument('guide/RESOURCE_SEARCH.md')}>{t('settings:indexers.setupGuide')}</ExternalLink></Help>
         </Disclosure>
         {/* 一个索引器收成一行摘要：名称、地址主机、启用与凭据状态；点开才是那几栏输入。
             新加的一行（还没有地址）默认展开。 */}
@@ -139,7 +139,7 @@ function IndexerForm({ initial, receipt }: { initial: State; receipt(message: st
                 <div className="flex min-h-10 items-center justify-between gap-3">
                   <Switch isSelected={row.enabled} isDisabled={Boolean(action.busy)}
                     onChange={(enabled) => update(row.key, { enabled })}>{t('settings:shared.enable')}</Switch>
-                  <Button variant="secondary" type="button" size="small" leadingIcon={RiDeleteBinLine} disabled={Boolean(action.busy)}
+                  <Button variant="secondary" type="button" size="small" leadingIcon={DeleteIcon} disabled={Boolean(action.busy)}
                     aria-label={t('settings:indexers.removeLabel', { index: index + 1 })}
                     onClick={() => setRows(current => current.filter(item => item.key !== row.key))}>{t('settings:shared.remove')}</Button>
                 </div>

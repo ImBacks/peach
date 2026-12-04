@@ -89,7 +89,7 @@ it('只对可清理类别显示勾选框，关注快照链接到专项清理，�
   expect(snapshots.querySelector('a')?.getAttribute('href')).toBe('/settings/maintenance/repairs#repair-item-follow-evidence');
   expect(snapshots.textContent).toContain('最近 3 份');
   expect(host.querySelector('[data-category="project_archives"]')).toBeNull();
-  expect(host.querySelector('[data-category="previews"]')!.textContent).toContain('不能清理：重建要重新读取整部影片');
+  expect(host.querySelector('[data-category="previews"]')!.textContent).toContain('不能清理：重新生成需读取整部影片');
   expect(box(host, 'logs').disabled).toBe(true);
   expect(host.querySelector('[data-category="logs"]')!.textContent).toContain('没有可以清理的文件');
   expect(host.querySelector('[data-category="playback"]')!.textContent).toContain('清理后再次播放时重新转码');
@@ -136,8 +136,12 @@ it('容器部署不给更改位置，列出在宿主机上迁移的几步', asyn
     },
   };
   const host = await mount(<StorageSettings initial={docker} receipt={vi.fn()} />);
-  expect(buttonNamed('更改位置', host)!.disabled).toBe(true);
-  const steps = host.querySelector('ol[aria-label="在宿主机上迁移"]')!;
+  expect(buttonNamed('更改位置', host)).toBeNull();
+  const toggle = buttonNamed('如何迁移 Docker 数据卷', host);
+  expect(toggle?.getAttribute('aria-expanded')).toBe('false');
+  await click(toggle);
+  expect(toggle!.getAttribute('aria-expanded')).toBe('true');
+  const steps = host.querySelector('ol')!;
   expect([...steps.querySelectorAll('code')].map((node) => node.textContent))
     .toEqual(['docker compose down', 'docker compose up -d']);
 });

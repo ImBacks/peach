@@ -183,7 +183,13 @@ class ScrapingAccessTests(unittest.TestCase):
         with patch("peach.browser_transport.shared") as shared:
             transport._browser_for("javten")
         headless = shared.call_args.kwargs["headless"]
+        session = patch("peach.browser_transport.window_session", return_value=True)
+        self.addCleanup(session.stop)
+        display = session.start()
         self.assertFalse(headless())
+        display.return_value = False
+        self.assertTrue(headless())
+        display.return_value = True
         self.assertEqual(save_browser_mode(self.root, "headless"), "headless")
         self.assertTrue(headless())
         with self.assertRaises(ValueError):
@@ -191,8 +197,14 @@ class ScrapingAccessTests(unittest.TestCase):
         self.assertEqual(browser_mode(self.root), "headless")
         from peach.web_scraping import w_scraping_settings
         contract = SimpleNamespace(follow_secrets_root=self.root)
-        self.assertEqual(w_scraping_settings(contract, {"browser_mode": "window"}),
-                         {"ok": True, "browser_mode": "window"})
+        with patch("peach.browser_transport.find_browser", return_value=None):
+            self.assertFalse(q_scraping(contract, {})["browser_available"])
+            with self.assertRaises(ValueError):
+                w_scraping_settings(contract, {"browser_mode": "window"})
+            self.assertEqual(browser_mode(self.root), "headless")
+        with patch("peach.browser_transport.find_browser", return_value="chromium"):
+            self.assertEqual(w_scraping_settings(contract, {"browser_mode": "window"}),
+                             {"ok": True, "browser_mode": "window"})
         self.assertEqual(q_scraping(contract, {})["browser_mode"], "window")
         (self.root / "scraping-browser.json").write_text("{broken", encoding="utf-8")
         self.assertEqual(browser_mode(self.root), "window", "存坏了按默认")
@@ -361,7 +373,7 @@ class ScrapingAccessTests(unittest.TestCase):
 
         登录墙不一定回 403。跟完重定向落在登录页的那次响应是 200，只看状态码的判据
         会把一次「其实什么都没取到」报成可连接。反过来，只剩状态码可看的 403 也不许
-        报成登录墙：那些 403 多半是出口 IP 被封（`docs/dev/SCRAPING_INTERNALS.md`「撞上 403 或验证页之后」），去官网登录
+        报成登录墙：那些 403 多半是出口 IP 被封（`docs/zh-CN/dev/SCRAPING_INTERNALS.md`「撞上 403 或验证页之后」），去官网登录
         白做一场，正确动作是等或换出口。措辞与元数据来源同源，页面不另写一份。
         """
         contract = SimpleNamespace(follow_secrets_root=self.root)

@@ -583,7 +583,7 @@
       "database": {
         "description": "Videos, people, tags, and watch history",
         "label": "Database",
-        "note": "All of Peach is here. Deleting it empties the collection"
+        "note": "Deleting the database clears all collection data"
       },
       "downloads": {
         "description": "Covers, avatars, label logos, and page caches from metadata sites",
@@ -601,7 +601,7 @@
         "note": "Only archived logs and crash reports are removed; logs in use are kept"
       },
       "other": {
-        "description": "Files in the data directory that don't fit the categories above",
+        "description": "Uncategorized files in the data directory",
         "label": "Other",
         "note": "Peach can't tell what they're for. Check them and handle them yourself"
       },
@@ -613,7 +613,7 @@
       "previews": {
         "description": "Contact sheets, posters, and scrubber previews made from video frames",
         "label": "Previews",
-        "note": "Rebuilding reads each whole video again and downloads cloud drive videos again, so they aren't cleaned here"
+        "note": "Rebuilding previews reads each entire video and downloads cloud drive videos again"
       },
       "project_archives": {
         "description": "Locally archived project files such as builds, verification artifacts, and operations backups",
@@ -621,7 +621,7 @@
         "note": "Review these files individually before archiving or deleting them"
       },
       "records": {
-        "description": "Resume points, auto-repair receipts, review lists, and archives",
+        "description": "Resume unfinished tasks and view automatic repair results, review lists, and archives",
         "label": "Task & review records",
         "note": "Task progress and unfinished review decisions are lost"
       },
@@ -950,7 +950,7 @@
       "invalidPrompt": "Choose a valid prompt scope or shorten the prompt before saving.",
       "credentialTransport": "Submit API keys over HTTPS or through the local loopback address.",
       "privateAccess": "Saved AI services are unavailable over public or proxied connections. Open AI Connections on the computer running Peach.",
-      "lanSignIn": "Change AI settings on the computer running Peach. To use AI on this device, set an access password under Network and access on that computer, then open Peach here and enter the password.",
+      "lanSignIn": "Sign in to Peach to use saved AI connections. In open access mode, the administrator can enable LAN access for the ChatGPT subscription.",
       "searchUnsupported": "No supported filters were found. Add a keyword, performer, year, or tag.",
       "invalidHelpQuestion": "Enter a help question between 1 and 500 characters.",
       "invalidHelpImage": "Use one still PNG, JPEG, or WebP image up to 4 MB.",
@@ -978,6 +978,10 @@
       "permission_required": "Allow plan usage on the ChatGPT authorization page.",
       "oauthAuth": "Peach could not read or update the saved ChatGPT authorization. Check access to the Peach data directory and try again.",
       "oauthCallbackUnavailable": "Peach could not start the local authorization listener. Try connecting your ChatGPT plan again.",
+      "destination": "Check the SSH host or alias, container name and pairing code.",
+      "nasBusy": "Another NAS subscription operation is in progress. Wait for it to finish.",
+      "nasPairExpired": "This pairing code expired or belongs to another NAS. Generate a new code on the target NAS.",
+      "nasConnectionFailed": "The NAS did not complete the operation. Check SSH host trust, key access, container permissions and that both Peach installations are up to date.",
       "expired": "The connection or candidate expired. Generate it again or reconnect.",
       "unavailable": "This model or plan cannot complete the request.",
       "alreadySaved": "This source text already has a translation in that language.",
@@ -1591,7 +1595,7 @@
     },
     "desktopUninstall": {
       "deleteDataChoiceRequired": "Choose whether to delete Peach data",
-      "sourceInstall": "For a source install, quit the tray first, then remove the project manually. Data directories are listed below.",
+      "sourceInstall": "For a source install, quit the tray and remove the project directory manually",
       "programDirectoryUnsuitable": "This program directory is not suitable for automatic uninstall",
       "programDataOverlap": "Program and data directories overlap. Uninstall manually.",
       "externalDataDirectories": "Data uses external or nested directories. Keep data when uninstalling, then clean up manually using the directory list.",
@@ -1793,7 +1797,7 @@
     "dockerUpdate": {
       "watchtowerMissing": "Watchtower was not detected; start it with the compose watchtower profile",
       "unreachable": "Cannot reach Watchtower ({{error}}); try again later",
-      "tokenMismatch": "The token Watchtower read does not match Peach; run docker compose restart watchtower in the directory that contains compose.yaml, then try again",
+      "tokenMismatch": "The token Watchtower read does not match Peach; run {{command}} in the directory that contains compose.yaml, then try again",
       "busy": "Watchtower is running another update; try again later",
       "httpStatus": "Watchtower returned HTTP {{status}}"
     },
@@ -1847,7 +1851,9 @@
       "qualityRequired": "Quality limit only accepts {{choices}}"
     },
     "backgroundWork": {
-      "invalidPrecompute": "Background computation must be on or off."
+      "invalidPrecompute": "Background computation must be on or off.",
+      "invalidLoudness": "Idle tasks must be on or off.",
+      "invalidWindow": "Choose different start and end times."
     },
     "retentionSettings": {
       "choiceInvalid": "{{key}} only accepts {{choices}}.",
@@ -1864,7 +1870,7 @@
       "siteMissing": "Settings for {{site}} are missing",
       "hostNotText": "The address for {{site}} must be text",
       "hostTooLong": "Keep the address for {{site}} within {{limit}} characters",
-      "hostShape": "For {{site}}, enter only the domain name, like {{example}}"
+      "hostShape": "Enter only the domain name for {{site}}, for example {{example}}"
     },
     "gpuLinux": {
       "clientIdMissing": "The GPU driver did not provide a DRM client ID for deduplication",
@@ -1923,6 +1929,7 @@
       "noCodeSearch": "Indexer doesn't declare code search support"
     },
     "scrapingAccess": {
+      "browserUnavailable": "This deployment has no supported scraping browser. Configure credentials for supported sources in Sources.",
       "unknownSource": "Unknown fetch source",
       "cookieFileFormat": "Cookie file must be in Netscape text format",
       "cookieOneLine": "Paste a single-line Cookie header",
@@ -1990,8 +1997,8 @@
     },
     "updateTasks": {
       "gateBusy": "The task gate is busy. It will retry automatically.",
-      "stateUnreadable": "Can't read the task protection state. Check the data directory and try again.",
-      "stateInvalid": "The task protection state is invalid. Check the data directory and try again.",
+      "stateUnreadable": "Can't read the task protection file {{file}} ({{error}}). Quit Peach, make sure no installer is running, then delete the file and try again.",
+      "stateInvalid": "The task protection file {{file}} is invalid. Quit Peach, make sure no installer is running, then delete the file and try again.",
       "preparingInstall": "An update is being prepared for installation, so new tasks can't start right now. Wait for the installation to finish.",
       "installInProgress": "An update is already being installed. Wait for it to finish.",
       "reservedBusy": "{{message}}",
@@ -2097,7 +2104,7 @@
     },
     "upgradeRepairs": {
       "invalidReceipt": "The post-update processing record is invalid",
-      "noDanglingReceipt": "No receipt for the dangling candidate repair",
+      "noDanglingReceipt": "No record of repairing candidate data with missing links",
       "integrityFailed": "The database integrity check failed while updating existing metadata",
       "foreignKeyFailed": "The relationship check failed while updating existing metadata",
       "receiptNeedsPrepare": "The post-update processing record needs to be prepared again. Try again",
@@ -2111,7 +2118,7 @@
       "malformedPathReason": "Unrecognized video path ({{reason}}): {{path}}"
     },
     "tunnel": {
-      "standalonePortInvalid": "The standalone package's Tunnel HTTP port is invalid: {{port}}",
+      "standalonePortInvalid": "The tunnel's local HTTP port is invalid: {{port}}",
       "lanAddressUnknown": "Can't determine the LAN address of the source-checkout server",
       "lanAddressNotIp": "The source-checkout Tunnel's LAN address isn't an IP: {{address}}",
       "mdnsMissing": "The source-checkout server has no mDNS name configured",
@@ -2544,7 +2551,7 @@
       "yesNo": "Enter y or n.",
       "tooManyAttempts": "No valid answer for \"{{prompt}}\" after {{attempts}} attempts.",
       "inputEnded": "Input ended.",
-      "mediaDirDuplicate": "Duplicates {{other}} above",
+      "mediaDirDuplicate": "Duplicates {{other}}",
       "mediaDirNested": "Already inside {{other}}; no need to add it"
     },
     "pushDiscovery": {
@@ -2633,7 +2640,7 @@
       "noCacheDirectory": "CloudDrive didn't return a cache directory. Enter it manually."
     },
     "downloadsPikpakBrowser": {
-      "browserMissing": "Chrome or Edge wasn't found on this device, so browser sign-in isn't available. Expand the section below to sign in with an account and password.",
+      "browserMissing": "Chrome or Edge was not found. Sign in with your account and password",
       "proxyWithCredentials": "Browser sign-in does not support proxy addresses with credentials. Choose the system proxy or a proxy on this device that needs no authentication"
     },
     "taskResources": {
@@ -3304,7 +3311,7 @@
         "lan": "Devices on the same LAN"
       },
       "prompt": {
-        "dataRoot": "Data directory (holds the Peach database, cache and settings file)",
+        "dataRoot": "Data directory (Peach database, cache, and settings file)",
         "mediaDir": "Media directory (must already exist; can be on an external drive)",
         "moreMediaDir": "Add another media directory (press Enter to skip)",
         "host": "Who can connect: 1 = {{thisDevice}}, 2 = {{lan}}",
@@ -3340,7 +3347,7 @@
       "ffmpegToolsMissing": "{{first}} and {{second}} not found. Transcoding, media info and thumbnails need the FFmpeg tools."
     },
     "configuration": {
-      "fileManagedNotice": "This deployment's service is managed by its settings file. Edit the settings file below on this device.",
+      "fileManagedNotice": "Edit the service configuration file on the device running Peach.",
       "sectionUnavailable": "{{section}}: not found",
       "sectionRetry": "Reload. If it keeps failing, export a diagnostics report.",
       "tunnelStoppedUnsaved": "The temporary remote link stopped, but the settings file couldn't be written. Check the settings file on this device.",
@@ -3613,7 +3620,7 @@
         "link": "Open push settings"
       },
       "downloads": {
-        "title": "Couldn't reconcile {{count}} cloud download tasks for now",
+        "title": "Couldn't update the status of {{count}} cloud downloads",
         "link": "View cloud downloads"
       },
       "followSchedule": {
@@ -4260,7 +4267,7 @@
       "cleanedThenFailed": "Cleaned {{labels}}, freed {{size}}; {{error}}",
       "cleanedInUseThenFailed": "Cleaned {{labels}}, freed {{size}}; {{failed}} files are in use and weren't deleted; {{error}}",
       "relocation": {
-        "docker": "The container's data directory is a volume on the host, placed by the mounts in compose.yaml, and can't be changed from inside the container. Moving it inside the container takes it off the volume and loses it when the container is recreated. Follow these steps on the host instead",
+        "docker": "Docker stores Peach data in the volume mounted at /data. To move it to another disk, change the mount on the host.",
         "unmanaged": "Moving needs the tray or the headless service (python -m peach.server) to stop and restart Peach, but this server was started directly. Start it one of those ways and try again, or quit Peach, move the data directory yourself, and set PEACH_DATA_ROOT to the new location",
         "outsideRoot": "Some data is set outside the data directory. Quit Peach and move it by hand",
         "linked": "Some data uses directory links. Quit Peach and move it by hand"
@@ -4419,7 +4426,7 @@
     },
     "settingsFile": {
       "comment": {
-        "header": "Peach settings file. Priority: environment variables > this file > built-in defaults. Restart the server after editing by hand.\nThis file lives in the Peach data directory, which is set by PEACH_DATA_ROOT or the peach-data directory next to the project.\nDocker: this file is /data/config.toml. Keep /data on a volume and keep that volume when you recreate the container.\nIn Docker, /media is the media directory inside the container; Compose mounts the host directory there.\nDocker deployment guide: https://github.com/peach-mitao/peach/blob/master/docs/en/deploy/DOCKER.md\nCreated by: peach init (Peach data directory: {{dataRoot}})",
+        "header": "Peach settings file. Priority: environment variables > this file > built-in defaults. Restart the server after editing by hand.\nThis file lives in the Peach data directory, which is set by PEACH_DATA_ROOT or the peach-data directory next to the project.\nDocker: this file is /data/config.toml. Keep /data on a volume and keep that volume when you recreate the container.\nIn Docker, /media is the media directory inside the container; Compose mounts the host directory there.\nDocker deployment guide: https://github.com/peach-mitao/peach/blob/master/docs/deploy/DOCKER.md\nCreated by: peach init (Peach data directory: {{dataRoot}})",
         "directories": "Subdirectories of the Peach data directory, such as database and logs. Omitted keys use a directory of the same name.\nAbsolute paths also work. In Docker, relative directories are under /data; other directories need their own mount to keep their data.",
         "locations": "Usually you only enter the real directories under Media directories on the web page; Peach keeps this table and [media.mounts] up to date when it saves.\nThe notes below are for editing by hand. Existing videos are found through this table; a value that doesn't match makes them unreadable.\nKeys such as local, 115 and pikpak name the storage; values are the directory prefixes of video paths in the database.\nThe Peach database stores Windows-style paths on every system, for example R:\\media\\a.mp4.\nSo Docker, Linux and macOS use this table too; R:\\media doesn't need to exist on those systems.\nExample: this table has local = 'R:\\media' and [media.mounts] has local = '/media'.\nPeach turns R:\\media\\a.mp4 from the database into /media/a.mp4 before reading the file.\nThis table must match the paths in the database. When you move the real directory on Docker, Linux or macOS, keep this table and change [media.mounts].\nWindows example: local = ['D:\\Videos', 'E:\\Movies'] uses the media directories on this device directly.",
         "libraries": "Directory prefix from [media.locations] -> library name shown in the interface. Without an entry, the directory name is used.\nThe name and path tables mirror the identity settings for compatibility; library ownership follows library_catalog and storage_roots.",
@@ -5140,8 +5147,8 @@
         "mdnsName": {
           "label": "LAN address",
           "help": "After you choose \"Devices on the same LAN\", other devices can open Peach by entering this address in a browser.",
-          "standaloneHelp": "Other devices need to add the port above when opening this address, for example http://peach.local:8900.",
-          "standaloneWindowsHelp": "Other devices need to add the port above when opening this address, for example http://peach.local:8900. If Windows Firewall prompts you, allow Peach on private networks."
+          "standaloneHelp": "Include the Peach service port when connecting from another device, for example http://peach.local:8900.",
+          "standaloneWindowsHelp": "Include the Peach service port when connecting from another device, for example http://peach.local:8900. If Windows Firewall prompts you, allow Peach on private networks."
         }
       },
       "posixMediaNote": "Enter the directory this device actually reads media from. For Docker deployments, enter the directory inside the container, for example /media.",
@@ -5177,7 +5184,7 @@
       "excerpt": "Under Settings → Network → Peach proxy, choose the system proxy, a direct connection, or a custom proxy. Check access from the device running Peach. A source can override the proxy with a direct connection. Check its connection and sign-in under Feeds. If the source rate-limits requests, let it cool down before retrying unfinished items."
     },
     "install": {
-      "excerpt": "Create an .env file alongside compose.yaml and set PEACH_MEDIA_ROOT to your host media directory. For LAN access, set PEACH_BIND to the host LAN IP. Run docker compose up -d and open the host address on port 8900. Keep the persistent /data volume and mount videos separately at /media."
+      "excerpt": "Import the Peach compose.yaml into your NAS container manager, set PEACH_MEDIA_ROOT to the media directory and PEACH_BIND to the NAS LAN address, then start the project. Open port 8900 on the NAS in a browser to finish setup. Keep the /data volume separate from the /media mount."
     },
     "install_overview": {
       "excerpt": "- **Windows**: Choose the x64 installer or portable ZIP from Releases.\n- **macOS**: Choose the Apple Silicon or Intel DMG for your Mac.\n- **NAS and VPS**: Use Docker Compose."

@@ -37,7 +37,6 @@
     "keptAll": "Keeping all files in {{code}}; it won't be listed again",
     "keptDetail_one": "{{count, number}} file",
     "keptDetail_other": "{{count, number}} files",
-    "keptEmptyBody": "Groups marked Keep all are listed here.",
     "keptEmptyTitle": "No kept groups",
     "keptGroups_one": "Marked {{count, number}} group as keep all",
     "keptGroups_other": "Marked {{count, number}} groups as keep all",
@@ -87,12 +86,13 @@
     "selectedTrashBody": "Move the {{count, number}} selected files ({{size}}) to Trash and keep the other {{remaining, number}} files."
   },
   "junk": {
+    "noMatches": "No files match these conditions",
     "backToUndecided": "Back to undecided",
     "categories": "Junk file categories",
     "countFigure_one": "{{count, number}} item",
     "countFigure_other": "{{count, number}} items",
     "emptyExcluded": "No excluded files",
-    "emptyExcludedBody": "Items you mark “Not junk” stay here, and you can reconsider them anytime.",
+    "emptyExcludedBody": "You can reassess files marked “Not junk”.",
     "emptyUndecided": "No undecided junk files",
     "emptyUndecidedBody": "No files to check in this category.",
     "excluded": "Excluded",
@@ -124,6 +124,14 @@
     "hideCopies": "Hide copies"
   },
   "links": {
+    "types": "Link types",
+    "notChecked": "Links haven’t been checked yet",
+    "notCheckedHint": "Select Check links to see which addresses are gone and which can be retried.",
+    "noLinks": "No external links yet",
+    "noDead": "No confirmed dead links",
+    "noRetry": "No links to retry",
+    "checkClear": "No issues found in this check",
+    "nothingChecked": "No links to check this time",
     "allReachable": "All links are reachable.",
     "checkAgain": "Check again",
     "checkFailed": "Check failed",

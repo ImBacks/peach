@@ -1,8 +1,12 @@
+<!-- translated-from: THIRD_PARTY_NOTICES.zh-CN.md sha256:6e1ce2b620af -->
+
 # Third-party notices
+
+**English** · [简体中文](THIRD_PARTY_NOTICES.zh-CN.md)
 
 Peach is licensed under the GNU Affero General Public License v3.0 or later ([LICENSE](LICENSE)). The components, models and assets listed below remain under their own licenses; this file only lists them and does not change those terms. Trademarks and third-party marks are covered in [docs/TRADEMARKS.md](docs/TRADEMARKS.md).
 
-This file lists names, licenses and purposes only. Exact versions are pinned in the manifests and lock files: [pyproject.toml](pyproject.toml) and [uv.lock](uv.lock), [frontend/package.json](frontend/package.json) and its lock file, the root [package.json](package.json) and its lock file, [tools/amane-bridge/pyproject.toml](tools/amane-bridge/pyproject.toml), [resources/ocr/environment/pyproject.toml](resources/ocr/environment/pyproject.toml), and the tool manifests under [scripts/](scripts/) (`ffmpeg-sources.json`, `untrunc-sources.json`, `cloudflared-windows.json`, `sparkle-macos.json`). Source code copied verbatim into this repository is identified by the commit or hashes in its `ORIGIN.md`. Where the license texts live is listed in the [last section](#license-texts).
+This file lists names, licenses and purposes only. Exact versions are pinned in the manifests and lock files: [pyproject.toml](pyproject.toml) and [uv.lock](uv.lock), [frontend/package.json](frontend/package.json) and its lock file, the root [package.json](package.json) and its lock file, [tools/amane-bridge/pyproject.toml](tools/amane-bridge/pyproject.toml), [resources/ocr/environment/pyproject.toml](resources/ocr/environment/pyproject.toml), and the tool manifests under [scripts/](scripts/) (`ffmpeg-sources.json`, `untrunc-sources.json`, `cloudflared-windows.json`, `sparkle-macos.json`). Source code copied verbatim into this repository is identified by the commit or hashes in its `ORIGIN.md`. Where the license texts live is listed in the [last section](#license-texts). 简体中文: [THIRD_PARTY_NOTICES.zh-CN.md](THIRD_PARTY_NOTICES.zh-CN.md)
 
 ## Python runtime dependencies
 
@@ -248,7 +252,7 @@ Peach consulted these projects for protocols, data models or algorithms at pinne
 | Javinizer-Go | MIT | DMM cover mapping, FC2 fields, organizer boundaries; historical snapshots | [javinizer/javinizer-go](https://github.com/javinizer/javinizer-go) |
 | MetaTube SDK | Apache-2.0 | Source identity and field model, main-face clustering | [metatube-community/metatube-sdk-go](https://github.com/metatube-community/metatube-sdk-go) |
 | MDCx | GPL-3.0 | Prestige API and JavDB protocol facts | [sqzw-x/mdcx](https://github.com/sqzw-x/mdcx) |
-| SakuraMedia and sakuramediabe | GPL-3.0 at the revisions consulted | Diagnostics layout, Torznab handling, subtitle pairing, cover geometry | [tinypinglite/sakuramediabe](https://github.com/tinypinglite/sakuramediabe) |
+| SakuraMedia and sakuramediabe | GPL-3.0 for the revisions consulted in September 2026, PolyForm Noncommercial 1.0.0 for those consulted in October; no longer tracked | Diagnostics layout, Torznab handling, subtitle pairing, cover geometry, stalled download rechecks, kept duplicate groups | [tinypinglite/sakuramediabe](https://github.com/tinypinglite/sakuramediabe) |
 | NeoAVDC | MIT | Release code edge cases, subtitle file pairing, cover geometry | [haoo999/NeoAVDC](https://github.com/haoo999/NeoAVDC) |
 | gallery-dl | GPL-2.0 | XenForo, Iwara, Rule34 and Paheal protocol evidence | [mikf/gallery-dl](https://github.com/mikf/gallery-dl) |
 | yt-dlp | Unlicense | Iwara listing model; the Unlicense file signature algorithm is reused | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) |
@@ -281,6 +285,5 @@ Peach consulted these projects for protocols, data models or algorithms at pinne
 | `web/vendor/<package>/<version>/LICENSE` | Video.js (with hls.js and dash.js notices), Swiper, Inter |
 | `resources/licenses/` | hls.js, dash.js and Skullet license texts used when vendoring |
 | `docs/licenses/` | pyahocorasick |
-| `docs/reference-snapshots/upstream/` | License texts of locked reference snapshots |
 | Desktop packages and corresponding source archives | FFmpeg, x264, dav1d, libvpl, AMF and NVIDIA headers, MinGW-w64 and GCC runtime, untrunc, face models, WebView2 SDK, Sparkle, amane environment |
 | Python and npm packages | The license file inside each package's own distribution (wheel `dist-info`, npm package directory) |
