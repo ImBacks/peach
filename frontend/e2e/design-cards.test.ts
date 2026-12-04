@@ -179,10 +179,12 @@ describe('设计决定：作品卡、管理页与复核', () => {
         return value;
       };
       return {
-        body: probe('font: var(--board-body)'), caption: probe('font: var(--board-caption)'),
-        md: probe('font-size: var(--fs-md)'), muted: probe('color: var(--muted)'), text: probe(''),
-        ground: probe('background: var(--ground)'), tungsten: probe('background: var(--tungsten)'),
-        overlay: probe('background: var(--overlay-5); border: 1px solid var(--border-10)'),
+        body: probe('font: 400 var(--text-body-regular)/var(--text-body-regular--line-height) var(--font-sans)'),
+        caption: probe('font: 400 var(--text-caption-1-regular)/var(--text-caption-1-regular--line-height) var(--font-sans)'),
+        md: probe('font-size: var(--text-body-regular)'), muted: probe('color: var(--color-text-secondary)'), text: probe(''),
+        ground: probe('background: var(--color-background-secondary-default)'), tungsten: probe('background: var(--color-border-focus-ring)'),
+        overlay: probe('background: color-mix(in srgb, var(--color-text-primary) 5%, transparent);'
+          + ' border: 1px solid color-mix(in srgb, var(--color-text-primary) 10%, transparent)'),
         ...Object.fromEntries(Object.entries(wanted).map(([key, selector]) => [key, pick(root.querySelector(selector))])),
       };
     }, selectors);
@@ -276,7 +278,7 @@ describe('设计决定：作品卡、管理页与复核', () => {
       assert.deepEqual([mix.fontSize, mix.lineHeight], ['14px', '20px'], '网格里的 Mix 卡没取页面正文那一档');
       assert.equal(mixTitle.letterSpacing, 'normal', '网格里的 Mix 标题带着字距');
       assert.ok(Math.abs(parseFloat(mixTitle.lineHeight) - parseFloat(md.fontSize) * 1.45) < .5,
-        `网格里的 Mix 标题行高 ${mixTitle.lineHeight}，不是 --fs-md 的 1.45 倍`);
+        `网格里的 Mix 标题行高 ${mixTitle.lineHeight}，不是正文字号的 1.45 倍`);
 
       await page.goto(new URL('/trash', page.url()).href, { waitUntil: 'load' });
       await page.locator('#grid [data-media-card][data-variant="resource"]').first().waitFor({ timeout: 15_000 });
@@ -457,7 +459,7 @@ describe('设计决定：作品卡、管理页与复核', () => {
         };
       });
       assert.deepEqual(read.glyphs, [[true, true], [true, true], [true, true]], `批量条的字形没按行内字号缩放：${JSON.stringify(read.glyphs)}`);
-      assert.equal(read.count, await tokenColor(page, 'body', '--ink-2'), '批量条的计数不是次级墨色');
+      assert.equal(read.count, await tokenColor(page, 'body', '--color-text-secondary'), '批量条的计数不是次要文字色');
       assert.deepEqual(read.batch, read.restore);
       assert.deepEqual(read.empty.slice(0, 2), ['none', 'none']);
       assert.equal(read.empty[2], await tokenColor(page, '#trashFilter', '--color-text-primary'));
