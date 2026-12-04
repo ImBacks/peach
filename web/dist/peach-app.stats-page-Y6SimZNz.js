@@ -1,6 +1,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
+<<<<<<<< HEAD:web/dist/peach-app.stats-page-Y6SimZNz.js
 		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "0751a4e3-6d00-4984-9e1b-95e0faf1b7c7", e._sentryDebugIdIdentifier = "sentry-dbid-0751a4e3-6d00-4984-9e1b-95e0faf1b7c7");
 	} catch {}
 })();
@@ -10,6 +11,17 @@ import { ConnectionStatus as Fn } from "./peach-app.connection-status-C8hVIgjG.j
 import { Page as In } from "./peach-app.page-QAncjzM1.js";
 import { SnapshotStat as Ln } from "./peach-app.snapshot-stat-DUcHhH00.js";
 import { PolarChart as Rn, defaultPolarChartProps as zn, selectPolarStackGroups as Bn, selectUnfilteredPolarItems as Vn } from "./peach-app.PolarChart-CeCYLBHr.js";
+========
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "730c0772-a6c8-439e-90eb-e7f6cd5f3eeb", e._sentryDebugIdIdentifier = "sentry-dbid-730c0772-a6c8-439e-90eb-e7f6cd5f3eeb");
+	} catch {}
+})();
+import { $b4f18e3395fe64d7$export$3d96ec278d3efce4 as e, $b4f18e3395fe64d7$export$3e41faf802a29e71 as t, $b4f18e3395fe64d7$export$b2539bed5023c21c as n, $b4f18e3395fe64d7$export$e51a686c67fdaa2d as r, AnimatedItems as i, BC as a, Breadcrumb as o, BreadcrumbItem as s, Button as c, ButtonLink as l, CHART_CARD as u, CHART_COLORS as d, COVERAGE_LABELS as f, Cell as p, ChartBackground as m, ChartContainer as h, ChartEmpty as g, ChartLegend as _, ChartLegendContent as v, ChartTip as y, ChartTooltip as b, ChartTooltipContent as x, DataLabelColorsContextProvider as S, DataLabelThemeContextProvider as C, DataTable as w, DefaultZIndexes as T, EmptyState as E, EntryFillDefinitions as ee, FillObjectDefinition as te, IndexSearch as D, LOC as ne, LabelListFromLabelProp as re, Layer as O, LinkButton as ie, ListCredits as ae, ListIdentity as oe, ListLibrary as se, ListPeople as ce, LoadingIndicator as le, MEDIA_SOURCE_ICONS as ue, NR as de, Note as fe, OpenDetailsIcon as pe, PolarLabelListContextProvider as me, Progress as k, QueryErrorNote as he, RegisterGraphicalItemId as ge, SEGMENT as _e, SEGMENTED_TRACK as ve, STATS_KEY as ye, STAT_STRIP as be, Sector as A, SegmentedTabList as xe, SetPolarGraphicalItem as Se, SetPolarLegendPayload as Ce, SetTooltipEntrySettings as we, Shape as Te, SourceMark as Ee, StatusLabel as De, Xc as Oe, Xt as ke, ZIndexLayer as Ae, _8 as je, __toESM as Me, adaptEventsOfChild as Ne, appSettingsStore as Pe, arrayTooltipSearcher as Fe, bandRows as Ie, busyProps as Le, cardClass as Re, catalogHref as j, clsx as M, codedText as ze, combineAllBarPositions as Be, combineBarPosition as Ve, combineBarSizeList as He, combineStackedData as Ue, coverageRoute as We, createSelector as N, entityPath as Ge, fetchStats as Ke, findAllByType as qe, fmtCount as P, fmtSize as F, getActiveStyleOverrides as Je, getBandSizeOfAxis as I, getBaseValueOfBar as Ye, getCateCoordinateOfBar as Xe, getColorsCount as Ze, getEntryColor as Qe, getEntryFillId as $e, getEntryFillObject as et, getEntryShapeColors as tt, getEntryStyleOverrides as nt, getFillUrl as rt, getNormalizedStackId as it, getSeriesFillId as at, getTooltipNameProp as ot, getValueByDataKey as st, getZIndexFromUnknown as ct, hasEntryFillObjects as lt, i2 as ut, interpolate as dt, isCategoricalAxis as ft, isNullish as pt, javDisplayName as mt, javTitleHtml as ht, known as gt, lengthRows as _t, mM as vt, matchAppend as yt, mathSign as bt, mediumRows as xt, noop as St, omit as Ct, omitEntrySvgProps as wt, peachHistory$1 as Tt, percentText as Et, playedFor as Dt, radialArc as Ot, radialBarSize as kt, radialCeiling as At, radialSlices as jt, reachedShare as Mt, readEntryFill as Nt, rememberPageSize as Pt, replayRows as Ft, require_jsx_runtime as It, require_react as Lt, resolveDefaultProps as Rt, selectActiveTooltipIndex as zt, selectAngleAxis as Bt, selectBarCategoryGap as Vt, selectBarGap as Ht, selectChartDataAndAlwaysIgnoreIndexes as Ut, selectChartDataWithIndexes as Wt, selectChartLayout as L, selectPolarViewBox as Gt, selectRadiusAxis as Kt, selectRootBarSize as qt, selectRootMaxBarSize as Jt, settingsPath as Yt, shellNavigate as Xt, showToast$1 as Zt, sliceConfig as Qt, sliceKey as $t, splitFill as en, statHostClass as tn, statsItemsQuery as nn, statsPath as R, statsSkeleton as rn, svgPropertiesNoEvents as an, svgPropertiesNoEventsFromUnknown as on, t as z, truncateByDomain as sn, uo as cn, updateManagedRoute as ln, useAction as un, useAnimationCallbacks as dn, useAppSelector as B, useBackwardsCompatibleTheme as fn, useCatalogArtworkWindow as pn, useEffectiveDataKey as mn, useGraphicalItemIdentity as hn, useGraphicalItemThemeFill as gn, useMouseClickItemDispatch as _n, useMouseEnterItemDispatch as vn, useMouseLeaveItemDispatch as yn, usePolarChartLayout as bn, useQuery as xn, useSeriesLabelThemeResolver as Sn, useThemedActiveStyles as Cn, useUnthemedColors as wn, watchNote as Tn, watchedShare as En, withEntryFillColor as Dn } from "./peach-app.js";
+import { ActivityHeat as On, BarCard as V, BarList as kn, PolarAngleAxis as An, selectPolarAxisScale as jn, selectPolarAxisTicks as Mn, selectPolarGraphicalItemAxisTicks as Nn } from "./peach-app.bar-list-DoVpW998.js";
+import { ConnectionStatus as Pn } from "./peach-app.connection-status-C8hVIgjG.js";
+import { Page as Fn } from "./peach-app.page-QAncjzM1.js";
+import { SnapshotStat as In } from "./peach-app.snapshot-stat-DUcHhH00.js";
+import { PolarChart as Ln, defaultPolarChartProps as Rn, selectPolarStackGroups as zn, selectUnfilteredPolarItems as Bn } from "./peach-app.PolarChart-CeCYLBHr.js";
+>>>>>>>> agent/claude/boardui-pro-blocks:web/dist/peach-app.stats-page-CWk1VCsK.js
 // node_modules/recharts/es6/util/RadialBarUtils.js
 var H = /* @__PURE__ */ Me(Rt()), Hn = ["option"];
 function Un(e, t) {
@@ -1467,6 +1479,7 @@ function Ki({ volumes: e }) {
 		children: Ai
 	});
 }
+<<<<<<<< HEAD:web/dist/peach-app.stats-page-Y6SimZNz.js
 function qi({ tags: e, tagLabel: t, onTag: n, hasMedia: r }) {
 	return e.length ? /* @__PURE__ */ (0, Y.jsx)(An, {
 		previewCount: xi,
@@ -1495,6 +1508,11 @@ function qi({ tags: e, tagLabel: t, onTag: n, hasMedia: r }) {
 		}, `${e.k}:${r}`))
 	}) : /* @__PURE__ */ (0, Y.jsx)(E, {
 		icon: yt,
+========
+function Ki({ tags: e, tagLabel: t, onTag: n, hasMedia: r }) {
+	if (!e.length) return /* @__PURE__ */ (0, Y.jsx)(E, {
+		icon: vt,
+>>>>>>>> agent/claude/boardui-pro-blocks:web/dist/peach-app.stats-page-CWk1VCsK.js
 		title: z("manage:stats.noContentTagsTitle"),
 		actions: /* @__PURE__ */ (0, Y.jsx)(l, {
 			variant: "secondary",
@@ -1503,6 +1521,19 @@ function qi({ tags: e, tagLabel: t, onTag: n, hasMedia: r }) {
 			children: z(r ? "manage:shared.fillInMetadata" : "manage:shared.addMedia")
 		}),
 		children: Di
+	});
+	let i = Math.max(1, ...e.map((e) => e.n));
+	return /* @__PURE__ */ (0, Y.jsx)(kn, {
+		previewCount: bi,
+		ranked: !0,
+		className: "inline-grid w-full gap-x-6 gap-y-1 sm:grid-cols-2",
+		rows: e.map((e, r) => ({
+			key: `${e.k}:${r}`,
+			share: e.n / i * 100,
+			name: t(e.k),
+			value: e.n.toLocaleString(),
+			onPress: () => n(e.k)
+		}))
 	});
 }
 var Ji = [{
@@ -1844,4 +1875,8 @@ function Qi({ search: i, ...a }) {
 }
 export { Zi as StatsPage };
 
+<<<<<<<< HEAD:web/dist/peach-app.stats-page-Y6SimZNz.js
 //# debugId=0751a4e3-6d00-4984-9e1b-95e0faf1b7c7
+========
+//# debugId=730c0772-a6c8-439e-90eb-e7f6cd5f3eeb
+>>>>>>>> agent/claude/boardui-pro-blocks:web/dist/peach-app.stats-page-CWk1VCsK.js

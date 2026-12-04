@@ -28,6 +28,7 @@
 @source "../components/configuration-fields.tsx";
 @source "../components/modal-frame.tsx";
 @source "../feedback/feedback.tsx";
+@source "../components/attachment-thumb.tsx";
 @source "../settings/library-icon-picker.tsx";
 @source "../settings/library-policy-settings.tsx";
 @source "../boardui/components/base/";
