@@ -7,7 +7,7 @@ import { RiChat3Line, RiImageAddLine, RiPencilLine, RiScreenshot2Line } from '@r
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, useSyncExternalStore, type FormEvent, type Ref } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
-import { DropZone } from 'react-aria-components';
+import { Button as AriaButton, DropZone } from 'react-aria-components';
 import { Button, ButtonLink } from '@/components/base/buttons/button';
 import { Checkbox } from '@/components/base/checkbox/checkbox';
 import { Input } from '@/components/base/input/input';
@@ -113,10 +113,11 @@ function AttachmentTile({ item, label, disabled, publishGithub, show, remove, se
   const url = useImageUrl(item.blob);
   return <li className="flex w-28 min-w-0 shrink-0 flex-col gap-1" data-feedback-attachment="" data-feedback-screenshot={item.screenshot}>
     <AttachmentThumb shape="wide" removeLabel={t('shell:feedback.removeImage', { label })} onRemove={remove} removeDisabled={disabled}>
-      <Button type="button" variant="ghost" data-feedback-action="" className="absolute inset-0 size-full"
-        aria-label={t('shell:feedback.viewImage', { label })} title={label} onClick={event => show(event.currentTarget)}>
-        {url && <img src={url} alt="" className="absolute inset-0 size-full object-contain" />}
-      </Button>
+      {/* 整块是查看键，透明底：框的底色与描边由 AttachmentThumb 画，悬停与焦点见 feedback.css。 */}
+      <AriaButton data-feedback-action="" className="absolute inset-0 size-full cursor-pointer"
+        aria-label={t('shell:feedback.viewImage', { label })} onPress={event => show(event.target as HTMLButtonElement)}>
+        {url && <img src={url} alt="" title={label} className="absolute inset-0 size-full object-contain" />}
+      </AriaButton>
     </AttachmentThumb>
     <span title={label} className="truncate text-center text-caption-2-regular text-text-primary">{label}</span>
     <div className="text-center">

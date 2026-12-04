@@ -2,7 +2,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "ce7d464e-5932-4d9b-a67a-eb21e86de87a", e._sentryDebugIdIdentifier = "sentry-dbid-ce7d464e-5932-4d9b-a67a-eb21e86de87a");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "ee9019fe-f9b8-47b1-a50e-c7bb563735a6", e._sentryDebugIdIdentifier = "sentry-dbid-ee9019fe-f9b8-47b1-a50e-c7bb563735a6");
 	} catch {}
 })();
 var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t, n) => () => {
@@ -61562,17 +61562,15 @@ function NI({ item: e, label: t, disabled: n, publishGithub: r, show: i, remove:
 				removeLabel: V("shell:feedback.removeImage", { label: t }),
 				onRemove: a,
 				removeDisabled: n,
-				children: /* @__PURE__ */ (0, K.jsx)(q, {
-					type: "button",
-					variant: "ghost",
+				children: /* @__PURE__ */ (0, K.jsx)(vl, {
 					"data-feedback-action": "",
-					className: "absolute inset-0 size-full",
+					className: "absolute inset-0 size-full cursor-pointer",
 					"aria-label": V("shell:feedback.viewImage", { label: t }),
-					title: t,
-					onClick: (e) => i(e.currentTarget),
+					onPress: (e) => i(e.target),
 					children: s && /* @__PURE__ */ (0, K.jsx)("img", {
 						src: s,
 						alt: "",
+						title: t,
 						className: "absolute inset-0 size-full object-contain"
 					})
 				})
@@ -62395,4 +62393,4 @@ Lt(), zI();
 var VI = document.getElementById("peach-page"), HI = VI ? BI[VI.dataset.page ?? ""] : void 0;
 VI && HI && (0, Kt.createRoot)(VI).render(/* @__PURE__ */ (0, K.jsx)(A6, { children: /* @__PURE__ */ (0, K.jsx)(HI, { data: { ...VI.dataset } }) }));
 
-//# debugId=ce7d464e-5932-4d9b-a67a-eb21e86de87a
+//# debugId=ee9019fe-f9b8-47b1-a50e-c7bb563735a6
