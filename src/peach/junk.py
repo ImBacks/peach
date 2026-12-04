@@ -245,7 +245,7 @@ def _junk_rows(connection, *, asset_ids=None, roots=None, visual_ids=()):
     marks = ",".join("?" for _ in SCANNABLE_LOCATIONS)
     scope, parameters = _scope_clause(asset_ids=asset_ids, roots=roots)
     rows = connection.execute(
-        "SELECT id,location,name,medium,creator,code,size,mtime,duration,width,height,snapshot_path,"
+        "SELECT id,location,name,medium,creator,code,size,duration,width,height,snapshot_path,"
         "feedback,disposal,play_count,leave_ratio,o_count,studio,ctx_orient,path "
         f"FROM asset WHERE location IN ({marks}) AND disposal IS NULL "
         "AND (COALESCE(medium,'other')<>'video' OR (size < ? "
@@ -885,7 +885,7 @@ def _can_isolate(connection, current, evidence, holders, confirmed) -> bool:
     if current is None or current['disposal'] is not None or current['id'] in holders:
         return False
     if current['feedback'] == 'like' or any(current[key] != evidence[key] for key in
-            ('location', 'path', 'name', 'size', 'mtime', 'duration', 'creator', 'code', 'medium')):
+            ('location', 'path', 'name', 'size', 'duration', 'creator', 'code', 'medium')):
         return False
     if connection.execute("SELECT 1 FROM review_decision WHERE category='junk_file' AND status='rejected' "
                           "AND item_key=?", (str(current['id']),)).fetchone():

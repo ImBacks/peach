@@ -242,7 +242,6 @@ def _scored_junk(contract: WebContract) -> tuple[list[dict], frozenset[int]]:
     """领域评分加上页面需要的成本与缩略图状态，路径留在服务内部（`_path`，取页时换成媒体库后删掉）。"""
     out, dismissed = junk.scored_candidates(contract)
     for item in out:
-        item.pop('mtime')
         item["cost"] = cost_for(item['location'], item.get('path'))
         item["has_thumb"] = contract.has_snapshot(item.pop("snapshot_path", None))
         item["_path"] = item.pop("path", None) or ""
