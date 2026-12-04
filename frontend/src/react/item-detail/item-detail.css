@@ -459,9 +459,11 @@
    是另一件事，同色的两块之间只留白读不出边界。横排竖向不滚，滑到头也不把手势交给外面那层浮窗，
    不画滚动条：拖动与滚轮靠壳的 `wireDrag`。
    详情底色在浅色下就是 `--ground`，与全站悬停面 `--hover` 同为 #F7F7F7，卡片悬停铺出去等于没铺；
-   这一条的悬停面照竖屏带的做法，在详情底色上压一层主文字色，两种主题都比底色深一档。 */
+   这一条的悬停面照竖屏带的做法，在详情底色上压一层主文字色，两种主题都比底色深一档。卡片读
+   `--media-hover`（`../components/media-card.css`），条里还读遗留 `--hover` 的骨架微光取同一档。 */
 .peach-react [data-item-related] {
-  --hover: color-mix(in srgb, var(--ink) 8%, var(--detail-surface));
+  --media-hover: color-mix(in srgb, var(--color-text-primary) 8%, var(--detail-surface));
+  --hover: var(--media-hover);
   border-top: 1px solid var(--line-soft); padding: 10px 15px 8px; background: var(--detail-surface);
 }
 .peach-react [data-item-related] > h3 {
