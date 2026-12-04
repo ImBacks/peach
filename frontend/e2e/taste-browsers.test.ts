@@ -103,7 +103,8 @@ describe('口味浏览器来源', () => {
       const footerStyle = await footer.evaluate(element => ({ height: element.getBoundingClientRect().height,
         line: parseFloat(getComputedStyle(element).lineHeight), clipped: element.scrollHeight > element.clientHeight + 1 }));
       assert.equal(footerStyle.clipped, false, '卡底说明被截断');
-      assert.ok(footerStyle.height <= footerStyle.line + 1, '卡底说明放得下却折了行');
+      /* 手机两列的窄卡里说明折到第二行完整显示；桌面卡宽放得下，仍是一行。 */
+      assert.ok(footerStyle.height <= footerStyle.line * (viewport.mobile ? 2 : 1) + 1, '卡底说明行数超出');
       const geometry = await layout(page);
       assert.ok(geometry.scrollWidth <= geometry.viewportWidth, JSON.stringify(geometry));
       await page.screenshot({ path: `../build/taste-bookmarks-${viewport.name}.png` });
