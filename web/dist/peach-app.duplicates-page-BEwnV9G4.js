@@ -1,7 +1,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "3a71f281-3b79-48e0-af93-86ee37c141d6", e._sentryDebugIdIdentifier = "sentry-dbid-3a71f281-3b79-48e0-af93-86ee37c141d6");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "50e31b42-65cd-4ab0-ab0d-1925032133b8", e._sentryDebugIdIdentifier = "sentry-dbid-50e31b42-65cd-4ab0-ab0d-1925032133b8");
 	} catch {}
 })();
 import { Button as e, Checkbox as t, DUPLICATES_KEY as n, DeleteIcon as r, EmptyState as i, FilterActionButton as a, FilterGlassRows as o, FilterSearch as s, ImageWithFallback as ee, JZ as c, KEEP_LABELS as l, KEPT_DUPLICATES_KEY as u, LOC as d, MEDIA_SOURCES_KEY as f, MEDIA_SOURCE_ICONS as p, Note as m, OpenDetailsIcon as h, QueryErrorNote as g, SelectAllButton as te, SelectItemsIcon as ne, SelectionDock as re, SortKeys as _, SourceLabel as ie, SourceMark as v, TRASH_KEY as y, __toESM as ae, batchOperate as b, bulkCloudPreferences as oe, busyProps as se, cardClass as x, cloudLocations as ce, confirmModal as le, coverUrl as ue, cx as S, duplicateVictims as de, duplicatesSkeleton as fe, enterPageSelection as pe, errorMessage as me, exitPageSelection as he, fetchDuplicates as ge, fetchKeptDuplicates as _e, fetchMediaSources as ve, fmtDur as C, fmtSize as w, groupKey as T, keepGroup as ye, keepGroups as E, mixedCloudPreferences as be, queryClient as xe, qx as Se, require_jsx_runtime as D, require_react as O, runBulkAction as Ce, spriteGlyph as k, t as A, useMutation as we, usePageSelection as Te, useQuery as j, useQueueSort as Ee, useRectangleSelection as De, useWorkContextMenu as Oe, victimBytes as ke } from "./peach-app.js";
@@ -18,7 +18,7 @@ function F({ value: e, reference: t, onOpen: n }) {
 		onCopy: (t) => {
 			t.clipboardData.setData("text/plain", e), t.preventDefault();
 		},
-		className: "min-w-0 cursor-pointer rounded-lg wrap-anywhere text-left text-body-regular underline-offset-4 hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-border-focus-ring",
+		className: "min-w-0 cursor-pointer rounded-lg py-0.5 wrap-anywhere text-left text-body-regular underline-offset-4 hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-border-focus-ring",
 		children: /* @__PURE__ */ (0, P.jsx)(M, {
 			value: e,
 			reference: t
@@ -157,13 +157,16 @@ function Fe({ file: n, reference: i, openItem: a, selected: o, onSelect: s, onKe
 			}),
 			/* @__PURE__ */ (0, P.jsxs)("span", {
 				className: "flex min-w-0 items-start gap-2 max-duplicate-narrow:col-start-2 max-duplicate-narrow:-col-end-1",
-				children: [s ? /* @__PURE__ */ (0, P.jsx)(t, {
-					slot: null,
-					"aria-label": A("cleanup:duplicates.selectFile", { name: n.name }),
-					isSelected: o,
-					onChange: s
+				children: [s ? /* @__PURE__ */ (0, P.jsx)("span", {
+					className: "flex h-6 shrink-0 items-center",
+					children: /* @__PURE__ */ (0, P.jsx)(t, {
+						slot: null,
+						"aria-label": A("cleanup:duplicates.selectFile", { name: n.name }),
+						isSelected: o,
+						onChange: s
+					})
 				}) : null, /* @__PURE__ */ (0, P.jsxs)("span", {
-					className: "flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1",
+					className: "flex min-h-6 min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1",
 					children: [
 						/* @__PURE__ */ (0, P.jsx)(F, {
 							value: n.name,
@@ -699,4 +702,4 @@ function U({ openItem: ee, toast: p, failure: h }) {
 }
 export { U as DuplicatesPage };
 
-//# debugId=3a71f281-3b79-48e0-af93-86ee37c141d6
+//# debugId=50e31b42-65cd-4ab0-ab0d-1925032133b8

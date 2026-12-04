@@ -859,6 +859,11 @@ html:has([data-selection-dock]) {
   @apply px-3 py-2.5 align-middle text-body-medium text-text-primary outline-none;
   transition: padding 200ms ease, font-size 200ms ease;
 }
+/* 选择列的勾选框按块排、在格里居中：行内排会坐在文字基线上，比同行单行文字高 2px。 */
+.bui-table label[data-table-selection] {
+  display: flex;
+  width: fit-content;
+}
 /* Separators sit *between* rows only: the trailing row's boundary is drawn by
  * whatever follows the table (the container's bottom edge, or the pagination
  * footer's own border-top), so a filtered-down table never doubles up lines. */

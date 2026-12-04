@@ -155,9 +155,12 @@ function FileRow({ file, reference, openItem, selected, onSelect, onKeep, onTras
           className="absolute inset-0 size-full object-contain" />
       </button>
       <span className="flex min-w-0 items-start gap-2 max-duplicate-narrow:col-start-2 max-duplicate-narrow:-col-end-1">
-        {onSelect ? <Checkbox slot={null} aria-label={t('cleanup:duplicates.selectFile', { name: file.name })}
-          isSelected={selected} onChange={onSelect} /> : null}
-        <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
+        {/* 勾选框对齐文件名第一行的中线：文件名按钮上下各留 2px，第一行总是 24px（与标记、「保留此文件」同高），标记折到下一行时也一样；勾选框坐在同高的格里居中。 */}
+        {onSelect ? <span className="flex h-6 shrink-0 items-center">
+          <Checkbox slot={null} aria-label={t('cleanup:duplicates.selectFile', { name: file.name })}
+            isSelected={selected} onChange={onSelect} />
+        </span> : null}
+        <span className="flex min-h-6 min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
           <FilenameComparison value={file.name} reference={reference?.name} onOpen={open} />
           {file.is_largest || file.is_longest || file.is_new
             ? <span className="flex max-w-full flex-wrap gap-1">
