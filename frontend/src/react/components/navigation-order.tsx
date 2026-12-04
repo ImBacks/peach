@@ -1,6 +1,5 @@
-import { useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEventHandler, type ReactNode, type RefObject } from 'react';
-import { Popover, VisuallyHidden } from 'react-aria-components';
-import { MENU_ITEM, MENU_ITEM_INTERACTIVE, MENU_POPOVER_SURFACE } from '@/components/base/dropdown/menu-styles';
+import { useRef, useSyncExternalStore, type CSSProperties, type PointerEventHandler, type ReactNode, type RefObject } from 'react';
+import { VisuallyHidden } from 'react-aria-components';
 import { appSettingsStore } from '../../appearance/settings';
 import { esc } from '../../core';
 import { errorMessage } from '../../api';
@@ -9,7 +8,7 @@ import { useSaveSettings } from '../settings-panel/settings-data';
 import type { SettingsSaveFeedback } from '../settings-panel/settings-panel-api';
 import { useSidebarReorder } from '../sidebar/use-sidebar-reorder';
 import { showToast } from '../toaster';
-import { MenuDialog } from './menu-dialog';
+import { ActionMenu, ActionMenuItem } from './action-menu';
 import { BoardTabs, type BoardTabsProps } from './board-tabs';
 import { spriteGlyph } from './sprite-glyph';
 import { t } from '../../i18n';
@@ -62,26 +61,15 @@ export function restoreNavigationOrder(order: NavigationOrder) {
 }
 
 export function NavigationOrderMenu({ order, onPointerEnter }: { order: NavigationOrder; onPointerEnter?: PointerEventHandler<HTMLButtonElement> }) {
-  const [open, setOpen] = useState(false);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const reset = () => {
-    restoreNavigationOrder(order);
-    setOpen(false);
-  };
   if (order.keys.join(',') === order.defaults.join(',')) return null;
-  return <>
-    <button ref={trigger} type="button" data-navigation-menu="" aria-label={t('shell:navigationOrder.menuLabel', { group: order.label })}
-      aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)} onPointerEnter={onPointerEnter}><More aria-hidden="true" /></button>
-    <Popover triggerRef={trigger} isOpen={open} onOpenChange={setOpen} placement="bottom end" offset={4}
-      className={`peach-react ${MENU_POPOVER_SURFACE}`}>
-      <MenuDialog aria-label={t('shell:navigationOrder.menuLabel', { group: order.label })} className="flex flex-col gap-1 outline-none">
-        <button type="button" data-copy-interact="" className={`${MENU_ITEM} ${MENU_ITEM_INTERACTIVE} px-3 text-body-2-regular`}
-          onClick={reset}><span data-copy-key="shell.navigationOrder.resetGroup">
-            {t('shell:navigationOrder.resetGroup', { group: order.label })}
-          </span></button>
-      </MenuDialog>
-    </Popover>
-  </>;
+  const label = t('shell:navigationOrder.menuLabel', { group: order.label });
+  return <ActionMenu label={label} panelClassName="peach-react" trigger={
+    <button type="button" data-navigation-menu="" aria-label={label} onPointerEnter={onPointerEnter}><More aria-hidden="true" /></button>}>
+    <ActionMenuItem id="reset" data-copy-interact="" className="px-3 text-body-2-regular" onAction={() => restoreNavigationOrder(order)}
+      textValue={t('shell:navigationOrder.resetGroup', { group: order.label })}>
+      <span data-copy-key="shell.navigationOrder.resetGroup">{t('shell:navigationOrder.resetGroup', { group: order.label })}</span>
+    </ActionMenuItem>
+  </ActionMenu>;
 }
 
 export function NavigationOrderRows({ order, labels, render, fixed = [], reset = true, dropOnRow = false }: {

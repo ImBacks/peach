@@ -300,7 +300,8 @@ describe('设置面板与壳的接缝', () => {
     /* 转码方式是运行 Peach 那台电脑的服务配置，在 Peach 配置里，弹窗里没有这一行（ADR-0103）。 */
     expect(panel.querySelector('#playbackAccelerationSetting')).toBeNull();
     const entry = panel.querySelector<HTMLButtonElement>('[data-settings-service] button')!;
-    expect(entry.disabled).toBe(true);
+    /* 不可用时仍可聚焦，原因在悬停与聚焦都看得到的提示里。 */
+    expect(entry.getAttribute('aria-disabled')).toBe('true');
     await click(entry);
     expect(openConfiguration).not.toHaveBeenCalled();
     await close(current);
@@ -309,6 +310,7 @@ describe('设置面板与壳的接缝', () => {
     await settle();
     expect(panel.querySelector('#playbackAccelerationSetting')).toBeNull();
     expect(entry.disabled).toBe(false);
+    expect(entry.hasAttribute('aria-disabled')).toBe(false);
     await click(entry);
     await settle();
     expect(openConfiguration).toHaveBeenCalledTimes(1);

@@ -45,6 +45,7 @@ Entries are written for users to scan: one sentence each, saying where something
 - **Interface**: Search boxes, number fields, and sliders use the standard controls, with steppers in number fields and the subscription hint as a tooltip (#995). / **界面**：查找框、数字框和滑块改用统一控件，数字框带步进键，订阅说明改为提示气泡（#995）。
 - **Interface**: Glow color families show a color dot before each name, and single-choice filter buttons move with arrow keys (#996). / **界面**：光晕色系名前显示代表色点，单选筛选键可用方向键切换（#996）。
 - **Interface**: Confirmation and form dialogs share the Board UI dialog, and placeholders stay muted while a field is focused (#997). / **界面**：确认框与表单弹层统一为 Board UI 对话框，输入框聚焦时占位符保持浅色（#997）。
+- **Interface**: Action menus move with arrow keys and first letters, and unavailable settings explain why in a tooltip (#1001). / **界面**：动作菜单可用方向键和首字母切换，不可用的设置在悬停提示里说明原因（#1001）。
 
 ### Fixed / 修复
 

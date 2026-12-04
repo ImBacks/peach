@@ -23,17 +23,14 @@ import {
 } from '@remixicon/react';
 import { DeleteIcon } from '../components/action-icons';
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
-import { Button as AriaButton, Focusable, Popover, Tab, TabPanel, Tabs } from 'react-aria-components';
-import { MenuDialog as Dialog } from '../components/menu-dialog';
+import { Button as AriaButton, Focusable, Tab, TabPanel, Tabs } from 'react-aria-components';
+import { ActionMenu, ActionMenuItem } from '../components/action-menu';
 
 import { avatarInner } from '@peach/card-art';
 import { firstGrapheme, fmtSize, siteMarkUrl } from '@peach/legacy/core';
 import { confirmModal } from '@peach/legacy/ui';
 
 import { Button, ButtonLink } from '@/components/base/buttons/button';
-import {
-  MENU_ITEM, MENU_ITEM_INTERACTIVE, MENU_POPOVER_SURFACE,
-} from '@/components/base/dropdown/menu-styles';
 import { Select, SelectItem } from '@/components/base/select/select';
 import { cx } from '@/utils/cx';
 
@@ -70,7 +67,6 @@ import { Tooltip, TooltipTrigger } from '@/components/base/tooltip/tooltip';
 /** 收起时露这么多条名次。二十条一次铺开会把下面几块整个顶到屏外。 */
 const RANK_PREVIEW = 10;
 
-const MENU_ROW = cx(MENU_ITEM, MENU_ITEM_INTERACTIVE, 'text-body-2-medium');
 const CARD = cardClass({ className: 'flex flex-col gap-4' });
 /** 卡里的一格：旧 `.tastelead`／`.tastesource` 用的是浮层那一档面，比卡面亮一级。 */
 const TILE = cardClass({ variant: 'raised', radius: 'tile', padding: 'tile' });
@@ -369,9 +365,7 @@ function HistoryActions(
   { busy, onRefresh, onImport, onImportBookmarks }:
   { busy: boolean; onRefresh(): void; onImport(): void; onImportBookmarks(): void },
 ) {
-  const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
-  const pick = (act: () => void) => { setOpen(false); act() };
   return (
     <>
       <span data-guide-target="history-import" data-split-size="small" data-button-group data-split-button data-variant="primary">
@@ -383,24 +377,21 @@ function HistoryActions(
           </Focusable>
           <Tooltip size="md">{REFRESH_TITLE}</Tooltip>
         </TooltipTrigger>
-        <Button size="small" ref={trigger} iconOnly leadingIcon={RiArrowDownSLine}
-          aria-label={t('manage:taste.moreHistoryOptions')} aria-haspopup="dialog" aria-expanded={open}
-          {...busyProps(busy)} onClick={() => { if (!busy) setOpen(true) }} />
+        <ActionMenu label={t('manage:taste.moreHistoryOptions')} className="w-52" isOpen={open}
+          onOpenChange={next => setOpen(next && !busy)} trigger={
+            <Button size="small" iconOnly leadingIcon={RiArrowDownSLine}
+              aria-label={t('manage:taste.moreHistoryOptions')} {...busyProps(busy)} />}>
+          <ActionMenuItem id="refresh" icon={<RiCompassLine aria-hidden className="size-4 shrink-0" />} onAction={onRefresh}>
+            {t('manage:taste.readBrowserHistory')}
+          </ActionMenuItem>
+          <ActionMenuItem id="import" icon={<RiUploadLine aria-hidden className="size-4 shrink-0" />} onAction={onImport}>
+            {t('manage:taste.importHistoryFile')}
+          </ActionMenuItem>
+          <ActionMenuItem id="bookmarks" icon={<RiBookmarkLine aria-hidden className="size-4 shrink-0" />} onAction={onImportBookmarks}>
+            {t('manage:taste.importBookmarksFile')}
+          </ActionMenuItem>
+        </ActionMenu>
       </span>
-      <Popover triggerRef={trigger} isOpen={open} onOpenChange={setOpen}
-        placement="bottom end" offset={4} className={MENU_POPOVER_SURFACE}>
-        <Dialog aria-label={t('manage:taste.moreHistoryOptions')} className="flex w-52 flex-col gap-1 outline-none">
-          <button type="button" className={MENU_ROW} onClick={() => pick(onRefresh)}>
-            <RiCompassLine aria-hidden className="size-4 shrink-0" />{t('manage:taste.readBrowserHistory')}
-          </button>
-          <button type="button" className={MENU_ROW} onClick={() => pick(onImport)}>
-            <RiUploadLine aria-hidden className="size-4 shrink-0" />{t('manage:taste.importHistoryFile')}
-          </button>
-          <button type="button" className={MENU_ROW} onClick={() => pick(onImportBookmarks)}>
-            <RiBookmarkLine aria-hidden className="size-4 shrink-0" />{t('manage:taste.importBookmarksFile')}
-          </button>
-        </Dialog>
-      </Popover>
     </>
   );
 }

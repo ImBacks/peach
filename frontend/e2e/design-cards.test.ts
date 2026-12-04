@@ -472,19 +472,23 @@ describe('设计决定：作品卡、管理页与复核', () => {
     const opened = await visit(browser, '/duplicates', DESKTOP);
     try {
       const { page } = opened;
-      await page.locator('[data-manage-crumb] [aria-current="true"]').waitFor({ timeout: 15_000 });
+      await page.locator('[data-manage-crumb] [aria-current="page"]').waitFor({ timeout: 15_000 });
       await page.locator('[data-manage-menu] a[data-manage][aria-current="page"]').waitFor();
       await settle(page);
-      const [ink, muted, fill] = await Promise.all(['--ink', '--muted', '--hover'].map((token) => tokenColor(page, 'body', token)));
+      const [ink, fill] = await Promise.all(['--ink', '--hover'].map((token) => tokenColor(page, 'body', token)));
+      const [tertiary, primary] = await Promise.all(['--color-text-tertiary', '--color-text-primary']
+        .map((token) => tokenColor(page, '[data-manage-crumb]', token)));
       const read = await page.evaluate(() => {
-        const items = [...document.querySelectorAll<HTMLElement>('[data-manage-crumb] li')];
+        const crumb = document.querySelector('[data-manage-crumb] ol')!;
         const pressed = document.querySelector<HTMLElement>('a[data-manage][aria-current="page"]')!;
         const thumb = pressed.parentElement!.querySelector('[data-pill-thumb]')!;
         const selectedBox = pressed.getBoundingClientRect(), thumbBox = thumb.getBoundingClientRect();
         return {
-          colors: items.map((item) => getComputedStyle(item).color),
-          separators: items.map((item) => item.querySelector('svg') ? getComputedStyle(item.querySelector('svg')!).stroke : null),
-          gap: getComputedStyle(document.querySelector('[data-manage-crumb] ol')!).columnGap,
+          colors: [crumb.querySelector('a')!, crumb.querySelector('[aria-current="page"]')!].map((item) => getComputedStyle(item).color),
+          separators: [...crumb.querySelectorAll(':scope > svg')].map((item) => getComputedStyle(item).color),
+          gap: getComputedStyle(crumb).columnGap,
+          crumbTextLeft: (() => { const range = document.createRange(); range.selectNodeContents(crumb.querySelector('a')!); return range.getBoundingClientRect().left; })(),
+          titleTextLeft: (() => { const range = document.createRange(); range.selectNodeContents(document.querySelector('[data-manage-title]')!); return range.getBoundingClientRect().left; })(),
           tab: getComputedStyle(pressed).color,
           fill: getComputedStyle(thumb).backgroundColor,
           buttonFill: getComputedStyle(pressed).backgroundColor,
@@ -495,9 +499,10 @@ describe('设计决定：作品卡、管理页与复核', () => {
           titleLeft: Math.round(document.querySelector('[data-manage-title]')!.getBoundingClientRect().left - document.querySelector('#grid')!.getBoundingClientRect().left),
         };
       });
-      assert.deepEqual(read.colors, [muted, ink], '上一级不是 --muted，或当前项没升到 --ink');
-      assert.deepEqual(read.separators, [muted, null], '分隔符跟着当前项提亮了，或最后一项也带了分隔符');
-      assert.equal(read.gap, '6px');
+      assert.deepEqual(read.colors, [tertiary, primary], '上一级不是 text-tertiary，或当前项没升到 text-primary');
+      assert.ok(Math.abs(read.crumbTextLeft - read.titleTextLeft) < 1, '面包屑文字左边没和标题对齐');
+      assert.deepEqual(read.separators, [tertiary], '项与项之间应只有一枚 text-tertiary 的分隔符');
+      assert.equal(read.gap, '10px');
       assert.deepEqual([read.tab, read.fill], [ink, fill]);
       assert.equal(read.buttonFill, 'rgba(0, 0, 0, 0)');
       assert.ok(read.selectionDelta.every(value => Math.abs(value) < 1), '选中底板没有对齐当前导航项');

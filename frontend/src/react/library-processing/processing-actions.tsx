@@ -1,13 +1,10 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { RiArrowRightLine } from '@remixicon/react';
 import { MenuChevron } from '../components/menu-chevron';
-import { Dialog, Popover } from 'react-aria-components';
 import { Button } from '@/components/base/buttons/button';
 import { LinkButton } from '@/components/base/buttons/link-button';
-import { MENU_ITEM, MENU_ITEM_INTERACTIVE, MENU_POPOVER_SURFACE } from '@/components/base/dropdown/menu-styles';
-import { cx } from '@/utils/cx';
 import { FormModal } from '../components/form-modal';
-import { useMovingSurface } from '../components/use-moving-surface';
+import { ActionMenu, ActionMenuItem, ActionMenuSection } from '../components/action-menu';
 import { busyProps } from '../settings/use-action';
 import { errorMessage } from '../../api';
 import { fetchProcessingEstimate, type LibraryProcessingCommand, type ProcessingSpeed, type ProcessingTraffic } from './library-processing';
@@ -20,27 +17,13 @@ interface ProcessingOption {
   label: string; description: string; command: LibraryProcessingCommand; disabled?: boolean;
 }
 
-function ProcessingMenuGroup({ label, maintenance = false, children }: {
-  label: string; maintenance?: boolean; children: ReactNode;
-}) {
-  const ref = useMovingSurface('hover');
-  return <div ref={ref} role="group" aria-label={label} data-processing-maintenance={maintenance || undefined}
-    className={cx('flex flex-col gap-1', maintenance && 'mt-2')}>
-    {children}
-  </div>;
-}
-
-function ProcessingMenuOption({ option, metadataOnly, onRun }: {
-  option: ProcessingOption; metadataOnly: boolean; onRun(command: LibraryProcessingCommand): void;
-}) {
+/** 一行同步方式。媒体库没开视频预览时，「只补视频预览」这一行不可用，原因直接写在说明行里：
+ *  菜单里禁用的行拿不到焦点，悬停提示键盘和读屏都看不到。 */
+function processingMenuItem(option: ProcessingOption, metadataOnly: boolean, onRun: (command: LibraryProcessingCommand) => void) {
   const blocked = metadataOnly && option.command.stage === 'previews';
-  const disabled = blocked || option.disabled;
-  return <button type="button" disabled={disabled}
-    title={blocked ? t('manage:completionPrompt.previewsDisabled') : undefined}
-    className={cx(MENU_ITEM, disabled ? 'cursor-not-allowed opacity-50' : MENU_ITEM_INTERACTIVE, 'text-body-2-medium')}
-    onClick={() => onRun(option.command)}><span className="flex min-w-0 flex-col gap-1">
-      <span>{option.label}</span><span className="text-caption-1-regular text-text-secondary">{option.description}</span>
-    </span></button>;
+  return <ActionMenuItem key={option.label} id={option.label} isDisabled={blocked || option.disabled}
+    description={blocked ? t('manage:completionPrompt.previewsDisabled') : option.description}
+    onAction={() => onRun(option.command)}>{option.label}</ActionMenuItem>;
 }
 
 function ProcessingPrompt({ command, speed, onReady, onSpeed, busy, libraryName }: {
@@ -93,7 +76,6 @@ export function ProcessingActions({ busy, occupied = false, scan = false, metada
   onRun(command: LibraryProcessingCommand): void | Promise<unknown>;
   onOccupied?(): void;
 }) {
-  const trigger = useRef<HTMLButtonElement>(null);
   const [prompt, setPrompt] = useState<{ title: string; description: string; command: LibraryProcessingCommand } | null>(null);
   const [promptReady, setPromptReady] = useState(false);
   const ready = useCallback(() => setPromptReady(true), []);
@@ -181,24 +163,20 @@ export function ProcessingActions({ busy, occupied = false, scan = false, metada
     </FormModal> : null}
     <span data-button-group data-split-button data-variant="primary">
       <Button {...blockedProps} onClick={() => run(primary.command)}>{primary.label}</Button>
-      <Button ref={trigger} iconOnly leadingIcon={MenuChevron} aria-label={t('manage:syncMenu.moreOptions')}
-        aria-haspopup="dialog" aria-expanded={open} {...blockedProps} onClick={() => {
-          if (busy) return;
-          if (occupied) onOccupied?.(); else setOpen(!open);
-        }} />
+      <ActionMenu label={t('manage:syncMenu.optionsLabel')} className="w-80" surface={false} isOpen={open} onOpenChange={next => {
+        if (!next) { setOpen(false); return }
+        if (busy) return;
+        if (occupied) onOccupied?.(); else setOpen(true);
+      }} trigger={<Button iconOnly leadingIcon={MenuChevron} aria-label={t('manage:syncMenu.moreOptions')} {...blockedProps} />}>
+        {scan ? <ActionMenuSection title={t('manage:syncMenu.routineGroup')}>
+          {dailyOptions.map(option => processingMenuItem(option, metadataOnly, run))}
+        </ActionMenuSection> : null}
+        <ActionMenuSection data-processing-maintenance={scan || undefined} className={scan ? 'mt-2' : undefined}
+          title={scan ? t('manage:syncMenu.maintenanceGroup') : undefined}
+          aria-label={scan ? undefined : t('manage:syncMenu.fillGroup')}>
+          {options.map(option => processingMenuItem(option, metadataOnly, run))}
+        </ActionMenuSection>
+      </ActionMenu>
     </span>
-    <Popover triggerRef={trigger} isOpen={open} onOpenChange={setOpen} placement="bottom end" offset={4}
-      className={MENU_POPOVER_SURFACE}>
-      <Dialog aria-label={t('manage:syncMenu.optionsLabel')} className="flex w-80 flex-col gap-1 outline-none">
-        {scan ? <ProcessingMenuGroup label={t('manage:syncMenu.routineGroup')}>
-          <p className="px-2 py-1 text-caption-1-medium text-text-secondary">{t('manage:syncMenu.routineGroup')}</p>
-          {dailyOptions.map(option => <ProcessingMenuOption key={option.label} option={option} metadataOnly={metadataOnly} onRun={run} />)}
-        </ProcessingMenuGroup> : null}
-        <ProcessingMenuGroup label={scan ? t('manage:syncMenu.maintenanceGroup') : t('manage:syncMenu.fillGroup')} maintenance={scan}>
-          {scan ? <p className="px-2 py-1 text-caption-1-medium text-text-secondary">{t('manage:syncMenu.maintenanceGroup')}</p> : null}
-          {options.map(option => <ProcessingMenuOption key={option.label} option={option} metadataOnly={metadataOnly} onRun={run} />)}
-        </ProcessingMenuGroup>
-      </Dialog>
-    </Popover>
   </>;
 }
