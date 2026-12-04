@@ -37,7 +37,7 @@ describe('扫描与采集控制', () => {
     const { page } = opened;
     try {
       await page.getByRole('button', { name: '更多同步方式', exact: true }).click();
-      await page.getByRole('dialog', { name: '同步方式' }).getByText('只扫描此目录', { exact: true }).click();
+      await page.getByRole('menu', { name: '同步方式' }).getByText('只扫描此目录', { exact: true }).click();
       const picker = page.getByRole('dialog', { name: '只扫描此目录', exact: true });
       const confirm = picker.getByRole('button', { name: '只扫描此目录', exact: true });
       assert.equal(await confirm.isEnabled(), false);
@@ -242,11 +242,11 @@ describe('扫描与采集控制', () => {
         assert.equal(await card.locator('[data-processing-controls]').count(), 0);
         assert.equal(await card.getByRole('button', { name: '同步新增文件', exact: true }).locator('svg').count(), 0);
         await card.getByRole('button', { name: '更多同步方式', exact: true }).click();
-        const menu = page.getByRole('dialog', { name: '同步方式', exact: true });
+        const menu = page.getByRole('menu', { name: '同步方式', exact: true });
         assert.equal(await menu.locator('svg').count(), 0);
-        assert.equal(await menu.getByRole('button').count(), 9);
-        assert.equal(await menu.getByRole('group', { name: '日常同步', exact: true }).getByRole('button').count(), 3);
-        assert.equal(await menu.getByRole('group', { name: '媒体库维护', exact: true }).getByRole('button').count(), 6);
+        assert.equal(await menu.getByRole('menuitem').count(), 9);
+        assert.equal(await menu.getByRole('group', { name: '日常同步', exact: true }).getByRole('menuitem').count(), 3);
+        assert.equal(await menu.getByRole('group', { name: '媒体库维护', exact: true }).getByRole('menuitem').count(), 6);
         for (const label of ['仅发现新增文件', '只扫描此目录', '补全待处理影片', '同步所有媒体库', '扫描全部文件', '补全资料与预览', '仅补全影片资料', '仅补全封面', '仅补全预览图']) {
           await menu.getByText(label, { exact: true }).waitFor();
         }

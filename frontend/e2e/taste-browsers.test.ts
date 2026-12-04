@@ -95,7 +95,7 @@ describe('口味浏览器来源', () => {
       await page.getByText('暂无浏览线索', { exact: true }).waitFor();
       await page.getByRole('button', { name: '更多取得浏览记录的方式', exact: true }).click();
       const chooser = page.waitForEvent('filechooser');
-      await page.getByRole('button', { name: '导入书签文件', exact: true }).click();
+      await page.getByRole('menuitem', { name: '导入书签文件', exact: true }).click();
       await (await chooser).setFiles({ name: '书签.html', mimeType: 'text/html',
         buffer: Buffer.from('<!DOCTYPE NETSCAPE-Bookmark-file-1><DL></DL>') });
       await page.getByText('导入文件 · desktop · 1,284 枚书签', { exact: true }).waitFor();

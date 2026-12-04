@@ -84,6 +84,16 @@ const escape = (value: string) => value.replace(/[&<>"']/g, (char) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!);
 const glyph = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${escape(name)}"/></svg>`;
 
+/* 面包屑骨架照抄 BoardUI Breadcrumb 渲染出的结构与类名（`react/boardui/components/base/breadcrumb/breadcrumb.tsx`），
+   岛接手时外观不跳。 */
+const CRUMB_NAV = 'flex w-full items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
+const CRUMB_LINK = '-mx-1 flex items-center gap-1.5 rounded-md px-1 py-0.5 text-caption-1-medium whitespace-nowrap text-text-tertiary'
+  + ' transition-colors duration-150 ease outline-none hover:bg-background-primary-hover hover:text-text-secondary'
+  + ' focus-visible:ring-2 focus-visible:ring-border-focus-ring';
+const CRUMB_CURRENT = 'flex items-center gap-1.5 text-caption-1-medium whitespace-nowrap text-text-secondary';
+const CRUMB_SEPARATOR = '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true" class="size-3 shrink-0 text-text-tertiary">'
+  + '<path d="M4.5 3L7.14645 5.64645C7.34171 5.84171 7.34171 6.15829 7.14645 6.35355L4.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>';
+
 /** 启动骨架：与岛同一份结构，岛接手时整块换掉。 */
 export function manageHeaderSkeletonHtml(props: ManageHeaderProps, hrefFor?: (key: string) => string): string {
   const view = manageHeaderView(props);
@@ -97,8 +107,9 @@ export function manageHeaderSkeletonHtml(props: ManageHeaderProps, hrefFor?: (ke
       + `${glyph(mark)}<span>${escape(label)}</span></${tag}>`;
   }).join('');
   const crumb = view.crumb
-    ? `<nav data-manage-crumb="" aria-label="${escape(t('manage:manageHeader.breadcrumbLabel'))}"><ol><li><a href="${escape(view.parent.href)}">${escape(view.parent.label)}</a>${glyph('chevron-right')}</li>`
-      + `<li aria-current="true"><span>${escape(view.crumb)}</span></li></ol></nav>`
+    ? `<div data-manage-crumb="" class="peach-react"><nav aria-label="${escape(t('manage:manageHeader.breadcrumbLabel'))}" class="${CRUMB_NAV}">`
+      + `<ol class="flex items-center gap-2.5 px-1"><li class="flex items-center"><a href="${escape(view.parent.href)}" class="${CRUMB_LINK}">${escape(view.parent.label)}</a></li>`
+      + `${CRUMB_SEPARATOR}<li aria-current="page" class="${CRUMB_CURRENT}">${escape(view.crumb)}</li></ol></nav></div>`
     : '';
   const keys = props.menu.map(([key]) => key);
   const reset = normalizeManageOrder(keys).join(',') === MANAGE_MENU_SECTIONS.join(',') ? ''
