@@ -110,7 +110,7 @@ body[data-density="dense"] .peach-react [data-media-card][data-variant="short"] 
  * 只有一张卡在铺，列距另一半留给邻卡。底色与悬停面同色的容器（竖屏带、详情的接着看）在自己身上
  * 写 `--media-hover`，卡片读它；没写的地方落回全站悬停面。 */
 .peach-react [data-media-card]:is(:hover, :has(:focus-visible)) {
-  --card-hover-surface: var(--media-hover, var(--hover));
+  --card-hover-surface: var(--media-hover, var(--color-background-primary-hover));
 }
 .peach-react [data-media-card][data-library]:not([data-pending-delete], [data-variant="resource"]):is(:hover, :has(:focus-visible)) {
   --card-hover-surface: var(--library-hover);
@@ -254,7 +254,7 @@ body[data-density="dense"] .peach-react [data-media-card][data-variant="short"] 
 .peach-react [data-media-art] { position: absolute; inset: 0; display: block; }
 .peach-react [data-media-nopic],
 .peach-react [data-media-art] > .media-nopic {
-  color: var(--ink-2);
+  color: var(--color-text-secondary);
   font-size: var(--text-caption-1-regular);
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -598,7 +598,7 @@ body[data-density="dense"] .peach-react :is([data-media-trash-mark], [data-media
   border-radius: 50%;
   cursor: pointer;
 }
-.peach-react :is(button, a)[data-media-avatar]:hover { box-shadow: 0 0 0 2px var(--ink-2); }
+.peach-react :is(button, a)[data-media-avatar]:hover { box-shadow: 0 0 0 2px var(--color-text-secondary); }
 /* 有人脸框时 `avatarFrame`（`card-art/framing.ts`）在图加载后往图上写内联的位置与百分比尺寸，把脸
    放大到框中，宽度常常超过框宽；岛里的 Tailwind 预检给每张图 `max-width:100%`，不放开的话宽被
    夹回框宽、高照样放大，脸偏到左边，右侧露出底下的首字母。同 `legacy-avatar.ts`。 */
@@ -657,7 +657,7 @@ body[data-density="dense"] .peach-react :is([data-media-trash-mark], [data-media
 .peach-react [data-media-avatars] > :nth-child(5) { --media-avatar-index: 4; z-index: 1; }
 .peach-react [data-media-avatars] > :is(:hover, :focus-visible) {
   z-index: 6;
-  box-shadow: 0 0 0 2px var(--ink-2);
+  box-shadow: 0 0 0 2px var(--color-text-secondary);
   --lift-y: -4px;
   --lift-scale: 1.05;
 }
@@ -741,7 +741,7 @@ body .peach-react [data-media-card][data-pending-delete][data-jav-card] button[d
   overflow-clip-margin: 4px;
   white-space: nowrap;
   gap: 8px;
-  color: var(--muted);
+  color: var(--color-text-secondary);
   font-family: "Cascadia Mono", Consolas, ui-monospace, "Microsoft YaHei UI", "PingFang SC", monospace;
   font-size: var(--text-caption-1-regular);
   font-variant-numeric: tabular-nums;
@@ -757,7 +757,7 @@ body .peach-react [data-media-card][data-pending-delete][data-jav-card] button[d
   overflow: hidden;
   border: 0;
   background: none;
-  color: var(--ink-2);
+  color: var(--color-text-secondary);
   text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -839,7 +839,7 @@ body .peach-react [data-media-card][data-pending-delete][data-jav-card] button[d
   max-width: 100%;
   padding: var(--tag-pad-y) var(--tag-pad-x);
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-border-button-default);
   border-radius: var(--tag-radius);
   font-size: var(--text-caption-1-regular);
   line-height: 1.45;
@@ -850,10 +850,10 @@ body .peach-react [data-media-card][data-pending-delete][data-jav-card] button[d
 .peach-react [data-media-tag],
 :where(:root:not(.dark)) .peach-react [data-notification-tags] a > span {
   background: var(--tag-fill);
-  color: var(--ink-2);
+  color: var(--color-text-secondary);
 }
 :where(:root:not(.dark)) .peach-react [data-notification-tags] a > span {
-  box-shadow: inset 0 0 0 1px var(--line);
+  box-shadow: inset 0 0 0 1px var(--color-border-button-default);
 }
 .peach-react :is(a, button)[data-media-tag]:not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible),
 .peach-react [data-notification-tags] a:is(:hover, :focus-visible) > span {
@@ -862,7 +862,7 @@ body .peach-react [data-media-card][data-pending-delete][data-jav-card] button[d
 }
 /* 只读的标签（关注卡、关注来的作品）是同一张脸的文字，不接筛选：不给手形，悬停也不变色。 */
 .peach-react span[data-media-tag] { cursor: default; }
-.peach-react span[data-media-tag]:hover { background: var(--tag-fill); color: var(--ink-2); }
+.peach-react span[data-media-tag]:hover { background: var(--tag-fill); color: var(--color-text-secondary); }
 @media (max-width: 760px) {
   .peach-react [data-media-tags] > :nth-child(n+3) { display: none; }
 }
@@ -920,7 +920,7 @@ body[data-density="dense"] .peach-react [data-media-card]:not([data-variant="nex
   display: grid;
   place-items: center;
   gap: 8px;
-  color: var(--muted);
+  color: var(--color-text-secondary);
   font-size: var(--text-caption-1-regular);
   letter-spacing: .08em;
 }
@@ -932,9 +932,9 @@ body[data-density="dense"] .peach-react [data-media-card]:not([data-variant="nex
 /* ── 竖屏带 ──
  * 短片带是这一叠卡里的一张，和上下两段视频平级：同一张面、同一圈发丝边、同一个圆角。
  * 宽屏默认铺到视口左缘；开启「限制首页横滑范围」时，面板收在右侧内容区。
- * 带子的面是 `--color-background-secondary-default`，浅色下与全站悬停面 `--hover`
+ * 带子的面是 `--color-background-secondary-default`，浅色下与全站悬停面 `--color-background-primary-hover`
  * 同为 #F7F7F7：卡片和「进入」键的悬停在这里铺出去等于没铺。带内的悬停面按次级按钮那一档在带子底色上
- * 压一层，两种主题都比底色深一档；带内还读遗留 `--hover` 的骨架微光跟着取同一档。 */
+ * 压一层，两种主题都比底色深一档；带内封面的等待微光（`web/css/09-skeleton.css` 读遗留 `--hover`）跟着取同一档。 */
 .peach-react [data-shorts-strip] {
   --media-hover: color-mix(in srgb, var(--color-text-primary) 8%, var(--color-background-secondary-default));
   --hover: var(--media-hover);
@@ -956,7 +956,7 @@ body[data-density="dense"] .peach-react [data-media-card]:not([data-variant="nex
   font-weight: 600;
 }
 .peach-react [data-shorts-count] {
-  color: var(--muted);
+  color: var(--color-text-secondary);
   font-family: "Cascadia Mono", Consolas, ui-monospace, "Microsoft YaHei UI", "PingFang SC", monospace;
   font-size: var(--text-caption-1-regular);
   font-variant-numeric: tabular-nums;
@@ -1024,14 +1024,14 @@ body[data-density="dense"] .peach-react [data-media-card]:not([data-variant="nex
 .peach-react [data-media-grid] [data-mix-badge] { letter-spacing: normal; line-height: inherit; }
 .peach-react [data-media-grid] [data-mix-title] { color: inherit; }
 .peach-react [data-media-grid] [data-mix-caption] {
-  margin-top: 2px; font-family: inherit; font-size: var(--text-caption-1-regular); line-height: inherit; letter-spacing: normal; color: var(--muted);
+  margin-top: 2px; font-family: inherit; font-size: var(--text-caption-1-regular); line-height: inherit; letter-spacing: normal; color: var(--color-text-secondary);
 }
 
 /* ── 网格的等待、续页与失败 ── */
 .peach-react [data-media-grid] > [data-mix-card]:is(:hover, :focus-within) {
   border-radius: var(--radius-surface);
-  background: var(--hover);
-  box-shadow: 0 0 0 8px var(--hover);
+  background: var(--color-background-primary-hover);
+  box-shadow: 0 0 0 8px var(--color-background-primary-hover);
 }
 
 /* 单列按实际内容定高，列数由网格的真实布局决定。 */
@@ -1052,7 +1052,7 @@ body .peach-react [data-media-grid][data-single-column] [data-media-card] [data-
   min-height: 42px;
   margin: 18px auto 0;
   padding: 12px;
-  color: var(--muted);
+  color: var(--color-text-secondary);
   text-align: center;
 }
 .peach-react [data-entity-more] {
@@ -1064,7 +1064,7 @@ body .peach-react [data-media-grid][data-single-column] [data-media-card] [data-
   min-height: 36px;
   margin: 20px auto 0;
   padding: 0 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-border-button-default);
   border-radius: var(--radius-2lg);
   background: transparent;
   color: var(--color-text-primary);
@@ -1072,7 +1072,7 @@ body .peach-react [data-media-grid][data-single-column] [data-media-card] [data-
   font-weight: 500;
   cursor: pointer;
 }
-.peach-react [data-entity-more]:hover { background: var(--hover); color: var(--color-text-primary); }
+.peach-react [data-entity-more]:hover { background: var(--color-background-primary-hover); color: var(--color-text-primary); }
 .peach-react [data-entity-more][aria-busy] { cursor: wait; opacity: .5; }
 
 /* 占位换成真内容：骨架那一屏抬成盖在网格上的一层淡出，新内容同时从模糊里清晰起来。取值同

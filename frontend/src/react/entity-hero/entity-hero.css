@@ -6,13 +6,12 @@
  * 它的几何写在旧样式表里；这里的每一个尺寸都要和它对得上，骨架换成真卡时高度才不跳。
  *
  * 选择器全用 `data-*`：旧样式表不分层、排在后面，写旧类名会被接管。颜色、字阶与圆角读 Board token；
- * 遗留层在 `:root` 上把 `--ground`、`--ink` 那组接到同一批 token（`web/board.css`），骨架读到的是
- * 同一个值。`--muted`、`--ink-2`、`--line`、`--line-soft`、`--hover` 暂留：主题跟随系统且系统为深色时，遗留层给
- * 这五个另写了一组灰，换成 token 会让这一档的次级文字、分隔线与悬停面变样。 */
+ * 骨架读的遗留变量在 `:root` 上接到同一批 token（`web/board.css`，三种主题选择都接），
+ * 两边读到的是同一个值。 */
 
 /* ── 卡 ──
- * 一块 `--color-background-secondary-default` 底、18px 圆角、不描边的卡。`overflow:hidden` 让底带的直角
- * 被卡的圆角裁掉。18px 不在圆角档位上，与骨架的几何一起改。 */
+ * 一块 `--color-background-secondary-default` 底、16px 圆角、不描边的卡。`overflow:hidden` 让底带的直角
+ * 被卡的圆角裁掉。骨架 `.entityhero`（`web/board.css`）取同一档圆角。 */
 .peach-react [data-entity-card] {
   display: flex;
   flex-direction: column;
@@ -20,7 +19,7 @@
   max-width: 100%;
   margin: 0 0 22px;
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: var(--radius-2xl);
   background: var(--color-background-secondary-default);
   color: var(--color-text-primary);
   font: 400 var(--text-body-regular)/var(--text-body-regular--line-height) var(--font-sans);
@@ -91,7 +90,7 @@
   overflow: hidden;
   border-radius: 50%;
   background: color-mix(in srgb, var(--color-text-primary) 5%, transparent);
-  color: var(--muted);
+  color: var(--color-text-secondary);
   font-size: var(--text-display-2-regular);
 }
 .peach-react [data-entity-portrait="square"] { border-radius: var(--radius-floating); }
@@ -148,7 +147,7 @@
 /* 名字下面那一行。分类在最左侧，各项带图标；装不下就整项换行。 */
 .peach-react [data-entity-alias] {
   margin-bottom: 0;
-  color: var(--muted);
+  color: var(--color-text-secondary);
   font-size: var(--text-body-regular);
   line-height: var(--text-body-regular--line-height);
   overflow-wrap: anywhere;
@@ -168,7 +167,7 @@
   width: var(--icon-inline);
   height: var(--icon-inline);
   flex: none;
-  color: var(--muted);
+  color: var(--color-text-secondary);
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -177,7 +176,7 @@
 }
 .peach-react [data-alias-names] > span + span::before {
   margin: 0 6px;
-  color: var(--muted);
+  color: var(--color-text-secondary);
   content: "·";
 }
 /* 事务所与所属片商是站内去处，同旧 `.entitylink`：钨蓝字，悬停换墨色。 */
@@ -203,7 +202,7 @@
   height: 22px;
   margin-left: 4px;
   padding: 0 8px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-border-button-default);
   border-radius: var(--pill-radius);
   background: transparent;
   color: var(--color-text-primary);
@@ -230,7 +229,7 @@
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-border-button-default);
   border-radius: var(--radius-2xl);
   background: var(--color-background-primary-default);
   box-shadow: var(--elevation-dropdown);
@@ -248,7 +247,7 @@
   gap: 6px 14px;
   margin: 0;
 }
-.peach-react [data-hero-pop] dt { color: var(--muted); white-space: nowrap; }
+.peach-react [data-hero-pop] dt { color: var(--color-text-secondary); white-space: nowrap; }
 .peach-react [data-hero-pop] dd {
   display: grid;
   gap: 4px;
@@ -259,7 +258,7 @@
 .peach-react [data-hero-pop] dd[data-wide] { grid-column: 1 / -1; }
 /* 一个名字一行，读音小一档排在名字下面。 */
 .peach-react [data-pop-name] { display: grid; }
-.peach-react [data-hero-pop] small { color: var(--muted); font-size: var(--text-caption-1-regular); line-height: 1.4; }
+.peach-react [data-hero-pop] small { color: var(--color-text-secondary); font-size: var(--text-caption-1-regular); line-height: 1.4; }
 
 /* ── 资料表 ── */
 .peach-react [data-entity-facts] {
@@ -272,7 +271,7 @@
   min-width: 0;
   margin: 0;
   padding: 2px 0 2px 24px;
-  border-left: 1px solid var(--line-soft);
+  border-left: 1px solid var(--color-separator-border);
   font-size: var(--text-body-2-regular);
   line-height: 22px;
   text-align: left;
@@ -281,7 +280,7 @@
 #index:not([data-hero-wide]) .peach-react [data-entity-facts] {
   grid-column: 1 / -1;
   padding: 14px 0 0;
-  border-top: 1px solid var(--line-soft);
+  border-top: 1px solid var(--color-separator-border);
   border-left: 0;
 }
 .peach-react [data-entity-facts] dt {
@@ -289,12 +288,12 @@
   align-items: center;
   align-self: start;
   gap: 6px;
-  color: var(--muted);
+  color: var(--color-text-secondary);
   white-space: nowrap;
 }
 .peach-react [data-entity-facts] dd { min-width: 0; margin: 0; color: var(--color-text-primary); overflow-wrap: anywhere; }
 .peach-react [data-entity-facts] :is([data-fact-tone="num"], dd[data-fact="num"]) { font-variant-numeric: tabular-nums; }
-.peach-react [data-entity-facts] [data-fact-tone="sub"] { color: var(--muted); }
+.peach-react [data-entity-facts] [data-fact-tone="sub"] { color: var(--color-text-secondary); }
 .peach-react [data-entity-facts] dd[data-fact="clip"] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* 站上的标签只是读数，不是这一页的筛选（那排在下面的筛选条里），所以是标签的脸、不接点击。 */
 .peach-react :is(dd[data-fact="tags"], [data-fact-tags]) { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -305,10 +304,10 @@
   overflow: hidden;
   text-overflow: ellipsis;
   padding: 0 var(--tag-pad-x);
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-border-button-default);
   border-radius: var(--tag-radius);
   background: var(--tag-fill);
-  color: var(--ink-2);
+  color: var(--color-text-secondary);
   font-size: var(--text-caption-1-regular);
   line-height: 20px;
   white-space: nowrap;
@@ -337,7 +336,7 @@
   min-height: 0;
   padding: 0 12px 0 8px;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-border-button-default);
   border-radius: var(--radius-2lg);
   background: transparent;
   box-shadow: none;
@@ -347,13 +346,13 @@
   text-decoration: none;
 }
 .peach-react [data-entity-card] [data-entity-links] > a[data-link]:hover {
-  border-color: var(--line);
+  border-color: var(--color-border-button-default);
   background: color-mix(in srgb, var(--color-text-primary) 8%, var(--color-background-secondary-default));
   text-decoration: none;
 }
 .peach-react [data-entity-card] [data-entity-links] > :is([data-link="private"], [data-link="gone"]) {
   border-style: dashed;
-  color: var(--muted);
+  color: var(--color-text-secondary);
 }
 /* 纯图标的链接收成正方形，没有文字就不给文字留位置。 */
 .peach-react [data-entity-card] [data-entity-links] > :is([data-link="icon"], [data-link="gone"]) {
@@ -424,7 +423,7 @@
 }
 /* 两枚标识按字母的高度对齐，不按外框：只定高，宽度由 viewBox 的比例推出来。 */
 .peach-react [data-entry-mark] svg { width: auto; height: 22px; }
-.peach-react [data-entry-ordinal] { color: var(--muted); font-size: var(--text-body-2-regular); }
+.peach-react [data-entry-ordinal] { color: var(--color-text-secondary); font-size: var(--text-body-2-regular); }
 /* MISSAV 那枚的规则照它站上那套：Halant 500、`MISS` 跟页面墨色、`AV` 用它的粉。 */
 .peach-react [data-missav-mark] {
   font-family: Halant, Georgia, "Times New Roman", serif;
@@ -465,7 +464,7 @@
   gap: 16px;
   min-width: 0;
   padding: 12px 20px;
-  border-top: 1px solid var(--line-soft);
+  border-top: 1px solid var(--color-separator-border);
   background: var(--card-footer);
 }
 .peach-react [data-related-people] {
@@ -494,7 +493,7 @@
   border: 0;
   border-radius: var(--radius-xl);
   background: transparent;
-  color: var(--muted);
+  color: var(--color-text-secondary);
   font: 500 var(--text-body-medium)/var(--text-body-medium--line-height) var(--font-sans);
   text-align: center;
   white-space: nowrap;
@@ -502,7 +501,7 @@
   transition: transform var(--lift-motion, var(--board-motion)), scale calc(var(--spring-press-ms) * 1ms) var(--spring-press),
     background-color 0.2s ease-out, color 0.2s ease-out;
 }
-.peach-react [data-related-people] > button:hover { background: var(--hover); color: var(--color-text-primary); }
+.peach-react [data-related-people] > button:hover { background: var(--color-background-primary-hover); color: var(--color-text-primary); }
 .peach-react [data-related-people] > button:active { scale: 0.96; transition: scale 0.06s ease-out; }
 .peach-react [data-hero-ring] {
   position: relative;
@@ -514,7 +513,7 @@
   overflow: hidden;
   border-radius: 50%;
   background: color-mix(in srgb, var(--color-text-primary) 10%, var(--color-background-primary-default));
-  color: var(--muted);
+  color: var(--color-text-secondary);
   font: 600 var(--text-title-3-regular)/var(--text-title-3-regular--line-height) var(--font-sans);
 }
 .peach-react [data-hero-ring] > span {

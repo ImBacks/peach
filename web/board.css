@@ -277,7 +277,6 @@ body{background:var(--page)}
    两处规则分别给出。 */
 .search{box-shadow:0 1px 2px #00000004}
 .configfieldset,[data-geist-fieldset]{border-radius:var(--surface-radius);overflow:hidden}
-@media(prefers-color-scheme:dark){:root:not([data-theme]){--page:#111;--ground:#1c1c1c;--surface:#232323;--sunk:#171717;--ink:#fafafa;--ink-2:#d4d4d4;--muted:#a3a3a3;--line:#383838;--line-soft:#303030;--inset:#303030;--picked:#303030;--hover:rgba(255,255,255,.07)}}
 
 /* One sidebar, two states. Navigation and filters share the expanded panel. */
 :root{--railW:88px;--board-content:1120px}
@@ -392,7 +391,7 @@ body>.board-filter-frame{margin-inline:16px}
 .board-filter-frame .count{padding:8px 12px;min-height:46px;gap:12px}
 /* 资料卡照 Board 的卡排：secondary 底、18px 圆角、不描边，卡底那条带取卡脚那一档色阶。
    标题是 Title 3（24/32、500），别名行 Body 1，外链是 36px 的 secondary Button。 */
-.entityhero{border-radius:18px;background:var(--ground);box-shadow:none}
+.entityhero{border-radius:var(--radius-2xl);background:var(--ground);box-shadow:none}
 .entityfoot{background:var(--board-card-foot);border-top-color:var(--line-soft)}
 .entityhero h2{font-size:24px;font-weight:500;line-height:32px}
 .entityhero .alias{font-size:14px;line-height:20px}
@@ -577,12 +576,9 @@ button,input,select,textarea{font-family:inherit}
 :root[data-theme="dark"]{--color-text-primary:var(--color-neutral-50);--color-text-secondary:var(--color-neutral-500);--color-text-tertiary:var(--color-neutral-600);--color-background-full:var(--color-neutral-925);--color-background-primary-default:var(--color-neutral-800);--color-background-primary-hover:#40404099;--color-background-secondary-default:var(--color-neutral-900);--color-background-tertiary-default:var(--color-neutral-800);--color-border-button-default:var(--color-neutral-700);--color-border-button-hover:var(--color-neutral-500);--color-border-button-active:var(--color-neutral-600);--color-separator-border:var(--color-neutral-700);--color-text-disabled:var(--color-neutral-800)}
 @media(prefers-color-scheme:dark){:root:not([data-theme]){--color-text-primary:var(--color-neutral-50);--color-text-secondary:var(--color-neutral-500);--color-text-tertiary:var(--color-neutral-600);--color-background-full:var(--color-neutral-925);--color-background-primary-default:var(--color-neutral-800);--color-background-primary-hover:#40404099;--color-background-secondary-default:var(--color-neutral-900);--color-background-tertiary-default:var(--color-neutral-800);--color-border-button-default:var(--color-neutral-700);--color-border-button-hover:var(--color-neutral-500);--color-border-button-active:var(--color-neutral-600);--color-separator-border:var(--color-neutral-700);--color-text-disabled:var(--color-neutral-800)}}
 :root{--page:var(--color-background-full);--ground:var(--color-background-secondary-default);--surface:var(--color-background-primary-default);--sunk:var(--color-background-secondary-default);--ink:var(--color-text-primary);--ink-2:var(--color-text-secondary);--muted:var(--color-text-secondary);--line:var(--color-border-button-default);--line-soft:var(--color-separator-border);--picked:var(--color-background-tertiary-default);--inset:var(--color-background-tertiary-default);--hover:var(--color-background-primary-hover);--tungsten:var(--color-border-focus-ring);--chart-0:#2dd4bf;--chart-1:#a3e635;--chart-2:#f472b6;--chart-3:#38bdf8;--board-font:'Inter Variable','Inter','Segoe UI','Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',sans-serif;--board-body:400 14px/20px var(--board-font);--board-body-medium:500 14px/20px var(--board-font);--board-compact:400 13px/18px var(--board-font);--board-caption:400 12px/16px var(--board-font);--board-heading:500 20px/26px var(--board-font);--board-title:500 32px/44px var(--board-font);--board-figure:500 24px/34px var(--board-font)}
-:root[data-theme]{--page:var(--color-background-full);--ground:var(--color-background-secondary-default);--surface:var(--color-background-primary-default);--sunk:var(--color-background-secondary-default);--ink:var(--color-text-primary);--ink-2:var(--color-text-secondary);--muted:var(--color-text-secondary);--line:var(--color-border-button-default);--line-soft:var(--color-separator-border);--picked:var(--color-background-tertiary-default);--inset:var(--color-background-tertiary-default);--hover:var(--color-background-primary-hover);--tungsten:var(--color-border-focus-ring)}
-/* 主题选「跟随系统」时根上没有 `data-theme`，`web/css/01-base.css` 深色那一档的
-   `--tungsten` 用的是自己那枚蓝的字面值，选择器比上面这条 `:root` 更具体，会把它压住。
-   焦点环、链接和数据色跟着强调色走这件事不能只在手动选深色时成立，所以这里按同样的
-   具体度接一条回来。 */
-@media(prefers-color-scheme:dark){:root:not([data-theme]){--tungsten:var(--color-border-focus-ring)}}
+/* 有 `data-theme` 与跟随系统（根上没有 `data-theme`）两种情形各写一个选择器：`web/css/01-base.css` 给深色写的
+   遗留面色带着同一档具体度，不按这个具体度接回来，跟随系统且系统为深色时那一组字面灰会压住 Board 的值。 */
+:root[data-theme],:root:not([data-theme]){--page:var(--color-background-full);--ground:var(--color-background-secondary-default);--surface:var(--color-background-primary-default);--sunk:var(--color-background-secondary-default);--ink:var(--color-text-primary);--ink-2:var(--color-text-secondary);--muted:var(--color-text-secondary);--line:var(--color-border-button-default);--line-soft:var(--color-separator-border);--picked:var(--color-background-tertiary-default);--inset:var(--color-background-tertiary-default);--hover:var(--color-background-primary-hover);--tungsten:var(--color-border-focus-ring)}
 /* 次级按钮压上去时换的那一面。`--hover` 不够用：它照搬 BoardUI 的 `background-primary-hover`，
    暗色那档是 60% 的 #404040 压在 #262626 上，算出来只差几个色阶，上游靠同时点亮边框补足。
    这里要的是不动边、只靠填充说话，所以取同一套面色里的下一档实色——浅色 #ebebeb、

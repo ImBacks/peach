@@ -27,10 +27,10 @@
 /* 卡片与分组走 --color-background-full、--color-background-secondary-default 和 --field-ring，遮罩走 --scrim，两档主题由 token 自己换；
    按 `.dark` 分开写的只有落影浓淡那一对变量。 */
 /* 标题行右端那颗关闭键。 */
-[data-settings-panel] [data-setting-row]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 0 14px;border-top:1px solid var(--line-soft)}
+[data-settings-panel] [data-setting-row]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 0 14px;border-top:1px solid var(--color-separator-border)}
 [data-settings-panel] [data-setting-group]>h3+[data-setting-row]{border-top:0}
 [data-settings-panel] [data-setting-row] b{display:block;font-size:var(--text-body-regular)}
-[data-settings-panel] [data-setting-row] small{display:block;color:var(--muted);margin-top:8px;line-height:1.45;overflow-wrap:anywhere}
+[data-settings-panel] [data-setting-row] small{display:block;color:var(--color-text-secondary);margin-top:8px;line-height:1.45;overflow-wrap:anywhere}
 [data-settings-panel] [data-setting-row]:has(#performerNameLanguageSetting,#interfaceLanguageSetting){align-items:start}
 [data-settings-panel] [data-setting-row] [data-choice-field]{min-width:148px}
 [data-settings-panel] [data-setting-row][data-setting-related]{border-top:0}
@@ -59,7 +59,7 @@
    读起来像是中间漏了一条线。 */
 [data-settings-panel] [data-glow-setting]{--glowrow-min:52px;--glowrow-pad:10px;display:flex;flex-direction:column;gap:20px;min-width:0}
 [data-settings-panel] [data-glow-setting][hidden]{display:none}
-[data-settings-panel] [data-glow-current]{display:flex;align-items:center;gap:8px;margin:0;min-height:var(--glowrow-min);padding-block:var(--glowrow-pad);color:var(--muted);font-size:var(--text-body-2-regular)}
+[data-settings-panel] [data-glow-current]{display:flex;align-items:center;gap:8px;margin:0;min-height:var(--glowrow-min);padding-block:var(--glowrow-pad);color:var(--color-text-secondary);font-size:var(--text-body-2-regular)}
 [data-settings-panel] [data-glow-current] b{color:var(--color-text-primary);font-weight:500}
 /* 预设色块和侧栏配色卡同一组、同一条 `[data-glow-grid]`（`../components/glow-preset-grid.css`），
    间距是那条规则里的 6px。这一行有整块设置那么宽，列数跟着可用宽度走：每格就是一枚球
@@ -70,7 +70,7 @@
 [data-settings-panel] [data-glow-card]{padding-right:10px}
 /* 「玻璃原色」那一档下面这行字顶替被收走的几条拉条和三行颜色。和上面那行「当前配色」
    同一档字色与行高，读起来是同一列里的一句话，不是插进来的提示条。 */
-[data-settings-panel] [data-glow-native-note]{margin:0;padding-block:var(--glowrow-pad);color:var(--muted);font-size:var(--text-body-2-regular);line-height:1.6}
+[data-settings-panel] [data-glow-native-note]{margin:0;padding-block:var(--glowrow-pad);color:var(--color-text-secondary);font-size:var(--text-body-2-regular);line-height:1.6}
 /* 上游那一行是大写加宽字距的英文小标题，中文不大写：中文没有大小写，`text-transform`
    在这里什么也不做，字距倒是会把两个字拉散。 */
 [data-settings-panel] [data-glow-fields]{display:flex;flex-direction:column;gap:0;min-width:0}
@@ -79,26 +79,26 @@
    要收走其余几条拉条和整组颜色行，少这一条的话它们照样摆在那里，拖也拖得动、什么也
    不影响。 */
 [data-settings-panel] [data-glow-field][hidden],[data-settings-panel] [data-glow-group][hidden]{display:none}
-[data-settings-panel] [data-glow-field-label]{flex:none;width:84px;color:var(--muted);font-size:var(--text-caption-1-regular);font-weight:400;white-space:nowrap}
+[data-settings-panel] [data-glow-field-label]{flex:none;width:84px;color:var(--color-text-secondary);font-size:var(--text-caption-1-regular);font-weight:400;white-space:nowrap}
 /* 读数同灯箱缩放条的「100%」（`[data-photo-zoom-readout]`）：等宽数字、右对齐，宽度放得下「300%」。 */
-[data-settings-panel] [data-glow-field-value]{flex:none;width:38px;color:var(--ink-2);font-family:"Cascadia Mono",Consolas,ui-monospace,"Microsoft YaHei UI","PingFang SC",monospace;font-size:var(--text-caption-1-regular);font-variant-numeric:tabular-nums;text-align:right}
+[data-settings-panel] [data-glow-field-value]{flex:none;width:38px;color:var(--color-text-secondary);font-family:"Cascadia Mono",Consolas,ui-monospace,"Microsoft YaHei UI","PingFang SC",monospace;font-size:var(--text-caption-1-regular);font-variant-numeric:tabular-nums;text-align:right}
 /* 颜色行与设置行共用左侧内缩、右侧通栏的分隔线。 */
 [data-settings-panel] [data-glow-stops]{display:grid;min-width:0}
 [data-settings-panel] [data-glow-colour-card]{overflow:hidden}
-[data-settings-panel] [data-glow-stop]{position:relative;min-width:0;border-bottom:1px solid var(--line-soft)}
+[data-settings-panel] [data-glow-stop]{position:relative;min-width:0;border-bottom:1px solid var(--color-separator-border)}
 [data-settings-panel] [data-glow-stop]:last-child{border-bottom:0}
 [data-settings-panel] [data-glow-stop-toggle]{display:flex;align-items:center;gap:10px;width:calc(100% + 12px);margin-left:-12px;min-width:0;min-height:var(--glowrow-min);padding:var(--glowrow-pad) 10px var(--glowrow-pad) 12px;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
 /* 行反馈向上下各覆盖 1px，使相邻分隔线融入反馈面；边框仍占位，切换状态不改变行高。 */
 [data-settings-panel] [data-glow-stop-toggle]:hover,[data-settings-panel] [data-glow-stop-toggle][aria-expanded="true"]{position:relative;z-index:1;background:var(--control-hover);box-shadow:0 -1px 0 var(--control-hover),0 1px 0 var(--control-hover)}
 [data-settings-panel] [data-glow-stop-toggle]:focus-visible{outline:2px solid var(--color-border-focus-ring);outline-offset:-2px}
-[data-settings-panel] [data-glow-stop-toggle]>svg{width:var(--icon-inline);height:var(--icon-inline);flex:none;margin-left:auto;color:var(--muted);stroke:currentColor;fill:none}
-[data-settings-panel] [data-glow-stop-dot]{width:34px;height:34px;flex:none;border-radius:50%;background:var(--glow-swatch,var(--line));box-shadow:inset 0 1px 1px var(--frost-light),inset 0 -1px 2px color-mix(in srgb, var(--color-text-primary) 5%, transparent),0 0 0 1px color-mix(in srgb, var(--color-text-primary) 15%, transparent)}
+[data-settings-panel] [data-glow-stop-toggle]>svg{width:var(--icon-inline);height:var(--icon-inline);flex:none;margin-left:auto;color:var(--color-text-secondary);stroke:currentColor;fill:none}
+[data-settings-panel] [data-glow-stop-dot]{width:34px;height:34px;flex:none;border-radius:50%;background:var(--glow-swatch,var(--color-border-button-default));box-shadow:inset 0 1px 1px var(--frost-light),inset 0 -1px 2px color-mix(in srgb, var(--color-text-primary) 5%, transparent),0 0 0 1px color-mix(in srgb, var(--color-text-primary) 15%, transparent)}
 [data-settings-panel] [data-glow-stop-text]{display:grid;min-width:0}
 [data-settings-panel] [data-glow-stop-text]>b{font-size:var(--text-body-2-regular);font-weight:400}
-[data-settings-panel] [data-glow-stop-text]>small{color:var(--muted)}
+[data-settings-panel] [data-glow-stop-text]>small{color:var(--color-text-secondary)}
 /* 色板弹层贴着行开，宽度由 JS 写成行宽。盒子、阴影和开合动效都来自共用的 .popmenu。 */
 [data-settings-panel] [data-glow-stop-pop]{display:flex;flex-direction:column;gap:0;overflow:hidden}
-[data-settings-panel] [data-glow-pills]{display:flex;flex:none;gap:6px;padding:8px;border-bottom:1px solid var(--line-soft);overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none}
+[data-settings-panel] [data-glow-pills]{display:flex;flex:none;gap:6px;padding:8px;border-bottom:1px solid var(--color-separator-border);overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none}
 [data-settings-panel] [data-glow-pills]::-webkit-scrollbar{display:none}
 [data-settings-panel] [data-glow-pill-dot]{width:10px;height:10px;flex:none;border-radius:50%;background:var(--glow-swatch);box-shadow:0 0 0 1px color-mix(in srgb, var(--color-text-primary) 15%, transparent)}
 [data-settings-panel] [data-glow-palette-frame]{position:relative;display:flex;flex-direction:column;min-height:0;overflow:hidden}
@@ -112,14 +112,14 @@
 [data-settings-panel] [data-glow-palette] [data-glow-swatch][aria-checked="true"]{background:var(--glow-swatch);box-shadow:inset 0 1px 1px var(--frost-light),
   0 0 0 1.5px var(--color-background-secondary-default),0 0 0 2.5px color-mix(in srgb,var(--color-text-primary) 30%,transparent)}
 [data-settings-panel] [data-glow-swatch]:focus-visible{outline:2px solid var(--color-border-focus-ring);outline-offset:2px}
-[data-settings-panel] [data-glow-actions]{display:flex;justify-content:flex-end;margin:0 -10px 0 -12px;padding:var(--glowrow-pad) 10px var(--glowrow-pad) 12px;border-top:1px solid var(--line-soft);border-bottom-left-radius:inherit;border-bottom-right-radius:inherit;background:var(--card-footer)}
+[data-settings-panel] [data-glow-actions]{display:flex;justify-content:flex-end;margin:0 -10px 0 -12px;padding:var(--glowrow-pad) 10px var(--glowrow-pad) 12px;border-top:1px solid var(--color-separator-border);border-bottom-left-radius:inherit;border-bottom-right-radius:inherit;background:var(--card-footer)}
 /* 同一组里排在设置行后面的分区自带分隔线。这里只给线：盒子的边距归下面 Board 外观里那条
    `[data-settings-card] [data-settings-scroll] [data-sidebar-setting]`，它带 `!important`，在这里另写一份
    只会留下一组读着像在生效、其实一个像素也没动的值。 */
-[data-settings-panel] [data-setting-group] :is([data-setting-row],[data-glow-setting])+[data-sidebar-setting]{border-top:1px solid var(--line-soft)}
+[data-settings-panel] [data-setting-group] :is([data-setting-row],[data-glow-setting])+[data-sidebar-setting]{border-top:1px solid var(--color-separator-border)}
 [data-settings-panel] [data-sidebar-setting]{display:grid;gap:12px;padding:0}
 [data-settings-panel] [data-sidebar-setting]>span b,[data-settings-panel] [data-sidebar-setting]>span small{display:block}
-[data-settings-panel] [data-sidebar-setting]>span small{margin-top:3px;color:var(--muted);line-height:1.45}
+[data-settings-panel] [data-sidebar-setting]>span small{margin-top:3px;color:var(--color-text-secondary);line-height:1.45}
 [data-settings-panel]>[data-react-overlays]{display:contents}
 @media (max-width:600px){[data-settings-panel] [data-settings-scroll]{padding:0 17px 17px}}
 @media (max-width:600px){[data-settings-panel] [data-settings-head]{padding:17px 17px 14px}}
@@ -137,14 +137,14 @@
 [data-settings-panel] [data-settings-card][data-settings-card]>[data-settings-nav]{position:relative;grid-column:1;grid-row:1/3;display:flex;flex-direction:column;align-items:stretch;padding:10px;gap:4px;background:var(--color-background-secondary-default);border:0}
 /* 左栏分块：一个小标题带一组条目。第一块贴着栏顶，后面每块自己往上让 12px 断开。 */
 [data-settings-panel] [data-settings-nav]{--navigation-menu-hover:var(--glass-control-hover)}
-[data-settings-panel] [data-settings-card][data-settings-card]>[data-settings-nav] [data-settings-nav-caption]{margin:12px 0 0;font-size:var(--text-body-2-regular);color:var(--muted);padding:4px 8px 8px}
+[data-settings-panel] [data-settings-card][data-settings-card]>[data-settings-nav] [data-settings-nav-caption]{margin:12px 0 0;font-size:var(--text-body-2-regular);color:var(--color-text-secondary);padding:4px 8px 8px}
 [data-settings-panel] [data-settings-card][data-settings-card]>[data-settings-nav] [data-settings-nav-caption]:first-child{margin-top:0}
 :is([data-settings-panel] [data-settings-card][data-settings-card]>[data-settings-nav] button:where(:not([data-navigation-menu])),.peach-react [data-shortcuts-footer] a){flex:0 0 auto;justify-content:flex-start;padding:8px;border:0;border-radius:var(--radius-2lg);font-size:var(--text-body-regular);min-height:36px;font-weight:500}
 :is([data-settings-panel] [data-settings-card][data-settings-card]>[data-settings-nav] button:where(:not([data-navigation-menu])),.peach-react [data-shortcuts-footer] a){display:flex;align-items:center;gap:8px}
 [data-settings-panel] [data-settings-card][data-settings-card]>[data-settings-nav] button:where(:not([data-navigation-menu])) svg{width:var(--icon-inline);height:var(--icon-inline);fill:currentColor;stroke:none;flex:none}
 /* 这一列自己不铺底，当前那一条的填充由 `[data-settings-glide]` 那块滑过去的玻璃提供——跟筛选条上
    四枚视图、左侧抽屉那一列是同一套做法。两边都铺的话，静止态就是一块不透明的
-   `--picked` 压在玻璃上面，切换时只看得见它瞬间换位置，滑动的那块从头到尾被盖住。
+   `--color-background-tertiary-default` 压在玻璃上面，切换时只看得见它瞬间换位置，滑动的那块从头到尾被盖住。
    文字色走 `--glass-text`：这一列站在玻璃上，跟着卡片的 `--color-text-primary` 走会在玻璃的提亮
    之后偏灰。按钮抬到玻璃之上，玻璃自己是 `z-index:0`。 */
 [data-settings-panel] [data-settings-card][data-settings-card]>[data-settings-nav]>:is(button,[data-settings-nav-caption]):where(:not([data-dragging])){position:relative;z-index:1}
@@ -169,7 +169,7 @@
 [data-settings-panel] [data-setting-card]{min-width:0;background:var(--color-background-secondary-default);border-radius:var(--radius-2xl);padding-left:12px}
 [data-settings-panel] [data-setting-block]{display:flex;flex-direction:column;gap:8px;min-width:0}
 [data-settings-panel] [data-settings-card] [data-settings-scroll]>[data-setting-group]>h3{display:none}
-[data-settings-panel] [data-settings-card] [data-settings-scroll] [data-setting-row]{min-height:52px;padding:10px 10px 10px 0;gap:16px;border-top:0;border-bottom:1px solid var(--line-soft)}
+[data-settings-panel] [data-settings-card] [data-settings-scroll] [data-setting-row]{min-height:52px;padding:10px 10px 10px 0;gap:16px;border-top:0;border-bottom:1px solid var(--color-separator-border)}
 [data-settings-panel] [data-settings-card] [data-settings-scroll] [data-setting-row]:last-child{border-bottom:0}
 /* 一组里排在设置行后面的分区（「左侧导航」是唯一一处）不自己画上边线：这一层的线挂在
    行的下沿，两条 1px 落在同一条 y 上就成了一道 2px 的粗线。 */
@@ -201,12 +201,12 @@ html[data-theme-snapshot] [data-settings-panel] :is([data-settings-glide],[data-
 .dark :is([data-settings-panel],[data-modal-kind="collections"]){--settings-card-drop:#00000080}
 :is([data-settings-panel] [data-settings-card],.peach-react [data-modal-width="collections"]){box-shadow:0 12px 40px var(--settings-card-drop)}
 [data-settings-panel] [data-settings-card]{border:1px solid var(--color-separator-border)}
-[data-settings-panel] [data-settings-nav]{display:flex;gap:4px;overflow-x:auto;flex:none;border-bottom:1px solid var(--line);margin:0 0 24px;padding:0;scrollbar-width:none}
-[data-settings-panel] [data-settings-nav] button:where(:not([data-navigation-menu])){flex:none;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 12px;font-family:inherit;font-size:var(--text-body-regular);font-weight:400;line-height:var(--text-body-regular--line-height);color:var(--ink-2);cursor:pointer;white-space:nowrap}
+[data-settings-panel] [data-settings-nav]{display:flex;gap:4px;overflow-x:auto;flex:none;border-bottom:1px solid var(--color-border-button-default);margin:0 0 24px;padding:0;scrollbar-width:none}
+[data-settings-panel] [data-settings-nav] button:where(:not([data-navigation-menu])){flex:none;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 12px;font-family:inherit;font-size:var(--text-body-regular);font-weight:400;line-height:var(--text-body-regular--line-height);color:var(--color-text-secondary);cursor:pointer;white-space:nowrap}
 [data-settings-panel] [data-settings-nav] button:where(:not([data-navigation-menu]))[aria-selected="true"]{border-bottom-color:var(--color-border-focus-ring);color:var(--color-border-focus-ring);font-weight:500}
 [data-settings-panel] [data-settings-nav] button:where(:not([data-navigation-menu])):focus-visible{outline:2px solid var(--color-border-focus-ring);outline-offset:-3px}
 [data-settings-panel] [data-settings-card]{display:grid}
-[data-settings-panel] [data-settings-card]>[data-settings-nav]{margin:0;border:0;border-right:1px solid var(--line-soft);overflow-y:auto}
+[data-settings-panel] [data-settings-card]>[data-settings-nav]{margin:0;border:0;border-right:1px solid var(--color-separator-border);overflow-y:auto}
 [data-settings-panel] [data-settings-scroll]{grid-column:2;grid-row:2}
 [data-settings-panel] [data-settings-scroll]>[data-setting-group]{border:0;margin:0}
 [data-settings-panel] [data-settings-scroll] [data-setting-row]{grid-template-columns:minmax(0,1fr) auto}
@@ -214,7 +214,7 @@ html[data-theme-snapshot] [data-settings-panel] :is([data-settings-glide],[data-
 @media (max-width:1000px){[data-settings-panel] [data-settings-card]{width:calc(100vw - 32px)}}
 @media (max-width:760px){[data-settings-panel] [data-settings-card]{display:flex;flex-direction:column;width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}}
 @media (max-width:760px){[data-settings-panel] [data-settings-head]{padding:16px 20px}}
-@media (max-width:760px){[data-settings-panel] [data-settings-card]>[data-settings-nav]{flex-direction:row;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px;background:var(--color-background-secondary-default);overflow-x:auto}}
+@media (max-width:760px){[data-settings-panel] [data-settings-card]>[data-settings-nav]{flex-direction:row;border-right:0;border-bottom:1px solid var(--color-border-button-default);padding:8px 12px;background:var(--color-background-secondary-default);overflow-x:auto}}
 @media (max-width:760px){[data-settings-panel] [data-settings-scroll]{min-height:0;padding:20px;overflow:auto}}
 @media (max-width:760px){[data-settings-panel] [data-settings-nav]{gap:0;--settings-nav-divider:inset 0 -1px 0 var(--glass-low)}}
 @media (max-width:760px){[data-settings-panel] [data-settings-nav] button:where(:not([data-navigation-menu])){padding:10px 9px;font-size:var(--text-body-2-regular)}}
@@ -282,21 +282,21 @@ html[class~=board-high-contrast] [data-settings-panel] [data-settings-card][data
 /* ── 分区切换与开合 ──
  * 分区切换靠 `hidden`：分组上写了 `display`，这一条要压过它们。 */
 [data-settings-panel] [data-setting-group][hidden]{display:none!important}
-:is([data-settings-panel] [data-settings-service],.peach-react [data-shortcuts-footer]){position:relative;z-index:1;margin-top:auto;padding-top:16px;border-top:1px solid var(--line-soft)}
+:is([data-settings-panel] [data-settings-service],.peach-react [data-shortcuts-footer]){position:relative;z-index:1;margin-top:auto;padding-top:16px;border-top:1px solid var(--color-separator-border)}
 :root:not(.dark) :is([data-settings-panel] [data-settings-service],.peach-react [data-shortcuts-footer]){border-color:var(--field-ring-hover)}
 [data-settings-panel] [data-settings-service] button{width:100%}
 [data-settings-panel] [data-settings-service] button:not(:disabled):is(:hover,:focus-visible){background:var(--glass-control-hover);color:var(--glass-text)}
 [data-settings-panel] [data-settings-service] button>svg:last-child{margin-left:auto}
 [data-settings-panel] [data-settings-card][data-settings-card]>[data-settings-nav] button:where(:not([data-navigation-menu])) svg:has(>use[href^="#i-"]){fill:none;stroke:currentColor;stroke-width:2}
-[data-settings-panel] [data-settings-service] button:disabled{color:var(--muted);cursor:not-allowed}
-[data-settings-panel] [data-settings-subheading]{margin:0;padding:16px 0 6px;color:var(--muted);font:400 var(--text-body-2-regular)/var(--text-body-2-regular--line-height) var(--font-sans)}
+[data-settings-panel] [data-settings-service] button:disabled{color:var(--color-text-secondary);cursor:not-allowed}
+[data-settings-panel] [data-settings-subheading]{margin:0;padding:16px 0 6px;color:var(--color-text-secondary);font:400 var(--text-body-2-regular)/var(--text-body-2-regular--line-height) var(--font-sans)}
 [data-settings-panel] [data-setting-layout="cards"] [data-settings-subheading]{padding:0 12px}
 [data-settings-panel] [data-settings-group-heading]{color:var(--color-text-primary);font:500 var(--text-body-medium)/var(--text-body-medium--line-height) var(--font-sans)}
 [data-settings-panel] [data-setting-block]>[data-setting-block]+[data-setting-block]{margin-block-start:8px}
 [data-settings-panel] [data-setting-block]>[data-glow-setting]{margin-block-start:8px}
 [data-settings-panel] :is(#notification-settings,#homeGlowControls,#top-toolbar-settings){scroll-margin-block-start:16px}
 [data-settings-panel] [data-settings-scroll] [data-settings-subheading]+[data-setting-row]{border-top:0}
-@media(max-width:760px){[data-settings-panel] [data-settings-service]{margin-top:0;padding:0 0 0 12px;border-top:0;border-left:1px solid var(--line-soft);flex-shrink:0}}
+@media(max-width:760px){[data-settings-panel] [data-settings-service]{margin-top:0;padding:0 0 0 12px;border-top:0;border-left:1px solid var(--color-separator-border);flex-shrink:0}}
 @keyframes settings-backdrop-in{from{opacity:0}to{opacity:1}}
 @keyframes settings-backdrop-out{from{opacity:1}to{opacity:0}}
 @keyframes settings-dialog-in{from{transform:translate3d(0,-40px,0);opacity:0}to{transform:translate3d(0,0,0);opacity:1}}
