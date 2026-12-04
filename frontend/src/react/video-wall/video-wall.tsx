@@ -5,7 +5,7 @@ import { librarySuggest } from '../search/library-suggest';
 import { useQuery } from '@tanstack/react-query';
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'motion/react';
 import { FocusScope } from 'react-aria/FocusScope';
-import { cardArtwork } from '@peach/card-art';
+import { cardArtwork, entityAvatar } from '@peach/card-art';
 import { fmtDur, requestErrorMessage } from '@peach/legacy/core';
 import { isOverlayPath, peachHistory } from '@peach/history';
 import { Button } from '@/components/base/buttons/button';
@@ -436,6 +436,9 @@ export function VideoWall({ items, finite, hasMore, busy, loading = false, error
     ? title.slice(current.code.length).trim() || title
     : title;
   const version = current ? [editionLabel(current as QueueItem), partLabel(current as QueueItem)].filter(Boolean).join(' · ') : '';
+  const credits = current?.performers?.length
+    ? current.performers.map((name, index) => ({ name, ref: current.performer_entities?.[index], kind: 'performer' }))
+    : current?.creator ? [{ name: current.creator, ref: current.creator_entity, kind: 'creator' }] : [];
   const facts = current ? [
     { key: 'released', label: t('catalog:javDetail.releaseDate'), value: current.release_date },
     { key: 'duration', label: t('catalog:catalogList.duration'), value: current.duration ? fmtDur(current.duration) : '' },
@@ -469,7 +472,11 @@ export function VideoWall({ items, finite, hasMore, busy, loading = false, error
             <div key={`heading:${current.id}`} data-wall-detail-heading="">
               {playing ? <span data-wall-playing-label="" data-copy-key="videoWall.nowPlaying">{t('catalog:videoWall.nowPlaying')}</span> : null}
               <h2 id="wall-detail-title">{detailTitle}</h2>
-              {current.performers?.length || current.creator ? <p>{current.performers?.join(' · ') || current.creator}</p> : null}
+              {credits.length > 0 && <div data-wall-credits="">{credits.map(({ name, ref, kind }, index) =>
+                <span data-wall-credit="" key={`${name}:${index}`}>
+                  <span data-media-avatar="" aria-hidden="true" dangerouslySetInnerHTML={{ __html: entityAvatar(name, ref, kind) }} />
+                  <span>{name}</span>
+                </span>)}</div>}
               {current.code ? <b ref={codeTitle} data-wall-code="">{current.code}</b> : null}
             </div>
             <div key={`cover:${current.id}`} data-wall-detail-cover="" aria-hidden="true"><WallArtwork item={current} image="cover" big /></div>

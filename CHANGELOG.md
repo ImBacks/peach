@@ -26,6 +26,7 @@ Entries are written for users to scan: one sentence each, saying where something
 
 ### Changed / 变更
 
+- **Playback**: The video wall shows portraits beside cast names, with a clearer close icon and consistent type for film details. / **播放**：播放墙在署名旁显示头像，调整了资料卡的关闭图标，并统一了番号、日期等资料的字体。
 - **Interface**: Empty pages, connection and filter notices, and the sidebar library menu and theme switch use the shared Board UI components (#987). / **界面**：空页面、网络与筛选提示、侧栏媒体库菜单与明暗切换改用统一的 Board UI 组件（#987）。
 - **Interface**: Sorting menus mark the selected direction and separate adjacent options. / **界面**：排序菜单用勾标出当前方向，选项之间留出间距。
 - **Interface**: Open cached work details directly from the cover and show a skeleton while new details load. / **界面**：点封面时，已缓存的详情直接打开；首次读取详情时显示骨架。

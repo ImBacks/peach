@@ -301,6 +301,9 @@ describe('播放墙的浏览与详情', () => {
       await page.waitForFunction(() => !document.querySelector('[data-wall-play][aria-busy="true"]'));
       const pager = focus.locator('[data-wall-pager]');
       assert.equal(await pager.locator('span').textContent(), '2 / 3');
+      assert.ok(await focus.locator('[data-wall-credit] [data-media-avatar]').count() > 0);
+      const closeStroke = await focus.locator('[data-wall-focus-close] svg').evaluate(node => getComputedStyle(node).stroke);
+      assert.equal(closeStroke, 'none', '关闭叉使用图标自身的轮廓');
       const playRequests: string[] = [];
       page.on('request', request => {
         if (new URL(request.url()).pathname === '/api/item') playRequests.push(request.url());
