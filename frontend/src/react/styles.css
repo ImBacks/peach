@@ -530,14 +530,13 @@ html:has([data-selection-dock]) {
 /* 标签的类型色：本地九类取 ledger 的分类，在线那一套取上游 booru 的 tag_type（`r34-*`）。
  * 标签云、字母表的色点、浮层上排的类型药丸、关注页的标签药丸和侧栏筛选组都读这一组 `--tag-cat-*`。
  * 侧栏宿主不包 `.peach-react`，所以声明在 `:root` 上。两档主题同一副色。
- * 本地与在线的 general 是同一种「普通标签」，共用一档蓝。`source` 是侧栏的存储来源组，不是标签类型，
+ * 本地与在线的 general 是同一种「普通标签」，共用一档蓝；relationship 与 artist 同色。`source` 是侧栏的存储来源组，不是标签类型，
  * 和标签放在一组是因为侧栏按同一副写法着色。「全部」那一枚的色点是一段渐变，不落在任何一类上。 */
 :root {
   --tag-cat-other: #7a91a8;
   --tag-cat-general: #6c9bd6;
   --tag-cat-artist: #d2703f;
   --tag-cat-meta: #7f909e;
-  --tag-cat-relationship: #f1a454;
   --tag-cat-role: #ed78af;
   --tag-cat-appearance: #a989f5;
   --tag-cat-scene: #53b8a4;
@@ -554,7 +553,7 @@ html:has([data-selection-dock]) {
 .peach-react [data-tag-cat="r34-general"] { --tag-color: var(--tag-cat-general); }
 .peach-react [data-tag-cat="artist"] { --tag-color: var(--tag-cat-artist); }
 .peach-react [data-tag-cat="meta"] { --tag-color: var(--tag-cat-meta); }
-.peach-react [data-tag-cat="relationship"] { --tag-color: var(--tag-cat-relationship); }
+.peach-react [data-tag-cat="relationship"] { --tag-color: var(--tag-cat-artist); }
 .peach-react [data-tag-cat="role"] { --tag-color: var(--tag-cat-role); }
 .peach-react [data-tag-cat="appearance"] { --tag-color: var(--tag-cat-appearance); }
 .peach-react [data-tag-cat="scene"] { --tag-color: var(--tag-cat-scene); }
