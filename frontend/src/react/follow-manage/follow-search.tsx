@@ -15,6 +15,7 @@ import { ColumnFilterAvatar } from '../components/column-filter-avatar';
 import { composingKey } from '../components/ime';
 import { busyProps } from '../settings/use-action';
 import { SUGGEST_DEBOUNCE_MS } from './follow-manage';
+import { FieldErrorText } from '../components/configuration-fields';
 
 const MENU_ROW = cx(MENU_ITEM, MENU_ITEM_INTERACTIVE, 'text-body-2-medium');
 
@@ -217,7 +218,8 @@ export function FollowSearch({ label, placeholder, suggestionsLabel, value, setV
     </div>
     {actions}
     {lookup ? null : <Button type="submit" variant="primary" disabled={readOnly || !text} {...busyProps(busy)}>{t('follow:shared.search')}</Button>}
-    {suggestionsFailed && !menuOpen && !suggesting ? <p role="status" className="basis-full text-caption-1-regular text-text-error-primary"
-      data-copy-key="follow.addCreatorSource.suggestionsFailed">{t('follow:addCreatorSource.suggestionsFailed')}</p> : null}
+    {suggestionsFailed && !menuOpen && !suggesting ? <FieldErrorText role="status" className="basis-full">
+      <span data-copy-key="follow.addCreatorSource.suggestionsFailed">{t('follow:addCreatorSource.suggestionsFailed')}</span>
+    </FieldErrorText> : null}
   </form>;
 }

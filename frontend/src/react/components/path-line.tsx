@@ -10,6 +10,7 @@ import { busyProps } from '../settings/use-action';
 import { t } from '../../i18n';
 import { RevealFileIcon } from './action-icons';
 import { showServerPath, type ServerPathReply } from './server-path-dialog';
+import { Note } from './note';
 
 /** 请求没发出去（断网、页面换了口令）时的说法。服务端答得上来的原因由它自己写成中文。 */
 const UNREACHED = t('shell:sourceTools.revealFailed');
@@ -60,7 +61,7 @@ export function PathLine(
           {action}
         </div>
       </div>
-      {problem ? <p className="text-caption-1-regular text-text-error-primary">{problem}</p> : null}
+      {problem ? <Note tone="error">{problem}</Note> : null}
     </div>
   );
 }

@@ -72,6 +72,7 @@ import { useTableFilters } from '../components/use-table-filters';
 import { utcDate } from '../time';
 import { statusText } from './follow-manage';
 import { useRowWorkContext, useWorkContextMenu, type WorkContextOperation } from '../components/work-context-menu';
+import { StatusLabel } from '../components/status-label';
 
 const sourceTableFeatures = tableFeatures({
   rowPaginationFeature,
@@ -262,7 +263,7 @@ function AuthorCard(
                 样式表同名的工具类（`web/css/01-base.css` 里那条 `.sr-only` 带 !important）。 */}
             <VisuallyHidden>{t('follow:sourceList.providers', { providers })}</VisuallyHidden>
             {bad
-              ? <span className="ml-1 shrink-0 text-text-error-primary">{t('follow:shared.failedCount', { count: bad })}</span>
+              ? <StatusLabel tone="error" className="ml-1 shrink-0">{t('follow:shared.failedCount', { count: bad })}</StatusLabel>
               : null}
           </span>
         </span>

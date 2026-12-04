@@ -47,6 +47,7 @@ import { SIDEBAR_COLUMN_FILTERS, SIDEBAR_FILTER_DEFAULTS, SIDEBAR_FILTER_LABELS,
 import { readColumnFilters } from '../../column-filters';
 import { useCatalogListPosition } from '../catalog-grid/catalog-list-position';
 import { CatalogColumnFilter, CatalogColumnRangeFilter } from '../catalog-grid/catalog-column-filter';
+import { CountBadge } from '../components/status-label';
 
 /* 首页那一项的键是空串；空串写进 dataTransfer 等于没写，给它一个占位。 */
 const HOME = '__home__';
@@ -415,7 +416,7 @@ function ChipList({ rows, filterKey, multi, selected, counts, host: at, onToggle
             onClick={() => onToggle(filterKey, row.value, multi)}>
             <Dot dot={row.dot} />
             <span data-sidebar-chip-label="">{row.label}</span>
-            {n === null ? null : <span data-sidebar-count="" data-count-badge={`${filterKey}:${row.value}`}>{n.toLocaleString()}</span>}
+            {n === null ? null : <CountBadge variant="inline" data-sidebar-count="" badge={`${filterKey}:${row.value}`} value={n} />}
           </button>
         );
       })}
@@ -489,9 +490,8 @@ function FollowChips({ rows, host: at, selected, badges }: {
           aria-pressed={selected ? selected.has(row.value) : undefined} title={row.label}
           onClick={() => (selected ? at.selectFollowTag(row.value) : at.openFollowTag(row.value))}>
           <span data-sidebar-chip-label="">{row.label}</span>
-          <span data-sidebar-count="" data-count-badge={badges ? `follow:${row.value}` : undefined}>
-            {badges ? (row.n ?? 0).toLocaleString() : row.n}
-          </span>
+          <CountBadge variant="inline" data-sidebar-count="" badge={badges ? `follow:${row.value}` : undefined}
+            value={badges ? row.n ?? 0 : row.n ?? ''} />
         </button>
       ))}
     </div>

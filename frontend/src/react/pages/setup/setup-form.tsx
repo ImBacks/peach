@@ -245,9 +245,8 @@ export function SetupForm({ setup, onDone, onRestore }: { setup: SetupQuestions;
       return (
         <ConfigurationChoice key={question.key} id={`setup-${question.key}`} label={question.label}
           value={values[question.key] ?? question.default} onChange={(value) => setValue(question.key, value)}
-          options={question.options ?? []} isInvalid={Boolean(error)}>
+          options={question.options ?? []} isInvalid={Boolean(error)} errorMessage={announce(error)}>
           {help ? <Help>{help}</Help> : null}
-          {error ? <ErrorText key={errorRound}>{error}</ErrorText> : null}
         </ConfigurationChoice>
       );
     }

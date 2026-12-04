@@ -121,7 +121,6 @@
 .peach-react [data-item-edit] [data-cover-buttons] { display: flex; flex-wrap: wrap; gap: 8px; }
 .peach-react [data-item-edit] [data-cover-buttons] > button { max-width: 100%; height: auto; min-height: 2rem; white-space: normal; }
 .peach-react [data-item-edit] [data-cover-buttons] > button > span { min-width: 0; }
-.peach-react [data-item-edit] [data-cover-failure] { font-size: var(--fs-xs); color: var(--drop); }
 /* 弹层的字段区是 grid，弹性盒与 grid 的子项最小宽度默认都是内容宽：一排十几张样张会把弹层撑宽，
    横向滚动条不起作用。从挂载点往下每一层都得能缩。 */
 .ui-geist-modal [data-item-edit-fields] { min-width: 0; }

@@ -10,13 +10,13 @@ import { Textarea } from '@/components/base/textarea/textarea';
  * 把服务端回的那几个字段换进 `['item', id]`，目录网格缓存里的同一张卡一起换，不重读列表。 */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { VisuallyHidden } from 'react-aria-components';
+import { Focusable, VisuallyHidden } from 'react-aria-components';
 import { fmtDur, fmtSize, icon, requestErrorMessage } from '@peach/legacy/core';
 import { appSettingsStore } from '@peach/appearance';
 import {
   coverUrl, mixLabel, performerLabel, queueAvatarHtml, queueThumbHtml,
 } from '@peach/card-art';
-import { confirmModal, spinnerHtml } from '@peach/legacy/ui';
+import { confirmModal } from '@peach/legacy/ui';
 
 import { apiGet, apiSend } from '../../api';
 import { codedText } from '../../core/server-text';
@@ -64,6 +64,8 @@ import {
 } from './item-detail';
 import { ItemCoverCrop, ItemEditButton, applySavedItem } from './item-edit';
 import { t } from '../../i18n';
+import { ActionSpinner } from '../components/action-spinner';
+import { Tooltip, TooltipTrigger } from '@/components/base/tooltip/tooltip';
 
 /** 字形原样取壳那一份 `icon()`：骨架与遗留详情画的就是它，换成别的字形接管那一拍会跳。 */
 const Glyph = ({ name }: { name: string }) => (
@@ -235,7 +237,7 @@ function MediaFrame({ item, gate, helpers, actions, autoplay, onEnded }: {
             <Html html={badge} />
             <b>{t('catalog:shared.onlineVideo')}</b>
             <span>{t('catalog:detailGate.onlineUnresolved')}</span>
-            <button className="chip" id="openSavedFollow" type="button" onClick={actions.openSavedFollow}>{t('catalog:detailGate.openSavedFollow')}</button>
+            <Button size="small" variant="secondary" id="openSavedFollow" onClick={actions.openSavedFollow}>{t('catalog:detailGate.openSavedFollow')}</Button>
           </div>
         ) : gate === 'metered' && !started ? (
           <button id="gate" type="button" data-item-gate="metered" onClick={() => setStarted('clicked')}>
@@ -274,9 +276,10 @@ function OfflineGate({ item, badge, helpers, actions }: {
       <Html html={badge} />
       <b>{t('catalog:detailGate.directoryUnavailable')}</b>
       <span>{helpers.offlineReason(source)}</span>
-      <button className="chip" id="offlineRetry" type="button" disabled={checking} onClick={() => void retry()}>
+      <Button size="small" variant="secondary" id="offlineRetry" leadingIcon={checking ? ActionSpinner : undefined}
+        {...busyProps(checking)} onClick={() => { if (!checking) void retry() }}>
         {still ? t('catalog:detailGate.stillUnavailable') : t('catalog:detailGate.refreshStatus')}
-      </button>
+      </Button>
       {problem ? <Note tone="error" className="w-full max-w-md" title={
         <span data-copy-key="catalog.detailGate.sourceStatusFailed">{t('catalog:detailGate.sourceStatusFailed')}</span>
       }>{problem}</Note> : null}
@@ -491,9 +494,16 @@ function Side({ item, queue, write, helpers, actions }: {
             aria-pressed={!!item.watch_later} {...busy('later')} onClick={write.later}><Glyph name={item.watch_later ? 'check' : 'bookmark-plus'} /></button>
           <button type="button" id="addPlaylist" data-fb="playlist" aria-label={t('catalog:detailFeedback.addToPlaylist')} title={t('catalog:detailFeedback.addToPlaylist')}
             onClick={() => actions.addToPlaylist(item)}><Glyph name="playlist" /></button>
-          <button type="button" id="betterVersion" data-fb="quality" aria-label={t('catalog:detailFeedback.betterVersion')}
-            title={item.better_version ? (item.better_version_reason || t('catalog:detailFeedback.betterVersionMarked')) : t('catalog:detailFeedback.betterVersionTip')}
-            aria-pressed={!!item.better_version} {...busy('quality')} onClick={write.quality}><Glyph name="sparkles" /></button>
+          {/* 标了「有更好版本」时，原因是这枚键唯一的说明：用悬停与聚焦都看得到的提示，不只放在 title 里。 */}
+          <TooltipTrigger>
+            <Focusable>
+              <button type="button" id="betterVersion" data-fb="quality" aria-label={t('catalog:detailFeedback.betterVersion')}
+                aria-pressed={!!item.better_version} {...busy('quality')} onClick={write.quality}><Glyph name="sparkles" /></button>
+            </Focusable>
+            <Tooltip size="md">{item.better_version
+              ? (item.better_version_reason || t('catalog:detailFeedback.betterVersionMarked'))
+              : t('catalog:detailFeedback.betterVersionTip')}</Tooltip>
+          </TooltipTrigger>
         </div>
         <Preference item={item} open={reasonOpen} write={write} />
         <button type="button" data-kind="o" {...busy('o')} onClick={() => write.feedback('o')}>
@@ -570,8 +580,10 @@ function SourceTools({ id, code, actions, onStatus }: {
   return (
     <>
       <button type="button" data-reveal={id} title={t('catalog:detailSource.revealTip')} aria-label={t('catalog:detailSource.reveal')}
-        {...(busy === 'reveal' ? { 'aria-busy': true, 'aria-disabled': true } : {})} onClick={() => void reveal()}
-        dangerouslySetInnerHTML={{ __html: busy === 'reveal' ? spinnerHtml(t('catalog:detailSource.locating')) : icon('folder-open') }} />
+        {...(busy === 'reveal' ? { 'aria-busy': true, 'aria-disabled': true } : {})} onClick={() => void reveal()}>
+        {busy === 'reveal' ? <ActionSpinner label={t('catalog:detailSource.locating')} />
+          : <span className="contents" dangerouslySetInnerHTML={{ __html: icon('folder-open') }} />}
+      </button>
       <button type="button" data-sync={id} title={t('catalog:detailSource.syncDeletionsTip')} aria-label={t('catalog:detailSource.syncDeletions')}
         {...(busy === 'sync' ? { 'aria-busy': true, 'aria-disabled': true } : {})} onClick={() => void sync()}>
         <Glyph name="folder-sync" />
@@ -670,6 +682,11 @@ function Trace({ item }: { item: DetailItem }) {
   );
 }
 
+/** 提交喜爱理由时键上的转圈：键名固定是「提交喜爱理由」，进行中的那一句交给转圈自己念。 */
+function PreferenceSpinner({ className }: { className?: string }) {
+  return <ActionSpinner className={className} label={t('catalog:detailFeedback.submittingReason')} />;
+}
+
 function Preference({ item, open, write }: { item: DetailItem; open: boolean; write: DetailWrite }) {
   const [reason, setReason] = useState(item.like_reason || '');
   const field = useRef<HTMLTextAreaElement>(null);
@@ -683,9 +700,11 @@ function Preference({ item, open, write }: { item: DetailItem; open: boolean; wr
         onChange={setReason} />
       <div data-preference-foot="">
         <span id="preferenceState" aria-live="polite">{write.preferenceState}</span>
-        <button type="button" className="geist-button primary" id="savePreference" data-save-preference="" title={t('catalog:detailFeedback.submitReason')} aria-label={t('catalog:detailFeedback.submitReason')}
-          {...write.busyAttrs('preference')} onClick={() => write.preference({ reason })}
-          dangerouslySetInnerHTML={{ __html: saving ? `${spinnerHtml(t('catalog:detailFeedback.submittingReason'))}<span>${t('catalog:detailFeedback.submitting')}</span>` : `<span>${t('catalog:detailFeedback.submit')}</span>` }} />
+        <Button size="small" id="savePreference" data-save-preference="" title={t('catalog:detailFeedback.submitReason')} aria-label={t('catalog:detailFeedback.submitReason')}
+          leadingIcon={saving ? PreferenceSpinner : undefined}
+          {...write.busyAttrs('preference')} onClick={() => { if (!saving) write.preference({ reason }) }}>
+          {saving ? t('catalog:detailFeedback.submitting') : t('catalog:detailFeedback.submit')}
+        </Button>
       </div>
     </div>
   );

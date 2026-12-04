@@ -336,7 +336,7 @@ describe('设计决定：控件、状态与首页顶部', () => {
     }
   });
 
-  it('常驻任务面在运行时使用中性色，失败时使用状态红并跨页保留', { timeout: 60_000 }, async () => {
+  it('常驻任务面在运行时使用中性色，失败时铺状态红底、正文仍是正文色，并跨页保留', { timeout: 60_000 }, async () => {
     const running = await openProcessing(browser, '/', RUNNING_JOB);
     try {
       const banner = running.page.locator('#toasts [data-processing-dock][role="status"]');
@@ -370,7 +370,8 @@ describe('设计决定：控件、状态与首页顶部', () => {
           return [...context.getImageData(0, 0, 1, 1).data];
         };
         return { base: paint(style.backgroundColor), tint: style.backgroundImage,
-          line: paint(style.borderTopColor), ink: paint(style.color),
+          line: paint(style.borderTopColor), ink: style.color,
+          glyph: getComputedStyle(element.querySelector('svg')!).color,
           button: getComputedStyle(element.querySelector('button[aria-expanded]')!).backgroundColor,
           link: getComputedStyle(element.querySelector('a')!).color };
       });
@@ -385,11 +386,10 @@ describe('设计决定：控件、状态与首页顶部', () => {
         assert.equal(surface.tint, `linear-gradient(${errorTint}, ${errorTint})`);
         assert.equal(surface.button, await tokenColor(failed.page, '.peach-react', '--color-background-primary-default'));
         assert.equal(surface.link, await tokenColor(failed.page, '.peach-react', '--color-text-secondary'));
-        for (const at of [0, 1, 2]) {
-          assert.ok(Math.abs(surface.line[at]! - surface.ink[at]!) <= 2,
-            `横幅的线没跟着语气走：线 ${surface.line} 与字 ${surface.ink} 不是同一个色`);
-        }
-        assert.ok(surface.line[3]! < surface.ink[3]!, '状态分隔线比正文更淡');
+        // 同 Note：语气由底色和图标承担，正文仍是正文色，外框不再另描一道语气色。
+        assert.equal(surface.ink, await tokenColor(failed.page, '.peach-react', '--color-text-primary'));
+        assert.equal(surface.glyph, await tokenColor(failed.page, '.peach-react', '--color-text-error-primary'));
+        assert.equal(surface.line[3], 0, '失败卡的外框是透明的');
       }
       // 数据管理子页继续保留同一趟尚未处理的失败提示。
       await failed.page.goto(new URL('/junk-files', failed.page.url()).href, { waitUntil: 'load' });
@@ -403,7 +403,7 @@ describe('设计决定：控件、状态与首页顶部', () => {
     }
   });
 
-  it('扫描卡的进度条走焦点环色，底槽是三级底，任务在跑时同步键标为不可用但仍可聚焦', { timeout: 60_000 }, async () => {
+  it('扫描卡的进度条是 Board UI ProgressBar（强调色填充、按钮边框色底槽），任务在跑时同步键标为不可用但仍可聚焦', { timeout: 60_000 }, async () => {
     const opened = await openProcessing(browser, '/data-cleanup', RUNNING_JOB);
     try {
       const card = opened.page.locator('section[aria-label="扫描与采集"]');
@@ -411,12 +411,13 @@ describe('设计决定：控件、状态与首页顶部', () => {
       const bar = card.locator('[role="progressbar"]');
       assert.equal(await bar.getAttribute('aria-valuenow'), '38');
       assert.equal(await bar.getAttribute('aria-valuemax'), '100');
-      const fill = (at: number) =>
-        bar.locator('rect').nth(at).evaluate((element) => getComputedStyle(element).fill);
-      assert.equal(await fill(0),
-        await tokenColor(opened.page, '.peach-react', '--color-background-tertiary-default'));
-      assert.equal(await fill(1),
-        await tokenColor(opened.page, '.peach-react', '--color-border-focus-ring'));
+      const paint = await bar.evaluate((element) => {
+        const track = element.querySelector<HTMLElement>(':scope > div')!;
+        const fill = track.querySelector<HTMLElement>('span > span')!;
+        return { track: getComputedStyle(track).backgroundColor, fill: getComputedStyle(fill).backgroundColor };
+      });
+      assert.equal(paint.track, await tokenColor(opened.page, '.peach-react', '--color-border-button-default'));
+      assert.equal(paint.fill, await tokenColor(opened.page, '.peach-react', '--color-accent-500'));
       // 已有任务在跑只标 `aria-disabled`、不改 `disabled`：控件仍可聚焦，点了由卡片说明为什么没开始。
       const scan = card.getByRole('button', { name: '同步新增文件', exact: true });
       assert.equal(await scan.getAttribute('aria-disabled'), 'true');

@@ -16,7 +16,6 @@ import { onLibraries, publishedLibraries } from '../../library-catalog';
 import { CATALOG_ANY_FIELDS } from '../catalog-grid/catalog-state';
 import { AI_CONNECTIONS_KEY, AI_CONNECTIONS_URL, type AIConnections, type TaskProfile } from '../settings/ai-library-settings';
 import { CUSTOM_TASKS_URL, useCustomTasks } from '../settings/ai-custom-tasks';
-import { cardClass } from '../components/card';
 import { Note } from '../components/note';
 import { Disclosure, ErrorText, Help } from '../settings/section';
 import { useAction } from '../settings/use-action';
@@ -506,7 +505,6 @@ export function LibraryAssistant() {
       chooseAttachment={demo ? undefined : attachment.choose}
       open={optionsOpen} setOpen={setOptionsOpen} onScope={changeScope} onChange={changeFilter}
       clear={clearFilters} actions={<>
-        {scope !== 'external' && invalidPeriod(panelFilters) ? <ErrorText>{copy('invalidPeriod')}</ErrorText> : null}
         <div className="flex flex-wrap gap-1">
           <Button size="small" disabled={!panelCanSearch} onClick={search}>{copy('execute')}</Button>
           <Button size="small" variant="ghost" disabled={saved || !panelCanSearch} onClick={() => updatePresets([
@@ -660,9 +658,7 @@ export function LibraryAssistant() {
       {answer ? <FixedTaskAnswer answer={answer} profile={profile} /> : null}
       {plannedWork ? <AssistantWorkTask key={turn.id} plan={plannedWork} library={turn.library ?? ''} profile={profile} /> : null}
     </div> : null}
-    {action.error ? <div className={cardClass({ variant: 'outlined', padding: 'none', className: 'p-3' })}>
-      <ErrorText>{action.error}</ErrorText>
-    </div> : null}
+    {action.error ? <ErrorText>{action.error}</ErrorText> : null}
     {stopped && !turn?.help ? <Help role="status"><span data-copy-key="catalog.libraryAssistant.stopped">{copy('stopped')}</span></Help> : null}
     {resultKey ? <AssistantResponse profile={profile}>
       <div data-ai-search-results="" className="flex min-w-0 flex-col gap-4">

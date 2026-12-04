@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { parseTime, type Time } from '@internationalized/date';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/base/buttons/button';
@@ -8,6 +8,7 @@ import { TimeField } from '@/components/base/time-field/time-field';
 
 import { apiGet, apiSend } from '../../api';
 import { t } from '../../i18n';
+import { FieldErrorText } from '../components/configuration-fields';
 import { QueryErrorNote } from '../components/query-error-note';
 import { queryClient } from '../query';
 import { ErrorText, Footer, Rows, Section, Stack } from './section';
@@ -47,7 +48,9 @@ function WindowSettings({ saved, ready, disabled, save }: {
   }, [saved?.start, saved?.end]);
   const startTime = start?.toString().slice(0, 5);
   const endTime = end?.toString().slice(0, 5);
-  const invalid = limited && (!startTime || !endTime || startTime === endTime);
+  const same = Boolean(startTime) && startTime === endTime;
+  const errorId = useId();
+  const invalid = limited && (!startTime || !endTime || same);
   const changed = limited
     ? startTime !== saved?.start || endTime !== saved?.end
     : saved !== null;
@@ -74,11 +77,13 @@ function WindowSettings({ saved, ready, disabled, save }: {
       {limited ? <Stack divided>
         <div className="flex max-w-xs gap-3">
           <TimeField className="min-w-0 flex-1" label={<Copy name="startTime" control />} hourCycle={24} value={start}
-            onChange={setStart} isDisabled={disabled} />
+            onChange={setStart} isDisabled={disabled} validationBehavior="aria" isInvalid={same}
+            aria-describedby={same ? errorId : undefined} />
           <TimeField className="min-w-0 flex-1" label={<Copy name="endTime" control />} hourCycle={24} value={end}
-            onChange={setEnd} isDisabled={disabled} />
+            onChange={setEnd} isDisabled={disabled} validationBehavior="aria" isInvalid={same}
+            aria-describedby={same ? errorId : undefined} />
         </div>
-        {startTime && startTime === endTime ? <ErrorText>{message('differentTimes')}</ErrorText> : null}
+        {same ? <FieldErrorText id={errorId} role="alert">{message('differentTimes')}</FieldErrorText> : null}
       </Stack> : null}
       {changed ? <Footer className="rounded-b-none">
         <Button type="submit" size="small" disabled={!ready || disabled || invalid}>

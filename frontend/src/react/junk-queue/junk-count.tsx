@@ -22,6 +22,7 @@ import { AsyncText } from '../components/async-text';
 import { useViewGlide } from '../components/use-view-glide';
 import { junkCount, type JunkPage, type JunkRoute } from './junk-queue';
 import { t } from '../../i18n';
+import { CountBadge } from '../components/status-label';
 
 function Icon({ name }: { name: string }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><use href={`#i-${name}`} /></svg>;
@@ -30,7 +31,7 @@ function Icon({ name }: { name: string }) {
 function Badge({ scope, count, pending }: { scope: string; count: number; pending: boolean }) {
   if (pending) return <span aria-hidden className="skeleton-sheen inline-block h-3.5 w-4 rounded-md" />;
   if (!count) return null;
-  return <>{' '}<span data-count-badge={`junk:${scope}`}>{count.toLocaleString()}</span></>;
+  return <>{' '}<CountBadge variant="inline" badge={`junk:${scope}`} value={count} /></>;
 }
 
 /** 下排「全选」：这一屏已取回的那几张。 */

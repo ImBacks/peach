@@ -3,6 +3,7 @@ import { t } from '../../i18n';
 import { useRef, useState, type ReactNode } from 'react';
 import { RiFileTextLine, RiUploadCloud2Line } from '@remixicon/react';
 import { Button } from '@/components/base/buttons/button';
+import { hintTextClassName } from '@/components/base/input/hint-text';
 import { cx } from '@/utils/cx';
 import type { UploadReading } from '../../api';
 import { UploadProgress } from './upload-progress';
@@ -33,7 +34,7 @@ export function FileDropArea({ label, disabled = false, accept, onFile, children
     className={cx(DROP_FRAME, 'flex min-w-0 flex-wrap items-center gap-2', compact ? 'min-h-9 gap-y-1 py-px ps-px pe-2' : 'px-3 py-2', className)}>
     {children}
     {showHint && <span data-copy-key="shell.fileTransfer.dropHere" className="text-caption-1-regular text-text-secondary">{t('shell:fileTransfer.dropHere')}</span>}
-    {error && <span role="alert" data-copy-key={`shell.fileTransfer.${error}`} className="basis-full text-caption-1-regular text-text-error-primary">{t(`shell:fileTransfer.${error}`)}</span>}
+    {error && <span role="alert" data-copy-key={`shell.fileTransfer.${error}`} className={hintTextClassName(true, 'basis-full')}>{t(`shell:fileTransfer.${error}`)}</span>}
   </div>;
 }
 

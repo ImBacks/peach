@@ -10,8 +10,10 @@
  *
  * 卸载时这一页还画在 `#stats` 里、壳也没藏起它，才收起；资料页、首页压过来时壳只藏起 `#stats`，页面照旧活着，
  * 等下一次认领表面才收。收起排进微任务：卸载发生在路由根同步提交的那一次里。 */
-import { useContext, useEffect, useRef, useSyncExternalStore } from 'react';
+import { useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router';
+import { Button } from '@/components/base/buttons/button';
 
 import { appSettingsStore } from '@peach/appearance';
 import { followManageParams } from '../../follow-manage/manage-route';
@@ -19,8 +21,7 @@ import {
   canonicalPath, isOverlayPath, managedEntry, openManagedRoute, peachHistory,
   configurationSection, isSettingsSectionPath, sectionTitle, updateManagedRoute,
 } from '@peach/history';
-import { api, isAbort } from '@peach/legacy/core';
-import { noteHtml } from '@peach/legacy/ui';
+import { api, isAbort, requestErrorMessage } from '@peach/legacy/core';
 import {
   cameFromSetup, configurationRequestedSection, pageOpens, state, subscribeShell, writeShell,
 } from '@peach/shell';
@@ -29,6 +30,7 @@ import { pageNavigationReady, settlePageNavigation } from '../../../history/page
 import { managementSkeletonHtml, paintManagementPlaceholder } from '../../../management-placeholder';
 import { isReviewCategory, reviewQueueOf } from '../../review/review';
 import { javLibraryPath, javTab } from '../../jav/jav';
+import { Note } from '../../components/note';
 import { ShellActionsContext, useOpenEpoch } from '../router';
 import type { ManagedOpenProps, ManagedPath, ShellActions } from '../shell-actions';
 import { t } from '../../../i18n';
@@ -116,7 +118,7 @@ async function openProps(path: ManagedPath, run: Run): Promise<object | null> {
   return {};
 }
 
-async function openPage(path: ManagedPath, actions: ShellActions, run: Run): Promise<void> {
+async function openPage(path: ManagedPath, actions: ShellActions, run: Run, fail: (error: unknown) => void): Promise<void> {
   const seq = peachHistory.navigation.seq;
   const isCurrent = () => run.live && peachHistory.navigation.seq === seq;
   if (path === '/jav' && javTab(search().get('tab')) === 'library') {
@@ -161,10 +163,7 @@ async function openPage(path: ManagedPath, actions: ShellActions, run: Run): Pro
     opened = await openManagedRoute(path, props, { container: stats, isCurrent });
   } catch (error) {
     if (!isCurrent()) return;
-    stats.innerHTML = noteHtml(error, { variant: 'error', actionLabel: t('catalog:shared.retryNow') });
-    stats.querySelector('button')?.addEventListener('click', () => {
-      if (isCurrent()) void openPage(path, actions, run);
-    }, { once: true });
+    fail(error);
     void pageNavigationReady(isCurrent);
     return;
   } finally {
@@ -221,7 +220,7 @@ function ManagedPage({ path, covered }: { path: ManagedPath; covered: boolean })
     if (covered || !actions || !started || run.current) return;
     const current: Run = { live: true, revision: 0, controller: new AbortController() };
     run.current = current;
-    queueMicrotask(() => { if (current.live) void openPage(path, actions, current) });
+    queueMicrotask(() => { if (current.live) void openPage(path, actions, current, fail) });
     // 每次挂上只打开一次：壳开始路由那一刻，或挂上时已经开始了。
   }, [started]);
   useEffect(() => () => {
@@ -230,7 +229,27 @@ function ManagedPage({ path, covered }: { path: ManagedPath; covered: boolean })
     current.live = false;
     current.controller.abort();
   }, []);
-  return null;
+  /* 首屏没取到：原因和重试画在 `#stats` 里自己建的那个宿主上。宿主归这里，壳之后改写 `#stats` 把它摘掉时，
+     卸载照样只是从这个（已离开文档的）节点里删子节点。 */
+  const [failure, setFailure] = useState<{ error: unknown; host: HTMLElement } | null>(null);
+  const fail = (error: unknown) => {
+    const stats = document.getElementById('stats');
+    if (!stats) return;
+    const host = document.createElement('div');
+    host.className = 'peach-react';
+    stats.replaceChildren(host);
+    setFailure({ error, host });
+  };
+  const retry = () => {
+    const current = run.current;
+    setFailure(null);
+    if (current?.live && actions) void openPage(path, actions, current, fail);
+  };
+  return failure ? createPortal(<div data-managed-failure="">
+    <Note tone="error" action={<Button size="small" onClick={retry}>
+      <span data-copy-key="catalog.shared.retryNow">{t('catalog:shared.retryNow')}</span>
+    </Button>}>{requestErrorMessage(failure.error)}</Note>
+  </div>, failure.host) : null;
 }
 
 /** 资源同步的旧直达地址转到二级页，不增加历史条目。 */

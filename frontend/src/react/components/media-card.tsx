@@ -44,6 +44,7 @@ import { joinList, t } from '../../i18n';
 import { codedText, partsLabel, serverLabelList } from '../../core/server-text';
 import { useMediaContextMenu } from './media-actions';
 import { MediaAvatarStack } from './media-avatar-stack';
+import { Note } from './note';
 
 /** 竖屏一律同一个比例，不按每条视频的实际宽高：竖屏条与竖屏网格才高低一致。 */
 const PORTRAIT_RATIO = 9 / 16;
@@ -99,8 +100,7 @@ function TrashActions({ item, actions }: { item: MediaItem; actions: MediaCardAc
     <Button variant="secondary" size={dense ? 'small' : 'medium'} data-media-resource-action="restore" {...busyProps(busy)}
       aria-label={`${label} ${item.name || t('shell:mediaCard.untitledResource')}`} title={label} onClick={run}>
       {busy ? t('shell:mediaCard.restoring') : label}</Button>
-    {error ? <span data-media-operation-error="" role="alert" className="basis-full text-caption-1-regular text-text-error-primary">
-      {error}</span> : null}
+    {error ? <div data-media-operation-error="" className="basis-full"><Note tone="error">{error}</Note></div> : null}
   </div>;
 }
 

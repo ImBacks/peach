@@ -13,7 +13,7 @@ import { Radio } from 'react-aria-components';
 
 import { refitNativeImages } from '@peach/card-art';
 import { requestErrorMessage } from '@peach/legacy/core';
-import { indexSkeletonHtml, spinnerHtml } from '@peach/legacy/ui';
+import { indexSkeletonHtml } from '@peach/legacy/ui';
 
 import { Button, ButtonLink } from '@/components/base/buttons/button';
 import { IndexTablePanel } from './index-list';
@@ -53,6 +53,7 @@ import { NewCatalogProfile } from './catalog-membership';
 import { TagEditor, useTagStatusCounts } from './tag-operations';
 import { FilterActionButton } from '../components/filter-glass';
 import { t } from '../../i18n';
+import { ActionSpinner } from '../components/action-spinner';
 
 /* 厂牌与事务所是两种实体，不是同一份数据的两种筛选：厂牌出片，事务所出人。所以这个开关切的
    是地址。场记板归厂牌，公文包归事务所，字形各说各的那一件事。 */
@@ -360,9 +361,8 @@ export function IndexPage(props: IndexProps) {
               说不出「还在走」和「点了没反应」的区别。用户按下的键走 Spinner（同播放墙的「载入更多」），
               键上的字不变，键宽留够放下转圈，下面的内容不跟着跳。 */}
           <Button variant="secondary" data-index-more="" className="min-w-31"
-            {...busyProps(result.isFetchingNextPage)}
+            {...busyProps(result.isFetchingNextPage)} leadingIcon={result.isFetchingNextPage ? ActionSpinner : undefined}
             onClick={() => { if (!result.isFetchingNextPage) void result.fetchNextPage({ cancelRefetch: false }) }}>
-            {result.isFetchingNextPage ? <span className="contents" dangerouslySetInnerHTML={{ __html: spinnerHtml(t('catalog:peopleIndex.loadingNext')) }} /> : null}
             {t(nextPageError ? 'catalog:shared.retryNow' : 'catalog:shared.loadMore')}
           </Button>
           {nextPageError ? <Note tone="error">{requestErrorMessage(result.error)}</Note> : null}

@@ -1,7 +1,7 @@
 import { useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type FormEvent, type KeyboardEvent } from 'react';
 import { ImageWithFallback } from '../components/image-with-fallback';
 import { VisuallyHidden } from 'react-aria-components';
-import { attachOverlayScrollbar, revealTexts, spinnerHtml, wireHorizontalScroller } from '@peach/legacy/ui';
+import { attachOverlayScrollbar, revealTexts, wireHorizontalScroller } from '@peach/legacy/ui';
 import { Button, ButtonLink } from '@/components/base/buttons/button';
 import { Input } from '@/components/base/input/input';
 import { SearchField } from '@/components/base/search-field/search-field';
@@ -26,6 +26,7 @@ import { t } from '../../i18n';
 import { codedText } from '../../core/server-text';
 import { DetailEditControl } from '../components/detail-title';
 import './shortcuts.css';
+import { ActionSpinner } from '../components/action-spinner';
 
 const Star = spriteGlyph('star');
 const Bookmark = spriteGlyph('bookmark-plus');
@@ -63,7 +64,7 @@ function FavoriteChoice({ item }: { item: Favorite }) {
       label={t(selected ? 'settings:favoritesPanel.unfavoriteLabel' : 'settings:favoritesPanel.favoriteLabel', { name: entityDisplayName(item.kind, item.name, item.entity_id) })}
       {...busyProps(write.isPending)} onClick={() => {
         if (!write.isPending) write.mutate({ action: 'favorite', ...item, on: !selected });
-      }}>{write.isPending ? <span aria-hidden dangerouslySetInnerHTML={{ __html: spinnerHtml('') }} /> : <Star />}</EntityActionButton>
+      }}>{write.isPending ? <ActionSpinner /> : <Star />}</EntityActionButton>
     {write.isError ? <Note tone="error">{errorMessage(write.error)}</Note> : null}
     {query.isError ? <Note tone="error" action={
       <Button variant="secondary" size="small" aria-label={t('settings:favoritesPanel.retryLoadLabel')}

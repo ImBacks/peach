@@ -23,7 +23,7 @@ import {
 } from '@remixicon/react';
 import { DeleteIcon } from '../components/action-icons';
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
-import { Popover, Tab, TabPanel, Tabs } from 'react-aria-components';
+import { Focusable, Popover, Tab, TabPanel, Tabs } from 'react-aria-components';
 import { MenuDialog as Dialog } from '../components/menu-dialog';
 
 import { avatarInner } from '@peach/card-art';
@@ -65,6 +65,7 @@ import {
 } from './taste';
 import { codedText, jobText, serverLabel, serverLabelList } from '../../core/server-text';
 import { t } from '../../i18n';
+import { Tooltip, TooltipTrigger } from '@/components/base/tooltip/tooltip';
 
 /** 收起时露这么多条名次。二十条一次铺开会把下面几块整个顶到屏外。 */
 const RANK_PREVIEW = 10;
@@ -333,9 +334,14 @@ function HistoryActions(
   return (
     <>
       <span data-guide-target="history-import" data-split-size="small" data-button-group data-split-button data-variant="primary">
-        <Button size="small" leadingIcon={RiCompassLine} title={REFRESH_TITLE} onClick={onRefresh} {...busyProps(busy)}>
-          {t('manage:taste.readBrowserHistory')}
-        </Button>
+        <TooltipTrigger>
+          <Focusable>
+            <Button size="small" leadingIcon={RiCompassLine} onClick={onRefresh} {...busyProps(busy)}>
+              {t('manage:taste.readBrowserHistory')}
+            </Button>
+          </Focusable>
+          <Tooltip size="md">{REFRESH_TITLE}</Tooltip>
+        </TooltipTrigger>
         <Button size="small" ref={trigger} iconOnly leadingIcon={RiArrowDownSLine}
           aria-label={t('manage:taste.moreHistoryOptions')} aria-haspopup="dialog" aria-expanded={open}
           {...busyProps(busy)} onClick={() => { if (!busy) setOpen(true) }} />

@@ -18,7 +18,7 @@ import { Breadcrumb, BreadcrumbItem } from '@/components/base/breadcrumb/breadcr
 import { Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '@/components/base/table/table';
 import { ChevronSortDown } from '@/components/foundations/icons/chevrons';
 import { fmtDur, fmtSize } from '@peach/legacy/core';
-import { MEDIA_SOURCE_ICONS, spinnerHtml } from '@peach/legacy/ui';
+import { MEDIA_SOURCE_ICONS } from '@peach/legacy/ui';
 import { backgroundOf, isOverlayPath } from '@peach/history';
 import { apiGet, apiSend, errorMessage } from '../../api';
 import { hasSelectionModifier } from '../../selection';
@@ -44,6 +44,7 @@ import { busyProps } from '../settings/busy-props';
 import { FileNameDialog, FileTrashDialog, fileOperation, resultError, type FileEntry, type FileRequest, type FileTrashEntry } from './file-browser-actions';
 import './media-directory.css';
 import { closeMediaDirectory, directorySnapshot, subscribeDirectory } from './media-directory-navigation';
+import { ActionSpinner } from '../components/action-spinner';
 
 interface DirectoryRoot { id: string; name: string; mount: string; icon: string }
 interface DirectoryEntry { name: string; modified_at: number | null; created_at: number | null }
@@ -538,7 +539,7 @@ function DirectoryBrowser({ initial, revision }: { initial: string; revision: nu
             onClick={() => { setFailure([]); setNameDialog({ mode: 'mkdir' }) }}>{t('shell:mediaDirectory.createFolder')}</Button> : null}
           <Button variant="secondary" size="small" leadingIcon={DeleteIcon} disabled={busy} data-copy-interact=""
             onClick={() => toggleTrash(true)}><span data-copy-key="mediaDirectory.trash">{t('shell:mediaDirectory.trash')}</span></Button>
-          <IconButton size="small" icon={RiRefreshLine} disabled={busy || refreshing} aria-busy={refreshing || undefined}
+          <IconButton size="small" icon={refreshing ? ActionSpinner : RiRefreshLine} disabled={busy || refreshing} aria-busy={refreshing || undefined}
             data-directory-refresh="" aria-label={t('shell:mediaDirectory.refresh')}
             title={t('shell:mediaDirectory.refresh')} onClick={() => void refresh()} />
           {readyFiles ? <Button variant={selecting ? 'primary' : 'secondary'} size="small" aria-pressed={selecting}
@@ -553,7 +554,7 @@ function DirectoryBrowser({ initial, revision }: { initial: string; revision: nu
       search={trashItems.length ? directorySearch : undefined}>
       <div data-toolbar-actions="">
         <Button size="small" variant="secondary" disabled={busy} onClick={() => toggleTrash(false)}>{t('shell:mediaDirectory.backToFiles')}</Button>
-        <IconButton size="small" icon={RiRefreshLine} disabled={busy || refreshing} aria-busy={refreshing || undefined}
+        <IconButton size="small" icon={refreshing ? ActionSpinner : RiRefreshLine} disabled={busy || refreshing} aria-busy={refreshing || undefined}
           data-directory-refresh="" aria-label={t('shell:mediaDirectory.refreshTrash')}
           title={t('shell:mediaDirectory.refreshTrash')} onClick={() => void refresh()} />
         {availableTrash.length > 0 && canWriteLedger ? <Button size="small" variant="secondary" disabled={busy || !trashSelection.size || trashSelection.size > 100}
@@ -712,9 +713,9 @@ function DirectoryBrowser({ initial, revision }: { initial: string; revision: nu
       </> : null}
       {canWrite && rootId && data?.state === 'ready' ? <Button variant="secondary" size="small"
         disabled={(busy && !trashingFile) || picked.length > 100} {...busyProps(trashingFile)}
+        leadingIcon={trashingFile ? ActionSpinner : undefined}
         title={picked.length > 100 ? t('shell:mediaDirectory.batchLimit') : undefined}
         onClick={() => trashEntries(picked)}>
-        {trashingFile ? <span aria-hidden dangerouslySetInnerHTML={{ __html: spinnerHtml() }} /> : null}
         {t('shell:mediaDirectory.moveToTrash')}
       </Button> : null}
       <Button variant="ghost" size="small" onClick={clearSelection} disabled={busy}>{t('shell:dataTable.clearSelection')}</Button>

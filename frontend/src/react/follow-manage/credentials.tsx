@@ -31,6 +31,7 @@ import { SourceIcon } from './source-view';
 import { RiKey2Line } from '@remixicon/react';
 import { codedText, serverLabel } from '../../core/server-text';
 import { joinList, t } from '../../i18n';
+import { StatusLabel } from '../components/status-label';
 
 const CLEAR_BODY = t('follow:sourceCredentials.clearBody');
 const WORLD_READABLE = t('follow:sourceCredentials.worldReadable');
@@ -171,7 +172,7 @@ export function Credentials(
   if (!rows.length) {
     return <EmptyState size="compact" icon={RiKey2Line} title={t('follow:sourceCredentials.emptyTitle')} />;
   }
-  const pendingLabel = pending.length ? <span className="text-body-2-regular text-text-error-primary">{t('follow:sourceCredentials.pendingCount', { count: pending.length })}</span> : null;
+  const pendingLabel = pending.length ? <StatusLabel tone="warning">{t('follow:sourceCredentials.pendingCount', { count: pending.length })}</StatusLabel> : null;
   const groups = <>{[
         { title: t('follow:sourceCredentials.groupSupported'), rows: rows.filter((row) => row.requirement !== 'none' && row.requirement !== 'blocked') },
         { title: t('follow:sourceCredentials.groupNotNeeded'), rows: rows.filter((row) => row.requirement === 'none') },
