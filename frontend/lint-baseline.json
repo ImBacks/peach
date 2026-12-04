@@ -91,8 +91,7 @@
     "src/react/sidebar/sidebar-island.tsx": 4,
     "src/react/stage/miniplayer.tsx": 6,
     "src/react/stats/radial-card.tsx": 1,
-    "src/react/stats/stats-page.tsx": 1,
-    "src/react/taste/taste-page.tsx": 5,
+    "src/react/taste/taste-page.tsx": 4,
     "src/react/video-wall/video-wall.tsx": 5,
     "src/react/video-wall/wall-controls.tsx": 5
   },

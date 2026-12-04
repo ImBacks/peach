@@ -42,7 +42,7 @@ import { useBackgroundJob } from '../background-job';
 import type { TasteProps } from '../bundle';
 import { cardClass } from '../components/card';
 import { EmptyState } from '../components/empty-state';
-import { ExpandableRanking } from '../components/expandable-ranking';
+import { BarList } from '../components/bar-list';
 import { LEGACY_AVATAR_IMG } from '../components/legacy-avatar';
 import { TaskProgress } from '../components/task-progress';
 import { activityKind } from '../../activity-kinds';
@@ -180,57 +180,34 @@ function RankList({ rows, kind, visual, empty, onSignal }: RankListProps) {
   }
   const shares = rankShares(rows);
   return (
-    <ExpandableRanking previewCount={RANK_PREVIEW}
-      className="inline-grid w-full gap-x-7 gap-y-2 sm:grid-cols-2">
-        {rows.map((row, index) => {
-          const clickable = !!kind && !!row.peach_items;
-          const domain = String(row.source_domain || '');
-          const body = (
-            <>
-              {/* 名次条铺满整行：旧 `.taste-rank-track` 是 `position:absolute;inset:0` 加 14%
-                  不透明度的一块底，不是文字下面那道细线——一眼看的是行有多长。 */}
-              <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden
-                className="absolute inset-0 -z-10 size-full overflow-hidden rounded-lg opacity-15">
-                <rect width={shares[index]} height={1} className="fill-chart-4" />
-              </svg>
-              <span className="w-6 shrink-0 text-caption-1-regular tabular-nums text-text-secondary">
-                {index + 1}
-              </span>
-              {visual === 'domain' ? <SiteAvatar name={row.name} domain={row.name} /> : null}
-              {visual === 'creator' && !row.entity_id && !row.has_avatar && domain
-                ? <SiteAvatar name={row.name} domain={domain} /> : null}
-              {visual !== 'none' && visual !== 'domain'
-                && (row.entity_id || row.has_avatar || !domain)
-                ? <EntityAvatar html={avatarInner(
-                    row.name,
-                    row.entity_id
-                      ? { id: row.entity_id, has_image: !!row.has_image, image_version: row.image_version,
-                        avatar_focus: row.avatar_focus, avatar_stand_in: row.avatar_stand_in }
-                      : null,
-                    row.has_avatar ? row.representative_asset_id ?? null : null,
-                    visual === 'creator' ? 'creator' : kind || 'performer',
-                  )} /> : null}
-              <span className="flex min-w-0 grow flex-col gap-0.5">
-                <b className="min-w-0 text-body-medium break-words text-text-primary">{row.name}</b>
-                <small className="text-caption-1-regular text-text-secondary">{rankDetail(row)}</small>
-              </span>
-              {clickable ? <RiArrowRightSLine aria-hidden className="size-4 shrink-0 text-text-tertiary" /> : null}
-            </>
-          );
-          const shape = 'relative isolate flex min-h-11 w-full min-w-0 items-center gap-2.5'
-            + ' rounded-lg px-3 py-2 text-left';
-          return (
-            <li key={`${row.name}:${index}`} className="min-w-0">
-              {clickable
-                ? <button type="button" onClick={() => onSignal(kind, row.name)}
-                    className={`${shape} cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring`}>
-                    {body}
-                  </button>
-                : <div className={shape}>{body}</div>}
-            </li>
-          );
-        })}
-    </ExpandableRanking>
+    <BarList previewCount={RANK_PREVIEW} ranked className="inline-grid w-full gap-x-7 gap-y-2 sm:grid-cols-2"
+      rows={rows.map((row, index) => {
+        const domain = String(row.source_domain || '');
+        return {
+          key: `${row.name}:${index}`,
+          share: shares[index] ?? 0,
+          name: row.name,
+          detail: rankDetail(row),
+          leading: <>
+            {visual === 'domain' ? <SiteAvatar name={row.name} domain={row.name} /> : null}
+            {visual === 'creator' && !row.entity_id && !row.has_avatar && domain
+              ? <SiteAvatar name={row.name} domain={domain} /> : null}
+            {visual !== 'none' && visual !== 'domain'
+              && (row.entity_id || row.has_avatar || !domain)
+              ? <EntityAvatar html={avatarInner(
+                  row.name,
+                  row.entity_id
+                    ? { id: row.entity_id, has_image: !!row.has_image, image_version: row.image_version,
+                      avatar_focus: row.avatar_focus, avatar_stand_in: row.avatar_stand_in }
+                    : null,
+                  row.has_avatar ? row.representative_asset_id ?? null : null,
+                  visual === 'creator' ? 'creator' : kind || 'performer',
+                )} /> : null}
+          </>,
+          // 点得动的那些是按钮：馆藏里没有对应条目时点进去只会是一张空页。
+          onPress: kind && row.peach_items ? () => onSignal(kind, row.name) : undefined,
+        };
+      })} />
   );
 }
 

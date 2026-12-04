@@ -1438,7 +1438,7 @@
   },
   "tasteCharts": {
     "creatorLeadSources": "Creator lead sources",
-    "creatorsLeadShare": "Creators · Share of leads",
+    "creatorsLeadShare": "Creators · Leads and share",
     "leadCount_one": "{{name}}: {{count, number}} lead",
     "leadCount_other": "{{name}}: {{count, number}} leads",
     "leadsUnit_one": "lead",

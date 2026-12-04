@@ -30,7 +30,7 @@ import { cardClass } from '../components/card';
 import { EmptyState } from '../components/empty-state';
 import { type DataColumn } from '../components/data-table';
 import { StatsWorkTable } from './stats-work-table';
-import { ExpandableRanking } from '../components/expandable-ranking';
+import { BarList } from '../components/bar-list';
 import { QueryErrorNote } from '../components/query-error-note';
 import { ConnectionStatus } from '../components/connection-status';
 import { StatusLabel } from '../components/status-label';
@@ -253,20 +253,14 @@ function TagRanking({ tags, tagLabel, onTag, hasMedia }: { tags: TopTag[]; hasMe
         actions={<ButtonLink variant="secondary" href={hasMedia ? '/data-cleanup' : '/settings/library'} size="small">{hasMedia ? t('manage:shared.fillInMetadata') : t('manage:shared.addMedia')}</ButtonLink>}>{NO_TAG_HINT}</EmptyState>
     );
   }
+  /* 填充条按第一名算长度：标签按次数从高到低来，第一名占满。 */
+  const most = Math.max(1, ...tags.map(tag => tag.n));
   return (
-    <ExpandableRanking previewCount={RANKING_PREVIEW}
-      className="inline-grid w-full gap-x-6 gap-y-1 sm:grid-cols-2">
-        {tags.map((tag, index) => (
-          <li key={`${tag.k}:${index}`} className="min-w-0">
-            <button type="button" onClick={() => onTag(tag.k)}
-              className="flex min-h-11 w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring">
-              <span className="w-6 shrink-0 text-caption-1-regular tabular-nums text-text-secondary">{index + 1}</span>
-              <span className="min-w-0 grow text-body-2-regular break-words text-text-primary">{tagLabel(tag.k)}</span>
-              <b className="text-body-2-medium tabular-nums text-text-secondary">{tag.n.toLocaleString()}</b>
-            </button>
-          </li>
-        ))}
-    </ExpandableRanking>
+    <BarList previewCount={RANKING_PREVIEW} ranked className="inline-grid w-full gap-x-6 gap-y-1 sm:grid-cols-2"
+      rows={tags.map((tag, index) => ({
+        key: `${tag.k}:${index}`, share: tag.n / most * 100,
+        name: tagLabel(tag.k), value: tag.n.toLocaleString(), onPress: () => onTag(tag.k),
+      }))} />
   );
 }
 

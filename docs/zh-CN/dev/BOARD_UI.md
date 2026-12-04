@@ -64,8 +64,8 @@
 | BoardUI `Avatar`；身份头像 | Avatar | 原样加暗色例外 | 无图头像底色不用上游暗色默认值，它与卡面同色 | [页面对照](../../reference-snapshots/boardui-pages-measured.md) |
 | 侧栏与切换器 | Sidebar | 改样式 | 数据库标识放进圆盘，悬停与展开态同一圈线；移动端使用遮罩 | [页面对照](../../reference-snapshots/boardui-pages-measured.md#排名列表批量条与侧栏切换器2026-09-08) |
 | `SnapshotStat`、`statHostClass` | Stat Cards | 原样（footer 档）加 Peach 宿主 | 口味、统计、数据管理、关注管理与资源同步共用同一张卡，卡底写来源或范围。有去处的卡整张可点（页签、入口、跳到本页明细或去对应页），点击、焦点和选中描边由宿主负责；大数按卡宽收字号；不挂 (i) 提示，没有历史对比时隐藏涨跌 | [页面对照](../../reference-snapshots/boardui-pages-measured.md#首页两排复核分页与数据管理页2026-09-09) |
-| `ExpandableRanking` 与排行条 | Bar List（Pro 未取得） | 自写 | 保留底部渐隐与展开高度过渡；直接显示终值，没有入场动画 | [页面对照](../../reference-snapshots/boardui-pages-measured.md) |
-| 统计与口味图表（径向、雷达、热力、流向） | Radial、Radar、Heatmap、Sankey（Pro 未取得） | 自写 | 依据公开文档实现，至少三个有效维度才绘制雷达；实现与依赖见 ORIGIN | [注册表记录](../../reference-snapshots/boardui-registry-measured.md#charts-公开行为) |
+| `BarList`（统计标签排行、口味各榜、口味维度排名） | Bar List（Pro 未取得） | 自写 | 一行一项，填充条铺在整行底下、数写在行尾；多出来的行由 `ExpandableRanking` 折起，保留底部渐隐与展开高度过渡；直接显示终值，没有入场动画 | [页面对照](../../reference-snapshots/boardui-pages-measured.md) |
+| 统计与口味图表（径向、雷达、热力、流向） | Radial、Radar、Heatmap、Contributions、Sankey（Pro 未取得） | 自写 | 依据公开文档实现，至少三个有效维度才绘制雷达。热力图两条轴都有名字，指到一格时同行同列留亮、轴上对应的名字加粗；每日那张按周排成列。流向图的节点下面写数值。实现与依赖见 ORIGIN | [注册表记录](../../reference-snapshots/boardui-registry-measured.md#charts-公开行为) |
 | 目录树与面包屑 | Tree View、Breadcrumb、Direction | 原样 | 面包屑按钮走 Peach 导航；不引入 Next.js | [页面对照](../../reference-snapshots/boardui-pages-measured.md#目录浏览2026-10-17) |
 | 首次设置、登录、错误页外框（`frontend/src/react/pages/auth-card.tsx`） | Auth Card | 自写（参照公开外观） | 登录卡最宽 400px，首次设置表单最宽 560px。卡面在亮色用 `background-primary-default`、暗色用 `background-secondary-default`，保留路径选择、访问模式和密码表单 | [页面对照](../../reference-snapshots/boardui-pages-measured.md#首次设置页2026-09-10) |
 | 扫描与采集键（`ProcessingActions`） | Split Button 外观、`menu-styles.ts` | 自写 | 触发键是 `iconOnly` 的 `Button`，面板用 React Aria `Popover`；`DropdownTrigger` 套不进 `Button` 的档位 | `frontend/src/react/boardui/ORIGIN.md` |

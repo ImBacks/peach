@@ -115,6 +115,6 @@
 | 径向图 | EvilRadialChart 与可聚焦图例共享高亮 | 渲染真实馆藏分类，沿用 BoardUI 配色 |
 | 排行 | 按公开 Leaderboard 示例使用数量、名次和可展开的条目 | 保留作品与实体跳转 |
 | 两套证据的切换 | `../taste/taste-page.tsx` 顶上用 React Aria 的 `Tabs`／`TabList`／`Tab` 整块切浏览器记录与 Peach 内部，选中态取 `background-tertiary-default` | 浏览器记录与 Peach 内部记录使用两个独立的内容面板 |
-| 雷达图与排行条 | TasteRadar 与 RankedBars 用 EvilCharts 渲染口味数据 | 沿用 BoardUI 图表的语义文字和浮层 |
-| 热力图 | ActivityHeat 的热格、坐标轴与读数联动，键盘和指针共用一个浮层 | 统计、口味共用真实数据与漫游焦点 |
-| 流向图 | CreatorSankey 用 d3-sankey 计算真实节点和流量 | 按公开 Sankey 示例保留来源与创作者之间的关系 |
+| 雷达图与排行条 | TasteRadar 用 EvilCharts 渲染口味数据；RankedBars 与统计、口味的各榜共用 `../components/bar-list.tsx` 的横条排行 | 横条排行按 Bar List Card 公开页面实测的行结构重建，见 `docs/reference-snapshots/boardui-pages-measured.md` |
+| 热力图 | ActivityHeat 的热格、坐标轴与读数联动，键盘和指针共用一个浮层；指到一格时同行同列留亮、两条轴上对应的名字加粗，每日那张一周一列 | 统计、口味共用真实数据与漫游焦点；结构参照 Heatmap 与 Contributions 的公开页面 |
+| 流向图 | CreatorSankey 用 d3-sankey 计算真实节点和流量，节点下面写线索数，创作者另写占比 | 按公开 Sankey 示例保留来源与创作者之间的关系与节点数值 |

@@ -2,7 +2,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "1f72275f-2a34-4c66-aa43-034ffdb597d7", e._sentryDebugIdIdentifier = "sentry-dbid-1f72275f-2a34-4c66-aa43-034ffdb597d7");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "829117e9-b90a-4f84-adee-f600b8c99a1f", e._sentryDebugIdIdentifier = "sentry-dbid-829117e9-b90a-4f84-adee-f600b8c99a1f");
 	} catch {}
 })();
 var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t, n) => () => {
@@ -5637,7 +5637,7 @@ var Ue = "peach.settings.v1", We = {
 	},
 	tasteCharts: {
 		creatorLeadSources: "Creator lead sources",
-		creatorsLeadShare: "Creators · Share of leads",
+		creatorsLeadShare: "Creators · Leads and share",
 		leadCount_one: "{{name}}: {{count, number}} lead",
 		leadCount_other: "{{name}}: {{count, number}} leads",
 		leadsUnit_one: "lead",
@@ -14104,7 +14104,7 @@ var Ue = "peach.settings.v1", We = {
 	},
 	tasteCharts: {
 		creatorLeadSources: "创作者线索来源",
-		creatorsLeadShare: "创作者 · 线索占比",
+		creatorsLeadShare: "创作者 · 线索数与占比",
 		leadCount: "{{name}}：{{count, number}} 条线索",
 		leadsUnit: "条线索",
 		radarSummary: "{{label}}：{{items}}",
@@ -62378,4 +62378,4 @@ Lt(), LI();
 var zI = document.getElementById("peach-page"), BI = zI ? RI[zI.dataset.page ?? ""] : void 0;
 zI && BI && (0, Kt.createRoot)(zI).render(/* @__PURE__ */ (0, K.jsx)(A6, { children: /* @__PURE__ */ (0, K.jsx)(BI, { data: { ...zI.dataset } }) }));
 
-//# debugId=1f72275f-2a34-4c66-aa43-034ffdb597d7
+//# debugId=829117e9-b90a-4f84-adee-f600b8c99a1f
