@@ -9,7 +9,6 @@ import { cx } from '@/utils/cx';
 import { IconButton, type IconButtonProps } from '@/components/base/buttons/icon-button';
 import { Button } from '@/components/base/buttons/button';
 import { SearchField } from '@/components/base/search-field/search-field';
-import { spinnerHtml } from '@peach/legacy/ui';
 
 import { spriteGlyph } from './sprite-glyph';
 import { useSearchText } from './use-search-text';
