@@ -1690,6 +1690,12 @@ def state_predicate(state: str) -> str:
         return "((a.play_count IS NULL OR a.play_count=0) AND a.feedback IS NULL)"
     if state == "played":
         return "(a.play_count > 0)"
+    # 统计页「喜欢」「不喜欢」「看过了」三个读数点进来的范围，与 `web_stats` 的消费计数同一判据。
+    if state == "liked":
+        return (f"(EXISTS(SELECT 1 FROM asset_preference p WHERE p.asset_id=a.id "
+                f"AND p.profile_id='{DEFAULT_PROFILE_ID}' AND p.liked=1))")
+    if state in ("dislike", "seen"):
+        return f"(a.feedback='{state}')"
     if state == "flagged":
         return ("(COALESCE(a.o_count,0)>0 OR EXISTS(SELECT 1 FROM asset_preference p "
                 f"WHERE p.asset_id=a.id AND p.profile_id='{DEFAULT_PROFILE_ID}' AND p.liked=1))")

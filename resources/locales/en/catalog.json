@@ -313,7 +313,10 @@
       "new": "Recently added",
       "release": "Release date",
       "rating": "Rating",
-      "dur": "Duration"
+      "dur": "Duration",
+      "liked": "Liked",
+      "dislike": "Disliked",
+      "seen": "Seen it"
     },
     "fields": {
       "q": "Collection keyword or code",
@@ -753,6 +756,10 @@
     "samePerson": "Same person",
     "samePersonAsk": "{{details}}. Same person as {{name}}?",
     "samePersonIdentity": "Same person: {{name}}",
+    "showLabels_one": "Show {{count, number}} label",
+    "showLabels_other": "Show {{count, number}} labels",
+    "showPerformers_one": "Show {{count, number}} performer",
+    "showPerformers_other": "Show {{count, number}} performers",
     "sourceLink": "Source · {{site}}",
     "studio": "Studio",
     "subscribeNewReleases": "Subscribe to new releases",

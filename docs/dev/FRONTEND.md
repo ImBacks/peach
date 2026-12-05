@@ -1,4 +1,4 @@
-<!-- translated-from: docs/zh-CN/dev/FRONTEND.md sha256:b1e7fac1346c -->
+<!-- translated-from: docs/zh-CN/dev/FRONTEND.md sha256:15d186e17444 -->
 
 # Frontend structure and development
 
@@ -206,7 +206,7 @@ There is no dev server: `index.html` belongs to the Python service, and you open
 - `npm run lint` checks `src/`, `test/`, and `e2e/`; the design system rules apply only to `src/react/` and exclude the upstream copies of BoardUI and EvilCharts. When `shadcn/no-restyle` reports spacing or appearance on a BoardUI component, wrap the component in a plain element.
 - The six `design-system/*` rules from `outtrue` check patterns the shadcn rules don't read: `no-rebuilt-primitives` reports bare `<button>`, `<input>`, and `<textarea>` (BoardUI already has components for them), `no-reach-in-selectors` reports class names such as `[&_svg]:size-4` that restyle a component's internals from outside, `no-important` reports `!`, `semantic-tokens-only` reports raw palette class names (including ones reached through a lookup table), `no-theme-overrides` reports `dark:` colors at the call site, and `prefer-shorthand` reports paired `w-*` and `h-*`.
 - The violations that existed when outtrue was adopted are recorded in `frontend/lint-baseline.json` by rule, file, and count, and `frontend/oxlint.config.ts` wires the baseline into the rules: each file's violation count must equal the baseline, and one more or one fewer is an error, so the baseline only shrinks. After you fix existing violations, run `npm --prefix frontend run lint:baseline` to rewrite the baseline, in the same commit as the fix. For a pattern that really must stay, write `oxlint-disable-next-line` with the reason on that line; don't add to the baseline.
-- Every entry on the allow lists in `.oxlintrc.json` has an owner; check it before adding or removing one. `ui-configpage`, `ui-configgroup`, and `ui-board-local-nav` are class names shared by the configuration page skeleton and the React page. The four that start with `swiper` are structural class names Swiper looks for; without them it can't find the carousel container. `mono` is the tabular-figure monospace font stack in `01-base.css`, a different set of fonts from Tailwind's `font-mono`. `javedition`, `censored`, `chip`, `geist-button`, `primary`, `popmenu`, and `geist-input` are legacy control class names still used by React pages, and they are taken back when their owners move to React. `shadow-dropdown`, allowed by `no-raw-colors`, is a `--shadow-*` token in the BoardUI theme; the rule only recognizes `--color-*` and would treat it as an undeclared color.
+- Every entry on the allow lists in `.oxlintrc.json` has an owner; check it before adding or removing one. `ui-configpage`, `ui-configgroup`, and `ui-board-local-nav` are class names shared by the configuration page skeleton and the React page. The four that start with `swiper` are structural class names Swiper looks for; without them it can't find the carousel container. `mono` is the tabular-figure monospace font stack in `01-base.css`, a different set of fonts from Tailwind's `font-mono`. `javedition`, `censored`, `chip`, `geist-button`, `primary`, and `popmenu` are legacy control class names still used by React pages, and they are taken back when their owners move to React. `shadow-dropdown`, allowed by `no-raw-colors`, is a `--shadow-*` token in the BoardUI theme; the rule only recognizes `--color-*` and would treat it as an undeclared color.
 - The browser baseline is Chrome 111, Firefox 128, and Safari 16.4. For values that change with the theme, use `.dark` and custom properties, not `light-dark()`.
 
 Two hard constraints hold across frontend and backend:
@@ -275,7 +275,6 @@ Runtime dependencies in `frontend/package.json`:
 | `diff` | Character-level comparison of two pieces of text on the review page |
 | `react-markdown`, `remark-gfm` | Rendering help document snippets |
 | `@zumer/snapdom` | Capturing the page when sending feedback |
-| `skullet` | Waiting-state placeholders for readings on the follow management page |
 | `i18next` | Interface text translation |
 
 Development dependencies in `frontend/package.json`:

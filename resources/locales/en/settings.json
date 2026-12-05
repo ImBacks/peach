@@ -136,6 +136,7 @@
       "accountLoading": "Loading provider account data…",
       "subscriptionHelp": "See ChatGPT’s usage page for shared subscription limits. Peach usage comes from model responses.",
       "peach": "Recorded by Peach",
+      "organizationOther": "Other organization usage",
       "organizationUsed": "Organization tokens used",
       "balance": "Current balance",
       "subscription": "Subscription usage",
@@ -769,7 +770,6 @@
     "feedScheduleInterval": "Subscription fetch interval",
     "fetchingFeeds": "Fetching subscriptions",
     "initialRangeSaved": "Initial fetch range saved",
-    "invalidInterval": "Enter a whole number from 15 to 10080 (minutes).",
     "lastCheckFailed": "Last auto-check failed",
     "lastFetchFailed": "Last auto-fetch failed",
     "nextRun": "Next run {{time}}",
@@ -1674,6 +1674,7 @@
     "otherFiles": "Other files",
     "peachData": "Peach data",
     "rest": "Other",
+    "showCategory": "{{category}} {{size}}, show details",
     "systemDrive": " (system drive)",
     "underTenthPercent": "Under 0.1%"
   },

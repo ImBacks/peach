@@ -5,13 +5,15 @@ import { librarySuggest } from '../search/library-suggest';
 import { useQuery } from '@tanstack/react-query';
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'motion/react';
 import { FocusScope } from 'react-aria/FocusScope';
-import { cardArtwork } from '@peach/card-art';
+import { cardArtwork, entityAvatar } from '@peach/card-art';
 import { fmtDur, requestErrorMessage } from '@peach/legacy/core';
-import { setActionBusy, spinnerHtml } from '@peach/legacy/ui';
 import { isOverlayPath, peachHistory } from '@peach/history';
 import { Button } from '@/components/base/buttons/button';
+import { SearchField } from '@/components/base/search-field/search-field';
 import type { MediaCardActions, MediaCardHelpers, MediaItem } from '../catalog-grid/types';
 import { Note } from '../components/note';
+import { EmptyStateView, type EmptyStateContent } from '../components/empty-state';
+import { WALL_LOAD_MORE } from './wall-empty';
 import { ArtSlot } from '../components/art-slot';
 import { busyProps } from '../settings/busy-props';
 import { useWallCamera } from './use-wall-camera';
@@ -30,6 +32,7 @@ import { removeWallBootSkeleton } from './wall-boot';
 import { t } from '../../i18n';
 import './video-wall.css';
 import { ModalClose } from '../components/modal-frame';
+import { ActionSpinner } from '../components/action-spinner';
 
 interface VideoWallProps {
   sessionKey: string;
@@ -40,7 +43,8 @@ interface VideoWallProps {
   loading?: boolean;
   error?: string;
   retry?(): void;
-  emptyHtml?: string;
+  /** 一张都没有时那一屏（`wallEmpty`）。 */
+  empty?: EmptyStateContent | null;
   loadMore(): Promise<void>;
   actions: MediaCardActions;
   helpers: MediaCardHelpers;
@@ -101,7 +105,7 @@ function WallFocusDialog({ children, itemId, playing, covered, modal, direction 
 }
 
 /** 单一播放宿主常驻在墙内，视口裁剪只影响海报磁贴。 */
-export function VideoWall({ items, finite, hasMore, busy, loading = false, error: queryError = '', retry, emptyHtml = '', loadMore, actions, helpers, javImage, sessionKey }: VideoWallProps) {
+export function VideoWall({ items, finite, hasMore, busy, loading = false, error: queryError = '', retry, empty = null, loadMore, actions, helpers, javImage, sessionKey }: VideoWallProps) {
   const pool = String(items[0]?.id);
   const [session] = useState(() => {
     const saved = wallSessions.get(sessionKey);
@@ -154,6 +158,10 @@ export function VideoWall({ items, finite, hasMore, busy, loading = false, error
   const [searchText, setSearchText] = useState('');
   const searchSuggestions = useDatalistSuggest('wall', searchText, WALL_SUGGEST, searchOpen);
   const searchButton = useRef<HTMLButtonElement>(null);
+  const searchForm = useRef<HTMLFormElement>(null);
+  // SearchField 不交出输入框的 ref：展开后从表单里找到它，挂上候选。
+  const bindSuggestions = searchSuggestions.bind;
+  useEffect(() => { if (searchOpen) bindSuggestions(searchForm.current?.querySelector('input[name="q"]') ?? null) }, [searchOpen, bindSuggestions]);
   const [portal] = useState(() => {
     const node = document.createElement('div'); node.className = 'peach-react'; return node;
   });
@@ -428,6 +436,9 @@ export function VideoWall({ items, finite, hasMore, busy, loading = false, error
     ? title.slice(current.code.length).trim() || title
     : title;
   const version = current ? [editionLabel(current as QueueItem), partLabel(current as QueueItem)].filter(Boolean).join(' · ') : '';
+  const credits = current?.performers?.length
+    ? current.performers.map((name, index) => ({ name, ref: current.performer_entities?.[index], kind: 'performer' }))
+    : current?.creator ? [{ name: current.creator, ref: current.creator_entity, kind: 'creator' }] : [];
   const facts = current ? [
     { key: 'released', label: t('catalog:javDetail.releaseDate'), value: current.release_date },
     { key: 'duration', label: t('catalog:catalogList.duration'), value: current.duration ? fmtDur(current.duration) : '' },
@@ -461,7 +472,11 @@ export function VideoWall({ items, finite, hasMore, busy, loading = false, error
             <div key={`heading:${current.id}`} data-wall-detail-heading="">
               {playing ? <span data-wall-playing-label="" data-copy-key="videoWall.nowPlaying">{t('catalog:videoWall.nowPlaying')}</span> : null}
               <h2 id="wall-detail-title">{detailTitle}</h2>
-              {current.performers?.length || current.creator ? <p>{current.performers?.join(' · ') || current.creator}</p> : null}
+              {credits.length > 0 && <div data-wall-credits="">{credits.map(({ name, ref, kind }, index) =>
+                <span data-wall-credit="" key={`${name}:${index}`}>
+                  <span data-media-avatar="" aria-hidden="true" dangerouslySetInnerHTML={{ __html: entityAvatar(name, ref, kind) }} />
+                  <span>{name}</span>
+                </span>)}</div>}
               {current.code ? <b ref={codeTitle} data-wall-code="">{current.code}</b> : null}
             </div>
             <div key={`cover:${current.id}`} data-wall-detail-cover="" aria-hidden="true"><WallArtwork item={current} image="cover" big /></div>
@@ -518,7 +533,7 @@ export function VideoWall({ items, finite, hasMore, busy, loading = false, error
         data-tooltip-copy-key="catalog.videoWall.detailsSidebar" onClick={() => setSidePreferred(value => !value)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M15 4v16" /></svg>
       </Button> : null}
-      <form data-wall-search="" data-open={searchOpen || undefined} role="search" onSubmit={event => {
+      <form ref={searchForm} data-wall-search="" data-open={searchOpen || undefined} role="search" onSubmit={event => {
         event.preventDefault();
         const params = new URLSearchParams(location.search);
         const text = String(new FormData(event.currentTarget).get('q') || '').trim();
@@ -533,15 +548,18 @@ export function VideoWall({ items, finite, hasMore, busy, loading = false, error
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search" /></svg>
         </button>
         {searchOpen ? searchSuggestions.list : null}
-        {searchOpen ? <input type="search" name="q" aria-label={t('catalog:videoWall.searchLabel')} placeholder={t('catalog:videoWall.searchPlaceholder')} autoFocus
-          ref={searchSuggestions.bind} autoComplete="off" onInput={event => setSearchText(event.currentTarget.value)}
+        {searchOpen ? <SearchField name="q" aria-label={t('catalog:videoWall.searchLabel')} placeholder={t('catalog:videoWall.searchPlaceholder')} autoFocus
+          autoComplete="off" clearLabel={t('catalog:shared.clearSearch')} onChange={setSearchText}
           defaultValue={new URLSearchParams(location.search).get('q') || ''}
-          onBlur={event => { if (!event.currentTarget.value.trim() && !event.currentTarget.form?.contains(event.relatedTarget as Node | null)) setSearchOpen(false) }} /> : null}
+          onBlur={event => {
+            const input = event.target as HTMLInputElement;
+            if (!input.value.trim() && !input.form?.contains(event.relatedTarget as Node | null)) setSearchOpen(false);
+          }} /> : null}
       </form>
-      {finite ? <aside data-wall-filter-notice="" className="ui-project-banner" role="status">
-        <div><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info" /></svg><p>{t('catalog:videoWall.filteredOnly')}</p></div>
-        <Button size="small" variant="ghost" onClick={() => peachHistory.push(unfilteredWallAddress())}>{t('catalog:shared.clearFilters')}</Button>
-      </aside> : null}
+      {finite ? <div data-wall-filter-notice="">
+        <Note tone="neutral" action={<Button size="small" variant="secondary" onClick={() => peachHistory.push(unfilteredWallAddress())}>
+          {t('catalog:shared.clearFilters')}</Button>}>{t('catalog:videoWall.filteredOnly')}</Note>
+      </div> : null}
     </div>
     <div ref={camera.viewport} data-wall-viewport="" tabIndex={modalOpen ? -1 : 0} role="region" aria-label={t('catalog:videoWall.viewportLabel')}
       data-wall-depth={curved || undefined}
@@ -639,14 +657,12 @@ export function VideoWall({ items, finite, hasMore, busy, loading = false, error
         {queryError}
       </Note>
     </div> : null}
-    {!loading && !queryError && !items.length ? <div data-wall-empty="" onClick={async event => {
-      const control = (event.target as Element).closest('[data-wall-load-more]');
-      if (!control || busy || moreFlight.current) return;
-      setActionBusy(control);
-      try { await more() } finally { setActionBusy(control, false) }
-    }} dangerouslySetInnerHTML={{ __html:emptyHtml }} /> : null}
-    {hasMore && finite && items.length > 0 ? <div data-wall-footer=""><Button size="small" variant="secondary" {...busyProps(busy)} onClick={() => void more()}>
-      {busy ? <span dangerouslySetInnerHTML={{ __html:spinnerHtml() }} /> : null}{t('catalog:shared.loadMore')}</Button></div> : null}
+    {!loading && !queryError && !items.length ? <div data-wall-empty="">
+      {empty ? <EmptyStateView content={empty} busy={busy ? WALL_LOAD_MORE : undefined}
+        onAction={id => { if (id === WALL_LOAD_MORE) void more() }} /> : null}
+    </div> : null}
+    {hasMore && finite && items.length > 0 ? <div data-wall-footer=""><Button size="small" variant="secondary" {...busyProps(busy)}
+      leadingIcon={busy ? ActionSpinner : undefined} onClick={() => void more()}>{t('catalog:shared.loadMore')}</Button></div> : null}
     {moreError ? <div data-wall-error="">
       <Note tone="error" action={<Button size="small" variant="secondary" {...busyProps(busy)} onClick={() => void more()}>
         {t('catalog:shared.retryNow')}</Button>}>

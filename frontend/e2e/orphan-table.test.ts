@@ -90,12 +90,12 @@ describe('孤儿记录数据表', () => {
       const overflow = await list.evaluate(node => node.scrollHeight > node.clientHeight);
       assert.equal(overflow, true, '长清单在弹层内滚动');
       const edges = list.locator('..').locator(':scope > .ui-ov-edges');
-      await page.waitForFunction(() => !!document.querySelector('dialog .ui-can-scroll-bottom'));
+      await page.waitForFunction(() => !!document.querySelector('[data-confirm-modal] .ui-can-scroll-bottom'));
       assert.equal(await edges.locator('.ui-ov-edge-bottom').evaluate(node => getComputedStyle(node).visibility), 'visible');
       await list.evaluate(node => { node.scrollTop = node.scrollHeight / 2 });
-      await page.waitForFunction(() => !!document.querySelector('dialog .ui-can-scroll-top.ui-can-scroll-bottom'));
+      await page.waitForFunction(() => !!document.querySelector('[data-confirm-modal] .ui-can-scroll-top.ui-can-scroll-bottom'));
       await list.evaluate(node => { node.scrollTop = node.scrollHeight });
-      await page.waitForFunction(() => !!document.querySelector('dialog .ui-can-scroll-top:not(.ui-can-scroll-bottom)'));
+      await page.waitForFunction(() => !!document.querySelector('[data-confirm-modal] .ui-can-scroll-top:not(.ui-can-scroll-bottom)'));
       const box = await dialog.boundingBox();
       assert.ok(box && box.y >= 0 && box.y + box.height <= viewport.height);
       await dialog.screenshot({ path: `../build/table-evidence/orphan-confirm-${viewport.name}.png` });

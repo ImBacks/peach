@@ -493,7 +493,7 @@ def ingest_path(
             identities.save()
     finally:
         connection.close()
-    junk.isolate(db_path, asset_ids=[asset_id])
+    junk.isolate(db_path, asset_ids=[asset_id], content_path=lambda _: directory / name)
     return IngestResult(location, str(ledger_path), True, stat.st_size, tracks,
                         asset_id=asset_id, new=new, reattached=reattached, acquired=acquired,
                         relocated=relocated)
@@ -962,7 +962,8 @@ def _scan_location(
     finally:
         connection.close()
     checked = timings.call('junk_check', junk.isolate, db_path, roots=[(location, root)],
-                           asset_ids=list(new_ids) if new_only else None)
+                           asset_ids=list(new_ids) if new_only else None,
+                           content_path=lambda path: walk_root.joinpath(*PureWindowsPath(path).relative_to(ledger_root).parts))
     result = ScanResult(location, root, files, total, time.time() - started, gone,
                         tracks, orphans, skipped, new_ids, reattached, acquired,
                         checked['isolated'], checked['review'], len(conflicts), tuple(sorted(relocator.moved)),

@@ -41,7 +41,7 @@ const payload = (overrides: Partial<StatsData> = {}): StatsData => ({
     hours: [{ weekday: 0, hour: 23, count: 1 }, { weekday: 6, hour: 8, count: 1 }],
   },
   replays: [{ k: 1, n: 1 }, { k: 3, n: 1 }],
-  attribution: { videos: 4, creator: 3, code: 2, studio: 1, thumb: 4, duration: 4 },
+  attribution: { videos: 4, tags: 2, creator: 3, code: 2, studio: 1, thumb: 4, duration: 4 },
   tag_source: [{ k: 'javdb', n: 12, assets: 3 }],
   tag_cov: 2,
   top_tags: [{ k: 'tag:a', n: 9, cat: 'genre' }, { k: 'tag:b', n: 4, cat: 'genre' }],
@@ -99,7 +99,7 @@ it('整页一个请求：四张卡和下面三个面板读的是同一份快照'
   expect(fetcher.mock.calls[0]?.[0]).toBe(STATS_URL);
   expect(host.querySelectorAll('[role=tablist]')).toHaveLength(2);
   expect([...host.querySelectorAll('[role=tablist]')[0]!.querySelectorAll('[role=tab]')]
-    .map((tab) => tab.querySelector('b')?.textContent))
+    .map((tab) => tab.querySelector('section > div:nth-child(2) p:last-child')?.textContent))
     .toEqual(['4', '2', '50%', '1 个卷']);
 });
 
@@ -179,6 +179,29 @@ it('点图例把那一段钉住，读数跟着换；再点一次放开', async (
   await click(tile);
   expect(tile.getAttribute('aria-pressed')).toBe('false');
   expect(card.querySelector('h3')?.textContent).toBe('网盘与本地');
+});
+
+it('钉住一段才出「在首页查看」，链到首页同一个来源或媒体库的筛选', async () => {
+  const { host } = await open();
+  const [sources, libraries] = radialCharts(host).map((chart) => chart.closest('section')!);
+  expect(sources!.querySelector('[data-radial-open]')).toBeNull();
+  await click([...sources!.querySelectorAll('button')].find((button) => button.textContent?.startsWith('115'))!);
+  expect(sources!.querySelector('[data-radial-open]')?.getAttribute('href')).toBe('/?loc=115&thumb=0');
+  await click(libraries!.querySelector('button'));
+  const library = new URL(libraries!.querySelector('[data-radial-open]')!.getAttribute('href')!, 'http://peach.test');
+  expect([library.searchParams.get('loc'), JSON.parse(library.searchParams.get('column_filters')!)])
+    .toEqual(['', { library: ['main'] }]);
+});
+
+it('看过那一层的部数格链到首页同一判据的筛选，回收站链到回收站', async () => {
+  const { host } = await open();
+  await click(tabNamed(host, '看过'));
+  const links = Object.fromEntries([...host.querySelectorAll<HTMLAnchorElement>('[role=tabpanel] a[data-stat-fact]')]
+    .map((link) => [link.querySelector('span')?.textContent, link.getAttribute('href')]));
+  expect(links).toEqual({
+    馆藏观看: '/?loc=&thumb=0&state=played', 喜欢: '/?loc=&thumb=0&state=liked',
+    明确不喜欢: '/?loc=&thumb=0&state=dislike', 看过了: '/?loc=&thumb=0&state=seen', 回收站: '/trash',
+  });
 });
 
 it('库存那一层按时长、画质、文件类型各出一张分布图，页头读合计', async () => {
@@ -266,14 +289,14 @@ it('全是 0 的分布图与没有分段的径向图都换成说明卡', async (
 it('计数取不到时读「未知」，不白屏也不读成 NaN', async () => {
   const { host } = await open(payload({
     tag_cov: null,
-    attribution: { videos: 4, creator: null, code: null, studio: null, thumb: null, duration: null },
+    attribution: { videos: 4, tags: null, creator: null, code: null, studio: null, thumb: null, duration: null },
     consumption: {
       played: null, library_played: null, online_played: null, play_seconds: null,
       o_total: null, liked: null, dislike: null, seen: null, trash: null, skimmed: null,
     },
   }));
   const cards = [...host.querySelectorAll('[role=tablist]')[0]!.querySelectorAll('[role=tab]')];
-  expect(cards.map((tab) => tab.querySelector('b')?.textContent)).toEqual(['4', '未知', '未知', '1 个卷']);
+  expect(cards.map((tab) => tab.querySelector('section > div:nth-child(2) p:last-child')?.textContent)).toEqual(['4', '未知', '未知', '1 个卷']);
   expect(host.textContent).not.toContain('NaN');
   await click(tabNamed(host, '内容标签'));
   const panel = host.querySelector('[role=tabpanel]')!;
@@ -327,14 +350,14 @@ it('覆盖率那一层的每条进度用同一对分子分母，不另算一遍'
   await click(tabNamed(host, '内容标签'));
   const bars = [...host.querySelectorAll('[role=meter]')];
   expect(bars.map((bar) => bar.getAttribute('aria-label'))).toEqual([
-    '已抽帧：4 / 4', '有创作者：3 / 4', '有番号：2 / 4', '有厂牌：1 / 4', '已读取时长：4 / 4',
+    '有内容标签：2 / 4', '已抽帧：4 / 4', '有创作者：3 / 4', '有番号：2 / 4', '有厂牌：1 / 4', '已读取时长：4 / 4',
   ]);
 });
 
 it('未抽帧直接打开匹配作品并保留两个统计页签与编辑入口', async () => {
   const source = '?tab=coverage&breakdown=recent&edit=1';
   const props = legacyProps();
-  serve(payload({ attribution: { videos: 25, creator: 1, code: 2, studio: 3, thumb: 4, duration: 5 } }));
+  serve(payload({ attribution: { videos: 25, tags: 6, creator: 1, code: 2, studio: 3, thumb: 4, duration: 5 } }));
   await prefetchStats(new AbortController().signal, source);
   const render = (search: string) => <QueryClientProvider client={queryClient}><StatsPage {...props} search={search} /></QueryClientProvider>;
   const { host, rerender } = await mountRoot(render(source));

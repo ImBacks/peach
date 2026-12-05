@@ -13,7 +13,7 @@
  * 焦点先交给关闭钮，Tab 在面板里转圈，关掉后还给打开前那一枚。 */
 import {
   useLayoutEffect, useRef, useState, useSyncExternalStore,
-  type CSSProperties, type KeyboardEvent, type ReactNode,
+  type KeyboardEvent, type ReactNode,
 } from 'react';
 import { flushSync } from 'react-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -54,10 +54,13 @@ import { SidebarOrder } from './sidebar-order';
 import { SidebarFilterSettings } from './sidebar-filter-settings';
 import { TopToolbarOrder } from './top-toolbar-order';
 import { NavigationDropLine, NavigationOrderMenu, useNavigationOrder } from '../components/navigation-order';
+import { sortableTabProps, tabKeyTarget } from '../components/board-tabs';
+import { DisabledReason } from '../components/disabled-reason';
 import { NavigationOrderPreferences } from './navigation-order-preferences';
 import { useSidebarReorder } from '../sidebar/use-sidebar-reorder';
 import { SettingsDialogClose } from '../components/settings-dialog-close';
 import { browserNoticePermission } from '../browser-notifications';
+import { StatusLabel } from '../components/status-label';
 
 /* 左栏的分区，顺序即右边各组的顺序。字形按条目自己的名字取：整列取自 Remix，一家画的笔画
    才一样粗。 */
@@ -255,15 +258,8 @@ function SettingsNav({ tab, epoch, configurable, openConfiguration, onSelect, fe
   }, [tab, epoch, order.keys.join(',')]);
 
   const keys = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    if (event.altKey) return;
-    const count = items.length;
-    const position = items.findIndex(item => item.index === index);
-    let next = position;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (position + 1) % count;
-    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (position + count - 1) % count;
-    else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = count - 1;
-    else return;
+    const next = tabKeyTarget(event, items.findIndex(item => item.index === index), items.length, 'both');
+    if (next < 0) return;
     event.preventDefault();
     onSelect(items[next].index);
     buttons.current[items[next].index]?.focus();
@@ -279,13 +275,7 @@ function SettingsNav({ tab, epoch, configurable, openConfiguration, onSelect, fe
       <p data-settings-nav-caption="" role="presentation">{t('settings:preferencesPanel.navCaption')}</p>
       {items.map(({ id, title, icon, index }) => (
         <button type="button" role="tab" key={title} id={tabId(index)} aria-controls={groupId(index)}
-          data-tab={id} data-dragging={reorder.picked?.key === id ? '' : undefined}
-          style={{ '--navigation-picked-left': `${reorder.picked?.bounds.left || 0}px`,
-            '--navigation-picked-top': `${reorder.picked?.bounds.top || 0}px`,
-            '--navigation-picked-width': `${reorder.picked?.bounds.width || 0}px`,
-            '--navigation-picked-offset': `${reorder.picked?.offset || 0}px`,
-            '--sidebar-nudge': `${reorder.nudge(id).distance}px`, '--sidebar-delay': `${reorder.nudge(id).delay}ms` } as CSSProperties}
-          {...reorder.bindings(id)} aria-keyshortcuts={narrow ? 'Alt+ArrowLeft Alt+ArrowRight' : 'Alt+ArrowUp Alt+ArrowDown'}
+          data-tab={id} {...sortableTabProps(reorder, id, narrow ? 'x' : 'y')}
           aria-selected={index === tab} tabIndex={index === tab ? 0 : -1}
           ref={(node) => { buttons.current[index] = node }}
           onClick={() => onSelect(index)} onKeyDown={(event) => { reorder.bindings(id).onKeyDown(event); keys(event, index) }}
@@ -297,10 +287,12 @@ function SettingsNav({ tab, epoch, configurable, openConfiguration, onSelect, fe
       <VisuallyHidden role="status" aria-live="polite">{reorder.announcement}</VisuallyHidden>
       <NavigationOrderMenu order={order} />
       <div data-settings-service="" role="presentation">
-        <button type="button" disabled={configurable !== true} onClick={openConfiguration}
-          title={configurable === false ? t('settings:preferencesPanel.settingsServerOnly') : undefined}>
-          <Icon name="folder-cog" />{t('settings:preferencesPanel.openSettings')}<Icon name="chevron-right" />
-        </button>
+        <DisabledReason reason={configurable === false ? t('settings:preferencesPanel.settingsServerOnly') : undefined}>
+          <button type="button" disabled={configurable !== true && configurable !== false} aria-disabled={configurable === false || undefined}
+            onClick={() => { if (configurable === true) openConfiguration() }}>
+            <Icon name="folder-cog" />{t('settings:preferencesPanel.openSettings')}<Icon name="chevron-right" />
+          </button>
+        </DisabledReason>
       </div>
     </div>
   );
@@ -360,6 +352,9 @@ function SettingsPanel({ host: current, view: shown }: { host: SettingsPanelHost
   useSyncExternalStore(current.store.subscribe, current.store.version);
   const settings = current.store.value;
   const panel = useRef<HTMLElement | null>(null);
+  /* 只有按下与松开都落在遮罩上才算点遮罩。React Aria 的菜单在按下时就打开，并把菜单外整片设为 inert：
+   * 随后的 click 越过 inert 的触发键落到面板本身，按「点遮罩」处理会把面板连同刚开的菜单一起关掉。 */
+  const pressedBackdrop = useRef(false);
   const card = useRef<HTMLDivElement | null>(null);
   const head = useRef<HTMLDivElement | null>(null);
   const scroll = useRef<HTMLDivElement | null>(null);
@@ -413,20 +408,23 @@ function SettingsPanel({ host: current, view: shown }: { host: SettingsPanelHost
   return (
     <section data-settings-panel="" data-copy-choice-host="" id="settingsPanel" hidden={!shown.open} aria-modal="true" role="dialog"
       aria-labelledby="settingsTitle" data-closing={shown.closing ? '' : undefined} ref={panel} onKeyDown={trapTab}
-      onClick={(event) => { if (event.target === event.currentTarget) close() }}>
+      onPointerDown={(event) => { pressedBackdrop.current = event.target === event.currentTarget }}
+      onClick={(event) => {
+        const backdrop = pressedBackdrop.current && event.target === event.currentTarget;
+        pressedBackdrop.current = false;
+        if (backdrop) close();
+      }}>
       <UNSAFE_PortalProvider getContainer={() => overlayHost(panel.current)}>
       <div data-settings-card="" ref={card}>
         <div data-settings-head="" data-modal-header="" ref={head}>
           <h2 id="settingsTitle" data-modal-title="">{SECTIONS[shown.tab].title}</h2>
           <span data-settings-save-status={receiptState ?? ''} role="status" aria-live="polite" aria-atomic="true">
-            {receiptState ? <>
-              {receiptState !== 'saving' ? <Icon name={receiptState === 'saved' ? 'check' : 'circle-alert'} /> : null}
-              <span key={`${receipt?.id}:${receiptState}`} data-copy-key={`settings.preferencesPanel.${receiptCopy}`}>
-                {receiptState === 'saving' ? t('settings:preferencesPanel.saving')
-                  : receiptState === 'saved' ? t('settings:preferencesPanel.saveConfirmed')
-                  : receiptState === 'local' ? t('settings:preferencesPanel.saveLocalOnly') : t('settings:preferencesPanel.saveUnavailable')}
-              </span>
-            </> : null}
+            {receiptState ? <StatusLabel key={`${receipt?.id}:${receiptState}`} data-copy-key={`settings.preferencesPanel.${receiptCopy}`}
+              tone={receiptState === 'saving' ? 'progress' : receiptState === 'saved' ? 'success' : receiptState === 'local' ? 'warning' : 'error'}>
+              {receiptState === 'saving' ? t('settings:preferencesPanel.saving')
+                : receiptState === 'saved' ? t('settings:preferencesPanel.saveConfirmed')
+                : receiptState === 'local' ? t('settings:preferencesPanel.saveLocalOnly') : t('settings:preferencesPanel.saveUnavailable')}
+            </StatusLabel> : null}
           </span>
             <SettingsDialogClose id="settingsClose" label={t('settings:preferencesPanel.close')} onPress={() => close()} />
         </div>
@@ -934,7 +932,7 @@ function SearchHistoryRow({ host: current, epoch }: { host: SettingsEditorHost; 
   return (
     <Row title={t('settings:preferencesPanel.searchHistoryLimit')} description={<>
       <small>{t('settings:preferencesPanel.searchHistoryLimitHelp')}</small>
-      {save.isError ? <small role="alert" data-setting-save-error="">{errorMessage(save.error)}</small> : null}
+      {save.isError ? <span data-setting-save-error="" className="mt-2 block"><Note tone="error">{errorMessage(save.error)}</Note></span> : null}
     </>}>
       <div id="searchHistoryLimitSetting">
         <NumberSetting key={`${epoch}:${save.failureCount}`} id="searchHistoryLimitSetting" label={t('settings:preferencesPanel.searchHistoryInput')}

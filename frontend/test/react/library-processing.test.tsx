@@ -24,7 +24,7 @@ import { actionOrder, buttonNamed as textButtonNamed, click, mount, mountRoot, s
 // 取消要过真的确认框：桩里的 `confirmModal` 不画对话框。
 vi.mock('@peach/legacy/ui', async (original) => ({
   ...await original<typeof import('@peach/legacy/ui')>(),
-  confirmModal: (await import('../../src/ui-kit/modal')).confirmModal,
+  confirmModal: (await import('../../src/react/components/confirm-modal')).confirmModal,
 }));
 
 const buttonNamed = (name: string, root: ParentNode = document) =>
@@ -50,10 +50,10 @@ it('运行时待补全数量仍可见，同步菜单等待当前任务结束',as
   const {posts}=await open({status:'running',job_id:'one',new_asset_count:12});
   const host=await mount(card({toast:vi.fn()}));
   expect(host.textContent).toContain('12 部待补全');
-  const menu=host.querySelector<HTMLButtonElement>('[data-split-button] [aria-haspopup="dialog"]')!;
+  const menu=host.querySelector<HTMLButtonElement>('[data-split-button] [aria-haspopup="true"]')!;
   expect(menu.getAttribute('aria-disabled')).toBe('true');
   await click(menu);
-  expect(document.querySelector('[role="dialog"][aria-label="同步方式"]')).toBeNull();
+  expect(document.querySelector('[role="menu"][aria-label="同步方式"]')).toBeNull();
   expect(posts()).toEqual([]);
 });
 
@@ -61,7 +61,7 @@ it('补全待处理影片只提交已登记范围，不触发文件发现',async
   const {calls}=await open({status:'idle',new_asset_count:2},
     (method)=>method==='POST'?{status:'running',job_id:'new'}:{status:'idle',new_asset_count:2});
   const host=await mount(card({toast:vi.fn()}));
-  await click(host.querySelector('[data-split-button] [aria-haspopup="dialog"]'));
+  await click(host.querySelector('[data-split-button] [aria-haspopup="true"]'));
   await startFrom(menuItem('补全待处理影片'));
   expect(calls.filter(call=>call.method==='POST').map(call=>call.body)).toEqual([{stage:'collect',scope:'new'}]);
 });
@@ -136,7 +136,7 @@ it('媒体库下拉显示图标并将选中范围传入估算与同步', async (
   expect(document.querySelector('[data-processing-scope]')?.textContent).toContain('媒体库一');
   const request = fetcher.mock.calls.find(([url]) => String(url).startsWith('/api/library-processing?'))!;
   expect(new URL(String(request[0]), 'https://peach.test').searchParams.get('library_id')).toBe('library-one');
-  await submit(document.querySelector('dialog form'));
+  await submit(document.querySelector('[data-modal-surface] form'));
   expect(posts()).toEqual([{ incremental: true, library_id: 'library-one' }]);
 });
 const notice = (props: LibraryProcessingProps) => (
@@ -156,11 +156,11 @@ it('隐藏任务提示后卡片提供恢复入口，恢复不提交业务请求'
 const tick = (ms: number) => act(async () => { await vi.advanceTimersByTimeAsync(ms) });
 
 const menuItem = (label: string) =>
-  [...document.querySelectorAll('[role="dialog"] button')].find((item) => item.querySelector('span > span')?.textContent === label);
+  [...document.querySelectorAll('[role="menu"] [role="menuitem"]')].find((item) => item.querySelector('span > span')?.textContent === label);
 
 const startFrom = async (element: Element | null | undefined) => {
   await click(element);
-  await submit(document.querySelector('dialog form'));
+  await submit(document.querySelector('[data-modal-surface] form'));
 };
 
 it.each([
@@ -177,19 +177,19 @@ it.each([
   const host = await mount(card({toast:vi.fn()}));
   if (label === '同步新增文件') await click(buttonNamed(label,host));
   else {
-    await click(host.querySelector('[data-split-button] [aria-haspopup="dialog"]'));
+    await click(host.querySelector('[data-split-button] [aria-haspopup="true"]'));
     await click(menuItem(label));
   }
-  expect(document.querySelector('dialog')?.textContent).toContain(title);
+  expect(document.querySelector('[data-modal-surface]')?.textContent).toContain(title);
   expect(document.querySelector('[data-processing-scope]')?.textContent).toBe(`处理范围：所有媒体库 · ${scope}`);
   const requested = fetcher.mock.calls.map(([path]) => String(path)).find(path => path.includes('estimate=1'))!;
   const params = new URL(requested, 'https://peach.test').searchParams;
   expect(Object.fromEntries(params)).toEqual({estimate:'1',...estimate});
-  await submit(document.querySelector('dialog form'));
+  await submit(document.querySelector('[data-modal-surface] form'));
   expect(posts()).toEqual([command]);
 });
 const chooseLow = () => act(async () => {
-  const slider = document.querySelector('dialog input[type="range"]')!;
+  const slider = document.querySelector('[data-modal-surface] input[type="range"]')!;
   slider.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
   slider.dispatchEvent(new KeyboardEvent('keyup', { key: 'Home', bubbles: true }));
 });
@@ -241,16 +241,17 @@ it('扫描与补全方式共用一颗主键加一个下拉，各自交自己的�
   const host = await mount(card({ toast: vi.fn() }));
 
   await startFrom(buttonNamed('同步新增文件', host));
-  await click(host.querySelector('[data-split-button] [aria-haspopup="dialog"]'));
-  expect(document.querySelector('[role="group"][aria-label="媒体库维护"]')).not.toBeNull();
+  await click(host.querySelector('[data-split-button] [aria-haspopup="true"]'));
+  expect([...document.querySelectorAll('[role="menu"] [role="group"]')]
+    .map(group => document.getElementById(group.getAttribute('aria-labelledby') ?? '')?.textContent)).toContain('媒体库维护');
   await startFrom(menuItem('同步所有媒体库'));
-  await click(host.querySelector('[data-split-button] [aria-haspopup="dialog"]'));
+  await click(host.querySelector('[data-split-button] [aria-haspopup="true"]'));
   await startFrom(menuItem('扫描全部文件'));
-  await click(host.querySelector('[data-split-button] [aria-haspopup="dialog"]'));
+  await click(host.querySelector('[data-split-button] [aria-haspopup="true"]'));
   await startFrom(menuItem('补全资料与预览'));
-  await click(host.querySelector('[data-split-button] [aria-haspopup="dialog"]'));
+  await click(host.querySelector('[data-split-button] [aria-haspopup="true"]'));
   await startFrom(menuItem('仅补全预览图'));
-  await click(host.querySelector('[data-split-button] [aria-haspopup="dialog"]'));
+  await click(host.querySelector('[data-split-button] [aria-haspopup="true"]'));
   await startFrom(menuItem('仅补全影片资料'));
 
   expect(served.posts()).toEqual([{incremental:true}, {}, { stage: 'scan' }, { stage: 'collect' }, { stage: 'previews' }, { stage: 'metadata' }]);
@@ -579,16 +580,16 @@ it('日常同步先显示流量预估，确认模式后才启动，取消不启�
   const host = await mount(card({ toast: vi.fn() }));
   await click(buttonNamed('同步新增文件', host));
   expect(served.posts()).toEqual([]);
-  expect(document.querySelector('dialog')?.textContent).toContain('可能让电脑变慢');
-  await click(buttonNamed('取消', document.querySelector('dialog')!));
+  expect(document.querySelector('[data-modal-surface]')?.textContent).toContain('可能让电脑变慢');
+  await click(buttonNamed('取消', document.querySelector('[data-modal-surface]')!));
   expect(served.posts()).toEqual([]);
   await click(buttonNamed('同步新增文件', host));
-  expect(document.querySelector('dialog [aria-label="流量预估"]')?.textContent).toContain('预计流量');
+  expect(document.querySelector('[data-modal-surface] [aria-label="流量预估"]')?.textContent).toContain('预计流量');
   expect(host.querySelector('[data-processing-controls]')).toBeNull();
   await chooseLow();
-  await submit(document.querySelector('dialog form'));
+  await submit(document.querySelector('[data-modal-surface] form'));
   expect(served.posts()).toEqual([{ incremental:true, speed_mode: 'low' }]);
-  expect(document.querySelector('dialog')).toBeNull();
+  expect(document.querySelector('[data-modal-surface]')).toBeNull();
 });
 
 it('暂停与继续使用同一个任务号，暂停不是完成，暂停时仍轮询', async () => {
@@ -719,8 +720,8 @@ it('启动失败时提示弹窗保留模式选择和重试入口', async () => {
   const host = await mount(card({ toast: vi.fn() }));
   await click(buttonNamed('同步新增文件', host));
   await chooseLow();
-  await submit(document.querySelector('dialog form'));
-  expect(document.querySelector('dialog')?.textContent).toContain('媒体目录不可用');
-  expect(document.querySelector<HTMLInputElement>('dialog input[type="range"]')?.value).toBe('0');
+  await submit(document.querySelector('[data-modal-surface] form'));
+  expect(document.querySelector('[data-modal-surface]')?.textContent).toContain('媒体目录不可用');
+  expect(document.querySelector<HTMLInputElement>('[data-modal-surface] input[type="range"]')?.value).toBe('0');
   expect(document.querySelector('[data-modal-confirm]')?.getAttribute('aria-busy')).toBeNull();
 });

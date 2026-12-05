@@ -5,6 +5,7 @@ import { t } from '../../i18n';
 import { moveSidebarKey } from '../sidebar/sidebar-order';
 import { useSidebarReorder } from '../sidebar/use-sidebar-reorder';
 import { NavigationDropLine, NavigationOrderMenu, type NavigationOrder } from './navigation-order';
+import { useOverlayScrollbar } from './overlay-scrollbar';
 import { Select, SelectItem } from './select';
 import { spriteGlyph } from './sprite-glyph';
 import './ordered-preference-list.css';
@@ -43,6 +44,7 @@ export function OrderedPreferenceList({ items, order, onChange, chooseLabel, all
   allShown?: never;
 })) {
   const list = useRef<HTMLDivElement>(null);
+  const scroll = useOverlayScrollbar<HTMLDivElement>();
   const [picked, setPicked] = useState<string | null>(null);
   const byKey = new Map(items.map(item => [item.key, item]));
   const visible = order.map(key => byKey.get(key)).filter(item => item !== undefined);
@@ -58,7 +60,8 @@ export function OrderedPreferenceList({ items, order, onChange, chooseLabel, all
   };
 
   return <div data-sidebar-order="" className="peach-react" id={id}>
-    <div data-ordered-preference-scroll={scrollable ? '' : undefined}>
+    {/* 只给条数不定的列表开内层滚动；上下渐隐跟着覆盖滚动条算出的边缘状态走，见同名 css。 */}
+    <div data-ordered-preference-scroll={scrollable ? '' : undefined} ref={scrollable ? scroll : undefined}>
       <div ref={list} data-navigation-order="preferences" data-navigation-axis="y" data-navigation-rows=""
         data-reordering={reorder.picked ? '' : undefined} onClickCapture={reorder.clickCapture}>
         {visible.map(({ key, label, icon, content, copyKey }, index) => {

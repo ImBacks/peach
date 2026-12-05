@@ -551,7 +551,9 @@
   },
   "radialCard": {
     "videoUnit_one": "video",
-    "videoUnit_other": "videos"
+    "videoUnit_other": "videos",
+    "openInCatalog": "View {{name}} on Home",
+    "openInCatalogShort": "View on Home"
   },
   "resourceSearch": {
     "openSourceConnection": "Check {{source}} connection",
@@ -1066,7 +1068,9 @@
     "watchedOnline": "Watched online",
     "watchedReached": "Watched {{watched}}% · Reached {{reached}}%",
     "watchedShare": "Actually watched {{percent}}%",
-    "watchedTerm": "Watched"
+    "watchedTerm": "Watched",
+    "hasContentTags": "Has content tags",
+    "missingContentTags": "No content tags"
   },
   "statsSkeleton": {
     "collection": "Collection",
@@ -1170,6 +1174,8 @@
     "recentlyCompleted": "Recently completed",
     "runningFor": "Running for {{elapsed}}",
     "search": "Find by task, item, or error",
+    "showFailedDetails_one": "{{count, number}} failed, show in task details",
+    "showFailedDetails_other": "{{count, number}} failed, show in task details",
     "showingCount_one": "Showing {{count, number}} item",
     "showingCount_other": "Showing {{count, number}} items",
     "skipped": "Skipped",
@@ -1386,6 +1392,8 @@
     "noVisitsHint": "No taste site visits to analyze yet.",
     "notEnoughData": "Not enough data yet",
     "nothingToExplore": "Nothing to discover yet",
+    "openPreferredTag_one": "Browse tag {{tag}}: {{count, number}} video watched or rated",
+    "openPreferredTag_other": "Browse tag {{tag}}: {{count, number}} videos watched or rated",
     "otherCreators_one": "{{count, number}} other creator",
     "otherCreators_other": "{{count, number}} other creators",
     "otherSites_one": "{{count, number}} other site",
@@ -1430,7 +1438,7 @@
   },
   "tasteCharts": {
     "creatorLeadSources": "Creator lead sources",
-    "creatorsLeadShare": "Creators · Share of leads",
+    "creatorsLeadShare": "Creators · Leads and share",
     "leadCount_one": "{{name}}: {{count, number}} lead",
     "leadCount_other": "{{name}}: {{count, number}} leads",
     "leadsUnit_one": "lead",

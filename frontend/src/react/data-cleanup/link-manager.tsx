@@ -7,6 +7,7 @@
  * 结果分两张表不是为了好看：`linktr.ee` 回 403 是挡爬虫、`x.com` 回 500 是临时错误，
  * 链接本身好好的。混成一张会让人顺手把好链接一起删掉，所以「地址已失效」和「本次未
  * 访问成功」各占一张，只有前一张接得上删除。 */
+import { cx } from '@/utils/cx';
 import { writeClipboardText } from '../../ui-kit/clipboard';
 import { useEffect, useState, type ReactNode } from 'react';
 import { RiCheckboxCircleLine, RiExternalLinkLine, RiFileCopyLine, RiLink, RiRefreshLine } from '@remixicon/react';
@@ -26,7 +27,8 @@ import { useBackgroundJob } from '../background-job';
 import { runBulkAction, type BulkAction } from '../components/bulk-action';
 import { DataTable, type DataColumn } from '../components/data-table';
 import type { DockAction } from '../components/selection-dock';
-import { BoardTabs, TabCount } from '../components/board-tabs';
+import { BoardTabs } from '../components/board-tabs';
+import { CountBadge } from '../components/status-label';
 import { SnapshotStat } from '../components/snapshot-stat';
 import { EmptyState } from '../components/empty-state';
 import { cardClass } from '../components/card';
@@ -78,7 +80,7 @@ function LinkTable(
       render: (item) => <a className="flex min-w-24 items-center gap-2 text-text-secondary hover:text-text-primary"
         data-inline-action={item.entity_id && item.entity_kind ? '' : undefined}
         href={item.entity_id && item.entity_kind ? entityPath(item.entity_kind, item.entity, item.entity_id) : undefined} data-link-identity="">
-        <span data-link-avatar="" className={`relative flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full bg-media-placeholder text-caption-1-medium text-text-primary ${LEGACY_AVATAR_IMG}`}
+        <span data-link-avatar="" className={cx('relative flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full bg-media-placeholder text-caption-1-medium text-text-primary', LEGACY_AVATAR_IMG)}
           aria-hidden dangerouslySetInnerHTML={{ __html: `<span>${esc(firstGrapheme(item.entity))}</span>` + entityFaceImg({
             kind: item.entity_kind, id: item.entity_id, hasImage: item.face?.has_image,
             version: item.face?.image_version, focus: item.face?.avatar_focus, thumb: true,
@@ -234,8 +236,8 @@ export function LinkManager() {
           <BoardTabs<'gone' | 'unclear'> label={t('cleanup:links.columnResult')} panelPrefix="link-results"
             className="self-start max-w-full" value={active} onChange={setGroup}
             tabs={[
-              { value: 'gone', label: t('cleanup:links.dead'), badge: <TabCount value={gone.length} /> },
-              { value: 'unclear', label: t('cleanup:links.unreached'), badge: <TabCount value={unclear.length} /> },
+              { value: 'gone', label: t('cleanup:links.dead'), badge: <CountBadge className="ml-1.5" value={gone.length} /> },
+              { value: 'unclear', label: t('cleanup:links.unreached'), badge: <CountBadge className="ml-1.5" value={unclear.length} /> },
             ]} />
           <div role="tabpanel" id="link-results-panel-gone" aria-labelledby="link-results-tab-gone" hidden={active !== 'gone'}>
             {active === 'gone' && (gone.length ? (

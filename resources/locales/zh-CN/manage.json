@@ -506,7 +506,9 @@
     "volumeFreeUnknown": "{{path}} 剩余空间未知"
   },
   "radialCard": {
-    "videoUnit": "个视频"
+    "videoUnit": "个视频",
+    "openInCatalog": "在首页查看{{name}}",
+    "openInCatalogShort": "在首页查看"
   },
   "resourceSearch": {
     "openSourceConnection": "检查 {{source}} 连接",
@@ -973,7 +975,9 @@
     "watchedOnline": "在线直接观看",
     "watchedReached": "真实 {{watched}}% · 到达 {{reached}}%",
     "watchedShare": "真实观看 {{percent}}%",
-    "watchedTerm": "观看"
+    "watchedTerm": "观看",
+    "hasContentTags": "有内容标签",
+    "missingContentTags": "无内容标签"
   },
   "statsSkeleton": {
     "collection": "馆藏视频",
@@ -1069,6 +1073,7 @@
     "recentlyCompleted": "最近完成",
     "runningFor": "已跑 {{elapsed}}",
     "search": "按任务名、条目或报错查找",
+    "showFailedDetails": "其中 {{count, number}} 项失败，展开任务明细查看",
     "showingCount": "列出其中 {{count, number}} 项",
     "skipped": "本次未执行",
     "someFollowupsCanceled": "部分后续任务已取消",
@@ -1278,6 +1283,7 @@
     "noVisitsHint": "还没有可用于分析的口味网站访问记录。",
     "notEnoughData": "记录还不够",
     "nothingToExplore": "还没有可探索的入口",
+    "openPreferredTag": "按标签「{{tag}}」浏览，{{count, number}} 部作品有观看或评价记录",
     "otherCreators": "其余 {{count, number}} 位创作者",
     "otherSites": "其余 {{count, number}} 个网站",
     "partialHistory": "部分浏览记录读取失败",
@@ -1314,7 +1320,7 @@
   },
   "tasteCharts": {
     "creatorLeadSources": "创作者线索来源",
-    "creatorsLeadShare": "创作者 · 线索占比",
+    "creatorsLeadShare": "创作者 · 线索数与占比",
     "leadCount": "{{name}}：{{count, number}} 条线索",
     "leadsUnit": "条线索",
     "radarSummary": "{{label}}：{{items}}",

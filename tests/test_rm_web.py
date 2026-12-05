@@ -654,7 +654,8 @@ class WebDataTests(unittest.TestCase):
                  (6, "six-trailer.mp4", "six-trailer.mp4", None, None)])
         with mock.patch.object(web_stats, "_storage_volumes", return_value=[]):
             counts = rm_web.dispatch_api_get(self.contract, "/api/stats", {})["attribution"]
-        self.assertEqual(counts["videos"], 3)
+        # 回收站里的 4 号和首页一样不算：消失的 5 号、预告片 6 号也不算。
+        self.assertEqual(counts["videos"], 2)
         catalog = next(row for row in q_items(self.contract, {})["items"] if row["id"] == 1)
         rows = web_stats.q_stats_items(self.contract, {"field": "creator", "state": "present"})["items"]
         shown = next(row for row in rows if row["id"] == 1)
@@ -664,10 +665,10 @@ class WebDataTests(unittest.TestCase):
                     "performer_total", "width", "height", "studio", "watch_later", "tags"):
             self.assertEqual(shown[key], catalog[key], key)
         self.assertFalse({"path", "file_path", "snapshot_path"} & shown.keys())
-        expected = {"thumb": {2}, "code": {1, 4}, "studio": {1, 2}, "creator": {1, 2}, "duration": {1, 2}}
+        expected = {"thumb": {2}, "code": {1}, "studio": {1, 2}, "creator": {1, 2}, "duration": {1, 2}}
         for field, present in expected.items():
             self.assertEqual(len(present), counts[field])
-            for state, ids in (("present", present), ("missing", {1, 2, 4} - present)):
+            for state, ids in (("present", present), ("missing", {1, 2} - present)):
                 with self.subTest(field=field, state=state):
                     args = {"field": field, "state": state, "limit": "1"}
                     pages = [rm_web.dispatch_api_get(self.contract, "/api/stats/items", {**args, "page": str(page)})
@@ -687,7 +688,7 @@ class WebDataTests(unittest.TestCase):
         self.assertEqual((found["total"], found["items"][0]["id"]), (1, 2))
         last = rm_web.dispatch_api_get(self.contract, "/api/stats/items",
                                        {"field": "thumb", "state": "missing", "limit": "1", "page": "99"})
-        self.assertEqual((last["page"], last["items"][0]["id"]), (2, 1))
+        self.assertEqual((last["page"], last["items"][0]["id"]), (1, 1))
         with self.assertRaises(ValueError):
             rm_web.dispatch_api_get(self.contract, "/api/stats/items", {"field": "path"})
 
@@ -943,6 +944,52 @@ class WebDataTests(unittest.TestCase):
         self.assertEqual(stats["by_quality"], [
             {"k": "4K", "n": 0}, {"k": "2K", "n": 1}, {"k": "1080P", "n": 1},
             {"k": "720P", "n": 0}, {"k": "low", "n": 0, "label_code": "taste.qualityBand.low"}])
+
+    def test_stats_count_the_same_works_as_the_home_page(self):
+        """回收站里的、媒体库目录外的不进库存与「看过」；回收站自己照数，播放时长仍是全部记录。"""
+        with closing(sqlite3.connect(self.db_path)) as connection:
+            connection.execute("UPDATE asset SET play_count=2,play_seconds=50,feedback='seen' WHERE id IN (1,2)")
+            connection.execute("UPDATE asset SET disposal='trash' WHERE id=2")
+            connection.execute("INSERT INTO asset(id,location,path,name,medium,size,play_count,feedback) "
+                               "VALUES(4,'local',?,'outside.mp4','video',7,1,'dislike')",
+                               (r"S:\\Elsewhere\\outside.mp4",))
+            connection.commit()
+        roots = ("(a.location<>'local' OR a.path LIKE ?)", [r"R:\\Media\\%"])
+        with mock.patch.object(web_stats, "catalog_root_predicate", return_value=roots), \
+                mock.patch.object(web_catalog, "catalog_root_predicate", return_value=roots):
+            stats = rm_web.q_stats(self.contract)
+            listed = web_stats.q_stats_items(self.contract, {"field": "code", "state": "missing"})
+            home = rm_web.q_facets(self.contract)["stats"]["total"]
+
+        self.assertEqual(stats["attribution"]["videos"], 1)
+        self.assertEqual(sum(row["videos"] for row in stats["by_loc"]), 1)
+        self.assertEqual(sum(row["n"] for row in stats["by_length"]), 1)
+        self.assertEqual(listed["total"], 0)
+        consumption = stats["consumption"]
+        self.assertEqual((consumption["played"], consumption["seen"], consumption["dislike"]), (1, 1, 0))
+        self.assertEqual(stats["replays"], [{"k": 2, "n": 1}])
+        self.assertEqual(consumption["trash"], 1)
+        self.assertEqual(consumption["play_seconds"], 100)
+        self.assertEqual(stats["attribution"]["videos"], home)
+
+    def test_stats_counts_open_the_same_works_on_the_home_page(self):
+        """统计页点「看过」「喜欢」「不喜欢」「看过了」去首页 `?state=`，首页列出的部数就是读数；
+        内容标签覆盖的清单与覆盖率同一判据。"""
+        with closing(sqlite3.connect(self.db_path)) as connection:
+            connection.execute("UPDATE asset SET play_count=1,feedback='seen' WHERE id=1")
+            connection.execute("UPDATE asset SET feedback='dislike' WHERE id=2")
+            connection.execute("INSERT INTO asset_preference(profile_id,asset_id,liked,reason,updated_at) "
+                               "VALUES('local-default',2,1,'','2026-09-22')")
+            connection.commit()
+        stats = rm_web.q_stats(self.contract)
+        consumption = stats["consumption"]
+        for state, key in (("played", "library_played"), ("liked", "liked"),
+                           ("dislike", "dislike"), ("seen", "seen")):
+            with self.subTest(state=state):
+                self.assertEqual(q_items(self.contract, {"state": state})["total"], consumption[key])
+                self.assertEqual(consumption[key], 1)
+        tagged = web_stats.q_stats_items(self.contract, {"field": "tags", "state": "present"})
+        self.assertEqual((tagged["total"], stats["attribution"]["tags"]), (stats["tag_cov"], stats["tag_cov"]))
 
     def test_stats_play_activity_and_replays_count_each_work_once(self):
         """在线追更那条关联的馆藏视频自己播过，就只按馆藏那一次算；没关联的照常算。"""

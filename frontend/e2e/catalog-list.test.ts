@@ -75,7 +75,7 @@ describe('馆藏卡片与列表', () => {
       });
       assert.deepEqual(visuals, { checkVisible: true, ringOutside: true, followsTheme: true });
       await dock.getByRole('button', { name: '标为已看过' }).click();
-      const confirmation = page.locator('dialog.ui-geist-modal');
+      const confirmation = page.locator('[data-confirm-modal]');
       await confirmation.getByRole('button', { name: '标为已看过', exact: true }).click();
       await confirmation.waitFor({ state: 'detached' });
       await dock.waitFor({ state: 'hidden' });
@@ -349,7 +349,7 @@ describe('馆藏卡片与列表', () => {
       assert.equal(await chips.getByRole('button', { name: /时长/ }).count(), 1);
       await limit('时长', '1', false);
       await duration.click();
-      await page.getByRole('dialog', { name: '时长', exact: true }).getByRole('button', { name: '升序', exact: true }).click();
+      await page.getByRole('dialog', { name: '时长', exact: true }).getByRole('radio', { name: '升序', exact: true }).click();
       await page.waitForURL(url => url.searchParams.get('sort') === 'dur' && url.searchParams.get('dir') === 'asc');
       await chooseView('列表');
       await page.locator('[data-table-column-filter="dur"][data-filter-active]').waitFor();

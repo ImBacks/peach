@@ -4,10 +4,11 @@
  * 数字框收起来；再打开时填回关掉前的那个数。那个数记在 `peach.number.<id>`，跟着这台浏览器走。
  * 手动输入在失焦或回车时提交，步进按钮和方向键立即提交。 */
 import { useLayoutEffect, useRef, useState } from 'react';
-import { RiAddLine, RiSubtractLine } from '@remixicon/react';
+import { hintTextClassName } from '@/components/base/input/hint-text';
 import { NumberField } from '@/components/base/number-field/number-field';
 import { Switch } from '@/components/base/switch/switch';
-import { Button } from '@/components/base/buttons/button';
+import { cx } from '@/utils/cx';
+import { ActionSpinner } from '../components/action-spinner';
 
 import { boundedPreference } from '../../number-setting';
 import {
@@ -40,6 +41,8 @@ export const NUMBER_SPECS = {
   /* 关掉是 0：首页不插竖屏带，竖屏回主网格。上下限同 `appearance/settings.ts` 的归一化。 */
   homeShortsSetting: { min: HOME_SHORTS_MIN, max: HOME_SHORTS_MAX, unit: 'items', optional: true, fallback: HOME_SHORTS_DEFAULT },
   followScheduleSetting: { min: 15, max: 10080, unit: 'minutes', optional: true, fallback: 60 },
+  /* 订阅源拉取的定时，默认档同 `settings-data.ts` 的 `SCHEDULES.feed`。 */
+  feedScheduleSetting: { min: 15, max: 10080, unit: 'minutes', optional: true, fallback: 360 },
   notificationResume: { min: 1, max: NOTIFICATION_LIMIT_MAX, unit: 'items', optional: true, fallback: NOTIFICATION_DEFAULTS.resume },
   notificationRecommendation: { min: 1, max: NOTIFICATION_LIMIT_MAX, unit: 'items', optional: true, fallback: NOTIFICATION_DEFAULTS.recommendation },
   notificationFollow: { min: 1, max: NOTIFICATION_LIMIT_MAX, unit: 'items', optional: true, fallback: NOTIFICATION_DEFAULTS.follow },
@@ -58,11 +61,17 @@ export function dayReading(value: number, unit: string): string {
   return Number.isInteger(days) ? t('settings:numberSetting.days', { count: days }) : t('settings:numberSetting.aboutDays', { count: Math.round(days * 10) / 10 });
 }
 
-export function NumberSetting({ id, label, value, disabled = false, onApply }: {
+export function NumberSetting({ id, label, toggleLabel, switchFirst = false, value, disabled = false, saving = null, onApply }: {
   id: NumberSettingId; label: string;
+  /** 开关的读屏名字；不给就是「启用{label}」。 */
+  toggleLabel?: string;
+  /** 开关排在数字框前面（开关 → 数字框 → 单位）。默认排在最后，和设置面板里别的开关行对齐行尾。 */
+  switchFirst?: boolean;
   /** 当前值；null 表示还没取到（关注自动更新那一项），此时整块禁用、不改显示。 */
   value: number | null;
   disabled?: boolean;
+  /** 调用方正在保存哪一处：「保存中」跟在那一处后面，保存完之前开关不接受再拨、数字框只读。 */
+  saving?: 'toggle' | 'value' | null;
   onApply(value: number): void;
 }) {
   const spec: NumberSpec = NUMBER_SPECS[id];
@@ -120,16 +129,23 @@ export function NumberSetting({ id, label, value, disabled = false, onApply }: {
   };
 
   const blocked = disabled || value === null;
+  const savingNote = <span role="status" className="flex items-center gap-1 text-body-2-regular whitespace-nowrap text-text-secondary">
+    <ActionSpinner className="size-4" />{t('settings:shared.saving')}
+  </span>;
   const invalidDraft = !valid(draft);
   const days = dayReading(draft, spec.unit);
   const decrement = t('settings:numberSetting.decrement', { label });
   const increment = t('settings:numberSetting.increment', { label });
   return (
-    <div data-number-setting="" className="peach-react flex flex-row-reverse items-center gap-2">
-      {optional ? <Switch aria-label={t('settings:numberSetting.enableToggle', { label })}
-        data-setting-switch="" isSelected={shown > 0} isDisabled={blocked} onChange={toggle} /> : null}
+    <div data-number-setting="" className={cx('peach-react flex items-center gap-2', !switchFirst && 'flex-row-reverse')}>
+      {optional ? <Switch aria-label={toggleLabel ?? t('settings:numberSetting.enableToggle', { label })}
+        data-setting-switch="" isSelected={shown > 0} isDisabled={blocked}
+        aria-disabled={saving ? true : undefined} aria-busy={saving === 'toggle' || undefined}
+        onChange={on => { if (!saving) toggle(on) }} /> : null}
+      {saving === 'toggle' ? savingNote : null}
       <div data-number-fields="" hidden={optional && shown === 0}>
         <div className="flex items-center gap-1.5">
+          {/* 草稿不合法时方向键不步进；步进键用 NumberField 自己的启用与禁用（到上下限时禁用）。 */}
           <div className="flex w-27 items-center" onInput={event => {
             const input = event.target;
             if (!(input instanceof HTMLInputElement)) return;
@@ -145,20 +161,16 @@ export function NumberSetting({ id, label, value, disabled = false, onApply }: {
             <NumberField size="small" aria-label={label} aria-describedby={`${id}-unit ${id}-error`}
               minValue={min} maxValue={max} step={1} commitBehavior="validate" validationBehavior="aria"
               formatOptions={{ useGrouping: false, numberingSystem: 'latn', maximumFractionDigits: 20 }}
-              value={fieldValue} isRequired isInvalid={error} isDisabled={blocked} isWheelDisabled
+              value={fieldValue} isRequired isInvalid={error} isDisabled={blocked} isReadOnly={!!saving} isWheelDisabled
               decrementAriaLabel={decrement} incrementAriaLabel={increment}
-              hideSteppers={invalidDraft}
               onChange={commit} />
-            {invalidDraft ? <div className="flex shrink-0 items-center gap-0.5">
-              <Button disabled variant="ghost" size="xs" iconOnly leadingIcon={RiSubtractLine} aria-label={decrement} />
-              <Button disabled variant="ghost" size="xs" iconOnly leadingIcon={RiAddLine} aria-label={increment} />
-            </div> : null}
           </div>
           <span id={`${id}-unit`} className="whitespace-nowrap text-caption-1-regular text-text-secondary">
             {unit}{days ? ` · ${days}` : null}
           </span>
+          {saving === 'value' ? savingNote : null}
         </div>
-        <span id={`${id}-error`} className="text-caption-1-regular text-text-error-primary" role="status" hidden={!error}>
+        <span id={`${id}-error`} className={hintTextClassName(true)} role="status" hidden={!error}>
           {error ? t('settings:numberSetting.rangeError', { min, max, unit }) : ''}
         </span>
       </div>

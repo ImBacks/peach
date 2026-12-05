@@ -5,6 +5,7 @@
  * 小图按原尺寸摆再糊一圈底），页面不重画一遍；原尺寸取图与补底规则在
  * `web/css/01-base.css` 的 `[data-person-ring]`，量图的是 `installCardArt` 挂在文档上的 `load` 监听。
  * 格底、头像框、首字与读数的配色在同目录的 `index-people.css`。 */
+import { cx } from '@/utils/cx';
 import { useLayoutEffect, useRef, type KeyboardEventHandler, type MouseEventHandler, type ReactNode } from 'react';
 import { RiEyeLine, RiEyeOffLine, RiRssLine } from '@remixicon/react';
 import { DeleteIcon, OpenDetailsIcon, SelectItemsIcon } from '../components/action-icons';
@@ -41,7 +42,8 @@ function Ring({ html, face, company, layout }: { html: string; face?: string; co
   const font = layout === 'list' ? 'text-caption-1-medium' : 'text-title-1-regular';
   return (
     <span ref={ring} data-person-ring="" data-fit-native={company ? 'mark' : 'portrait'}
-      className={`relative inline-grid flex-none place-items-center self-center overflow-hidden ${font} ${shape} [&_img]:absolute [&_img]:inset-0 [&_img]:block [&_img]:size-full [&_img]:max-w-none [&_img]:object-cover [&_img]:object-(--face)`}
+      className={cx('relative inline-grid flex-none place-items-center self-center overflow-hidden', font, shape,
+        '[&_img]:absolute [&_img]:inset-0 [&_img]:block [&_img]:size-full [&_img]:max-w-none [&_img]:object-cover [&_img]:object-(--face)')}
       dangerouslySetInnerHTML={{ __html: html }} />
   );
 }

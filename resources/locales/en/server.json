@@ -3800,6 +3800,7 @@
       "internetShortcut": "Internet shortcut",
       "pageArchive": "Saved web page",
       "wholeNamePromo": "The whole name is promo text",
+      "promoCopyCandidate": "Name and size match a listed promotional attachment. Review the contents.",
       "visualPromotion": "Promo signals in {{matched}}/{{total}} frames, wording in {{claims}} frames",
       "mostlyPromo": "Promo text makes up most of the name",
       "promoNeighbours": "{{count}} more promo names like it in this directory",

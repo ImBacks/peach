@@ -26,7 +26,7 @@ export interface PlayerMenuHooks {
 let hooks: PlayerMenuHooks | null = null;
 export function configurePlayerMenu(next: PlayerMenuHooks): void { hooks = next }
 
-/* 菜单节点归这个模块：第一次用到时建在 body 上，舞台开着时临时挪进舞台，关掉再放回来。
+/* 菜单节点归这个模块：第一次用到时建在 body 上，打开时临时挪进播放所在的弹层，关掉再放回来。
    它不进任何 React 树——被挪来挪去的节点，React 卸载时会找不到它的父级。 */
 function menuElement(): HTMLElement {
   let menu = document.getElementById('playerMenu');
@@ -102,9 +102,11 @@ export function openPlayerMenu(player: VjsPlayer, x: number, y: number): void {
       ? priorFocus : player.el();
     target.focus({ preventScroll: true });
   };
-  /* 舞台是模态 dialog，在顶层：菜单要进它里面才盖得住，否则落在遮罩底下。 */
+  // 菜单和播放器共享模态焦点范围，首项和后续键盘导航都能留在菜单里。
   const stage = playerHost().stage();
-  if (stage instanceof HTMLDialogElement && stage.open) stage.append(menu);
+  const modal = player.el().closest('dialog[open], [role="dialog"][aria-modal="true"]');
+  if (modal) modal.append(menu);
+  else if (stage instanceof HTMLDialogElement && stage.open) stage.append(menu);
   menu.setAttribute('popover', 'manual');
   const items = playerMenuItems(player);
   menu.innerHTML = items.map((item, index) => {

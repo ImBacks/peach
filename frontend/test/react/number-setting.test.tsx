@@ -98,7 +98,7 @@ it('必填的那几项没有开关', async () => {
   expect(host.querySelector('#batchSizeSetting-unit')!.textContent).toBe('个');
 });
 
-it('点步进或按方向键立即提交一档，达到上下限时停住', async () => {
+it('点步进或按方向键立即提交一档，达到上下限时停住；越界的草稿方向键不步进，步进键退回范围内', async () => {
   const { host, apply, input, rerender } = await setup('seekSecondsSetting', 299, '快进 / 快退步长');
   const up = () => host.querySelector<HTMLButtonElement>('button[aria-label$="增加 1"]')!;
   const down = () => host.querySelector<HTMLButtonElement>('button[aria-label$="减少 1"]')!;
@@ -113,7 +113,13 @@ it('点步进或按方向键立即提交一档，达到上下限时停住', asyn
   await rerender(1);
   expect(down().disabled).toBe(true);
   await commit(input(), '301');
-  expect([up().disabled, down().disabled, apply.mock.calls]).toEqual([true, true, [[300], [299]]]);
+  expect([up().disabled, down().disabled, apply.mock.calls]).toEqual([true, false, [[300], [299]]]);
+  await act(async () => {
+    input().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
+  });
+  expect([input().value, apply.mock.calls]).toEqual(['301', [[300], [299]]]);
+  await act(async () => down().click());
+  expect([input().value, apply.mock.calls]).toEqual(['300', [[300], [299], [300]]]);
 });
 
 it('读回的偏好只认区间内的整数', () => {

@@ -18,8 +18,8 @@ import { avatarInner, cardIdentity, entityAvatar } from '@peach/card-art';
 import { apiGet, apiSend, errorMessage } from '../../api';
 import { entityDisplayName } from '../../core/entity-names';
 import { useEntityNames } from '../use-entity-names';
-import { TabCount } from '../components/board-tabs';
-import { PillTabList } from '../components/pill-tabs';
+import { CountBadge } from '../components/status-label';
+import { BoardTabs } from '../components/board-tabs';
 import { composingKey } from '../components/ime';
 import { identityParts } from '../components/media-card';
 import { Note } from '../components/note';
@@ -218,7 +218,7 @@ export function SearchPage(props: SearchProps) {
           }}><span data-copy-key="catalog.libraryAssistant.title">{tr('catalog:libraryAssistant.title')}</span></ButtonLink>,
         aiMount,
       ) : null}
-      {model.tabs ? <Tabs tabs={model.tabs} kind={s.kind} onPick={op.pickKind} wire={props.helpers.wireScroller} /> : null}
+      {model.tabs ? <Tabs tabs={model.tabs} kind={s.kind} onPick={op.pickKind} /> : null}
       {s.historyRemovalError ? <Note className="mx-2 my-2" tone="error" title={<span data-copy-key="catalog.searchSuggest.removeHistoryFailed">{tr('catalog:searchSuggest.removeHistoryFailed')}</span>}>
         {s.historyRemovalError}
       </Note> : null}
@@ -592,26 +592,14 @@ function createOps(props: () => SearchProps, s: Store, menu: () => HTMLElement |
   return { input: onInput, key, focus, close, pick, peek, openCredit, remove, pickKind, openPath, prefetch, warm, reshuffle, rotatePlaceholder, setRecommend };
 }
 
-function Tabs({ tabs, kind, onPick, wire }: {
-  tabs: SuggestTab[]; kind: string; onPick(kind: string): void; wire(row: Element | null): void;
-}) {
-  const row = useRef<HTMLDivElement>(null);
-  // 窄屏页签排不下时右缘渐隐，看得出还能往右拨。
-  useLayoutEffect(() => { wire(row.current) }, [wire, tabs]);
-  const tab = (k: string, label: string, total?: number) => (
-    <button key={k || 'all'} type="button" role="tab" data-suggest-kind={k} aria-selected={kind === k}
-      data-pill-selected={kind === k ? '' : undefined} data-pill-variant="gray"
-      // 页签选择保留输入焦点，便于继续输入与使用方向键。
-      onMouseDown={(event) => event.preventDefault()} onClick={() => onPick(k)}>
-      {label}{total ? <TabCount value={total} /> : null}
-    </button>
-  );
-  return (
-    <PillTabList ref={row} data-search-tabs="" data-pill-nav="" role="tablist" aria-label={tr('catalog:searchSuggest.tabsLabel')}>
-      {tab('', tr('catalog:shared.all'))}
-      {tabs.map((t) => tab(t.kind, t.label, t.total))}
-    </PillTabList>
-  );
+/** 搜索范围。页签条随 `BoardTabs` 走方向键与窄屏横滚（右缘渐隐）；按下页签不抢输入框的焦点，
+ *  外观仍取 `search.css` 里玻璃控件那一档。 */
+function Tabs({ tabs, kind, onPick }: { tabs: SuggestTab[]; kind: string; onPick(kind: string): void }) {
+  return <BoardTabs label={tr('catalog:searchSuggest.tabsLabel')} className="" itemClassName="" keepFocus
+    attrs={{ 'data-search-tabs': '' }} value={kind} onChange={onPick}
+    tabs={[{ value: '', label: tr('catalog:shared.all') },
+      ...tabs.map((tab) => ({ value: tab.kind, label: tab.label,
+        badge: tab.total ? <CountBadge className="ml-1.5" value={tab.total} /> : null }))]} />;
 }
 
 const keep = (event: MouseEvent) => event.preventDefault();

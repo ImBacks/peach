@@ -95,15 +95,16 @@ describe('口味浏览器来源', () => {
       await page.getByText('暂无浏览线索', { exact: true }).waitFor();
       await page.getByRole('button', { name: '更多取得浏览记录的方式', exact: true }).click();
       const chooser = page.waitForEvent('filechooser');
-      await page.getByRole('button', { name: '导入书签文件', exact: true }).click();
+      await page.getByRole('menuitem', { name: '导入书签文件', exact: true }).click();
       await (await chooser).setFiles({ name: '书签.html', mimeType: 'text/html',
         buffer: Buffer.from('<!DOCTYPE NETSCAPE-Bookmark-file-1><DL></DL>') });
       await page.getByText('导入文件 · desktop · 1,284 枚书签', { exact: true }).waitFor();
       const footer = page.getByText('2 个数据源 · 10/12–10/17', { exact: true });
       const footerStyle = await footer.evaluate(element => ({ height: element.getBoundingClientRect().height,
-        line: parseFloat(getComputedStyle(element).lineHeight), whitespace: getComputedStyle(element).whiteSpace }));
-      assert.equal(footerStyle.whitespace, 'nowrap');
-      assert.ok(footerStyle.height <= footerStyle.line + 1);
+        line: parseFloat(getComputedStyle(element).lineHeight), clipped: element.scrollHeight > element.clientHeight + 1 }));
+      assert.equal(footerStyle.clipped, false, '卡底说明被截断');
+      /* 手机两列的窄卡里说明折到第二行完整显示；桌面卡宽放得下，仍是一行。 */
+      assert.ok(footerStyle.height <= footerStyle.line * (viewport.mobile ? 2 : 1) + 1, '卡底说明行数超出');
       const geometry = await layout(page);
       assert.ok(geometry.scrollWidth <= geometry.viewportWidth, JSON.stringify(geometry));
       await page.screenshot({ path: `../build/taste-bookmarks-${viewport.name}.png` });

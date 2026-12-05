@@ -3800,6 +3800,7 @@
       "internetShortcut": "网址快捷方式",
       "pageArchive": "网页存档",
       "wholeNamePromo": "整个名字都是推广语",
+      "promoCopyCandidate": "文件名和大小与推广附件相同，须核验内容",
       "visualPromotion": "{{total}} 帧中 {{matched}} 帧含推广线索，{{claims}} 帧含推广用语",
       "mostlyPromo": "推广语占了名字主体",
       "promoNeighbours": "同目录另有 {{count}} 个同类推广名",

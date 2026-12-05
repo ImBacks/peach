@@ -134,9 +134,9 @@ describe('重复文件逐份回收', () => {
         await group.locator('label').filter({ has: selected }).click();
         assert.equal(await selected.isChecked(), true);
         await group.getByRole('button', { name: '回收所选 1 项', exact: true }).click();
-        const dialog = page.locator('dialog[open]');
+        const dialog = page.locator('[data-confirm-modal]');
         assert.match(await dialog.innerText(), /其余 2 个文件保留/);
-        await dialog.getByRole('button', { name: '取消', exact: true }).click();
+        await dialog.locator('[data-modal-cancel]').click();
         assert.deepEqual(batches, []);
         assert.equal(await selected.isChecked(), true);
         await group.getByRole('button', { name: '回收所选 1 项', exact: true }).click();

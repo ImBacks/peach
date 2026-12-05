@@ -4,6 +4,7 @@ import { IconButton } from '@/components/base/buttons/icon-button';
 import { useWorkContextMenu } from './work-context-menu';
 import type { MediaCardActions, MediaItem } from '../catalog-grid/types';
 import { t } from '../../i18n';
+import { Note } from './note';
 
 interface MediaActionProps {
   item: MediaItem;
@@ -53,7 +54,7 @@ export function MediaRowActions(props: MediaActionProps & { disabled?: boolean }
         disabled={props.disabled || busy} aria-busy={busy || undefined}
         onClick={event => { void run(operation.id, event.currentTarget) }} />)}
     </div>
-    {error ? <span role="alert" className="text-caption-1-regular text-text-error-primary">{error}</span> : null}
+    {error ? <Note tone="error" className="px-2 py-1">{error}</Note> : null}
   </div>;
 }
 

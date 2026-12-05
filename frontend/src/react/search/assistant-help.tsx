@@ -13,6 +13,7 @@ import { HelpExcerpt, HelpQuote } from './help-excerpt';
 import { AssistantResponse } from './assistant-identity';
 import type { AssistantProfile } from './assistant-profile';
 import type { ConversationUsage } from './assistant-footer';
+import { Chip } from '@/components/base/badges/chip';
 
 const copy = (key: string) => assistantCopy('help.' + key);
 const helpQuestions = ['install', 'mobile', 'scraping', 'proxy', 'storage', 'cloud', 'troubleshoot'] as const;
@@ -134,7 +135,7 @@ function HelpAnswer({ result }: { result: HelpResult }) {
     {sources.length ? <div data-ai-help-sources="">
       <Disclosure isOpen={sourcesOpen} onOpenChange={open => { setSourcesOpen(open); if (!open) setSelected(undefined); }} summary={<>
         <span data-copy-key="catalog.libraryAssistant.help.sources">{copy('sources')}</span>
-        <span aria-hidden className="rounded-full bg-background-secondary-default px-1.5 text-caption-1-medium tabular-nums">{sources.length}</span>
+        <Chip aria-hidden variant="caption" color="neutral"><span className="tabular-nums">{sources.length}</span></Chip>
       </>}>
         <ul className="flex min-w-0 flex-col divide-y divide-separator-border">
           {sources.map((source, index) => <li key={source.url + index} id={sourceId + '-' + (index + 1)} tabIndex={-1}

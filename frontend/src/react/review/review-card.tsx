@@ -5,7 +5,9 @@ import { useRef } from 'react';
 
 import { avatarInner } from '@peach/card-art';
 
+import { Focusable } from 'react-aria-components';
 import { Button } from '@/components/base/buttons/button';
+import { Tooltip, TooltipTrigger } from '@/components/base/tooltip/tooltip';
 import { Checkbox } from '@/components/base/checkbox/checkbox';
 import { Chip } from '@/components/base/badges/chip';
 import { cx } from '@/utils/cx';
@@ -26,6 +28,7 @@ import {
   canApprove, ENTITY_REVIEW_KINDS, rowEvidence, rowFieldName, rowSubject, rowTags, rowTitle,
 } from './review';
 import { t } from '../../i18n';
+import { Note } from '../components/note';
 
 /* 卡面与管理页同层；来源选择是卡内唯一带单选边框的表单。 */
 const CARD = cardClass({
@@ -272,13 +275,19 @@ export function ReviewCard(props: ReviewCardProps) {
           onClick={() => onDecide('skipped')}>{t('manage:reviewDecision.later')}</Button> : <Button
           variant={queueView === 'ignored' ? 'primary' : 'secondary'} size="small" disabled={locked} {...busyProps(busy)}
           onClick={() => onDecide('restore')}>{t('manage:reviewDecision.moveToPending')}</Button>}
-        {queueView !== 'ignored' ? <Button variant="primary" size="small" disabled={locked || !approvable} {...busyProps(busy)}
-          title={approvable ? undefined : t('manage:reviewCard.cannotApproveHint')}
-          onClick={() => onDecide('approved')}>
-          {approvable ? t('manage:reviewDecision.approve') : t('manage:reviewCard.cannotApprove')}
-        </Button> : null}
+        {queueView !== 'ignored' ? approvable
+          ? <Button variant="primary" size="small" disabled={locked} {...busyProps(busy)} onClick={() => onDecide('approved')}>
+            {t('manage:reviewDecision.approve')}
+          </Button>
+          /* 通不过时键仍可聚焦（`aria-disabled`，不是原生 disabled）：原因放在悬停与聚焦都能看到的提示里。 */
+          : <TooltipTrigger>
+            <Focusable>
+              <Button variant="primary" size="small" aria-disabled disabled={locked}>{t('manage:reviewCard.cannotApprove')}</Button>
+            </Focusable>
+            <Tooltip size="md">{t('manage:reviewCard.cannotApproveHint')}</Tooltip>
+          </TooltipTrigger> : null}
         {problem
-          ? <p role="status" className="w-full text-body-2-regular text-text-error-primary">{problem}</p>
+          ? <Note tone="error" className="w-full">{problem}</Note>
           : null}
       </footer>
     </section>

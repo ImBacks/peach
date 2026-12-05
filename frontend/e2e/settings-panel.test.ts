@@ -135,7 +135,7 @@ describe('设置面板', () => {
       await list.locator('[data-sidebar-add]').click();
       assert.deepEqual(await getOrder(), hiddenLast);
       await resetMenu.click();
-      await page.getByRole('button', { name: '恢复顶部工具栏默认顺序', exact: true }).click();
+      await page.getByRole('menuitem', { name: '恢复顶部工具栏默认顺序', exact: true }).click();
       assert.deepEqual(await getOrder(), buttons);
       assert.deepEqual((await stored(page)).topToolbar, { order: buttons, hidden: [] });
       await page.locator('#settingsClose').click();
@@ -315,12 +315,12 @@ describe('设置面板', () => {
       await openPanel(page);
       const grid = page.locator('#homeGlowControls [data-glow-grid]');
       await grid.waitFor({ state: 'visible', timeout: 10_000 });
-      const target = grid.locator('[data-glow-preset][aria-pressed="false"]').first();
+      const target = grid.locator('[data-glow-preset][aria-checked="false"]').first();
       const key = await target.getAttribute('data-glow-preset');
       const label = await target.getAttribute('aria-label');
       await target.click();
       await page.waitForFunction((preset) => document.querySelector(
-        `#homeGlowControls [data-glow-preset="${preset}"]`)?.getAttribute('aria-pressed') === 'true', key);
+        `#homeGlowControls [data-glow-preset="${preset}"]`)?.getAttribute('aria-checked') === 'true', key);
       assert.equal(await page.locator('#homeGlowControls [data-glow-preset-name]').textContent(), label);
       assert.equal((await stored(page)).homeGlow.preset, key);
 

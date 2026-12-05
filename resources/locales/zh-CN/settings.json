@@ -136,6 +136,7 @@
       "accountLoading": "正在读取服务商账户数据…",
       "subscriptionHelp": "请在 ChatGPT 用量页查看共享订阅额度。Peach 显示的用量由模型服务返回。",
       "peach": "Peach 已记录",
+      "organizationOther": "组织其他用量",
       "organizationUsed": "组织已用 Token",
       "balance": "当前余额",
       "subscription": "订阅额度",
@@ -760,7 +761,6 @@
     "feedScheduleInterval": "订阅源拉取间隔",
     "fetchingFeeds": "正在拉取订阅源",
     "initialRangeSaved": "已保存首次采集范围",
-    "invalidInterval": "请输入 15–10080 的整数（分钟）。",
     "lastCheckFailed": "上次自动检查失败",
     "lastFetchFailed": "上次自动拉取失败",
     "nextRun": "下一轮 {{time}}",
@@ -1651,6 +1651,7 @@
     "otherFiles": "其他文件",
     "peachData": "Peach 数据",
     "rest": "其余",
+    "showCategory": "{{category}} {{size}}，查看这一类明细",
     "systemDrive": "（系统盘）",
     "underTenthPercent": "不到 0.1%"
   },

@@ -8,6 +8,7 @@
  * 服务端是唯一真相：开关与移除之后重取这一份，不在前端按响应拼一份新的本地状态。
  *
  * 勾选和关注列表同一套：勾在行首，点一行的空白处也是选这一行，选中了底部浮出批量操作。 */
+import { cx } from '@/utils/cx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -110,7 +111,7 @@ function FeedAvatar({ source }: { source: FeedSource }) {
     : null;
   return (
     <span aria-hidden
-      className={`relative inline-grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-media-placeholder text-caption-1-semibold text-text-secondary ${LEGACY_AVATAR_IMG}`}
+      className={cx('relative inline-grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-media-placeholder text-caption-1-semibold text-text-secondary', LEGACY_AVATAR_IMG)}
       dangerouslySetInnerHTML={{ __html: avatarInner(feedName(source), entity, null, 'performer') }} />
   );
 }
@@ -448,12 +449,12 @@ export function FeedSources({ readOnly, toast, selection }: {
       </div>
 
       {failing.length || action.error ? (
-        <div className="flex flex-col gap-3">
+        <div data-table-notes="" className="flex flex-col gap-3">
           {/* 拉不动的源并成一条：每条源一行「源名：报错首行」，几条源同时坏也不把表格推出首屏；
               表格里那一行的状态徽章同时标着「拉取失败」。 */}
           {failing.length ? (
             <Note tone="error" title={t('follow:feedSources.failedTitle', { count: failing.length })}
-              extra={<ul className="flex flex-col gap-0.5 text-body-2-regular">
+              detail={<ul className="flex flex-col gap-0.5 text-body-2-regular">
                 {failing.map((source) => (
                   <li key={source.id} className="min-w-0 truncate" title={codedText(source, 'last_error')}>
                     {t('follow:shared.labeled', { label: feedName(source), value: errorHeadline(codedText(source, 'last_error')) || t('follow:shared.noReason') })}
